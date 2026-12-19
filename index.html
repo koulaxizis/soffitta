@@ -124,6 +124,19 @@
       "author": { "@id": "https://soffitta.site/#author" }
     },
     {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#rename",
+      "name": "Soffitta Batch rename",
+      "description": "Renames the files of a folder with numbers, photo dates (EXIF) or find and replace, with a preview and undo. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.0.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/rename-v1.0.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
       "@type": "Person",
       "@id": "https://soffitta.site/#author",
       "name": "Christos Koulaxizis",
@@ -430,12 +443,45 @@
       </p>
     </div>
   </article>
+
+  <article class="tool" id="rename">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><rect x="200" y="380" width="624" height="260" rx="40" fill="none" stroke="#fff" stroke-width="56"/><path d="M300 510 H520" stroke="#fff" stroke-width="56" stroke-linecap="round"/><path d="M640 300 V720 M580 300 H700 M580 720 H700" stroke="#f2e94e" stroke-width="48" stroke-linecap="round"/>
+</svg>
+    <div>
+      <h3><span lang="en">Batch rename</span><span lang="el">Μαζική μετονομασία</span><span class="ver">1.0.0</span></h3>
+      <p>
+        <span lang="en">Renames all the files of a folder at once: with numbers, with the date the photo was taken, or by replacing a word. You see the new names before anything changes, and Undo puts them back.</span>
+        <span lang="el">Μετονομάζει όλα τα αρχεία ενός φακέλου μαζί: με αρίθμηση, με την ημερομηνία λήψης της φωτογραφίας ή αντικαθιστώντας μια λέξη. Βλέπεις τα νέα ονόματα πριν αλλάξει οτιδήποτε, και η Αναίρεση τα επαναφέρει.</span>
+      </p>
+      <div class="dl" data-tool="rename">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/rename-v1.0.0/Soffitta-Rename-1.0.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/rename-v1.0.0/Soffitta-Rename-1.0.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/rename-v1.0.0/Soffitta-Rename-1.0.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/rename-v1.0.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/rename"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+      </p>
+    </div>
+  </article>
 </section>
 
 <section aria-labelledby="next">
   <h2 id="next"><span lang="en">Coming next</span><span lang="el">Έρχονται</span></h2>
   <ul class="soon">
-    <li><b lang="en">Batch rename</b><b lang="el">Μαζική μετονομασία</b><span lang="en">Numbers, dates, find and replace, with a preview.</span><span lang="el">Αρίθμηση, ημερομηνίες, αντικατάσταση, με προεπισκόπηση.</span></li>
     <li><b lang="en">Break reminder</b><b lang="el">Υπενθύμιση διαλείμματος</b><span lang="en">Rest your eyes and stretch, from the tray.</span><span lang="el">Ξεκούραση ματιών και λίγη κίνηση, από το tray.</span></li>
     <li><b lang="en">Image shrinker</b><b lang="el">Σμίκρυνση εικόνων</b><span lang="en">Smaller photos, location data removed, all on your computer.</span><span lang="el">Μικρότερες φωτογραφίες χωρίς στοιχεία τοποθεσίας, όλα τοπικά.</span></li>
     <li><b lang="en">File check</b><b lang="el">Έλεγχος αρχείου</b><span lang="en">Is the file you downloaded the right one? SHA-256 check.</span><span lang="el">Είναι σωστό το αρχείο που κατέβασες; Έλεγχος SHA-256.</span></li>

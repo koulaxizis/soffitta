@@ -1,0 +1,37 @@
+# Soffitta Batch rename
+
+Renames all the files of a folder at once:
+- **Numbers**: a name you choose plus 01, 02, 03… (in the order the files are listed).
+- **Date**: the date the photo was taken (EXIF), else a date in the file name, else the date it was changed;
+  before the name or instead of it, with or without the time.
+- **Replace**: change a word or part of the name.
+
+You see every new name before anything changes. Clashes are marked and nothing existing is overwritten.
+**Undo** puts the last batch back. Folders, hidden files and links are left alone.
+Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
+
+| System | File | First run |
+|---|---|---|
+| Windows 10/11 | `Soffitta-Rename-<version>-windows-x64.exe` | SmartScreen may warn (unsigned): **More info → Run anyway**. |
+| Linux (x86_64) | `Soffitta-Rename-<version>-linux-x86_64.AppImage` | `chmod +x` the file, then run it. |
+| macOS 11+ | `Soffitta-Rename-<version>-macos-universal.zip` | Unzip, right-click → **Open**. macOS may ask for access to folders. |
+
+The date rules match orOS's rename-by-date (`Claude/Κοινό/shared/soffitta-oros/`), so both give the same names.
+
+## Build
+
+```
+npm ci
+npx tauri dev
+cargo test --manifest-path src-tauri/Cargo.toml
+```
+
+Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge to
+`main`; `.github/workflows/rename.yml` (with the shared `app.yml`) publishes `rename-vX.Y.Z`.
+
+Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
+
+## Changelog
+
+### 1.0.0 (2026-12-19)
+- First version: numbers, photo date (EXIF), find and replace, live preview, safe two-step rename, Undo.
