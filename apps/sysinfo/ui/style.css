@@ -1,0 +1,75 @@
+/* Soffitta "Cobalt" look: white, cobalt #1f4fd8, ink #0b1a4a; night #0a1230. */
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"IBM Plex Sans";font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-greek-400-normal.woff2) format("woff2");unicode-range:U+0370-03FF}
+@font-face{font-family:"IBM Plex Sans";font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-greek-700-normal.woff2) format("woff2");unicode-range:U+0370-03FF}
+
+:root{color-scheme:light dark;--bg:#fff;--ink:#0b1a4a;--muted:#4a5578;--line:#c9cfe3;--acc:#1f4fd8;--on-acc:#fff;--warn:#f2e94e}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1230;--ink:#eef1fb;--muted:#a8b1d1;--line:#2a3561;--acc:#4a76ff;--on-acc:#fff}}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 "IBM Plex Sans",system-ui,sans-serif;user-select:none}
+main{min-height:100%;max-width:520px;margin:0 auto;padding:18px 22px;display:flex;flex-direction:column;gap:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:22px;line-height:1.1}
+section{flex:1;display:flex;flex-direction:column;gap:14px}
+[hidden]{display:none!important}
+button,input{font:inherit;color:var(--ink)}
+button{background:transparent;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px}
+button:focus-visible,input:focus-visible,input:focus-visible+.box{outline:3px solid var(--acc);outline-offset:2px}
+.muted{color:var(--muted);font-size:15px}
+.center{text-align:center}
+.ghost{padding:0 16px;font-size:15px}
+#lang{min-width:52px}
+
+.field{display:flex;flex-direction:column;gap:6px}
+.label{font-weight:700;font-size:15px}
+.interval{display:flex;align-items:baseline;gap:10px}
+input[type=number]{width:100%;height:52px;border:2px solid var(--line);border-radius:10px;background:transparent;padding:0 14px;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.interval input{width:140px}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chips button{font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border-width:2px;font-weight:700;font-size:14px;padding:4px 8px;min-height:48px}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.check{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:36px}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.box{width:24px;height:24px;border:2px solid var(--line);border-radius:7px;display:grid;place-items:center}
+.box::after{content:"";width:12px;height:7px;border:solid var(--on-acc);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.check input:checked+.box{background:var(--acc);border-color:var(--acc)}
+.check input:checked+.box::after{opacity:1}
+
+.primary{margin-top:auto;width:100%;height:60px;border:0;border-radius:12px;background:var(--acc);color:var(--on-acc);font-size:19px;font-weight:700}
+.danger{margin-top:auto;width:100%;height:64px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-size:20px;font-weight:700}
+#run{align-items:center;justify-content:center}
+#big{font-size:96px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-top:40px}
+.error{color:#b3261e;font-weight:700}
+@media (prefers-color-scheme:dark){.error{color:#ff8a80}}
+
+.link{border:0;min-height:32px;padding:0 6px;color:var(--acc);font-weight:700;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px}
+.chips button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+textarea{font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:10px;padding:10px 12px;resize:none;width:100%;user-select:text}
+textarea:focus-visible,select:focus-visible,input[type=text]:focus-visible,input[type=search]:focus-visible,input[type=password]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text],input[type=search],input[type=password],select{font:inherit;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:10px;height:44px;padding:0 12px;width:100%;user-select:text}
+select option{background:var(--bg)}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.drop.over{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.drop .pick{padding:0 18px;font-weight:700;border-width:2px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:10px;font-weight:700;font-size:15px;pointer-events:none}
+
+/* System info */
+.info{flex:1;overflow:auto;display:flex;flex-direction:column;gap:14px;min-height:0}
+.info h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:4px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:0}
+.info dt{padding-right:14px!important}
+.info dt,.info dd{padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}
+.info dt{color:var(--muted)}
+.info dd{text-align:right;font-weight:700;user-select:text;overflow-wrap:anywhere}
+.info dd small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+main{height:100%}
+section{min-height:0}
+.two{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.two button{font-weight:700;height:52px}
+.two .primary{margin:0;height:52px;font-size:17px}

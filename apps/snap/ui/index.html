@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data: blob:">
+<title>Screenshot</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wide">
+  <header>
+    <h1 id="title">Στιγμιότυπο</h1>
+    <button id="lang" class="ghost" type="button">EN</button>
+  </header>
+
+  <section id="start" class="start">
+    <button id="take" class="primary" type="button"></button>
+    <div class="field">
+      <span class="label" id="delayLabel"></span>
+      <div class="chips" id="delays"><button type="button" data-v="0"></button><button type="button" data-v="3">3″</button><button type="button" data-v="5">5″</button><button type="button" data-v="10">10″</button></div>
+    </div>
+    <p class="muted" id="how"></p>
+    <p class="error" id="error" role="alert" hidden></p>
+  </section>
+
+  <section id="edit" class="edit" hidden>
+    <div class="bar">
+      <div class="tools" id="tools">
+        <button type="button" data-tool="arrow" aria-pressed="true"></button>
+        <button type="button" data-tool="box" aria-pressed="false"></button>
+        <button type="button" data-tool="blur" aria-pressed="false"></button>
+      </div>
+      <div class="colors" id="colors">
+        <button type="button" data-c="#e5312b" class="c1" aria-pressed="true"></button>
+        <button type="button" data-c="#f2e94e" class="c2" aria-pressed="false"></button>
+        <button type="button" data-c="#1f4fd8" class="c3" aria-pressed="false"></button>
+      </div>
+      <button id="undo" type="button"></button>
+    </div>
+    <div class="stage" id="stage"><canvas id="canvas"></canvas></div>
+    <div class="foot">
+      <span class="muted" id="size"></span>
+      <button id="again" type="button"></button>
+      <button id="save" type="button"></button>
+      <button id="copy" class="primary" type="button"></button>
+    </div>
+  </section>
+  <p id="toast" class="toast" role="status" hidden></p>
+</main>
+<script src="base.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

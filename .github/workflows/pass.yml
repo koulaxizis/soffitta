@@ -1,0 +1,23 @@
+name: Password generator
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/pass/**", ".github/workflows/pass.yml", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/pass/**", ".github/workflows/pass.yml", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: pass-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: write
+    with:
+      app: pass
+      file: Password
+      title: Password generator

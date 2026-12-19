@@ -1,0 +1,33 @@
+# Soffitta QR code
+
+Makes a QR code for a link, any text or your Wi-Fi, so guests join with their phone camera. Save as PNG or SVG for print, or copy.
+
+**Link or text** or **Wi-Fi** (network name, password, WPA/WEP/none, hidden network). The code updates as you type. **Save PNG** (large, for print), **Save SVG** (sharp at any size) or **Copy** the picture. Error correction M with a quiet margin, so it scans from paper and screens.
+
+Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
+
+| System | File | First run |
+|---|---|---|
+| Windows 10/11 | `Soffitta-QR-<version>-windows-x64.exe` | SmartScreen may warn (unsigned): **More info → Run anyway**. |
+| Linux (x86_64) | `Soffitta-QR-<version>-linux-x86_64.AppImage` | `chmod +x` the file, then run it. |
+| macOS 11+ | `Soffitta-QR-<version>-macos-universal.zip` | Unzip, right-click → **Open**. |
+
+Settings, if any, are kept in `soffitta-qr.json` next to the app.
+
+## Build
+
+```
+npm ci
+npx tauri dev
+cargo test --manifest-path src-tauri/Cargo.toml
+```
+
+Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge to
+`main`; `.github/workflows/qr.yml` (with the shared `app.yml`) publishes `qr-vX.Y.Z`.
+
+Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
+
+## Changelog
+
+### 1.0.0 (2026-12-19)
+- First version.

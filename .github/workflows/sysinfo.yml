@@ -1,0 +1,23 @@
+name: System info
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/sysinfo/**", ".github/workflows/sysinfo.yml", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/sysinfo/**", ".github/workflows/sysinfo.yml", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: sysinfo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: write
+    with:
+      app: sysinfo
+      file: SysInfo
+      title: System info

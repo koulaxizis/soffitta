@@ -1,0 +1,35 @@
+# Soffitta Clean text
+
+Paste text from a PDF or an email and fix it with one click: extra spaces, broken lines, empty lines, UPPER / lower / Title case, accents off (Greek capitals done right). Counts words and characters.
+
+Paste (or type) text, then one click each: **Extra spaces**, **Join lines** (lines broken in the middle of a sentence, as copied from a PDF or an email), **Empty lines**, **No accents**, **CAPITALS** (Greek capitals without accents, as they should be), **small**, **Every Word**, **Sentence**. **Undo** steps back; **Copy** copies plain text. Live counts of characters, words and lines. Up to 5 MB.
+
+The text functions are `ui/vendor/text-core.js` (MIT), shared with orOS.
+
+Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
+
+| System | File | First run |
+|---|---|---|
+| Windows 10/11 | `Soffitta-Text-<version>-windows-x64.exe` | SmartScreen may warn (unsigned): **More info → Run anyway**. |
+| Linux (x86_64) | `Soffitta-Text-<version>-linux-x86_64.AppImage` | `chmod +x` the file, then run it. |
+| macOS 11+ | `Soffitta-Text-<version>-macos-universal.zip` | Unzip, right-click → **Open**. |
+
+Settings, if any, are kept in `soffitta-text.json` next to the app.
+
+## Build
+
+```
+npm ci
+npx tauri dev
+cargo test --manifest-path src-tauri/Cargo.toml
+```
+
+Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge to
+`main`; `.github/workflows/text.yml` (with the shared `app.yml`) publishes `text-vX.Y.Z`.
+
+Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
+
+## Changelog
+
+### 1.0.0 (2026-12-19)
+- First version.

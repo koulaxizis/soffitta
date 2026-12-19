@@ -1,0 +1,23 @@
+name: QR code
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/qr/**", ".github/workflows/qr.yml", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/qr/**", ".github/workflows/qr.yml", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: qr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: write
+    with:
+      app: qr
+      file: QR
+      title: QR code

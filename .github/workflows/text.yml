@@ -1,0 +1,23 @@
+name: Clean text
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/text/**", ".github/workflows/text.yml", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/text/**", ".github/workflows/text.yml", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: text-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: write
+    with:
+      app: text
+      file: Text
+      title: Clean text

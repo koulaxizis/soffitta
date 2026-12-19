@@ -19,6 +19,16 @@ Home and downloads: **[soffitta.site](https://soffitta.site/)**
 | Break reminder | [apps/breaks](apps/breaks) | 1.0.0 |
 | Image shrinker | [apps/shrink](apps/shrink) | 1.0.0 |
 | File check | [apps/check](apps/check) | 1.0.0 |
+| Clipboard history | [apps/clips](apps/clips) | 1.0.0 |
+| Colour picker | [apps/color](apps/color) | 1.0.0 |
+| Screenshot | [apps/snap](apps/snap) | 1.0.0 |
+| Password generator | [apps/pass](apps/pass) | 1.0.0 |
+| PDF tools | [apps/pdf](apps/pdf) | 1.0.0 |
+| Focus timer | [apps/focus](apps/focus) | 1.0.0 |
+| QR code | [apps/qr](apps/qr) | 1.0.0 |
+| Clean text | [apps/text](apps/text) | 1.0.0 |
+| Secure delete | [apps/shred](apps/shred) | 1.0.0 |
+| System info | [apps/sysinfo](apps/sysinfo) | 1.0.0 |
 
 The site [soffitta.site](https://soffitta.site/) is this repository's root (GitHub Pages): `index.html`
 lists the tools with their download links, `support/` and `privacy/` are its other pages. When a tool gets a new version, update its links there and in `llms.txt`.
