@@ -1,0 +1,15 @@
+{
+  "name": "soffitta-awake",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Soffitta Keep awake",
+  "license": "MIT",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0"
+  }
+}

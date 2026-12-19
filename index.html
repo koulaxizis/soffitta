@@ -98,6 +98,19 @@
       "author": { "@id": "https://soffitta.site/#author" }
     },
     {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#awake",
+      "name": "Soffitta Keep awake",
+      "description": "Keeps the computer, and optionally the screen, awake for a set time or until stopped, without changing power settings. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.0.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/awake-v1.0.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
       "@type": "Person",
       "@id": "https://soffitta.site/#author",
       "name": "Christos Koulaxizis",
@@ -338,12 +351,44 @@
       </p>
     </div>
   </article>
+
+  <article class="tool" id="awake">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M290 430 H690 V600 A200 200 0 0 1 290 600 Z" fill="#fff"/><path d="M690 470 h40 a70 70 0 0 1 0 140 h-50" fill="none" stroke="#fff" stroke-width="44"/><path d="M400 250 q-40 50 0 100 M500 230 q-40 60 0 120 M600 250 q-40 50 0 100" fill="none" stroke="#f2e94e" stroke-width="36" stroke-linecap="round"/><rect x="260" y="790" width="460" height="40" rx="20" fill="#fff"/></svg>
+    <div>
+      <h3><span lang="en">Keep awake</span><span lang="el">Μείνε ξύπνιος</span><span class="ver">1.0.0</span></h3>
+      <p>
+        <span lang="en">Stops the computer from sleeping, and the screen from turning off if you want, for 30 minutes to 4 hours or until you stop it. Handy for downloads, presentations and long copies. Your power settings are never changed.</span>
+        <span lang="el">Δεν αφήνει τον υπολογιστή να κοιμηθεί, και αν θέλεις ούτε την οθόνη να σβήσει, από 30 λεπτά ως 4 ώρες ή μέχρι να το σταματήσεις. Χρήσιμο για λήψεις, παρουσιάσεις και μεγάλες αντιγραφές. Οι ρυθμίσεις ενέργειας δεν αλλάζουν ποτέ.</span>
+      </p>
+      <div class="dl" data-tool="awake">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/awake-v1.0.0/Soffitta-Awake-1.0.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/awake-v1.0.0/Soffitta-Awake-1.0.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/awake-v1.0.0/Soffitta-Awake-1.0.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/awake-v1.0.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/awake"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+      </p>
+    </div>
+  </article>
 </section>
 
 <section aria-labelledby="next">
   <h2 id="next"><span lang="en">Coming next</span><span lang="el">Έρχονται</span></h2>
   <ul class="soon">
-    <li><b lang="en">Keep awake</b><b lang="el">Μείνε ξύπνιος</b><span lang="en">Stops the screen from sleeping for a while.</span><span lang="el">Δεν αφήνει την οθόνη να κοιμηθεί για όσο θέλεις.</span></li>
     <li><b lang="en">Disk space</b><b lang="el">Τι γεμίζει τον δίσκο</b><span lang="en">Finds the biggest files and duplicates.</span><span lang="el">Βρίσκει τα μεγαλύτερα αρχεία και τα διπλότυπα.</span></li>
     <li><b lang="en">Batch rename</b><b lang="el">Μαζική μετονομασία</b><span lang="en">Numbers, dates, find and replace, with a preview.</span><span lang="el">Αρίθμηση, ημερομηνίες, αντικατάσταση, με προεπισκόπηση.</span></li>
     <li><b lang="en">Break reminder</b><b lang="el">Υπενθύμιση διαλείμματος</b><span lang="en">Rest your eyes and stretch, from the tray.</span><span lang="el">Ξεκούραση ματιών και λίγη κίνηση, από το tray.</span></li>
