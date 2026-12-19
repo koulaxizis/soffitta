@@ -1,0 +1,23 @@
+name: Image shrinker
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/shrink/**", ".github/workflows/shrink.yml", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/shrink/**", ".github/workflows/shrink.yml", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: shrink-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: write
+    with:
+      app: shrink
+      file: Shrink
+      title: Image shrinker

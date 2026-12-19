@@ -150,6 +150,19 @@
       "author": { "@id": "https://soffitta.site/#author" }
     },
     {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#shrink",
+      "name": "Soffitta Image shrinker",
+      "description": "Makes smaller copies of photos (size, JPG/WebP/PNG, under N MB) and removes location and camera details; originals untouched. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.0.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/shrink-v1.0.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
       "@type": "Person",
       "@id": "https://soffitta.site/#author",
       "name": "Christos Koulaxizis",
@@ -524,12 +537,45 @@
       </p>
     </div>
   </article>
+
+  <article class="tool" id="shrink">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><rect x="220" y="220" width="584" height="584" rx="56" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="40" stroke-dasharray="80 60"/><rect x="300" y="444" width="280" height="280" rx="36" fill="#fff"/><path d="M350 670 L430 560 L480 620 L510 585 L540 670 Z" fill="#1f4fd8"/><path d="M720 304 L600 424 M600 424 H692 M600 424 V332" stroke="#f2e94e" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
+    <div>
+      <h3><span lang="en">Image shrinker</span><span lang="el">Σμίκρυνση εικόνων</span><span class="ver">1.0.0</span></h3>
+      <p>
+        <span lang="en">Makes smaller copies of your photos for e-mail or the web: a smaller size, JPG, WebP or PNG, even under a set number of MB. It removes the location and camera details, and the originals never change.</span>
+        <span lang="el">Φτιάχνει μικρότερα αντίγραφα των φωτογραφιών σου για e-mail ή το web: μικρότερο μέγεθος, JPG, WebP ή PNG, ακόμη και κάτω από όσα MB θέλεις. Αφαιρεί τοποθεσία και στοιχεία κάμερας, και τα πρωτότυπα δεν αλλάζουν ποτέ.</span>
+      </p>
+      <div class="dl" data-tool="shrink">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.0.0/Soffitta-Shrink-1.0.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.0.0/Soffitta-Shrink-1.0.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.0.0/Soffitta-Shrink-1.0.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/shrink-v1.0.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/shrink"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+      </p>
+    </div>
+  </article>
 </section>
 
 <section aria-labelledby="next">
   <h2 id="next"><span lang="en">Coming next</span><span lang="el">Έρχονται</span></h2>
   <ul class="soon">
-    <li><b lang="en">Image shrinker</b><b lang="el">Σμίκρυνση εικόνων</b><span lang="en">Smaller photos, location data removed, all on your computer.</span><span lang="el">Μικρότερες φωτογραφίες χωρίς στοιχεία τοποθεσίας, όλα τοπικά.</span></li>
     <li><b lang="en">File check</b><b lang="el">Έλεγχος αρχείου</b><span lang="en">Is the file you downloaded the right one? SHA-256 check.</span><span lang="el">Είναι σωστό το αρχείο που κατέβασες; Έλεγχος SHA-256.</span></li>
   </ul>
 </section>
