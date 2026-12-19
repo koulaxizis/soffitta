@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>Clipboard history</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Πρόχειρο</h1>
+    <button id="lang" class="ghost" type="button">EN</button>
+  </header>
+
+  <section>
+    <input id="q" type="search" autocomplete="off" spellcheck="false">
+    <ul class="clips" id="list"></ul>
+    <p class="empty muted" id="empty"></p>
+    <div class="row foot">
+      <label class="check"><input type="checkbox" id="pause"><span class="box"></span><span id="pauseT"></span></label>
+      <select id="max" aria-label="max"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select>
+      <button id="clear" class="link" type="button"></button>
+    </div>
+    <p class="muted small" id="note"></p>
+  </section>
+  <p id="toast" class="toast" role="status" hidden></p>
+</main>
+<script src="base.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

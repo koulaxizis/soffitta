@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>Focus timer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Συγκέντρωση</h1>
+    <button id="lang" class="ghost" type="button">EN</button>
+  </header>
+
+  <section>
+    <div class="clock" id="clock">
+      <p class="phase" id="phase"></p>
+      <p class="big" id="big">25:00</p>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="muted" id="hint"></p>
+    </div>
+
+    <div class="ctrl">
+      <button id="skip" type="button"></button>
+      <button id="go" class="primary" type="button"></button>
+      <button id="reset" type="button"></button>
+    </div>
+
+    <div class="field">
+      <span class="label" id="focusLabel"></span>
+      <div class="chips" id="focusChips"><button type="button" data-v="15">15′</button><button type="button" data-v="25">25′</button><button type="button" data-v="45">45′</button><button type="button" data-v="50">50′</button></div>
+    </div>
+    <div class="field">
+      <span class="label" id="breakLabel"></span>
+      <div class="chips" id="shortChips"><button type="button" data-v="5">5′</button><button type="button" data-v="10">10′</button><button type="button" data-v="15">15′</button><button type="button" data-v="20">20′</button></div>
+    </div>
+    <label class="check"><input type="checkbox" id="auto"><span class="box"></span><span id="autoT"></span></label>
+    <label class="check"><input type="checkbox" id="sound" checked><span class="box"></span><span id="soundT"></span></label>
+  </section>
+</main>
+<script src="base.js"></script>
+<script src="vendor/focus-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

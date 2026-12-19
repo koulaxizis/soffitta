@@ -1,0 +1,35 @@
+# Soffitta Screenshot
+
+Captures a part of the screen or all of it, then lets you add arrows and boxes and blur what should stay hidden. Save as PNG or copy, ready to paste.
+
+**New screenshot** (with a 0/3/5/10 s delay) hides the window; drag over an area, or click once for the whole screen; **Esc** cancels. Then mark it: **Arrow**, **Box**, **Blur** (pixelates what must not be read), in red, lemon or cobalt; **Undo**. **Save PNG** or **Copy** (Ctrl+S, Ctrl+C, Ctrl+Z work too). Blur is burnt into the saved picture.
+
+Screen capture is native per system: GDI on Windows, `screencapture` on macOS (asks for **Screen Recording** permission the first time), X11 on Linux, and the desktop portal on Wayland.
+
+Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
+
+| System | File | First run |
+|---|---|---|
+| Windows 10/11 | `Soffitta-Snap-<version>-windows-x64.exe` | SmartScreen may warn (unsigned): **More info → Run anyway**. |
+| Linux (x86_64) | `Soffitta-Snap-<version>-linux-x86_64.AppImage` | `chmod +x` the file, then run it. |
+| macOS 11+ | `Soffitta-Snap-<version>-macos-universal.zip` | Unzip, right-click → **Open**. Allow **Screen Recording** in System Settings → Privacy & Security, then open it again. |
+
+Settings, if any, are kept in `soffitta-snap.json` next to the app.
+
+## Build
+
+```
+npm ci
+npx tauri dev
+cargo test --manifest-path src-tauri/Cargo.toml
+```
+
+Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge to
+`main`; `.github/workflows/snap.yml` (with the shared `app.yml`) publishes `snap-vX.Y.Z`.
+
+Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
+
+## Changelog
+
+### 1.0.0 (2026-12-19)
+- First version.

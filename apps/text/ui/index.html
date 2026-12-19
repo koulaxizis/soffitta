@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>Clean text</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Καθαρό κείμενο</h1>
+    <button id="lang" class="ghost" type="button">EN</button>
+  </header>
+
+  <section>
+    <div class="two">
+      <button id="paste" type="button"></button>
+      <button id="copy" class="primary" type="button"></button>
+    </div>
+    <textarea id="text" spellcheck="false"></textarea>
+    <div class="row"><span class="muted" id="counts"></span><span><button id="undo" class="link" type="button"></button><button id="clear" class="link" type="button"></button></span></div>
+    <div class="tools" id="tools">
+      <button type="button" data-op="spaces"></button>
+      <button type="button" data-op="joinLines"></button>
+      <button type="button" data-op="noEmptyLines"></button>
+      <button type="button" data-op="noAccents"></button>
+      <button type="button" data-op="upper"></button>
+      <button type="button" data-op="lower"></button>
+      <button type="button" data-op="title"></button>
+      <button type="button" data-op="sentence"></button>
+    </div>
+  </section>
+  <p id="toast" class="toast" role="status" hidden></p>
+</main>
+<script src="base.js"></script>
+<script src="vendor/text-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

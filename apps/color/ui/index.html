@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>Colour picker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Χρώμα</h1>
+    <button id="lang" class="ghost" type="button">EN</button>
+  </header>
+
+  <section>
+    <div class="swatch" id="swatch"><span id="swatchText"></span></div>
+    <dl class="codes" id="codes"></dl>
+    <button id="pick" class="primary" type="button"></button>
+    <div class="field" id="recentBox">
+      <span class="label" id="recentLabel"></span>
+      <div class="recent" id="recent"></div>
+    </div>
+    <p class="muted" id="note"></p>
+    <p class="error" id="error" role="alert" hidden></p>
+  </section>
+  <p id="toast" class="toast" role="status" hidden></p>
+</main>
+<script src="base.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

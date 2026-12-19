@@ -1,0 +1,33 @@
+# Soffitta PDF tools
+
+Turns photos and scans into one PDF, joins several PDFs into one, and takes out the pages you need. Everything happens on your computer; your files are never uploaded.
+
+Three tabs. **Pictures → PDF**: JPG, PNG, WebP, GIF, BMP, TIFF in the order you set; A4 that turns with each picture, or each page the size of its picture. JPEGs go in as they are (no quality loss). **Join PDFs**: one after the other, in the order you set. **Split a PDF**: write the pages you want (`1-3, 5, 8-`) and save them as a new PDF. Originals are never changed; a new file is written next to them or where you choose. Password-protected PDFs are refused with a clear message.
+
+Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
+
+| System | File | First run |
+|---|---|---|
+| Windows 10/11 | `Soffitta-PDF-<version>-windows-x64.exe` | SmartScreen may warn (unsigned): **More info → Run anyway**. |
+| Linux (x86_64) | `Soffitta-PDF-<version>-linux-x86_64.AppImage` | `chmod +x` the file, then run it. |
+| macOS 11+ | `Soffitta-PDF-<version>-macos-universal.zip` | Unzip, right-click → **Open**. |
+
+Settings, if any, are kept in `soffitta-pdf.json` next to the app.
+
+## Build
+
+```
+npm ci
+npx tauri dev
+cargo test --manifest-path src-tauri/Cargo.toml
+```
+
+Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge to
+`main`; `.github/workflows/pdf.yml` (with the shared `app.yml`) publishes `pdf-vX.Y.Z`.
+
+Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
+
+## Changelog
+
+### 1.0.0 (2026-12-19)
+- First version.

@@ -1,0 +1,23 @@
+name: Screenshot
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/snap/**", ".github/workflows/snap.yml", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/snap/**", ".github/workflows/snap.yml", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: snap-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: write
+    with:
+      app: snap
+      file: Snap
+      title: Screenshot

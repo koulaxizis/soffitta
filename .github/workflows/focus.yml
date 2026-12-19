@@ -1,0 +1,23 @@
+name: Focus timer
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/focus/**", ".github/workflows/focus.yml", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/focus/**", ".github/workflows/focus.yml", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: focus-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: write
+    with:
+      app: focus
+      file: Focus
+      title: Focus timer

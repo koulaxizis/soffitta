@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>Password generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Κωδικοί</h1>
+    <button id="lang" class="ghost" type="button">EN</button>
+  </header>
+
+  <section>
+    <div class="pw" id="pw" aria-live="polite"></div>
+    <div class="meter"><i id="meter"></i></div>
+    <p class="muted" id="grade"></p>
+    <div class="two">
+      <button id="again" type="button"></button>
+      <button id="copy" class="primary" type="button"></button>
+    </div>
+
+    <div class="field">
+      <label class="label" for="len" id="lenLabel"></label>
+      <div class="slide"><input id="len" type="range" min="8" max="64" step="1" value="16"><output id="lenOut">16</output></div>
+    </div>
+
+    <div class="opts">
+      <label class="check"><input type="checkbox" id="lower" checked><span class="box"></span><span id="lowerT">a–z</span></label>
+      <label class="check"><input type="checkbox" id="upper" checked><span class="box"></span><span id="upperT">A–Z</span></label>
+      <label class="check"><input type="checkbox" id="digits" checked><span class="box"></span><span id="digitsT">0–9</span></label>
+      <label class="check"><input type="checkbox" id="symbols" checked><span class="box"></span><span id="symbolsT">!#$%</span></label>
+      <label class="check"><input type="checkbox" id="plain"><span class="box"></span><span id="plainT"></span></label>
+    </div>
+    <p class="muted" id="note"></p>
+  </section>
+  <p id="toast" class="toast" role="status" hidden></p>
+</main>
+<script src="base.js"></script>
+<script src="vendor/pass-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

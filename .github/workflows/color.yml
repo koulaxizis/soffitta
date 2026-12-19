@@ -1,0 +1,23 @@
+name: Colour picker
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/color/**", ".github/workflows/color.yml", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/color/**", ".github/workflows/color.yml", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: color-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: write
+    with:
+      app: color
+      file: Color
+      title: Colour picker
