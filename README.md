@@ -28,6 +28,6 @@ Support the work: [soffitta.site/support](https://soffitta.site/support/).
 
 ## Credits
 
-Designed and maintained by [Christos Koulaxizis](https://koulaxizis.gr/) (koulaxizis.gr). Published by Ανεξάρτητες Εκδόσεις Γλαρόλυκοι ([glarolykoi.net](https://glarolykoi.net/)).
+Designed and maintained by [Christos Koulaxizis](https://koulaxizis.gr/) (koulaxizis.gr).
 
 More free projects by the same maker: [orOS](https://useoros.online/) · [NULL JSFX](https://nulljsfx.tech/) · [Waymark](https://waymarked.site/) · [Noxpress](https://noxpress.tech/) · [all free projects](https://koulaxizis.gr/support/).
