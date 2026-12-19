@@ -1,0 +1,45 @@
+# Soffitta Shutdown timer
+
+Shut down, restart or put the computer to sleep after a set number of minutes.
+Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
+
+| System | File | First run |
+|---|---|---|
+| Windows 10/11 | `Soffitta-Shutdown-<version>-windows-x64.exe` | SmartScreen may warn (unsigned): **More info → Run anyway**. Needs the Microsoft Edge WebView2 runtime, which Windows 10/11 already has. |
+| Linux (x86_64) | `Soffitta-Shutdown-<version>-linux-x86_64.AppImage` | `chmod +x` the file, then run it. Shutdown uses `systemctl`. |
+| macOS 11+ (Intel and Apple silicon) | `Soffitta-Shutdown-<version>-macos-universal.zip` | Unzip, then right-click the app → **Open** (unsigned). Shut down/restart ask once for permission to control "System Events". |
+
+## How it works
+
+1. Pick **Shut down**, **Restart** or **Sleep**.
+2. Set the minutes with − / + or a preset (15′, 30′, 1 h, 2 h).
+3. Press **Start**. One minute before, the window comes to the front so you can **Cancel** or add 5 minutes.
+
+Closing the window cancels the timer.
+
+Settings (language, last action, minutes) are kept in `soffitta-shutdown.json` next to the app file
+(next to the `.exe`, the `.AppImage` or the `.app`). On a read-only folder nothing is remembered.
+
+## Build
+
+Tauri 2 (Rust + plain HTML/CSS/JS in `ui/`). The UI only keeps the timer; `src-tauri/src/lib.rs`
+runs one of three fixed commands, so no text from the UI reaches a shell.
+
+```
+npm ci
+npx tauri dev                 # run
+cargo test --manifest-path src-tauri/Cargo.toml
+```
+
+Releases: push a tag `shutdown-vX.Y.Z`; `.github/workflows/shutdown.yml` builds all three files and
+publishes a GitHub Release with `SHA256SUMS.txt`.
+
+Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
+
+## Changelog
+
+### 1.0.0 (unreleased)
+- First version: shut down / restart / sleep after N minutes, presets, +5 minutes, cancel.
+- Window comes to the front one minute before the action.
+- Portable settings file next to the app.
+- English and Greek; light and dark follow the system.
