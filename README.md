@@ -4,9 +4,9 @@ Small, free, everyday desktop tools for Windows, Linux and macOS. Portable, no a
 
 | Tool | Folder | Status |
 |---|---|---|
-| Shutdown timer | [apps/shutdown](apps/shutdown) | 1.0.0 in progress |
+| Shutdown timer | [apps/shutdown](apps/shutdown) | 1.0.0 |
 
-The site soffitta.site (this repository's root, GitHub Pages) still shows the old "domain for sale" page;
-it becomes the tools' home with download links in a later change.
+The site [soffitta.site](https://soffitta.site/) is this repository's root (GitHub Pages): `index.html`
+lists the tools with their download links. When a tool gets a new version, update its links there.
 
-Contact: koulaxizis@glarolykoi.net
+Ideas and problems: GitHub Issues.

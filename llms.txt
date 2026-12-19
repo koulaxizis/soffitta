@@ -1,21 +1,19 @@
-# soffitta.site
+# Soffitta
 
-> The domain name soffitta.site is for sale. Price from 30 EUR. Interested buyers can email koulaxizis@glarolykoi.net.
+> Small, free desktop tools that do one thing well, for Windows, Linux and macOS. Portable (one file, no installer), no account, no ads, no tracking, works offline. Open source, MIT licence. English and Greek.
 
-## Key facts
+## Tools
 
-- Domain: soffitta.site
-- Status: for sale, price from 30 EUR
-- What is sold: the domain name only; no website, content or code is included
-- Contact: koulaxizis@glarolykoi.net (English or Greek)
-- Transfer: payment via a trusted escrow service, then transfer to the buyer's registrar account, usually within a few days
-- Suitable for: a creative studio, small apps or tools, design, crafts, home, vintage and collectibles brands. "Soffitta" is Italian for attic.
+- [Shutdown timer 1.0.0](https://soffitta.site/#shutdown): shut down, restart or put the computer to sleep after a set number of minutes. Downloads: [Windows .exe](https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.0.0/Soffitta-Shutdown-1.0.0-windows-x64.exe), [macOS .zip](https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.0.0/Soffitta-Shutdown-1.0.0-macos-universal.zip), [Linux .AppImage](https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.0.0/Soffitta-Shutdown-1.0.0-linux-x86_64.AppImage), [checksums](https://github.com/koulaxizis/soffitta/releases/tag/shutdown-v1.0.0).
 
-## More domains for sale by the same owner
+## Coming next
 
-- [tablogames.online](https://tablogames.online/): domain name only, suited to a games brand
-- [waymarked.site](https://waymarked.site/): domain name only, suited to maps, travel, hiking or navigation projects
+Junk cleaner, auto-clicker, simple backup, keep awake, disk space, batch rename, break reminder, image shrinker, file check (SHA-256).
+
+## Source
+
+- Code and issues: https://github.com/koulaxizis/soffitta
 
 ## Ελληνικά
 
-Το domain soffitta.site πωλείται (μόνο το όνομα τομέα, χωρίς περιεχόμενο), με τιμή από 30 ευρώ. Επικοινωνία: koulaxizis@glarolykoi.net
+Το Soffitta είναι μικρά δωρεάν εργαλεία για Windows, Linux και macOS: ένα αρχείο, χωρίς εγκατάσταση, λογαριασμό ή παρακολούθηση.

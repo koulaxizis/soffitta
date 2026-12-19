@@ -31,14 +31,15 @@ npx tauri dev                 # run
 cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
-Releases: push a tag `shutdown-vX.Y.Z`; `.github/workflows/shutdown.yml` builds all three files and
-publishes a GitHub Release with `SHA256SUMS.txt`.
+Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge
+to `main`; `.github/workflows/shutdown.yml` builds all three files and publishes the GitHub Release
+`shutdown-vX.Y.Z` with `SHA256SUMS.txt`, once per version.
 
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
-### 1.0.0 (unreleased)
+### 1.0.0 (2026-12-19)
 - First version: shut down / restart / sleep after N minutes, presets, +5 minutes, cancel.
 - Window comes to the front one minute before the action.
 - Portable settings file next to the app.

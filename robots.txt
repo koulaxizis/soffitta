@@ -1,4 +1,4 @@
-# soffitta.site is for sale. All crawlers, including AI crawlers, are welcome.
+# Soffitta: small free desktop tools. All crawlers, including AI crawlers, are welcome.
 User-agent: *
 Allow: /
 
