@@ -1,0 +1,10 @@
+name: Idea
+description: A new small tool, or a change to one.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help you?
+      description: Say what you want to get done, not only the feature. Soffitta tools stay small and do one thing.
+    validations: { required: true }
