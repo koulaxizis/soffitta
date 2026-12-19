@@ -1,10 +1,12 @@
 name: Shutdown timer
 
 # Portable builds of apps/shutdown for Windows (.exe), Linux (.AppImage) and macOS (.app in a .zip).
-# A tag like shutdown-v1.0.0 also publishes a GitHub Release with SHA256SUMS.txt.
+# A push to main publishes a GitHub Release "shutdown-v<version>" with SHA256SUMS.txt,
+# once per version: raise "version" in src-tauri/tauri.conf.json to release again.
 on:
   push:
-    tags: ["shutdown-v*"]
+    branches: [main]
+    paths: ["apps/shutdown/**", ".github/workflows/shutdown.yml"]
   pull_request:
     paths: ["apps/shutdown/**", ".github/workflows/shutdown.yml"]
   workflow_dispatch:
@@ -57,6 +59,10 @@ jobs:
 
       - run: npm ci
 
+      - name: Version
+        shell: bash
+        run: echo "VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")" >> "$GITHUB_ENV"
+
       - name: Tests
         run: cargo test --manifest-path src-tauri/Cargo.toml
 
@@ -65,9 +71,7 @@ jobs:
         run: |
           npx tauri build --bundles appimage
           mkdir -p ../../dist
-          cp src-tauri/target/release/bundle/appimage/*.AppImage "../../dist/Soffitta-Shutdown-${VERSION#shutdown-v}-linux-x86_64.AppImage"
-        env:
-          VERSION: ${{ github.ref_type == 'tag' && github.ref_name || 'dev' }}
+          cp src-tauri/target/release/bundle/appimage/*.AppImage "../../dist/Soffitta-Shutdown-${VERSION}-linux-x86_64.AppImage"
 
       - name: Build (Windows portable .exe)
         if: matrix.name == 'windows'
@@ -75,9 +79,7 @@ jobs:
         run: |
           npx tauri build --no-bundle
           mkdir -p ../../dist
-          cp src-tauri/target/release/soffitta-shutdown.exe "../../dist/Soffitta-Shutdown-${VERSION#shutdown-v}-windows-x64.exe"
-        env:
-          VERSION: ${{ github.ref_type == 'tag' && github.ref_name || 'dev' }}
+          cp src-tauri/target/release/soffitta-shutdown.exe "../../dist/Soffitta-Shutdown-${VERSION}-windows-x64.exe"
 
       - name: Build (macOS universal .app, zipped)
         if: matrix.name == 'macos'
@@ -85,9 +87,7 @@ jobs:
           npx tauri build --target universal-apple-darwin --bundles app
           mkdir -p ../../dist
           cd src-tauri/target/universal-apple-darwin/release/bundle/macos
-          ditto -c -k --keepParent "Soffitta Shutdown.app" "$GITHUB_WORKSPACE/dist/Soffitta-Shutdown-${VERSION#shutdown-v}-macos-universal.zip"
-        env:
-          VERSION: ${{ github.ref_type == 'tag' && github.ref_name || 'dev' }}
+          ditto -c -k --keepParent "Soffitta Shutdown.app" "$GITHUB_WORKSPACE/dist/Soffitta-Shutdown-${VERSION}-macos-universal.zip"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -96,24 +96,45 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: github.ref_type == 'tag'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: apps/shutdown/src-tauri/tauri.conf.json
+      - name: Version
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="shutdown-v$(node -p "require('./apps/shutdown/src-tauri/tauri.conf.json').version")"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "$TAG is already released; nothing to do."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/download-artifact@v4
+        if: steps.v.outputs.new == 'true'
         with:
           path: dist
           merge-multiple: true
       - name: Checksums
+        if: steps.v.outputs.new == 'true'
         working-directory: dist
         run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Release
+        if: steps.v.outputs.new == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/* \
+          gh release create "$TAG" dist/* \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Shutdown timer ${GITHUB_REF_NAME#shutdown-v}" \
+            --target "$GITHUB_SHA" \
+            --title "Shutdown timer ${TAG#shutdown-v}" \
             --notes "Portable builds: Windows .exe, Linux .AppImage, macOS .app (zip). No installer, no account, no tracking. Check files with SHA256SUMS.txt."
