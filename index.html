@@ -59,6 +59,19 @@
       "author": { "@id": "https://soffitta.site/#author" }
     },
     {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#cleaner",
+      "name": "Soffitta Junk cleaner",
+      "description": "Frees up space by deleting temporary files, thumbnails, crash reports, caches and the trash, after showing what it found. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.0.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/cleaner-v1.0.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
       "@type": "Person",
       "@id": "https://soffitta.site/#author",
       "name": "Christos Koulaxizis",
@@ -101,6 +114,7 @@
   h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:16px}
   section{padding:8px 0 48px}
 
+  .tool+.tool{margin-top:16px}
   .tool{background:var(--soft);border-radius:18px;padding:28px;display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:start}
   .tool .icon{width:64px;height:64px}
   .tool h3{font-size:26px;line-height:1.15}
@@ -199,12 +213,44 @@
       </p>
     </div>
   </article>
+
+  <article class="tool" id="cleaner">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M610 214 L470 520" stroke="#fff" stroke-width="64" stroke-linecap="round"/><path d="M352 500 L600 600 L540 800 Q420 790 300 730 Q250 700 262 650 Z" fill="#fff"/><path d="M380 700 L345 760 M450 725 L425 790" stroke="#1f4fd8" stroke-width="28" stroke-linecap="round"/><path d="M760 610 l22 54 54 22 -54 22 -22 54 -22 -54 -54 -22 54 -22z" fill="#f2e94e"/><path d="M300 280 l14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z" fill="#f2e94e"/></svg>
+    <div>
+      <h3><span lang="en">Junk cleaner</span><span lang="el">Καθαρισμός άχρηστων</span><span class="ver">1.0.0</span></h3>
+      <p>
+        <span lang="en">Frees up space: temporary files, thumbnails, crash reports, caches and the trash. It shows what it found and how big it is, and deletes only what you tick, after you confirm. Never your own files.</span>
+        <span lang="el">Ελευθερώνει χώρο: προσωρινά αρχεία, μικρογραφίες, αναφορές σφαλμάτων, cache και κάδο. Σου δείχνει τι βρήκε και πόσο πιάνει, και σβήνει μόνο ό,τι τσεκάρεις, αφού το επιβεβαιώσεις. Ποτέ τα δικά σου αρχεία.</span>
+      </p>
+      <div class="dl" data-tool="cleaner">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.0.0/Soffitta-Cleaner-1.0.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.0.0/Soffitta-Cleaner-1.0.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.0.0/Soffitta-Cleaner-1.0.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>. To empty the Trash, allow Full Disk Access in System Settings → Privacy &amp; Security.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>. Για να αδειάσει τον Κάδο, δώσε «Πλήρη πρόσβαση δίσκου» στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/cleaner-v1.0.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/cleaner"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+      </p>
+    </div>
+  </article>
 </section>
 
 <section aria-labelledby="next">
   <h2 id="next"><span lang="en">Coming next</span><span lang="el">Έρχονται</span></h2>
   <ul class="soon">
-    <li><b lang="en">Junk cleaner</b><b lang="el">Καθαρισμός άχρηστων</b><span lang="en">Temp files, thumbnails, trash. You see the size first and choose.</span><span lang="el">Προσωρινά, μικρογραφίες, κάδος. Βλέπεις πρώτα το μέγεθος και διαλέγεις.</span></li>
     <li><b lang="en">Auto-clicker</b><b lang="el">Αυτόματο κλικ</b><span lang="en">Clicks for you at a set pace. Start and stop with F6.</span><span lang="el">Κάνει κλικ για σένα με σταθερό ρυθμό. Έναρξη και στοπ με F6.</span></li>
     <li><b lang="en">Simple backup</b><b lang="el">Απλό backup</b><span lang="en">Copies your folders to a USB stick or second disk.</span><span lang="el">Αντιγράφει τους φακέλους σου σε USB ή δεύτερο δίσκο.</span></li>
     <li><b lang="en">Keep awake</b><b lang="el">Μείνε ξύπνιος</b><span lang="en">Stops the screen from sleeping for a while.</span><span lang="el">Δεν αφήνει την οθόνη να κοιμηθεί για όσο θέλεις.</span></li>

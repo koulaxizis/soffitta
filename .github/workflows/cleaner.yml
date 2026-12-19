@@ -1,0 +1,140 @@
+name: Junk cleaner
+
+# Portable builds of apps/cleaner for Windows (.exe), Linux (.AppImage) and macOS (.app in a .zip).
+# A push to main publishes a GitHub Release "cleaner-v<version>" with SHA256SUMS.txt,
+# once per version: raise "version" in src-tauri/tauri.conf.json to release again.
+on:
+  push:
+    branches: [main]
+    paths: ["apps/cleaner/**", ".github/workflows/cleaner.yml"]
+  pull_request:
+    paths: ["apps/cleaner/**", ".github/workflows/cleaner.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cleaner-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            name: linux
+          - os: windows-latest
+            name: windows
+          - os: macos-latest
+            name: macos
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: apps/cleaner
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/cleaner/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.name == 'macos' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/cleaner/src-tauri
+
+      - name: Linux packages
+        if: matrix.name == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
+
+      - run: npm ci
+
+      - name: Version
+        shell: bash
+        run: echo "VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")" >> "$GITHUB_ENV"
+
+      - name: Tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Build (Linux AppImage)
+        if: matrix.name == 'linux'
+        run: |
+          npx tauri build --bundles appimage
+          mkdir -p ../../dist
+          cp src-tauri/target/release/bundle/appimage/*.AppImage "../../dist/Soffitta-Cleaner-${VERSION}-linux-x86_64.AppImage"
+
+      - name: Build (Windows portable .exe)
+        if: matrix.name == 'windows'
+        shell: bash
+        run: |
+          npx tauri build --no-bundle
+          mkdir -p ../../dist
+          cp src-tauri/target/release/soffitta-cleaner.exe "../../dist/Soffitta-Cleaner-${VERSION}-windows-x64.exe"
+
+      - name: Build (macOS universal .app, zipped)
+        if: matrix.name == 'macos'
+        run: |
+          npx tauri build --target universal-apple-darwin --bundles app
+          mkdir -p ../../dist
+          cd src-tauri/target/universal-apple-darwin/release/bundle/macos
+          ditto -c -k --keepParent "Soffitta Cleaner.app" "$GITHUB_WORKSPACE/dist/Soffitta-Cleaner-${VERSION}-macos-universal.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cleaner-${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: apps/cleaner/src-tauri/tauri.conf.json
+      - name: Version
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="cleaner-v$(node -p "require('./apps/cleaner/src-tauri/tauri.conf.json').version")"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "$TAG is already released; nothing to do."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.v.outputs.new == 'true'
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        if: steps.v.outputs.new == 'true'
+        working-directory: dist
+        run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Release
+        if: steps.v.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
+        run: |
+          gh release create "$TAG" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Junk cleaner ${TAG#cleaner-v}" \
+            --notes "Portable builds: Windows .exe, Linux .AppImage, macOS .app (zip). No installer, no account, no tracking. Check files with SHA256SUMS.txt."

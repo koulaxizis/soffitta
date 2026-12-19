@@ -1,0 +1,55 @@
+# Soffitta Junk cleaner
+
+Frees up space by deleting files your computer does not need: temporary files, thumbnails, crash
+reports, graphics and browser caches, and the trash. You see what it found and its size first; nothing
+is deleted until you press **Clean selected** and then **Yes, delete**.
+Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
+
+| System | File | First run |
+|---|---|---|
+| Windows 10/11 | `Soffitta-Cleaner-<version>-windows-x64.exe` | SmartScreen may warn (unsigned): **More info → Run anyway**. |
+| Linux (x86_64) | `Soffitta-Cleaner-<version>-linux-x86_64.AppImage` | `chmod +x` the file, then run it. |
+| macOS 11+ (Intel and Apple silicon) | `Soffitta-Cleaner-<version>-macos-universal.zip` | Unzip, then right-click the app → **Open** (unsigned). Emptying the Trash needs Full Disk Access. |
+
+## What it cleans
+
+Only these folders of the signed-in user, never personal folders (Documents, Desktop, Downloads,
+Pictures…), never the registry, never anything that needs administrator rights.
+
+| Category | Ticked at first | Windows | Linux | macOS | Only files older than |
+|---|---|---|---|---|---|
+| Temporary files | yes | `%TEMP%` | `$TMPDIR` or `/tmp` (own files only) | `$TMPDIR` | 1 day |
+| Thumbnails | yes | `thumbcache_*.db`, `iconcache_*.db` in Explorer's folder | `~/.cache/thumbnails` | – | – |
+| Trash / Recycle Bin | no | Recycle Bin (Windows API) | `~/.local/share/Trash` | `~/.Trash` | – |
+| Crash reports | yes | `CrashDumps`, `WER\ReportArchive` | – | `~/Library/Logs/DiagnosticReports` | 7 days |
+| Old logs | no | – | – | `~/Library/Logs` | 30 days |
+| Graphics caches | no | `D3DSCache`, NVIDIA/AMD `DXCache` | Mesa and NVIDIA shader caches | – | 7 days |
+| Browser cache | no | Edge, Chrome, Firefox cache folders | same | same | only while that browser is closed |
+
+Rules, in `src-tauri/src/lib.rs`: the window sends only category names; the folders are built in Rust.
+Clean deletes only files that the last check listed and that are still plain files and old enough.
+Symlinks, junctions and other disks are never followed. Files in use are skipped and counted.
+The same list is shared with orOS (`Claude/Κοινό/shared/soffitta-oros/native-clean.md`).
+
+Settings (language, ticked categories) are kept in `soffitta-cleaner.json` next to the app file.
+
+## Build
+
+```
+npm ci
+npx tauri dev                 # run
+cargo test --manifest-path src-tauri/Cargo.toml
+```
+
+Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge
+to `main`; `.github/workflows/cleaner.yml` builds all three files and publishes the GitHub Release
+`cleaner-vX.Y.Z` with `SHA256SUMS.txt`, once per version.
+
+Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
+
+## Changelog
+
+### 1.0.0 (2026-12-19)
+- First version: seven categories, check first, then clean only what you tick, with a confirmation.
+- Browser caches only for closed browsers; files in use are skipped and counted.
+- Portable settings file next to the app. English and Greek; light and dark follow the system.
