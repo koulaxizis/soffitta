@@ -1,0 +1,196 @@
+// Soffitta File check: native hashing (Rust), and orOS's hash-core.js (vendor/, unchanged)
+// to read a pasted checksum and compare it.
+{
+  const H = window.OrosHashCore;
+  const TEXT = {
+    en: {
+      title: 'File check', other: 'ΕΛ', drop: 'Drop a file here', pick: 'Choose a file', another: 'Choose another file',
+      stop: 'Stop', again: 'Work it out again', copy: 'Copy', copied: 'Copied',
+      cmp: 'Compare with', ph: 'Paste a checksum to compare…',
+      yes: (a) => '✓ Matches (' + a + '): this is the same file',
+      no: (a) => '✗ Does not match (' + a + '): this is not the same file',
+      unk: 'Not a checksum this app knows (MD5, SHA-1, SHA-256 or SHA-512).',
+      what: 'A checksum is the fingerprint of a file. If it matches the one on the download page, the file is whole and is the right one. The file is only read, never changed.',
+      failed: 'Could not read this file.'
+    },
+    el: {
+      title: 'Έλεγχος αρχείου', other: 'EN', drop: 'Ρίξε εδώ ένα αρχείο', pick: 'Διάλεξε αρχείο', another: 'Διάλεξε άλλο αρχείο',
+      stop: 'Διακοπή', again: 'Υπολόγισε ξανά', copy: 'Αντιγραφή', copied: 'Αντιγράφηκε',
+      cmp: 'Σύγκριση με', ph: 'Επικόλλησε checksum για σύγκριση…',
+      yes: (a) => '✓ Ταιριάζει (' + a + '): είναι το ίδιο αρχείο',
+      no: (a) => '✗ Δεν ταιριάζει (' + a + '): δεν είναι το ίδιο αρχείο',
+      unk: 'Δεν είναι checksum που ξέρει η εφαρμογή (MD5, SHA-1, SHA-256 ή SHA-512).',
+      what: 'Το checksum είναι το «δακτυλικό αποτύπωμα» ενός αρχείου. Αν ταιριάζει με αυτό της σελίδας λήψης, το αρχείο είναι ακέραιο και το σωστό. Το αρχείο μόνο διαβάζεται, δεν αλλάζει.',
+      failed: 'Δεν διαβάζεται αυτό το αρχείο.'
+    }
+  };
+  const $ = (id) => document.getElementById(id);
+  const T = window.__TAURI__;
+  const call = (cmd, args) => (T ? T.core.invoke(cmd, args) : Promise.reject(new Error('no app')));
+  const ui = { lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en' };
+  let file = null;          // { path, name, size }
+  let sums = {};            // algo → hex
+  let running = '';         // algo being worked out
+  let stopped = false;
+  let copiedAlgo = '';
+  const t = () => TEXT[ui.lang];
+
+  const size = (b) => {
+    const u = ['B', 'KB', 'MB', 'GB', 'TB'];
+    let i = 0, v = b;
+    while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
+    const s = i ? v.toFixed(v >= 10 ? 0 : 1) : String(v);
+    return (ui.lang === 'el' ? s.replace('.', ',') : s) + ' ' + u[i];
+  };
+
+  const save = () => call('save_settings', { json: JSON.stringify({ lang: ui.lang }) }).catch(() => {});
+  const load = () => call('load_settings').then((text) => {
+    if (!text) return;
+    const s = JSON.parse(text);
+    if (s.lang === 'el' || s.lang === 'en') ui.lang = s.lang;
+  }).catch(() => {});
+
+  function wanted() {
+    const d = H.detect($('cmp').value);
+    return d ? d.algo : '';
+  }
+
+  function paint() {
+    const L = t();
+    document.documentElement.lang = ui.lang;
+    document.title = L.title;
+    $('title').textContent = L.title;
+    $('lang').textContent = L.other;
+    $('dropText').textContent = L.drop;
+    $('dropText').hidden = !!file;
+    $('file').hidden = !file;
+    if (file) { $('name').textContent = file.name; $('name').title = file.path; $('size').textContent = size(file.size); }
+    $('pick').textContent = file ? L.another : L.pick;
+    $('pick').hidden = !!running;
+    $('prog').hidden = !running;
+    $('stop').textContent = L.stop;
+    $('cmpLabel').textContent = L.cmp;
+    $('cmp').placeholder = L.ph;
+    $('what').textContent = L.what;
+    $('again').textContent = L.again;
+    $('again').hidden = !(file && stopped && !running);
+
+    const show = ['sha256', ...H.ALGOS.filter((a) => a !== 'sha256' && sums[a])].filter((a) => sums[a]);
+    $('sums').hidden = !show.length;
+    $('sums').replaceChildren(...show.map((a) => {
+      const box = document.createElement('div');
+      box.className = 'sum';
+      const head = document.createElement('div'); head.className = 'sumhead';
+      const lab = document.createElement('span'); lab.className = 'label'; lab.textContent = H.LABELS[a];
+      const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'link';
+      cp.textContent = copiedAlgo === a ? L.copied : L.copy;
+      cp.addEventListener('click', () => copy(a));
+      head.append(lab, cp);
+      const hex = document.createElement('div'); hex.className = 'hex'; hex.textContent = sums[a];
+      box.append(head, hex);
+      return box;
+    }));
+
+    const v = $('verdict');
+    const text = $('cmp').value.trim();
+    const d = H.detect(text);
+    v.className = 'verdict';
+    if (!text) v.hidden = true;
+    else if (!d) { v.hidden = false; v.classList.add('unk'); v.textContent = L.unk; }
+    else if (!sums[d.algo]) v.hidden = true;
+    else {
+      const ok = H.same(sums[d.algo], d.hex);
+      v.hidden = false;
+      v.classList.add(ok ? 'yes' : 'no');
+      v.textContent = ok ? L.yes(H.LABELS[d.algo]) : L.no(H.LABELS[d.algo]);
+    }
+  }
+
+  function copy(a) {
+    const text = sums[a];
+    const done = () => { copiedAlgo = a; paint(); setTimeout(() => { copiedAlgo = ''; paint(); }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => fallback(text, done));
+    else fallback(text, done);
+  }
+  function fallback(text, done) {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.append(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { /* nothing to do */ }
+    ta.remove();
+  }
+
+  // Work out what is missing: SHA-256 first, then the pasted checksum's kind.
+  async function work() {
+    if (!file || running) return;
+    const need = ['sha256', wanted()].filter((a, i, all) => a && all.indexOf(a) === i && !sums[a]);
+    if (!need.length) { paint(); return; }
+    const target = file;
+    stopped = false;
+    for (const algo of need) {
+      running = algo;
+      $('barFill').style.width = '0%';
+      $('pct').textContent = '0%';
+      paint();
+      try {
+        const hex = await call('hash', { path: target.path, algo });
+        if (file !== target) return;
+        sums[algo] = hex;
+      } catch (e) {
+        running = '';
+        if (file !== target) return;
+        if (String(e) === 'stopped') stopped = true;
+        else { $('error').textContent = t().failed; $('error').hidden = false; stopped = true; }
+        paint();
+        return;
+      }
+    }
+    running = '';
+    paint();
+    if (wanted() && !sums[wanted()]) work();
+  }
+
+  function choose(f) {
+    if (!f) return;
+    if (running) call('stop').catch(() => {});
+    running = '';
+    file = f;
+    sums = {};
+    stopped = false;
+    $('error').hidden = true;
+    paint();
+    work();
+  }
+
+  $('pick').addEventListener('click', () => call('pick_file').then(choose).catch(() => {}));
+  $('stop').addEventListener('click', () => call('stop').catch(() => {}));
+  $('again').addEventListener('click', work);
+  $('cmp').addEventListener('input', () => { paint(); if (file && !running) work(); });
+  $('lang').addEventListener('click', () => { ui.lang = ui.lang === 'el' ? 'en' : 'el'; save(); paint(); });
+
+  if (T) {
+    const drop = $('drop');
+    T.event.listen('tauri://drag-enter', () => drop.classList.add('over'));
+    T.event.listen('tauri://drag-leave', () => drop.classList.remove('over'));
+    T.event.listen('tauri://drag-drop', (e) => {
+      drop.classList.remove('over');
+      call('file_info', { paths: (e.payload && e.payload.paths) || [] }).then(choose).catch(() => {});
+    });
+    T.event.listen('progress', (e) => {
+      const p = e.payload || {};
+      const pct = p.total ? Math.min(100, Math.floor((p.done / p.total) * 100)) : 100;
+      $('barFill').style.width = pct + '%';
+      $('pct').textContent = pct + '%';
+    });
+  }
+
+  load().then(() => {
+    if (!T && location.search.includes('demo')) {
+      file = { path: '/demo/ubuntu-24.04-desktop-amd64.iso', name: 'ubuntu-24.04-desktop-amd64.iso', size: 6114656256 };
+      sums = { sha256: 'c2e6f4dc37ac944e2ed507f87c6188dd4d3179bf4a3f9e110d3c88d1f3294bdc' };
+      if (location.search.includes('match')) $('cmp').value = 'c2e6f4dc37ac944e2ed507f87c6188dd4d3179bf4a3f9e110d3c88d1f3294bdc *ubuntu-24.04-desktop-amd64.iso';
+      if (location.search.includes('wrong')) $('cmp').value = 'SHA256 (x.iso) = 0000f4dc37ac944e2ed507f87c6188dd4d3179bf4a3f9e110d3c88d1f3294bdc';
+      if (location.search.includes('run')) { running = 'sha256'; sums = {}; $('barFill').style.width = '42%'; $('pct').textContent = '42%'; }
+    }
+    paint();
+  });
+}

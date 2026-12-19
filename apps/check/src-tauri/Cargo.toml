@@ -1,0 +1,31 @@
+[package]
+name = "soffitta-check"
+version = "1.0.0"
+description = "Soffitta File check"
+authors = ["Christos Koulaxizis"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "soffitta_check_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri-plugin-dialog = "2"
+sha2 = "0.10"
+sha1 = "0.10"
+md-5 = "0.10"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

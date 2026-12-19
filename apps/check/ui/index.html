@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>File check</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Έλεγχος αρχείου</h1>
+    <button id="lang" class="ghost" type="button">EN</button>
+  </header>
+
+  <section>
+    <div class="drop" id="drop">
+      <p class="muted" id="dropText"></p>
+      <div class="file" id="file" hidden><b id="name"></b><span class="muted" id="size"></span></div>
+      <button id="pick" class="pick" type="button"></button>
+      <div class="prog" id="prog" hidden><div class="bar"><i id="barFill"></i></div><span id="pct">0%</span><button id="stop" type="button"></button></div>
+    </div>
+
+    <div class="sum" id="sums" hidden></div>
+    <button id="again" class="primary" type="button" hidden></button>
+
+    <div class="field">
+      <label class="label" for="cmp" id="cmpLabel"></label>
+      <textarea id="cmp" spellcheck="false" autocomplete="off"></textarea>
+    </div>
+    <p class="verdict" id="verdict" role="status" hidden></p>
+    <p class="muted" id="what"></p>
+  </section>
+  <p id="error" class="error" role="alert" hidden></p>
+</main>
+<script src="vendor/hash-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
