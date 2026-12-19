@@ -85,6 +85,19 @@
       "author": { "@id": "https://soffitta.site/#author" }
     },
     {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#backup",
+      "name": "Soffitta Simple backup",
+      "description": "Copies folders to a USB stick or second disk, as a copy of changes only or dated zips with restore. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.0.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/backup-v1.0.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
       "@type": "Person",
       "@id": "https://soffitta.site/#author",
       "name": "Christos Koulaxizis",
@@ -292,12 +305,44 @@
       </p>
     </div>
   </article>
+
+  <article class="tool" id="backup">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><rect x="250" y="300" width="524" height="440" rx="60" fill="none" stroke="#fff" stroke-width="56"/><path d="M250 420 H774" stroke="#fff" stroke-width="56"/><path d="M512 500 V660 M440 590 L512 662 L584 590" fill="none" stroke="#f2e94e" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <h3><span lang="en">Simple backup</span><span lang="el">Απλό backup</span><span class="ver">1.0.0</span></h3>
+      <p>
+        <span lang="en">Copies your folders to a USB stick or second disk: either a normal copy that only adds what changed, or a dated zip each time that keeps the last few. Restore with one click into a new folder. Can run every day at a set time.</span>
+        <span lang="el">Αντιγράφει τους φακέλους σου σε USB ή δεύτερο δίσκο: είτε ως κανονικό αντίγραφο που προσθέτει μόνο ό,τι άλλαξε, είτε ως zip με ημερομηνία που κρατά τα τελευταία. Επαναφορά με ένα κλικ σε νέο φάκελο. Μπορεί να τρέχει κάθε μέρα σε συγκεκριμένη ώρα.</span>
+      </p>
+      <div class="dl" data-tool="backup">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/backup-v1.0.0/Soffitta-Backup-1.0.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/backup-v1.0.0/Soffitta-Backup-1.0.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/backup-v1.0.0/Soffitta-Backup-1.0.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/backup-v1.0.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/backup"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+      </p>
+    </div>
+  </article>
 </section>
 
 <section aria-labelledby="next">
   <h2 id="next"><span lang="en">Coming next</span><span lang="el">Έρχονται</span></h2>
   <ul class="soon">
-    <li><b lang="en">Simple backup</b><b lang="el">Απλό backup</b><span lang="en">Copies your folders to a USB stick or second disk.</span><span lang="el">Αντιγράφει τους φακέλους σου σε USB ή δεύτερο δίσκο.</span></li>
     <li><b lang="en">Keep awake</b><b lang="el">Μείνε ξύπνιος</b><span lang="en">Stops the screen from sleeping for a while.</span><span lang="el">Δεν αφήνει την οθόνη να κοιμηθεί για όσο θέλεις.</span></li>
     <li><b lang="en">Disk space</b><b lang="el">Τι γεμίζει τον δίσκο</b><span lang="en">Finds the biggest files and duplicates.</span><span lang="el">Βρίσκει τα μεγαλύτερα αρχεία και τα διπλότυπα.</span></li>
     <li><b lang="en">Batch rename</b><b lang="el">Μαζική μετονομασία</b><span lang="en">Numbers, dates, find and replace, with a preview.</span><span lang="el">Αρίθμηση, ημερομηνίες, αντικατάσταση, με προεπισκόπηση.</span></li>
