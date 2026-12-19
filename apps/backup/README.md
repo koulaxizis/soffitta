@@ -1,0 +1,46 @@
+# Soffitta Simple backup
+
+Copies your folders to a USB stick or a second disk.
+Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
+
+| System | File | First run |
+|---|---|---|
+| Windows 10/11 | `Soffitta-Backup-<version>-windows-x64.exe` | SmartScreen may warn (unsigned): **More info → Run anyway**. |
+| Linux (x86_64) | `Soffitta-Backup-<version>-linux-x86_64.AppImage` | `chmod +x` the file, then run it. |
+| macOS 11+ | `Soffitta-Backup-<version>-macos-universal.zip` | Unzip, right-click → **Open**. macOS may ask once for access to Documents or a removable volume. |
+
+## How it works
+
+1. **What to keep safe**: add one or more folders.
+2. **Where**: pick the USB stick or disk. Everything goes into a `Soffitta Backup` folder there.
+3. **How**:
+   - **Copy (changes only)**: a normal folder you can open, `Soffitta Backup/<folder name>/`. Each run copies
+     only new or changed files (size or modified time). Files you deleted from the source stay in the copy.
+   - **Zip with date**: `Soffitta Backup/<folder name> 2026-12-19_2000.zip` each run; keeps the last N (default 5)
+     and deletes only its own older zips. **Restore** unpacks a zip into a new folder next to it and opens it;
+     it never overwrites anything.
+4. Optional: **Every day at HH:MM**, while the app is open (once a day, at or after that time).
+
+Safety (in `src-tauri/src/lib.rs`, with tests): sources are only read, never changed; symlinks are not
+followed; the destination may not be inside a source or the other way round; files are written under a
+temporary name and renamed when complete.
+
+Settings (folders, destination, mode, daily time) are kept in `soffitta-backup.json` next to the app file.
+
+## Build
+
+```
+npm ci
+npx tauri dev
+cargo test --manifest-path src-tauri/Cargo.toml
+```
+
+Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge to
+`main`; `.github/workflows/backup.yml` (with the shared `app.yml`) publishes `backup-vX.Y.Z`.
+
+Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
+
+## Changelog
+
+### 1.0.0 (2026-12-19)
+- First version: copy (changes only) or dated zips with keep-last-N, restore to a new folder, daily time.

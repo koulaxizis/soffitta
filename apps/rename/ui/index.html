@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>Batch rename</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Μαζική μετονομασία</h1>
+    <button id="lang" class="ghost" type="button">EN</button>
+  </header>
+
+  <section id="work">
+    <button id="folder" class="ghost destbtn" type="button">Διάλεξε φάκελο</button>
+
+    <div class="seg three" role="radiogroup" id="modes">
+      <button type="button" role="radio" data-mode="number" aria-checked="true">Αρίθμηση</button>
+      <button type="button" role="radio" data-mode="date" aria-checked="false">Ημερομηνία</button>
+      <button type="button" role="radio" data-mode="replace" aria-checked="false">Αντικατάσταση</button>
+    </div>
+
+    <div class="opts" id="optNumber">
+      <div class="two">
+        <label class="field"><span id="baseLabel" class="label">Όνομα</span><input id="base" type="text" maxlength="120"></label>
+        <label class="field"><span id="startLabel" class="label">Από τον αριθμό</span><input id="start" type="number" min="0" max="999999" value="1"></label>
+      </div>
+    </div>
+
+    <div class="opts" id="optDate" hidden>
+      <div class="seg" role="radiogroup" id="where">
+        <button type="button" role="radio" data-where="before" aria-checked="true">Πριν από το όνομα</button>
+        <button type="button" role="radio" data-where="instead" aria-checked="false">Αντί για το όνομα</button>
+      </div>
+      <div class="seg" role="radiogroup" id="fmts">
+        <button type="button" role="radio" data-fmt="datetime" aria-checked="true">Ημερομηνία και ώρα</button>
+        <button type="button" role="radio" data-fmt="date" aria-checked="false">Μόνο ημερομηνία</button>
+      </div>
+      <span id="dateNote" class="muted">Από τη φωτογραφία (EXIF), το όνομα ή την ημερομηνία αλλαγής.</span>
+    </div>
+
+    <div class="opts" id="optReplace" hidden>
+      <div class="two">
+        <label class="field"><span id="findLabel" class="label">Βρες</span><input id="find" type="text" maxlength="120"></label>
+        <label class="field"><span id="withLabel" class="label">Βάλε</span><input id="with" type="text" maxlength="120"></label>
+      </div>
+    </div>
+
+    <ul id="preview" class="preview" aria-live="polite"></ul>
+    <p id="summary" class="muted"></p>
+
+    <div class="actions2">
+      <button id="undo" class="ghost" type="button" disabled>Αναίρεση</button>
+      <button id="go" class="primary" type="button" disabled>Μετονόμασε</button>
+    </div>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

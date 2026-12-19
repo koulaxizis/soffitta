@@ -1,0 +1,23 @@
+name: Simple backup
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/backup/**", ".github/workflows/backup.yml", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/backup/**", ".github/workflows/backup.yml", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: backup-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: write
+    with:
+      app: backup
+      file: Backup
+      title: Simple backup

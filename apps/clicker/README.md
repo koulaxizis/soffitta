@@ -1,0 +1,41 @@
+# Soffitta Auto-clicker
+
+Clicks for you at a set pace. Left or right button, single or double click, until you stop it or a
+set number of times, where the pointer is or at a fixed point you pick.
+**F6** starts and stops it from any program. Esc in its window also stops it.
+Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
+
+| System | File | First run |
+|---|---|---|
+| Windows 10/11 | `Soffitta-Clicker-<version>-windows-x64.exe` | SmartScreen may warn (unsigned): **More info → Run anyway**. |
+| Linux (x86_64, X11) | `Soffitta-Clicker-<version>-linux-x86_64.AppImage` | `chmod +x` the file, then run it. Works on X11 sessions; Wayland does not let apps click for you. |
+| macOS 11+ | `Soffitta-Clicker-<version>-macos-universal.zip` | Unzip, right-click → **Open**. Allow it once in System Settings → Privacy & Security → Accessibility. |
+
+## How it works
+
+1. Set the pace (every N seconds, from 0.02 s), the button, how many times and where.
+2. Press **Start**: it counts 3, 2, 1 so you can move the pointer, then clicks.
+3. Press **F6** anywhere, or **Stop**, to stop. F6 also starts it at once with the same settings.
+
+Limits are enforced in Rust: at most 50 clicks a second, at most 1,000,000 clicks a run.
+The auto-clicker is a Soffitta-only tool; orOS does not include it.
+
+Settings are kept in `soffitta-clicker.json` next to the app file.
+
+## Build
+
+```
+npm ci
+npx tauri dev
+cargo test --manifest-path src-tauri/Cargo.toml
+```
+
+Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge to
+`main`; `.github/workflows/clicker.yml` (with the shared `app.yml`) publishes `clicker-vX.Y.Z`.
+
+Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
+
+## Changelog
+
+### 1.0.0 (2026-12-19)
+- First version: pace, left/right, single/double, count or until stopped, pointer or fixed point, F6.

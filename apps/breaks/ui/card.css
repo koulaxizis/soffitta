@@ -1,0 +1,12 @@
+@import url(style.css);
+html,body{height:100%;overflow:hidden}
+body{border:3px solid var(--acc);border-radius:0}
+.card{height:100%;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.card h1{font-size:20px}
+.card p{font-size:15px;color:var(--muted);line-height:1.35}
+.btns{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
+.btns button{min-height:44px;font-size:15px}
+.btns .go{background:var(--acc);color:var(--on-acc);border:0;font-weight:700}
+.count{display:flex;align-items:center;gap:14px}
+.count b{font-size:48px;line-height:1;font-variant-numeric:tabular-nums;color:var(--acc)}
+.btns.one{grid-template-columns:1fr}

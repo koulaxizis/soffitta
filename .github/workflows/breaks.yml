@@ -1,0 +1,23 @@
+name: Break reminder
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/breaks/**", ".github/workflows/breaks.yml", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/breaks/**", ".github/workflows/breaks.yml", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: breaks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: write
+    with:
+      app: breaks
+      file: Breaks
+      title: Break reminder

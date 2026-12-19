@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>Keep awake</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Μείνε ξύπνιος</h1>
+    <button id="lang" class="ghost" type="button">EN</button>
+  </header>
+
+  <section id="setup">
+    <div class="field">
+      <span id="whatLabel" class="label">Τι μένει ανοιχτό</span>
+      <div class="seg" role="radiogroup" id="modes">
+        <button type="button" role="radio" data-mode="screen" aria-checked="true">Οθόνη και υπολογιστής</button>
+        <button type="button" role="radio" data-mode="system" aria-checked="false">Μόνο ο υπολογιστής</button>
+      </div>
+    </div>
+    <div class="field">
+      <span id="forLabel" class="label">Για πόσο</span>
+      <div class="chips five" id="durs">
+        <button type="button" data-min="30" aria-pressed="false">30′</button>
+        <button type="button" data-min="60" aria-pressed="true">1 ώρ.</button>
+        <button type="button" data-min="120" aria-pressed="false">2 ώρ.</button>
+        <button type="button" data-min="240" aria-pressed="false">4 ώρ.</button>
+        <button type="button" data-min="0" class="wide" aria-pressed="false">Μέχρι να το σταματήσω</button>
+      </div>
+    </div>
+    <button id="start" class="primary" type="button">Έναρξη</button>
+  </section>
+
+  <section id="run" hidden>
+    <svg class="sun" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="34" fill="#f2e94e"/><g stroke="#f2e94e" stroke-width="10" stroke-linecap="round"><path d="M80 14v18M80 128v18M14 80h18M128 80h18M33 33l13 13M114 114l13 13M33 127l13-13M114 46l13-13"/></g></svg>
+    <p id="runText">Ο υπολογιστής μένει ξύπνιος</p>
+    <span id="left" role="timer"></span>
+    <p id="note" class="note" hidden></p>
+    <button id="stop" class="danger" type="button">Διακοπή</button>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

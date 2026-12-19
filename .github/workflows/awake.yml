@@ -1,0 +1,23 @@
+name: Keep awake
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/awake/**", ".github/workflows/awake.yml", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/awake/**", ".github/workflows/awake.yml", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: awake-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: write
+    with:
+      app: awake
+      file: Awake
+      title: Keep awake

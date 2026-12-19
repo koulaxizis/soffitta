@@ -1,0 +1,23 @@
+name: Batch rename
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/rename/**", ".github/workflows/rename.yml", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/rename/**", ".github/workflows/rename.yml", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: rename-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: write
+    with:
+      app: rename
+      file: Rename
+      title: Batch rename

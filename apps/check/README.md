@@ -1,0 +1,38 @@
+# Soffitta File check
+
+Is the file you downloaded whole, and the right one? Drop it on the window (or **Choose a file**): its
+**SHA-256** is worked out, with **Copy**. Paste the checksum from the download page under **Compare with**
+and you get a clear answer: ✓ *Matches: this is the same file* or ✗ *Does not match: this is not the same file*.
+
+The kind of a pasted checksum comes from its length: MD5, SHA-1, SHA-256 or SHA-512 (that one is then
+worked out too). Plain hex, `sha256:` labels, `SHA256 (file) = …` and `sha256sum` lines (`hex  name`)
+all work. Big files show progress and can be stopped. The file is only read, never changed.
+Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
+
+| System | File | First run |
+|---|---|---|
+| Windows 10/11 | `Soffitta-Check-<version>-windows-x64.exe` | SmartScreen may warn (unsigned): **More info → Run anyway**. |
+| Linux (x86_64) | `Soffitta-Check-<version>-linux-x86_64.AppImage` | `chmod +x` the file, then run it. |
+| macOS 11+ | `Soffitta-Check-<version>-macos-universal.zip` | Unzip, right-click → **Open**. |
+
+Reading and comparing a pasted checksum is orOS's own `hash-core.js` (`ui/vendor/`, MIT, unchanged, from
+`Claude/Κοινό/shared/soffitta-oros/`), so orOS Files and this app answer the same. The hashing itself is
+native Rust (`sha2`, `sha1`, `md-5`), in 8 MB parts.
+
+## Build
+
+```
+npm ci
+npx tauri dev
+cargo test --manifest-path src-tauri/Cargo.toml
+```
+
+Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge to
+`main`; `.github/workflows/check.yml` (with the shared `app.yml`) publishes `check-vX.Y.Z`.
+
+Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
+
+## Changelog
+
+### 1.0.0 (2026-12-19)
+- First version: SHA-256 with Copy, compare with a pasted MD5 / SHA-1 / SHA-256 / SHA-512, progress and Stop.

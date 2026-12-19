@@ -1,0 +1,151 @@
+name: App build (shared)
+
+# Shared by every tool's workflow. Builds apps/<app> as portable files for Windows (.exe),
+# Linux (.AppImage) and macOS (.app in a .zip). On a push to main it publishes the GitHub Release
+# "<app>-v<version>" with SHA256SUMS.txt, once per version ("version" in src-tauri/tauri.conf.json).
+# Conventions: Cargo package "soffitta-<app>", productName "Soffitta <file>".
+on:
+  workflow_call:
+    inputs:
+      app:
+        description: Folder under apps/, also the tag prefix
+        required: true
+        type: string
+      file:
+        description: Name used in file names and productName, e.g. Cleaner
+        required: true
+        type: string
+      title:
+        description: Release title, e.g. Junk cleaner
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            name: linux
+          - os: windows-latest
+            name: windows
+          - os: macos-latest
+            name: macos
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: apps/${{ inputs.app }}
+    env:
+      APP: ${{ inputs.app }}
+      FILE: ${{ inputs.file }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/${{ inputs.app }}/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.name == 'macos' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/${{ inputs.app }}/src-tauri
+
+      - name: Linux packages
+        if: matrix.name == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
+
+      - run: npm ci
+
+      - name: Version
+        shell: bash
+        run: echo "VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")" >> "$GITHUB_ENV"
+
+      - name: Tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Build (Linux AppImage)
+        if: matrix.name == 'linux'
+        run: |
+          npx tauri build --bundles appimage
+          mkdir -p ../../dist
+          cp src-tauri/target/release/bundle/appimage/*.AppImage "../../dist/Soffitta-${FILE}-${VERSION}-linux-x86_64.AppImage"
+
+      - name: Build (Windows portable .exe)
+        if: matrix.name == 'windows'
+        shell: bash
+        run: |
+          npx tauri build --no-bundle
+          mkdir -p ../../dist
+          cp "src-tauri/target/release/soffitta-${APP}.exe" "../../dist/Soffitta-${FILE}-${VERSION}-windows-x64.exe"
+
+      - name: Build (macOS universal .app, zipped)
+        if: matrix.name == 'macos'
+        run: |
+          npx tauri build --target universal-apple-darwin --bundles app
+          mkdir -p ../../dist
+          cd src-tauri/target/universal-apple-darwin/release/bundle/macos
+          ditto -c -k --keepParent "Soffitta ${FILE}.app" "$GITHUB_WORKSPACE/dist/Soffitta-${FILE}-${VERSION}-macos-universal.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.app }}-${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: apps/${{ inputs.app }}/src-tauri/tauri.conf.json
+      - name: Version
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: ${{ inputs.app }}
+        run: |
+          TAG="${APP}-v$(node -p "require('./apps/${APP}/src-tauri/tauri.conf.json').version")"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "$TAG is already released; nothing to do."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.v.outputs.new == 'true'
+        with:
+          pattern: ${{ inputs.app }}-*
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        if: steps.v.outputs.new == 'true'
+        working-directory: dist
+        run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Release
+        if: steps.v.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
+          TITLE: ${{ inputs.title }}
+        run: |
+          gh release create "$TAG" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "$TITLE ${TAG##*-v}" \
+            --notes "Portable builds: Windows .exe, Linux .AppImage, macOS .app (zip). No installer, no account, no tracking. Check files with SHA256SUMS.txt."

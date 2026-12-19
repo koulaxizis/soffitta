@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>Simple backup</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Απλό backup</h1>
+    <button id="lang" class="ghost" type="button">EN</button>
+  </header>
+
+  <section id="setup">
+    <div class="field">
+      <span id="whatLabel" class="label">Τι να κρατάω</span>
+      <ul id="sources" class="paths"></ul>
+      <button id="addSource" class="ghost add" type="button">+ Πρόσθεσε φάκελο</button>
+    </div>
+
+    <div class="field">
+      <span id="whereLabel" class="label">Πού</span>
+      <button id="dest" class="ghost destbtn" type="button">Διάλεξε USB ή δίσκο</button>
+    </div>
+
+    <div class="field">
+      <span id="howLabel" class="label">Πώς</span>
+      <div class="seg" role="radiogroup" id="modes">
+        <button type="button" role="radio" data-mode="copy" aria-checked="true">Αντίγραφο (μόνο αλλαγές)</button>
+        <button type="button" role="radio" data-mode="zip" aria-checked="false">Zip με ημερομηνία</button>
+      </div>
+      <div id="keepRow" class="inline" hidden>
+        <span id="keepLabel" class="muted">Κράτα τα τελευταία</span>
+        <input id="keep" type="number" min="1" max="100" step="1" value="5">
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="inline">
+        <label class="check"><input id="daily" type="checkbox"><span class="box"></span><span id="dailyLabel">Κάθε μέρα στις</span></label>
+        <input id="time" type="time" value="20:00">
+      </div>
+      <span id="dailyNote" class="muted">Όσο η εφαρμογή είναι ανοιχτή</span>
+    </div>
+
+    <div id="report" class="report" hidden aria-live="polite">
+      <b id="reportTitle"></b>
+      <span id="reportText" class="muted"></span>
+      <span id="progress" class="progress"></span>
+      <button id="openDest" class="ghost" type="button" hidden>Άνοιγμα φακέλου</button>
+    </div>
+
+    <div id="restoreBox" class="field" hidden>
+      <span id="restoreLabel" class="label">Επαναφορά</span>
+      <ul id="snaps" class="snaps"></ul>
+    </div>
+
+    <button id="go" class="primary" type="button">Backup τώρα</button>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

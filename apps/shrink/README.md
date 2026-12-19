@@ -1,0 +1,41 @@
+# Soffitta Image shrinker
+
+Makes smaller copies of pictures, for e-mail, messages or the web:
+- **Longest side** 1280, 1920 (default), 2560 or as is (never enlarged).
+- **Format** JPG (default), WebP or PNG; **quality** 82 by default.
+- **Under N MB** (optional): lowers the quality step by step, then the size, until it fits; if nothing fits, the smallest try is kept and you are told.
+- **Remove hidden details** (on by default): the location (GPS), camera and other EXIF details are dropped.
+  Untick it to keep them in JPG copies (the picture is turned upright and marked so).
+
+Drop pictures or folders on the window, or **Choose pictures**. JPG, PNG, WebP, GIF (first frame), BMP and
+AVIF; files over 200 MB are skipped. Each copy is saved next to its original as `Name (small).jpg`
+(`Name (small) 2.jpg` if that is taken). **The originals never change**, and nothing leaves your computer.
+Transparent parts become white in JPG.
+Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
+
+| System | File | First run |
+|---|---|---|
+| Windows 10/11 | `Soffitta-Shrink-<version>-windows-x64.exe` | SmartScreen may warn (unsigned): **More info → Run anyway**. |
+| Linux (x86_64) | `Soffitta-Shrink-<version>-linux-x86_64.AppImage` | `chmod +x` the file, then run it. |
+| macOS 11+ | `Soffitta-Shrink-<version>-macos-universal.zip` | Unzip, right-click → **Open**. Where the system cannot make WebP, that choice is greyed out. |
+
+The picture rules are orOS's own `shrink-core.js` (`ui/vendor/`, MIT, unchanged, from
+`Claude/Κοινό/shared/soffitta-oros/`), so orOS's «Make smaller» and this app give the same results.
+
+## Build
+
+```
+npm ci
+npx tauri dev
+cargo test --manifest-path src-tauri/Cargo.toml
+```
+
+Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge to
+`main`; `.github/workflows/shrink.yml` (with the shared `app.yml`) publishes `shrink-vX.Y.Z`.
+
+Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
+
+## Changelog
+
+### 1.0.0 (2026-12-19)
+- First version: size, format, quality, under N MB, hidden details removed, drop folders, copies next to the originals.

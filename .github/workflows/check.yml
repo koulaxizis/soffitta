@@ -1,0 +1,23 @@
+name: File check
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/check/**", ".github/workflows/check.yml", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/check/**", ".github/workflows/check.yml", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: write
+    with:
+      app: check
+      file: Check
+      title: File check
