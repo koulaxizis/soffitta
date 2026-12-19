@@ -6,10 +6,11 @@
 
 - [Shutdown timer 1.0.0](https://soffitta.site/#shutdown): shut down, restart or put the computer to sleep after a set number of minutes. Downloads: [Windows .exe](https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.0.0/Soffitta-Shutdown-1.0.0-windows-x64.exe), [macOS .zip](https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.0.0/Soffitta-Shutdown-1.0.0-macos-universal.zip), [Linux .AppImage](https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.0.0/Soffitta-Shutdown-1.0.0-linux-x86_64.AppImage), [checksums](https://github.com/koulaxizis/soffitta/releases/tag/shutdown-v1.0.0).
 - [Junk cleaner 1.0.0](https://soffitta.site/#cleaner): frees up space (temporary files, thumbnails, crash reports, caches, trash); shows what it found first and deletes only what you tick. Downloads: [Windows .exe](https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.0.0/Soffitta-Cleaner-1.0.0-windows-x64.exe), [macOS .zip](https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.0.0/Soffitta-Cleaner-1.0.0-macos-universal.zip), [Linux .AppImage](https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.0.0/Soffitta-Cleaner-1.0.0-linux-x86_64.AppImage), [checksums](https://github.com/koulaxizis/soffitta/releases/tag/cleaner-v1.0.0).
+- [Auto-clicker 1.0.0](https://soffitta.site/#clicker): Clicks at a set pace where the pointer is or at a fixed point; F6 starts and stops it. Portable, one file. Downloads: [Windows .exe](https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.0.0/Soffitta-Clicker-1.0.0-windows-x64.exe), [macOS .zip](https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.0.0/Soffitta-Clicker-1.0.0-macos-universal.zip), [Linux .AppImage](https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.0.0/Soffitta-Clicker-1.0.0-linux-x86_64.AppImage), [checksums](https://github.com/koulaxizis/soffitta/releases/tag/clicker-v1.0.0).
 
 ## Coming next
 
-Auto-clicker, simple backup, keep awake, disk space, batch rename, break reminder, image shrinker, file check (SHA-256).
+Simple backup, keep awake, disk space, batch rename, break reminder, image shrinker, file check (SHA-256).
 
 ## Source
 

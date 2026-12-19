@@ -72,6 +72,19 @@
       "author": { "@id": "https://soffitta.site/#author" }
     },
     {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#clicker",
+      "name": "Soffitta Auto-clicker",
+      "description": "Clicks at a set pace where the pointer is or at a fixed point; F6 starts and stops it. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.0.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/clicker-v1.0.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
       "@type": "Person",
       "@id": "https://soffitta.site/#author",
       "name": "Christos Koulaxizis",
@@ -246,12 +259,44 @@
       </p>
     </div>
   </article>
+
+  <article class="tool" id="clicker">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M380 250 L380 760 L500 640 L590 820 L670 780 L580 610 L740 610 Z" fill="#fff" stroke="#fff" stroke-width="30" stroke-linejoin="round"/><path d="M250 260 l-70 -50 M300 190 l-30 -80 M230 350 l-85 0" stroke="#f2e94e" stroke-width="44" stroke-linecap="round"/></svg>
+    <div>
+      <h3><span lang="en">Auto-clicker</span><span lang="el">Αυτόματο κλικ</span><span class="ver">1.0.0</span></h3>
+      <p>
+        <span lang="en">Clicks for you at a set pace: left or right, single or double, until you stop it or a set number of times, where the pointer is or at a fixed point. F6 starts and stops it from anywhere.</span>
+        <span lang="el">Κάνει κλικ για σένα με σταθερό ρυθμό: αριστερό ή δεξί, απλό ή διπλό, μέχρι να το σταματήσεις ή για όσες φορές θέλεις, όπου είναι ο δείκτης ή σε σταθερό σημείο. Το F6 το ξεκινά και το σταματά από παντού.</span>
+      </p>
+      <div class="dl" data-tool="clicker">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.0.0/Soffitta-Clicker-1.0.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.0.0/Soffitta-Clicker-1.0.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.0.0/Soffitta-Clicker-1.0.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>. To click for you it needs permission once in System Settings → Privacy &amp; Security → Accessibility.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>. Για να κάνει κλικ θέλει μία φορά άδεια στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια → Προσβασιμότητα.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/clicker-v1.0.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/clicker"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+      </p>
+    </div>
+  </article>
 </section>
 
 <section aria-labelledby="next">
   <h2 id="next"><span lang="en">Coming next</span><span lang="el">Έρχονται</span></h2>
   <ul class="soon">
-    <li><b lang="en">Auto-clicker</b><b lang="el">Αυτόματο κλικ</b><span lang="en">Clicks for you at a set pace. Start and stop with F6.</span><span lang="el">Κάνει κλικ για σένα με σταθερό ρυθμό. Έναρξη και στοπ με F6.</span></li>
     <li><b lang="en">Simple backup</b><b lang="el">Απλό backup</b><span lang="en">Copies your folders to a USB stick or second disk.</span><span lang="el">Αντιγράφει τους φακέλους σου σε USB ή δεύτερο δίσκο.</span></li>
     <li><b lang="en">Keep awake</b><b lang="el">Μείνε ξύπνιος</b><span lang="en">Stops the screen from sleeping for a while.</span><span lang="el">Δεν αφήνει την οθόνη να κοιμηθεί για όσο θέλεις.</span></li>
     <li><b lang="en">Disk space</b><b lang="el">Τι γεμίζει τον δίσκο</b><span lang="en">Finds the biggest files and duplicates.</span><span lang="el">Βρίσκει τα μεγαλύτερα αρχεία και τα διπλότυπα.</span></li>

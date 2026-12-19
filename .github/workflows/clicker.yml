@@ -1,0 +1,23 @@
+name: Auto-clicker
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/clicker/**", ".github/workflows/clicker.yml", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/clicker/**", ".github/workflows/clicker.yml", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: clicker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: write
+    with:
+      app: clicker
+      file: Clicker
+      title: Auto-clicker
