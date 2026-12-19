@@ -11,6 +11,7 @@ Small, free, everyday desktop tools for Windows, Linux and macOS. Portable, no a
 | Keep awake | [apps/awake](apps/awake) | 1.0.0 |
 | Disk space | [apps/space](apps/space) | 1.0.0 |
 | Batch rename | [apps/rename](apps/rename) | 1.0.0 |
+| Break reminder | [apps/breaks](apps/breaks) | 1.0.0 |
 
 The site [soffitta.site](https://soffitta.site/) is this repository's root (GitHub Pages): `index.html`
 lists the tools with their download links. When a tool gets a new version, update its links there.

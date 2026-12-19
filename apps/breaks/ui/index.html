@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>Break reminder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Υπενθύμιση διαλείμματος</h1>
+    <button id="lang" class="ghost" type="button">EN</button>
+  </header>
+
+  <section>
+    <div class="rem" id="eyesBox">
+      <label class="head"><input type="checkbox" id="eyes"><span class="switch"></span><span class="name" id="eyesName"></span></label>
+      <p class="desc" id="eyesDesc"></p>
+      <p class="when" id="eyesWhen" aria-live="polite"></p>
+    </div>
+
+    <div class="rem" id="standBox">
+      <label class="head"><input type="checkbox" id="stand"><span class="switch"></span><span class="name" id="standName"></span></label>
+      <p class="desc" id="standDesc"></p>
+      <div class="chips three" id="every">
+        <button type="button" data-every="30" aria-pressed="false">30′</button>
+        <button type="button" data-every="45" aria-pressed="true">45′</button>
+        <button type="button" data-every="60" aria-pressed="false">60′</button>
+      </div>
+      <p class="when" id="standWhen" aria-live="polite"></p>
+    </div>
+
+    <p class="muted" id="how"></p>
+    <p class="muted" id="tray"></p>
+
+    <div class="foot">
+      <button id="test" type="button"></button>
+      <button id="quit" type="button"></button>
+    </div>
+  </section>
+</main>
+<script src="vendor/breaks-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
