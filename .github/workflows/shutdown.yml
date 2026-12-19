@@ -1,0 +1,119 @@
+name: Shutdown timer
+
+# Portable builds of apps/shutdown for Windows (.exe), Linux (.AppImage) and macOS (.app in a .zip).
+# A tag like shutdown-v1.0.0 also publishes a GitHub Release with SHA256SUMS.txt.
+on:
+  push:
+    tags: ["shutdown-v*"]
+  pull_request:
+    paths: ["apps/shutdown/**", ".github/workflows/shutdown.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shutdown-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            name: linux
+          - os: windows-latest
+            name: windows
+          - os: macos-latest
+            name: macos
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: apps/shutdown
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/shutdown/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.name == 'macos' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/shutdown/src-tauri
+
+      - name: Linux packages
+        if: matrix.name == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
+
+      - run: npm ci
+
+      - name: Tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Build (Linux AppImage)
+        if: matrix.name == 'linux'
+        run: |
+          npx tauri build --bundles appimage
+          mkdir -p ../../dist
+          cp src-tauri/target/release/bundle/appimage/*.AppImage "../../dist/Soffitta-Shutdown-${VERSION#shutdown-v}-linux-x86_64.AppImage"
+        env:
+          VERSION: ${{ github.ref_type == 'tag' && github.ref_name || 'dev' }}
+
+      - name: Build (Windows portable .exe)
+        if: matrix.name == 'windows'
+        shell: bash
+        run: |
+          npx tauri build --no-bundle
+          mkdir -p ../../dist
+          cp src-tauri/target/release/soffitta-shutdown.exe "../../dist/Soffitta-Shutdown-${VERSION#shutdown-v}-windows-x64.exe"
+        env:
+          VERSION: ${{ github.ref_type == 'tag' && github.ref_name || 'dev' }}
+
+      - name: Build (macOS universal .app, zipped)
+        if: matrix.name == 'macos'
+        run: |
+          npx tauri build --target universal-apple-darwin --bundles app
+          mkdir -p ../../dist
+          cd src-tauri/target/universal-apple-darwin/release/bundle/macos
+          ditto -c -k --keepParent "Soffitta Shutdown.app" "$GITHUB_WORKSPACE/dist/Soffitta-Shutdown-${VERSION#shutdown-v}-macos-universal.zip"
+        env:
+          VERSION: ${{ github.ref_type == 'tag' && github.ref_name || 'dev' }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shutdown-${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Shutdown timer ${GITHUB_REF_NAME#shutdown-v}" \
+            --notes "Portable builds: Windows .exe, Linux .AppImage, macOS .app (zip). No installer, no account, no tracking. Check files with SHA256SUMS.txt."

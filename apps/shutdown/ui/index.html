@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>Shutdown timer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Κλείσιμο υπολογιστή</h1>
+    <button id="lang" class="ghost" type="button">EN</button>
+  </header>
+
+  <section id="setup">
+    <div id="actions" class="actions" role="radiogroup">
+      <button type="button" role="radio" data-act="shutdown" aria-checked="true">Κλείσιμο</button>
+      <button type="button" role="radio" data-act="restart" aria-checked="false">Επανεκκίνηση</button>
+      <button type="button" role="radio" data-act="sleep" aria-checked="false">Ύπνος</button>
+    </div>
+
+    <div class="dial">
+      <span id="ask" class="muted">Σε πόσα λεπτά;</span>
+      <div class="stepper">
+        <button id="minus" class="round" type="button" aria-label="Λιγότερα">−</button>
+        <output id="minutes" aria-live="polite">30</output>
+        <button id="plus" class="round" type="button" aria-label="Περισσότερα">+</button>
+      </div>
+      <span id="unit" class="muted">λεπτά</span>
+      <div class="presets">
+        <button type="button" data-min="15">15′</button>
+        <button type="button" data-min="30">30′</button>
+        <button type="button" data-min="60">1 ώρ.</button>
+        <button type="button" data-min="120">2 ώρ.</button>
+      </div>
+    </div>
+
+    <button id="start" class="primary" type="button">Έναρξη</button>
+  </section>
+
+  <section id="run" hidden>
+    <span id="runline" class="muted">Κλείσιμο σε</span>
+    <div class="ring">
+      <svg viewBox="0 0 250 250" aria-hidden="true">
+        <circle class="track" cx="125" cy="125" r="110"/>
+        <circle id="arc" class="arc" cx="125" cy="125" r="110"/>
+      </svg>
+      <div class="ringtext">
+        <span id="left" role="timer">30:00</span>
+        <span id="ends" class="muted">Στις 23:30</span>
+      </div>
+    </div>
+    <p id="warn" class="warn" hidden>Σε λιγότερο από 1 λεπτό</p>
+    <button id="add5" class="ghost" type="button">+5 λεπτά</button>
+    <button id="cancel" class="danger" type="button">Ακύρωση</button>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
