@@ -1,0 +1,168 @@
+// Soffitta Disk space: UI logic. Scanning and hashing run in Rust; bars use the shared orOS space core.
+{
+  const TEXT = {
+    en: {
+      title: 'Disk space', other: 'ΕΛ', ask: 'Which part should I check?', home: 'My files', choose: 'Another folder or disk…',
+      readonly: 'It deletes nothing. It shows you where things are, so you decide.', scanning: (n, s) => 'Checking… ' + n + ' files, ' + s,
+      again: 'Another folder', folders: 'Folders', files: 'Big files', dups: 'Duplicates', show: 'Show', in: (n) => n + ' files',
+      total: (s, n) => s + ' in ' + n + ' files', dupWork: (a, b) => 'Comparing… ' + a + ' / ' + b, dupNone: 'No duplicate files of 1 MB or more.',
+      dupHead: (n, s) => n + ' copies of ' + s, dupHint: 'Files of 1 MB or more with exactly the same content.',
+      failed: 'Could not read this folder.'
+    },
+    el: {
+      title: 'Τι γεμίζει τον δίσκο', other: 'EN', ask: 'Ποιο μέρος να ελέγξω;', home: 'Τα αρχεία μου', choose: 'Άλλος φάκελος ή δίσκος…',
+      readonly: 'Δεν σβήνει τίποτα. Σου δείχνει πού είναι κάτι, για να αποφασίσεις εσύ.', scanning: (n, s) => 'Έλεγχος… ' + n + ' αρχεία, ' + s,
+      again: 'Άλλος φάκελος', folders: 'Φάκελοι', files: 'Μεγάλα αρχεία', dups: 'Διπλότυπα', show: 'Δείξε', in: (n) => n + ' αρχεία',
+      total: (s, n) => s + ' σε ' + n + ' αρχεία', dupWork: (a, b) => 'Σύγκριση… ' + a + ' / ' + b, dupNone: 'Δεν βρέθηκαν διπλά αρχεία 1 MB και πάνω.',
+      dupHead: (n, s) => n + ' ίδια αντίγραφα των ' + s, dupHint: 'Αρχεία 1 MB και πάνω με ακριβώς ίδιο περιεχόμενο.',
+      failed: 'Δεν μπόρεσα να διαβάσω αυτόν τον φάκελο.'
+    }
+  };
+  const $ = (id) => document.getElementById(id);
+  const T = window.__TAURI__;
+  const core = window.OrosSpaceCore;
+  const SEP = navigator.userAgent.includes('Windows') ? '\\' : '/';
+  const PREVIEW = {
+    root: 'C:\\Users\\Maria',
+    rows: { 'C:\\Users\\Maria': [['Videos', 1, 48318382080, 120], ['Downloads', 1, 21474836480, 860], ['Pictures', 1, 9663676416, 5400], ['AppData', 1, 6442450944, 91000], ['Documents', 1, 2147483648, 2200], ['backup-old.zip', 0, 1288490188, 1]] }
+  };
+  const call = (cmd, args) => {
+    if (T) return T.core.invoke(cmd, args);
+    if (cmd === 'home_folder') return Promise.resolve(PREVIEW.root);
+    if (cmd === 'scan') return new Promise((r) => setTimeout(() => r({ root: PREVIEW.root, bytes: 89335319756, files: 99581 }), 400));
+    if (cmd === 'list') return Promise.resolve((PREVIEW.rows[args.at] || []).map(([name, dir, bytes, files]) => ({ name, dir: !!dir, bytes, files, path: args.at + '\\' + name })));
+    if (cmd === 'largest') return Promise.resolve([{ name: 'Wedding 2019.mp4', path: 'C:\\Users\\Maria\\Videos\\Wedding 2019.mp4', dir: false, bytes: 8589934592, files: 1 }, { name: 'Win11.iso', path: 'C:\\Users\\Maria\\Downloads\\Win11.iso', dir: false, bytes: 5905580032, files: 1 }]);
+    if (cmd === 'find_duplicates') return Promise.resolve([{ bytes: 2147483648, paths: ['C:\\Users\\Maria\\Downloads\\movie.mkv', 'C:\\Users\\Maria\\Videos\\movie.mkv'] }]);
+    return Promise.resolve(null);
+  };
+  const st = { lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en', root: '', at: '', sum: null, tab: 'folders', rows: [], dups: null, busy: false, progress: null };
+  const t = () => TEXT[st.lang];
+  const loc = () => (st.lang === 'el' ? 'el-GR' : 'en-GB');
+  function size(bytes) {
+    const u = ['B', 'KB', 'MB', 'GB', 'TB']; let i = 0, n = bytes;
+    while (n >= 1000 && i < u.length - 1) { n /= 1024; i++; }
+    const d = i >= 3 ? 1 : 0;
+    return n.toLocaleString(loc(), { maximumFractionDigits: d, minimumFractionDigits: d }) + ' ' + u[i];
+  }
+  const save = () => call('save_settings', { json: JSON.stringify({ lang: st.lang }) }).catch(() => {});
+  const load = () => call('load_settings').then((text) => { if (text) { const s = JSON.parse(text); if (s.lang === 'el' || s.lang === 'en') st.lang = s.lang; } }).catch(() => {});
+
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function showBtn(path) {
+    const b = el('button', 'ghost show', t().show);
+    b.type = 'button';
+    b.addEventListener('click', (ev) => { ev.stopPropagation(); call('show', { path }).catch(() => {}); });
+    return b;
+  }
+
+  function paintRows() {
+    const L = t();
+    const ul = $('rows');
+    ul.textContent = '';
+    $('dupNote').hidden = st.tab !== 'dups';
+    $('crumbs').hidden = st.tab !== 'folders';
+    if (st.tab === 'dups') {
+      if (!st.dups) { $('dupNote').textContent = st.progress && st.progress.stage === 'dups' ? L.dupWork(st.progress.a, st.progress.b) : L.dupHint; return; }
+      $('dupNote').textContent = st.dups.length ? L.dupHint : L.dupNone;
+      for (const g of st.dups) {
+        const li = el('li', 'group');
+        li.append(el('span', 'head', L.dupHead(g.paths.length, size(g.bytes))));
+        for (const p of g.paths) { const row = el('div', 'p'); row.append(el('span', '', p), showBtn(p)); row.firstChild.title = p; li.append(row); }
+        ul.append(li);
+      }
+      return;
+    }
+    const max = st.rows.length ? st.rows[0].bytes : 0;
+    for (const r of st.rows) {
+      const li = el('li', 'row' + (r.dir && st.tab === 'folders' ? ' dir' : ''));
+      const n = el('span', 'n');
+      const name = el('b', '', r.dir ? r.name + SEP : r.name);
+      n.append(name);
+      if (st.tab === 'files') { n.append(el('span', 'muted', ' · ' + r.path)); n.title = r.path; }
+      else if (r.dir) n.append(el('span', 'muted', ' · ' + L.in(r.files.toLocaleString(loc()))));
+      const bar = el('div', 'bar');
+      const fill = el('i');
+      fill.style.width = core.share(r.bytes, max) + '%';
+      bar.append(fill);
+      li.append(n, el('span', 's', size(r.bytes)), showBtn(r.path), bar);
+      if (r.dir && st.tab === 'folders') {
+        li.tabIndex = 0;
+        const go = () => open(r.path);
+        li.addEventListener('click', go);
+        li.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+      }
+      ul.append(li);
+    }
+  }
+
+  function paintCrumbs() {
+    const c = $('crumbs');
+    c.textContent = '';
+    if (!st.root) return;
+    const rel = st.at.slice(st.root.length).split(/[\\/]/).filter(Boolean);
+    const parts = [[st.root.split(/[\\/]/).filter(Boolean).pop() || st.root, st.root]];
+    let acc = st.root;
+    for (const p of rel) { acc = acc.replace(/[\\/]$/, '') + SEP + p; parts.push([p, acc]); }
+    parts.forEach(([name, path], i) => {
+      if (i) c.append(el('span', 'muted', '›'));
+      const b = el('button', '', name);
+      b.type = 'button';
+      b.addEventListener('click', () => open(path));
+      if (i === parts.length - 1) b.setAttribute('aria-current', 'page');
+      c.append(b);
+    });
+  }
+
+  function paint() {
+    const L = t();
+    document.documentElement.lang = st.lang;
+    document.title = L.title;
+    $('title').textContent = L.title;
+    $('lang').textContent = L.other;
+    $('askLabel').textContent = L.ask;
+    $('home').textContent = L.home;
+    $('choose').textContent = L.choose;
+    $('readonly').textContent = L.readonly;
+    $('again').textContent = L.again;
+    for (const b of document.querySelectorAll('[data-tab]')) { b.textContent = L[b.dataset.tab]; b.setAttribute('aria-selected', String(b.dataset.tab === st.tab)); }
+    $('pick').hidden = !!st.sum;
+    $('results').hidden = !st.sum;
+    $('home').disabled = $('choose').disabled = st.busy;
+    $('scanning').hidden = !(st.busy && !st.sum);
+    if (st.progress && st.progress.stage === 'scan') $('scanning').textContent = L.scanning(st.progress.a.toLocaleString(loc()), size(st.progress.b));
+    else $('scanning').textContent = L.scanning(0, size(0));
+    if (st.sum) $('total').textContent = L.total(size(st.sum.bytes), st.sum.files.toLocaleString(loc()));
+    paintCrumbs();
+    paintRows();
+  }
+
+  function open(path) { st.at = path; call('list', { at: path }).then((r) => { st.rows = r || []; paint(); }); }
+
+  function scan(root) {
+    if (!root) return;
+    $('error').hidden = true;
+    st.busy = true; st.progress = null; st.dups = null; st.tab = 'folders';
+    paint();
+    call('scan', { root }).then((s) => { st.sum = s; st.root = s.root; open(s.root); })
+      .catch(() => { $('error').textContent = t().failed; $('error').hidden = false; })
+      .finally(() => { st.busy = false; paint(); });
+  }
+
+  function tab(name) {
+    st.tab = name;
+    if (name === 'folders') open(st.at || st.root);
+    else if (name === 'files') call('largest').then((r) => { st.rows = r || []; paint(); });
+    else if (!st.dups) { paint(); call('find_duplicates').then((g) => { st.dups = g || []; paint(); }).catch(() => paint()); }
+    paint();
+  }
+
+  if (T && T.event) T.event.listen('space', (e) => { st.progress = e.payload; paint(); });
+  $('home').addEventListener('click', () => call('home_folder').then(scan));
+  $('choose').addEventListener('click', () => call('pick_folder').then(scan));
+  $('again').addEventListener('click', () => { st.sum = null; st.root = ''; st.rows = []; st.dups = null; paint(); });
+  for (const b of document.querySelectorAll('[data-tab]')) b.addEventListener('click', () => tab(b.dataset.tab));
+  $('lang').addEventListener('click', () => { st.lang = st.lang === 'el' ? 'en' : 'el'; save(); paint(); });
+
+  paint();
+  load().then(paint);
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>Disk space</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Τι γεμίζει τον δίσκο</h1>
+    <button id="lang" class="ghost" type="button">EN</button>
+  </header>
+
+  <section id="pick">
+    <span id="askLabel" class="label">Ποιο μέρος να ελέγξω;</span>
+    <div class="start">
+      <button id="home" class="ghost" type="button">Τα αρχεία μου</button>
+      <button id="choose" class="ghost" type="button">Άλλος φάκελος ή δίσκος…</button>
+    </div>
+    <p id="scanning" class="muted" hidden aria-live="polite"></p>
+    <p id="readonly" class="muted">Δεν σβήνει τίποτα. Σου δείχνει πού είναι κάτι, για να αποφασίσεις εσύ.</p>
+  </section>
+
+  <section id="results" hidden>
+    <div class="sum">
+      <output id="total"></output>
+      <button id="again" class="ghost" type="button">Άλλος φάκελος</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="folders" aria-selected="true">Φάκελοι</button>
+      <button type="button" role="tab" data-tab="files" aria-selected="false">Μεγάλα αρχεία</button>
+      <button type="button" role="tab" data-tab="dups" aria-selected="false">Διπλότυπα</button>
+    </div>
+    <div id="crumbs" class="crumbs"></div>
+    <p id="dupNote" class="muted" hidden aria-live="polite"></p>
+    <ul id="rows" class="rows"></ul>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+</main>
+<script src="vendor/space-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

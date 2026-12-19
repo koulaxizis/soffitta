@@ -1,0 +1,23 @@
+name: Disk space
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/space/**", ".github/workflows/space.yml", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/space/**", ".github/workflows/space.yml", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: space-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: write
+    with:
+      app: space
+      file: Space
+      title: Disk space

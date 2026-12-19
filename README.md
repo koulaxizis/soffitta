@@ -9,6 +9,7 @@ Small, free, everyday desktop tools for Windows, Linux and macOS. Portable, no a
 | Auto-clicker | [apps/clicker](apps/clicker) | 1.0.0 |
 | Simple backup | [apps/backup](apps/backup) | 1.0.0 |
 | Keep awake | [apps/awake](apps/awake) | 1.0.0 |
+| Disk space | [apps/space](apps/space) | 1.0.0 |
 
 The site [soffitta.site](https://soffitta.site/) is this repository's root (GitHub Pages): `index.html`
 lists the tools with their download links. When a tool gets a new version, update its links there.
