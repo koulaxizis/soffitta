@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security flaw (please report privately)
+    url: https://github.com/koulaxizis/soffitta/security/advisories/new
+    about: Do not open a public issue for a security flaw.
+  - name: Support Soffitta
+    url: https://soffitta.site/support/
+    about: Donations, stars and other ways to help.

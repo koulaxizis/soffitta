@@ -75,7 +75,8 @@
       "@type": "Person",
       "@id": "https://soffitta.site/#author",
       "name": "Christos Koulaxizis",
-      "url": "https://koulaxizis.gr/"
+      "url": "https://koulaxizis.gr/",
+      "sameAs": ["https://github.com/koulaxizis"]
     }
   ]
 }
@@ -141,7 +142,14 @@
   .why b{display:block}
   .why span{color:var(--muted);font-size:16px}
 
-  footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+  .more{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+  .more a{display:block;height:100%;border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none}
+  .more a:hover{border-color:var(--acc)}
+  .more b{display:block;font-size:17px}
+  .more span{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+
+  footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:15px;color:var(--muted)}
+  footer p+p{margin-top:6px}
 
   @media (max-width:640px){
     .tool{grid-template-columns:1fr;padding:22px}
@@ -271,11 +279,23 @@
     <li><b lang="en">English and Greek</b><b lang="el">Ελληνικά και αγγλικά</b><span lang="en">Light and dark follow your system.</span><span lang="el">Φωτεινό και σκοτεινό θέμα ακολουθούν το σύστημα.</span></li>
   </ul>
 </section>
+<section aria-labelledby="more">
+  <h2 id="more"><span lang="en">More free projects by the same maker</span><span lang="el">Άλλα δωρεάν projects του ίδιου δημιουργού</span></h2>
+  <ul class="more">
+    <li><a href="https://useoros.online/"><b>orOS</b><span lang="en">A private, encrypted workspace in your browser. Some Soffitta tools live inside it too.</span><span lang="el">Ιδιωτικός, κρυπτογραφημένος χώρος εργασίας στον browser. Μερικά εργαλεία του Soffitta ζουν και μέσα του.</span></a></li>
+    <li><a href="https://nulljsfx.tech/"><b>NULL JSFX</b><span lang="en">Free audio plugins for REAPER and other music software.</span><span lang="el">Δωρεάν audio plugins για το REAPER και άλλα μουσικά προγράμματα.</span></a></li>
+    <li><a href="https://waymarked.site/"><b>Waymark</b><span lang="en">Free tools for sound engineering, AV and conferences.</span><span lang="el">Δωρεάν εργαλεία για ηχοληψία, οπτικοακουστικά και συνέδρια.</span></a></li>
+    <li><a href="https://noxpress.tech/"><b>Noxpress</b><span lang="en">Plugins for WordPress and WooCommerce.</span><span lang="el">Πρόσθετα για WordPress και WooCommerce.</span></a></li>
+  </ul>
+  <p class="meta"><a href="https://koulaxizis.gr/support/?lang=en" data-href-el="https://koulaxizis.gr/support/?lang=el"><span lang="en">All free projects</span><span lang="el">Όλα τα δωρεάν projects</span></a></p>
+</section>
 </main>
 
 <footer>
-  <span>© 2026 Soffitta · <a href="https://github.com/koulaxizis/soffitta">GitHub</a> · MIT</span>
-  <span><span lang="en">Ideas or problems?</span><span lang="el">Ιδέες ή προβλήματα;</span> <a href="https://github.com/koulaxizis/soffitta/issues">GitHub Issues</a></span>
+  <p><a href="/support/"><span lang="en">Support Soffitta</span><span lang="el">Στήριξε το Soffitta</span></a> · <span lang="en">Ideas or problems?</span><span lang="el">Ιδέες ή προβλήματα;</span> <a href="https://github.com/koulaxizis/soffitta/issues">GitHub Issues</a></p>
+  <p><span lang="en">Designed and maintained by</span><span lang="el">Σχεδιασμός και συντήρηση:</span> <a href="https://koulaxizis.gr/" rel="author"><span lang="en">Christos Koulaxizis</span><span lang="el">Χρήστος Κουλαξίζης</span></a> · koulaxizis.gr</p>
+  <p><span lang="en">Published by Ανεξάρτητες Εκδόσεις Γλαρόλυκοι (Glarolykoi Independent Publishing)</span><span lang="el">Έκδοση: Ανεξάρτητες Εκδόσεις Γλαρόλυκοι</span> · <a href="https://glarolykoi.net/">glarolykoi.net</a></p>
+  <p><span lang="en">No cookies · No tracking · Open source (MIT)</span><span lang="el">Χωρίς cookies · Χωρίς tracking · Ανοιχτού κώδικα (MIT)</span> · <a href="/privacy/"><span lang="en">Privacy</span><span lang="el">Απόρρητο</span></a> · <a href="https://github.com/koulaxizis/soffitta/blob/main/SECURITY.md"><span lang="en">Security</span><span lang="el">Ασφάλεια</span></a> · <a href="https://github.com/koulaxizis/soffitta">GitHub</a></p>
 </footer>
 </div>
 
@@ -292,6 +312,10 @@
     document.title = meta[lang].title;
     document.querySelector('meta[name="description"]').setAttribute('content', meta[lang].desc);
     btn.setAttribute('aria-label', lang === 'en' ? 'Ελληνικά' : 'English');
+    document.querySelectorAll('a[data-href-el]').forEach(function (a) {
+      if (!a.dataset.hrefEn) a.dataset.hrefEn = a.getAttribute('href');
+      a.setAttribute('href', lang === 'el' ? a.dataset.hrefEl : a.dataset.hrefEn);
+    });
   }
   var stored = null;
   try { stored = localStorage.getItem('lang'); } catch (e) {}
