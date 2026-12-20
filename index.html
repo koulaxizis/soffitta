@@ -381,6 +381,12 @@
   footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:15px;color:var(--muted)}
   footer p+p{margin-top:6px}
 
+  .top{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(11,26,74,.25);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+  .top.show{opacity:1;visibility:visible;transform:none}
+  .top svg{width:22px;height:22px}
+  .top:hover{background:var(--ink);color:var(--bg)}
+  @media (prefers-reduced-motion:reduce){.top{transition:none}}
+
   @media (max-width:640px){
     .tool{grid-template-columns:1fr;padding:22px}
     .tool .icon{width:52px;height:52px}
@@ -1108,6 +1114,8 @@
 </footer>
 </div>
 
+<button class="top" id="to-top" type="button" aria-label="Back to top" data-label-el="Επιστροφή στην κορυφή" data-label-en="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
 <script>
 (function () {
   var root = document.documentElement;
@@ -1121,6 +1129,8 @@
     document.title = meta[lang].title;
     document.querySelector('meta[name="description"]').setAttribute('content', meta[lang].desc);
     btn.setAttribute('aria-label', lang === 'en' ? 'Ελληνικά' : 'English');
+    var top = document.getElementById('to-top');
+    top.setAttribute('aria-label', top.dataset['label' + (lang === 'el' ? 'El' : 'En')]);
     document.querySelectorAll('a[data-href-el]').forEach(function (a) {
       if (!a.dataset.hrefEn) a.dataset.hrefEn = a.getAttribute('href');
       a.setAttribute('href', lang === 'el' ? a.dataset.hrefEl : a.dataset.hrefEn);
@@ -1146,6 +1156,18 @@
       if (a) { a.classList.add('mine'); box.insertBefore(a, box.firstChild); }
     });
   }
+
+  // Back-to-top button: shows after about one screen of scrolling.
+  var top = document.getElementById('to-top');
+  function onScroll() { top.classList.toggle('show', window.scrollY > window.innerHeight); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  top.addEventListener('click', function () {
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    var brand = document.querySelector('.brand');
+    if (brand) brand.focus({ preventScroll: true });
+  });
 
   // Retire the service worker of the old site.
   if ('serviceWorker' in navigator) {
