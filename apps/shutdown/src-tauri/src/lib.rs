@@ -126,14 +126,23 @@ fn bring_to_front(app: tauri::AppHandle) -> Result<(), String> {
     let _ = w.unminimize();
     let _ = w.show();
     let _ = w.set_focus();
+    let _ = w.set_always_on_top(true);
     let _ = w.request_user_attention(Some(tauri::UserAttentionType::Critical));
+    Ok(())
+}
+
+/// After a cancel or +5 minutes the window is an ordinary window again.
+#[tauri::command]
+fn release_front(app: tauri::AppHandle) -> Result<(), String> {
+    let w = app.get_webview_window("main").ok_or("no window")?;
+    let _ = w.set_always_on_top(false);
     Ok(())
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![power, bring_to_front, load_settings, save_settings])
+        .invoke_handler(tauri::generate_handler![power, bring_to_front, release_front, load_settings, save_settings])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Shutdown");
 }

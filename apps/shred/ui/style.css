@@ -82,3 +82,6 @@ select option{background:var(--bg)}
 .bar i{display:block;height:100%;width:0;background:#b3261e;transition:width .1s}
 .running button{padding:0 16px}
 .done{font-weight:700;text-align:center}
+.diskwarn{background:#f2e94e;color:#0b1a4a;border-radius:12px;padding:12px 14px;font-weight:700;font-size:15px}
+.diskwarn.ok{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400}
+.confirm .small{font-size:14px;font-weight:400}

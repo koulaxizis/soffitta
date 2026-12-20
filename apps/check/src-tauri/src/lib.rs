@@ -44,6 +44,23 @@ async fn pick_file(app: AppHandle) -> Option<FileInfo> {
     info(picked.as_path()?)
 }
 
+/// A checksum list (SHA256SUMS.txt and the like), up to 1 MB, picked by the person. Read-only.
+#[tauri::command]
+async fn pick_sums(app: AppHandle) -> Result<Option<String>, String> {
+    let Some(picked) = app.dialog().file().blocking_pick_file() else { return Ok(None) };
+    let path = picked.as_path().ok_or("not a file")?.to_path_buf();
+    read_sums(&path).map(Some)
+}
+
+fn read_sums(path: &std::path::Path) -> Result<String, String> {
+    let m = std::fs::metadata(path).map_err(|e| e.to_string())?;
+    if !m.is_file() || m.len() > 1024 * 1024 {
+        return Err("too large".into());
+    }
+    let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
+    String::from_utf8(bytes).map_err(|_| "not text".into())
+}
+
 /// A file dropped on the window (the first one that is a file).
 #[tauri::command]
 fn file_info(paths: Vec<String>) -> Option<FileInfo> {
@@ -191,7 +208,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(Job::default())
-        .invoke_handler(tauri::generate_handler![pick_file, file_info, hash, stop, load_settings, save_settings])
+        .invoke_handler(tauri::generate_handler![pick_sums, pick_file, file_info, hash, stop, load_settings, save_settings])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta File check");
 }
@@ -202,6 +219,18 @@ mod tests {
 
     fn h(data: &[u8], algo: &str) -> String {
         hash_reader(data, algo, &AtomicBool::new(false), |_| {}).unwrap()
+    }
+
+    #[test]
+    fn checksum_lists_must_be_small_text() {
+        let d = std::env::temp_dir().join(format!("soffitta-check-sums-{}", std::process::id()));
+        std::fs::write(&d, "abc  file.iso\n").unwrap();
+        assert_eq!(read_sums(&d).unwrap(), "abc  file.iso\n");
+        std::fs::write(&d, vec![0xffu8, 0xfe, 0x00]).unwrap();
+        assert!(read_sums(&d).is_err());
+        std::fs::write(&d, vec![b'a'; 1024 * 1024 + 1]).unwrap();
+        assert!(read_sums(&d).is_err());
+        std::fs::remove_file(&d).unwrap();
     }
 
     #[test]

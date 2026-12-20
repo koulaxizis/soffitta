@@ -231,7 +231,8 @@ async fn pick_folder(app: AppHandle) -> Option<String> {
 
 /// Portable: settings live in a small JSON file next to the app.
 const SETTINGS_FILE: &str = "soffitta-rename.json";
-const SETTINGS_MAX: usize = 8192;
+// Large enough for the last rename's Undo list (kept so Undo works after a restart).
+const SETTINGS_MAX: usize = 4 * 1024 * 1024;
 
 fn portable_dir() -> Option<PathBuf> {
     if let Some(appimage) = std::env::var_os("APPIMAGE") {

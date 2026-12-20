@@ -52,7 +52,10 @@
         <span id="ends" class="muted">Στις 23:30</span>
       </div>
     </div>
-    <p id="warn" class="warn" hidden>Σε λιγότερο από 1 λεπτό</p>
+    <div id="warn" class="warn" role="alertdialog" aria-labelledby="warntext" hidden>
+      <p id="warntext">Σε λιγότερο από 1 λεπτό</p>
+      <button id="warncancel" type="button">Ακύρωση</button>
+    </div>
     <button id="add5" class="ghost" type="button">+5 λεπτά</button>
     <button id="cancel" class="danger" type="button">Ακύρωση</button>
   </section>

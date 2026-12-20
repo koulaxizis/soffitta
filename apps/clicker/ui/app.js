@@ -6,7 +6,7 @@
       double: 'Double click', reps: 'How many times', loop: 'Until I stop it', count: 'A set number',
       where: 'Where', pointer: 'Where the pointer is', point: 'A fixed point', pick: 'Pick a point',
       picking: (n) => 'Move the pointer there… ' + n, picked: (x, y) => 'Point ' + x + ', ' + y + ' (pick again)',
-      start: 'Start', hint: 'F6 starts and stops it from anywhere', stop: 'Stop (F6)',
+      start: 'Start', hint: 'F6 starts and stops it from anywhere. Esc always stops it.', stop: 'Stop (F6 or Esc)',
       startsIn: 'Starts in', clicks: 'Clicks', failed: 'Could not click. On macOS allow it in Privacy & Security → Accessibility.'
     },
     el: {
@@ -14,7 +14,7 @@
       double: 'Διπλό κλικ', reps: 'Πόσες φορές', loop: 'Μέχρι να το σταματήσω', count: 'Συγκεκριμένες',
       where: 'Πού', pointer: 'Όπου είναι ο δείκτης', point: 'Σταθερό σημείο', pick: 'Διάλεξε σημείο',
       picking: (n) => 'Πήγαινε τον δείκτη εκεί… ' + n, picked: (x, y) => 'Σημείο ' + x + ', ' + y + ' (ξανά)',
-      start: 'Έναρξη', hint: 'F6: έναρξη και σταμάτημα από παντού', stop: 'Σταμάτημα (F6)',
+      start: 'Έναρξη', hint: 'F6: έναρξη και σταμάτημα από παντού. Το Esc το σταματά πάντα.', stop: 'Σταμάτημα (F6 ή Esc)',
       startsIn: 'Ξεκινά σε', clicks: 'Κλικ', failed: 'Το κλικ δεν έγινε. Σε macOS δώσε άδεια στο Απόρρητο και ασφάλεια → Προσβασιμότητα.'
     }
   };

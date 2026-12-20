@@ -91,10 +91,32 @@ fn copy_png(request: Request<'_>, clip: tauri::State<'_, Clip>) -> Result<(), St
         .map_err(|e| e.to_string())
 }
 
+/// Ctrl+Alt+S (Ctrl+Option+S on a Mac): a new screenshot from any program.
+fn hotkey() -> tauri_plugin_global_shortcut::Shortcut {
+    use tauri_plugin_global_shortcut::{Code, Modifiers, Shortcut};
+    Shortcut::new(Some(Modifiers::CONTROL | Modifiers::ALT), Code::KeyS)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .plugin(
+            tauri_plugin_global_shortcut::Builder::new()
+                .with_handler(|app, shortcut, event| {
+                    // The window starts it, the same way as its own button (it may be hidden).
+                    if event.state == ShortcutState::Pressed && *shortcut == hotkey() {
+                        let _ = app.emit_to("main", "hotkey", ());
+                    }
+                })
+                .build(),
+        )
+        .setup(|app| {
+            // Another program may own the key; the button in the window still works then.
+            let _ = app.global_shortcut().register(hotkey());
+            Ok(())
+        })
         .manage(grab::Grab::default())
         .manage(Last::default())
         .manage(Clip::default())

@@ -63,13 +63,16 @@ select option{background:var(--bg)}
 main{height:100%}
 section{min-height:0}
 .clips{list-style:none;flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;min-height:0}
-.clips li{display:grid;grid-template-columns:1fr auto;align-items:stretch;border:1px solid var(--line);border-radius:10px}
+.clips li{display:grid;grid-template-columns:1fr auto auto;align-items:stretch;border:1px solid var(--line);border-radius:10px}
 .clips li.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .clips .use{border:0;text-align:left;padding:8px 10px;min-height:0;display:flex;flex-direction:column;gap:2px;border-radius:10px 0 0 10px}
 .clips .use:hover{background:color-mix(in srgb,var(--acc) 7%,transparent)}
 .clips .t{font-size:15px;white-space:pre-wrap;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .clips .w{font-size:12px;color:var(--muted)}
 .clips .x{border:0;min-height:0;width:40px;color:var(--muted);font-size:18px;border-radius:0 10px 10px 0}
+.clips .pin{border:0;border-radius:0;min-height:0;width:40px;color:var(--muted);font-size:18px}
+.clips .pin[aria-pressed=true]{color:var(--acc)}
+.clips li.pinned{border-color:var(--acc)}
 .clips .x:hover{color:#b3261e}
 .empty{text-align:center;padding:20px 8px}
 .foot{flex-wrap:wrap}

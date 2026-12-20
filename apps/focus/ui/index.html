@@ -20,6 +20,7 @@
       <p class="big" id="big">25:00</p>
       <div class="dots" id="dots" aria-hidden="true"></div>
       <p class="muted" id="hint"></p>
+      <p class="today" id="today"></p>
     </div>
 
     <div class="ctrl">
@@ -37,7 +38,14 @@
       <div class="chips" id="shortChips"><button type="button" data-v="5">5′</button><button type="button" data-v="10">10′</button><button type="button" data-v="15">15′</button><button type="button" data-v="20">20′</button></div>
     </div>
     <label class="check"><input type="checkbox" id="auto"><span class="box"></span><span id="autoT"></span></label>
-    <label class="check"><input type="checkbox" id="sound" checked><span class="box"></span><span id="soundT"></span></label>
+    <div class="soundrow">
+      <label class="check"><input type="checkbox" id="sound" checked><span class="box"></span><span id="soundT"></span></label>
+      <select id="tone" aria-labelledby="soundT">
+        <option value="chime"></option>
+        <option value="bell"></option>
+        <option value="soft"></option>
+      </select>
+    </div>
   </section>
 </main>
 <script src="base.js"></script>

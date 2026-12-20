@@ -6,14 +6,18 @@
       for: 'For how long', hour: 'h', loop: 'Until I stop it', start: 'Start', stop: 'Stop',
       runScreen: 'The screen stays on', runSystem: 'The computer stays awake', until: (t) => 'Until ' + t, forever: 'Until you stop it',
       noScreen: 'The computer stays awake, but this desktop may still turn the screen off.',
-      failed: 'Could not keep the computer awake here.'
+      failed: 'Could not keep the computer awake here.',
+      trayOn: 'Keep awake', trayOff: 'Stop keeping awake', open: 'Open', quit: 'Quit',
+      tipOff: 'Keep awake: off (click to turn on)', tipOn: (x) => 'Keep awake: on · ' + x, left: (x) => x + ' left'
     },
     el: {
       title: 'Μείνε ξύπνιος', other: 'EN', what: 'Τι μένει ανοιχτό', screen: 'Οθόνη και υπολογιστής', system: 'Μόνο ο υπολογιστής',
       for: 'Για πόσο', hour: 'ώρ.', loop: 'Μέχρι να το σταματήσω', start: 'Έναρξη', stop: 'Διακοπή',
       runScreen: 'Η οθόνη μένει ανοιχτή', runSystem: 'Ο υπολογιστής μένει ξύπνιος', until: (t) => 'Μέχρι τις ' + t, forever: 'Μέχρι να το σταματήσεις',
       noScreen: 'Ο υπολογιστής μένει ξύπνιος, αλλά εδώ η οθόνη μπορεί να σβήσει.',
-      failed: 'Δεν γίνεται να μείνει ξύπνιος ο υπολογιστής εδώ.'
+      failed: 'Δεν γίνεται να μείνει ξύπνιος ο υπολογιστής εδώ.',
+      trayOn: 'Μείνε ξύπνιος', trayOff: 'Σταμάτα να μένεις ξύπνιος', open: 'Άνοιγμα', quit: 'Έξοδος',
+      tipOff: 'Μείνε ξύπνιος: κλειστό (κλικ για άνοιγμα)', tipOn: (x) => 'Μείνε ξύπνιος: ανοιχτό · ' + x, left: (x) => 'απομένουν ' + x
     }
   };
   const $ = (id) => document.getElementById(id);
@@ -32,7 +36,25 @@
     if ([0, 30, 60, 120, 240].includes(s.minutes)) st.minutes = s.minutes;
   }).catch(() => {});
 
+  // The tray mirrors the window: switch label, tooltip with the time left, short text by the icon.
+  let lastTray = '';
+  function paintTray() {
+    const L = t();
+    let tip = L.tipOff, short = '';
+    if (st.running) {
+      if (st.endsAt) {
+        const m = Math.max(0, Math.ceil((st.endsAt - Date.now()) / 60000));
+        const x = m >= 60 ? Math.floor(m / 60) + ':' + pad(m % 60) : m + '′';
+        tip = L.tipOn(L.left(x)); short = x;
+      } else { tip = L.tipOn(L.forever); short = '∞'; }
+    }
+    const args = { toggle: st.running ? L.trayOff : L.trayOn, tooltip: tip, short, open: L.open, quit: L.quit };
+    const key = JSON.stringify(args);
+    if (key !== lastTray) { lastTray = key; call('tray_state', args).catch(() => {}); }
+  }
+
   function paint() {
+    paintTray();
     const L = t();
     document.documentElement.lang = st.lang;
     document.title = L.title;
@@ -92,6 +114,7 @@
   $('lang').addEventListener('click', () => { st.lang = st.lang === 'el' ? 'en' : 'el'; save(); paint(); });
   $('start').addEventListener('click', start);
   $('stop').addEventListener('click', stop);
+  if (T && T.event) T.event.listen('tray-toggle', () => { if (st.running) stop(); else start(); });
 
   paint();
   load().then(paint);

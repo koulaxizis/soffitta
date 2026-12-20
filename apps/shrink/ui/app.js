@@ -13,7 +13,9 @@
       sum: (n, a, b) => n + (n === 1 ? ' picture, ' : ' pictures, ') + a + ' → ' + b,
       over: (n) => n + ' did not fit under the size; the smallest try was kept.',
       skipped: 'skipped', big: 'over 200 MB', failed: 'could not open', show: 'Show the new files',
-      none: 'No pictures there (JPG, PNG, WebP, GIF, BMP, AVIF).'
+      none: 'No pictures there (JPG, PNG, WebP, GIF, BMP, AVIF).',
+      for: 'Ready choices', uses: { email: 'For email', web: 'For the web', print: 'For printing' },
+      sumFrom: (n, a, b, p) => n + (n === 1 ? ' picture' : ' pictures') + ': from ' + a + ' to ' + b + (p > 0 ? ' (' + p + '% smaller)' : '')
     },
     el: {
       title: 'Σμίκρυνση εικόνων', other: 'EN', drop: 'Ρίξε εδώ φωτογραφίες ή φακέλους', pick: 'Διάλεξε εικόνες',
@@ -25,7 +27,9 @@
       sum: (n, a, b) => n + (n === 1 ? ' εικόνα, ' : ' εικόνες, ') + a + ' → ' + b,
       over: (n) => n + ' δεν χώρεσαν στο μέγεθος· κράτησα τη μικρότερη δοκιμή.',
       skipped: 'παράλειψη', big: 'πάνω από 200 MB', failed: 'δεν ανοίγει', show: 'Δείξε τα νέα αρχεία',
-      none: 'Δεν βρέθηκαν εικόνες (JPG, PNG, WebP, GIF, BMP, AVIF).'
+      none: 'Δεν βρέθηκαν εικόνες (JPG, PNG, WebP, GIF, BMP, AVIF).',
+      for: 'Έτοιμες επιλογές', uses: { email: 'Για email', web: 'Για web', print: 'Για εκτύπωση' },
+      sumFrom: (n, a, b, p) => n + (n === 1 ? ' εικόνα' : ' εικόνες') + ': από ' + a + ' σε ' + b + (p > 0 ? ' (' + p + '% μικρότερες)' : '')
     }
   };
   const $ = (id) => document.getElementById(id);
@@ -37,6 +41,16 @@
   let made = [];           // paths of new files
   let webp = true;
   const t = () => TEXT[ui.lang];
+  // Ready choices: they only set the controls below, which stay free to change.
+  const USES = {
+    email: { side: 1280, fmt: 'jpg', q: 75, underOn: true, underMb: 1, strip: true },
+    web: { side: 1920, fmt: 'webp', q: 80, underOn: false, strip: true },
+    print: { side: 0, fmt: 'jpg', q: 92, underOn: false, strip: false }
+  };
+  const useNow = () => Object.keys(USES).find((k) => {
+    const u = USES[k], f = u.fmt === 'webp' && !webp ? 'jpg' : u.fmt;
+    return ui.side === u.side && ui.fmt === f && ui.q === u.q && ui.underOn === u.underOn && ui.strip === u.strip && (!u.underOn || ui.underMb === u.underMb);
+  }) || '';
 
   const mb = (b) => {
     const v = b / 1048576;
@@ -73,6 +87,9 @@
     $('dropText').textContent = L.drop;
     $('pick').textContent = L.pick;
     $('clear').textContent = L.clear;
+    $('forLabel').textContent = L.for;
+    const cur = useNow();
+    for (const b of document.querySelectorAll('[data-use]')) { b.textContent = L.uses[b.dataset.use]; b.setAttribute('aria-pressed', String(b.dataset.use === cur)); }
     $('sideLabel').textContent = L.side;
     $('fmtLabel').textContent = L.fmt;
     $('qLabel').textContent = L.q;
@@ -199,7 +216,8 @@
       paint();
     }
     busy = false;
-    $('done').textContent = t().sum(n, mb(before), mb(after)) + (over ? ' ' + t().over(over) : '');
+    const pct = before > 0 ? Math.round(100 * (1 - after / before)) : 0;
+    $('done').textContent = t().sumFrom(n, mb(before), mb(after), pct) + (over ? ' ' + t().over(over) : '');
     $('done').hidden = !n;
     paint();
   }
@@ -208,17 +226,25 @@
 
   $('pick').addEventListener('click', () => call('pick_files').then(add).catch(() => {}));
   $('clear').addEventListener('click', () => { pics = []; made = []; $('done').hidden = true; paint(); });
+  $('uses').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-use]');
+    if (!b) return;
+    const u = USES[b.dataset.use];
+    Object.assign(ui, u);
+    if (ui.fmt === 'webp' && !webp) ui.fmt = 'jpg';
+    save(); paint();
+  });
   $('sides').addEventListener('click', (e) => { const b = e.target.closest('[data-side]'); if (b) { ui.side = Number(b.dataset.side); save(); paint(); } });
   $('fmts').addEventListener('click', (e) => { const b = e.target.closest('[data-fmt]'); if (b && !b.disabled) { ui.fmt = b.dataset.fmt; save(); paint(); } });
   $('q').addEventListener('input', (e) => { ui.q = Number(e.target.value); $('qOut').textContent = ui.q; });
-  $('q').addEventListener('change', save);
+  $('q').addEventListener('change', () => { save(); paint(); });
   $('underOn').addEventListener('change', (e) => { ui.underOn = e.target.checked; save(); paint(); });
   $('underMb').addEventListener('change', (e) => {
     const v = Number(e.target.value);
     ui.underMb = Number.isFinite(v) ? Math.min(100, Math.max(0.1, v)) : 2;
     save(); paint();
   });
-  $('strip').addEventListener('change', (e) => { ui.strip = e.target.checked; save(); });
+  $('strip').addEventListener('change', (e) => { ui.strip = e.target.checked; save(); paint(); });
   $('go').addEventListener('click', run);
   $('show').addEventListener('click', () => { if (made.length) call('reveal', { path: made[0] }).catch(() => {}); });
   $('lang').addEventListener('click', () => { ui.lang = ui.lang === 'el' ? 'en' : 'el'; save(); paint(); });

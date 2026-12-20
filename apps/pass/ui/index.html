@@ -15,6 +15,10 @@
   </header>
 
   <section>
+    <div class="seg" role="radiogroup" id="modes">
+      <button type="button" role="radio" data-mode="chars" aria-checked="true"></button>
+      <button type="button" role="radio" data-mode="words" aria-checked="false"></button>
+    </div>
     <div class="pw" id="pw" aria-live="polite"></div>
     <div class="meter"><i id="meter"></i></div>
     <p class="muted" id="grade"></p>
@@ -23,12 +27,18 @@
       <button id="copy" class="primary" type="button"></button>
     </div>
 
-    <div class="field">
+    <div class="field" id="lenBox">
       <label class="label" for="len" id="lenLabel"></label>
       <div class="slide"><input id="len" type="range" min="8" max="64" step="1" value="16"><output id="lenOut">16</output></div>
     </div>
 
-    <div class="opts">
+    <div class="field" id="wordsBox" hidden>
+      <label class="label" for="nwords" id="nwordsLabel"></label>
+      <div class="slide"><input id="nwords" type="range" min="4" max="10" step="1" value="6"><output id="nwordsOut">6</output></div>
+      <label class="check"><input type="checkbox" id="spice" checked><span class="box"></span><span id="spiceT"></span></label>
+    </div>
+
+    <div class="opts" id="charsOpts">
       <label class="check"><input type="checkbox" id="lower" checked><span class="box"></span><span id="lowerT">a–z</span></label>
       <label class="check"><input type="checkbox" id="upper" checked><span class="box"></span><span id="upperT">A–Z</span></label>
       <label class="check"><input type="checkbox" id="digits" checked><span class="box"></span><span id="digitsT">0–9</span></label>
@@ -41,6 +51,7 @@
 </main>
 <script src="base.js"></script>
 <script src="vendor/pass-core.js"></script>
+<script src="words.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

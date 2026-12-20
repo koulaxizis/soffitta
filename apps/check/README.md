@@ -6,7 +6,9 @@ and you get a clear answer: ✓ *Matches: this is the same file* or ✗ *Does no
 
 The kind of a pasted checksum comes from its length: MD5, SHA-1, SHA-256 or SHA-512 (that one is then
 worked out too). Plain hex, `sha256:` labels, `SHA256 (file) = …` and `sha256sum` lines (`hex  name`)
-all work. Big files show progress and can be stopped. The file is only read, never changed.
+all work. A whole list also works: paste it, or **open a checksum file** such as `SHA256SUMS.txt`
+(up to 1 MB), and the line for your file is found by its name. The answer is a big green ✓ or red ✗.
+Big files show progress and can be stopped. The file is only read, never changed.
 Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
 
 | System | File | First run |
@@ -33,6 +35,10 @@ Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `pac
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.1.0 (2026-12-20)
+- The answer is a big green ✓ or red ✗.
+- Paste a whole checksum list, or open a file like `SHA256SUMS.txt`: the line for your file is found by its name (handy for Soffitta's own downloads).
 
 ### 1.0.0 (2026-12-19)
 - First version: SHA-256 with Copy, compare with a pasted MD5 / SHA-1 / SHA-256 / SHA-512, progress and Stop.

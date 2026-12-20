@@ -5,31 +5,71 @@
     en: {
       title: 'Clean text', other: 'ΕΛ', paste: 'Paste', copy: 'Copy', copied: 'Copied as plain text', undo: 'Undo', clear: 'Clear',
       ph: 'Paste or type text here. It loses its formatting; the buttons below tidy it up.',
-      ops: { spaces: 'Extra spaces', joinLines: 'Join lines', noEmptyLines: 'Empty lines', noAccents: 'No accents', upper: 'CAPITALS', lower: 'small', title: 'Every Word', sentence: 'Sentence' },
+      ops: { greeklish: 'Greeklish', noEmoji: 'No emoji', spaces: 'Extra spaces', joinLines: 'Join lines', noEmptyLines: 'Empty lines', noAccents: 'No accents', upper: 'CAPITALS', lower: 'small', title: 'Every Word', sentence: 'Sentence' },
       tips: {
         spaces: 'One space between words, no spaces at line ends, no piles of empty lines',
         joinLines: 'Joins lines broken in the middle of a sentence (text copied from a PDF or an email)',
+        noEmoji: 'Removes emoji and other picture characters',
+        greeklish: 'Greek letters to Latin ones (Καλημέρα → Kalimera), as in ELOT 743',
         noEmptyLines: 'Removes empty lines', noAccents: 'Removes accents (ά → α, é → e)',
         upper: 'All capitals; Greek capitals without accents', lower: 'All small letters',
         title: 'A capital at the start of every word', sentence: 'A capital at the start of every sentence'
       },
-      counts: (c) => c.chars + ' characters · ' + c.words + ' words · ' + c.lines + ' lines', empty: 'Nothing to copy yet'
+      counts: (c) => c.chars + ' characters · ' + c.words + ' words · ' + c.lines + ' lines' + (c.words ? ' · about ' + readMin(c.words) + ' min to read' : ''), empty: 'Nothing to copy yet'
     },
     el: {
       title: 'Καθαρό κείμενο', other: 'EN', paste: 'Επικόλληση', copy: 'Αντιγραφή', copied: 'Αντιγράφηκε ως απλό κείμενο', undo: 'Αναίρεση', clear: 'Καθαρισμός',
       ph: 'Επικόλλησε ή γράψε κείμενο εδώ. Χάνει τη μορφοποίησή του, και τα κουμπιά από κάτω το συμμαζεύουν.',
-      ops: { spaces: 'Περιττά κενά', joinLines: 'Ένωση γραμμών', noEmptyLines: 'Κενές γραμμές', noAccents: 'Χωρίς τόνους', upper: 'ΚΕΦΑΛΑΙΑ', lower: 'πεζά', title: 'Κάθε Λέξη', sentence: 'Πρόταση' },
+      ops: { greeklish: 'Greeklish', noEmoji: 'No emoji', spaces: 'Περιττά κενά', joinLines: 'Ένωση γραμμών', noEmptyLines: 'Κενές γραμμές', noAccents: 'Χωρίς τόνους', upper: 'ΚΕΦΑΛΑΙΑ', lower: 'πεζά', title: 'Κάθε Λέξη', sentence: 'Πρόταση' },
       tips: {
         spaces: 'Ένα κενό ανάμεσα στις λέξεις, χωρίς κενά στο τέλος των γραμμών και χωρίς σωρό από κενές γραμμές',
         joinLines: 'Ενώνει γραμμές που κόπηκαν στη μέση της πρότασης (κείμενο από PDF ή email)',
+        noEmoji: 'Σβήνει τα emoji και άλλα σύμβολα-εικόνες',
+        greeklish: 'Ελληνικά γράμματα σε λατινικά (Καλημέρα → Kalimera), όπως στο ΕΛΟΤ 743',
         noEmptyLines: 'Σβήνει τις κενές γραμμές', noAccents: 'Βγάζει τους τόνους (ά → α, é → e)',
         upper: 'Όλα κεφαλαία· τα ελληνικά κεφαλαία χωρίς τόνους', lower: 'Όλα πεζά',
         title: 'Κεφαλαίο στην αρχή κάθε λέξης', sentence: 'Κεφαλαίο στην αρχή κάθε πρότασης'
       },
-      counts: (c) => c.chars + ' χαρακτήρες · ' + c.words + ' λέξεις · ' + c.lines + ' γραμμές', empty: 'Δεν υπάρχει ακόμα κείμενο'
+      counts: (c) => c.chars + ' χαρακτήρες · ' + c.words + ' λέξεις · ' + c.lines + ' γραμμές' + (c.words ? ' · ανάγνωση περίπου ' + readMin(c.words) + '′' : ''), empty: 'Δεν υπάρχει ακόμα κείμενο'
     }
   };
   const ui = { lang: S.lang };
+  // Greek → Latin letters (greeklish), close to ELOT 743: θ th, χ ch, ψ ps, ου ou, αυ av/af, γγ ng…
+  function greeklish(s) {
+    const ONE = { α: 'a', β: 'v', γ: 'g', δ: 'd', ε: 'e', ζ: 'z', η: 'i', θ: 'th', ι: 'i', κ: 'k', λ: 'l', μ: 'm', ν: 'n', ξ: 'x', ο: 'o', π: 'p', ρ: 'r', σ: 's', ς: 's', τ: 't', υ: 'y', φ: 'f', χ: 'ch', ψ: 'ps', ω: 'o' };
+    const VOICELESS = 'θκξπσςτφχψ';
+    // Accents go, the diaeresis stays for now (αϋ is "ay", αυ is "av").
+    const src = String(s == null ? '' : s).normalize('NFD').replace(/[\u0301\u0342\u0313\u0314]/g, '').normalize('NFC');
+    const low = src.toLowerCase();
+    let out = '';
+    for (let i = 0; i < src.length;) {
+      const a = low[i], b = low[i + 1] || '', c = low[i + 2] || '';
+      let lat = null, n = 1;
+      if (a === 'ο' && b === 'υ') { lat = 'ou'; n = 2; }
+      else if ((a === 'α' || a === 'ε' || a === 'η') && b === 'υ') { lat = ONE[a] + (c === '' || VOICELESS.includes(c) || !/\p{L}/u.test(c) ? 'f' : 'v'); n = 2; }
+      else if (a === 'γ' && 'γκξχ'.includes(b) && b) { lat = { γ: 'ng', κ: 'gk', ξ: 'nx', χ: 'nch' }[b]; n = 2; }
+      else if (a === 'ϊ' || a === 'ΐ') lat = 'i';
+      else if (a === 'ϋ' || a === 'ΰ') lat = 'y';
+      else if (ONE[a]) lat = ONE[a];
+      if (lat === null) { out += src[i]; i += 1; continue; }
+      const piece = src.slice(i, i + n);
+      const up = piece[0] !== low[i];
+      if (up) {
+        // ΘΕΜΑ → THEMA, Θέμα → Thema: all capitals when the next letter is a capital too.
+        const next = src[i + n] || '';
+        const allUp = piece.length > 1 ? piece === piece.toUpperCase() && piece[1] !== low[i + 1] : next !== '' && next !== next.toLowerCase();
+        lat = allUp ? lat.toUpperCase() : lat[0].toUpperCase() + lat.slice(1);
+      }
+      out += lat;
+      i += n;
+    }
+    return out;
+  }
+  // Emoji and other picture characters go (with their joiners and skin tones; © ® ™ stay); spaces are tidied.
+  const noEmoji = (s) => String(s == null ? '' : s).replace(/[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u20E3]/gu, (m) => ('©®™'.includes(m) ? m : '')).replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+$/gm, '');
+  const OPS = Object.assign({}, C, { greeklish, noEmoji });
+  // About 200 words a minute, for reading time.
+  const readMin = (w) => Math.max(1, Math.round(w / 200));
   const history = [];
   let toastTimer = 0;
   const t = () => TEXT[ui.lang];
@@ -72,7 +112,7 @@
 
   $('tools').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-op]');
-    if (b && box.value) setText(C[b.dataset.op](box.value), true);
+    if (b && box.value && OPS[b.dataset.op]) setText(OPS[b.dataset.op](box.value), true);
   });
   $('paste').addEventListener('click', () => {
     const put = (v) => { if (typeof v === 'string') setText(v, true); box.focus(); };

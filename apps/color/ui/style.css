@@ -72,3 +72,5 @@ select option{background:var(--bg)}
 .recent{display:flex;flex-wrap:wrap;gap:8px}
 .recent button{width:36px;height:36px;min-height:0;border-radius:9px;border:2px solid var(--line);padding:0}
 .recent button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
+.contrast{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.contrast .aa{font-weight:700;font-size:18px;padding:4px 12px;border-radius:8px;border:1px solid var(--line)}

@@ -1,5 +1,7 @@
 //! Soffitta Disk space: what fills a folder or disk. Biggest folders, biggest files, duplicates.
-//! Read-only: it never deletes or moves anything; "Show" opens the file's place in the file manager.
+//! It only reads, with one exception the person asks for: "To the Trash" moves one file or folder from
+//! the last scan to the system Trash / Recycle Bin (never a permanent delete), after a confirmation in
+//! the window. "Show" opens the file's place in the file manager.
 
 use serde::Serialize;
 use sha2::{Digest, Sha256};
@@ -116,6 +118,67 @@ struct Summary {
     root: String,
     bytes: u64,
     files: u64,
+    /// Bytes per kind of file, in the order of KINDS.
+    kinds: Vec<(&'static str, u64)>,
+}
+
+const KINDS: [&str; 6] = ["video", "images", "music", "docs", "archives", "other"];
+
+/// The kind of a file, from its extension only (the file is not opened).
+fn kind(p: &Path) -> usize {
+    let ext = p.extension().map(|e| e.to_string_lossy().to_ascii_lowercase()).unwrap_or_default();
+    match ext.as_str() {
+        "mp4" | "mkv" | "mov" | "avi" | "wmv" | "webm" | "m4v" | "mpg" | "mpeg" | "3gp" | "flv" | "mts" | "m2ts" | "ts" | "vob" => 0,
+        "jpg" | "jpeg" | "png" | "gif" | "bmp" | "tif" | "tiff" | "webp" | "heic" | "heif" | "raw" | "cr2" | "cr3" | "nef" | "arw" | "dng" | "orf" | "rw2" | "psd" | "svg" | "avif" => 1,
+        "mp3" | "wav" | "flac" | "m4a" | "aac" | "ogg" | "opus" | "wma" | "aif" | "aiff" | "alac" | "mid" | "midi" => 2,
+        "pdf" | "doc" | "docx" | "xls" | "xlsx" | "ppt" | "pptx" | "odt" | "ods" | "odp" | "txt" | "rtf" | "md" | "csv" | "epub" | "pages" | "numbers" | "key" => 3,
+        "zip" | "rar" | "7z" | "tar" | "gz" | "tgz" | "bz2" | "xz" | "zst" | "iso" | "dmg" | "img" | "cab" => 4,
+        _ => 5,
+    }
+}
+
+fn summary(ix: &Index) -> Summary {
+    let (bytes, files) = ix.dirs.get(&ix.root).copied().unwrap_or((0, 0));
+    let mut by = [0u64; 6];
+    for (p, s) in &ix.files {
+        by[kind(p)] += s;
+    }
+    Summary {
+        root: ix.root.to_string_lossy().into_owned(),
+        bytes,
+        files,
+        kinds: KINDS.iter().copied().zip(by).collect(),
+    }
+}
+
+/// Forget a file or folder (and all under it) after it went to the Trash, so the totals stay right.
+fn forget(ix: &mut Index, gone: &Path) {
+    let (bytes, files) = match ix.dirs.get(gone) {
+        Some(&t) => t,
+        None => match ix.files.iter().find(|(p, _)| p == gone) {
+            Some((_, s)) => (*s, 1),
+            None => return,
+        },
+    };
+    let mut cur = gone.parent();
+    while let Some(c) = cur {
+        if let Some(t) = ix.dirs.get_mut(c) {
+            t.0 = t.0.saturating_sub(bytes);
+            t.1 = t.1.saturating_sub(files);
+        }
+        if c == ix.root {
+            break;
+        }
+        cur = c.parent();
+    }
+    ix.files.retain(|(p, _)| !p.starts_with(gone));
+    ix.dirs.retain(|p, _| !p.starts_with(gone));
+    ix.kids.retain(|p, _| !p.starts_with(gone));
+    if let Some(parent) = gone.parent() {
+        if let Some(v) = ix.kids.get_mut(parent) {
+            v.retain(|p| p != gone);
+        }
+    }
 }
 
 fn inside(ix: &Index, p: &Path) -> bool {
@@ -249,8 +312,7 @@ async fn scan(root: PathBuf, app: AppHandle) -> Result<Summary, String> {
     .and_then(|r| r);
     state.busy.store(false, Ordering::SeqCst);
     let ix = res?;
-    let (bytes, files) = ix.dirs.get(&ix.root).copied().unwrap_or((0, 0));
-    let summary = Summary { root: ix.root.to_string_lossy().into_owned(), bytes, files };
+    let summary = summary(&ix);
     *state.index.lock().map_err(|_| "busy")? = Some(ix);
     Ok(summary)
 }
@@ -306,6 +368,30 @@ fn show(path: PathBuf, app: AppHandle) -> Result<(), String> {
         }
     }
     app.opener().reveal_item_in_dir(&path).map_err(|e| e.to_string())
+}
+
+/// Moves one file or folder of the last scan to the system Trash (the window asked first).
+/// Never the scanned folder itself, never anything outside it, never a permanent delete.
+#[tauri::command]
+fn to_trash(path: PathBuf, state: tauri::State<'_, State>) -> Result<Summary, String> {
+    if state.busy.load(Ordering::SeqCst) {
+        return Err("busy".into());
+    }
+    let mut g = state.index.lock().map_err(|_| "busy")?;
+    let ix = g.as_mut().ok_or("no scan")?;
+    // The path must be one the scan listed, exactly as listed: no "..", no links, not the root.
+    let known = ix.dirs.contains_key(&path) || ix.files.iter().any(|(p, _)| p == &path);
+    if !known || path == ix.root || !inside(ix, &path) {
+        return Err("outside".into());
+    }
+    let m = fs::symlink_metadata(&path).map_err(|e| e.to_string())?;
+    if is_link(&m) {
+        return Err("link".into());
+    }
+    // Windows: the scan keeps \\?\ paths; the Recycle Bin wants the plain form.
+    trash::delete(dunce::simplified(&path)).map_err(|e| e.to_string())?;
+    forget(ix, &path);
+    Ok(summary(ix))
 }
 
 #[tauri::command]
@@ -368,6 +454,7 @@ pub fn run() {
             largest,
             find_duplicates,
             show,
+            to_trash,
             pick_folder,
             home_folder,
             load_settings,
@@ -420,6 +507,38 @@ mod tests {
         assert_eq!(g.len(), 1);
         assert_eq!(g[0].paths.len(), 2);
         assert!(g[0].paths[0].ends_with("one.bin") && g[0].paths[1].ends_with("two.bin"));
+        fs::remove_dir_all(&d).unwrap();
+    }
+
+    #[test]
+    fn kinds_come_from_the_extension() {
+        assert_eq!(KINDS[kind(Path::new("a/Holiday.MP4"))], "video");
+        assert_eq!(KINDS[kind(Path::new("b.jpeg"))], "images");
+        assert_eq!(KINDS[kind(Path::new("c.flac"))], "music");
+        assert_eq!(KINDS[kind(Path::new("d.pdf"))], "docs");
+        assert_eq!(KINDS[kind(Path::new("e.iso"))], "archives");
+        assert_eq!(KINDS[kind(Path::new("Makefile"))], "other");
+    }
+
+    #[test]
+    fn forgetting_a_folder_fixes_every_total() {
+        let d = tmp("forget");
+        fs::create_dir_all(d.join("a/b")).unwrap();
+        fs::write(d.join("a/b/x.mp4"), vec![0u8; 700]).unwrap();
+        fs::write(d.join("a/y.jpg"), vec![0u8; 200]).unwrap();
+        fs::write(d.join("z.txt"), vec![0u8; 100]).unwrap();
+        let mut ix = build(&d, &mut |_, _| {});
+        forget(&mut ix, &d.join("a/b"));
+        assert_eq!(ix.dirs[&d], (300, 2));
+        assert_eq!(ix.dirs[&d.join("a")], (200, 1));
+        assert!(!ix.dirs.contains_key(&d.join("a/b")));
+        assert_eq!(children(&ix, &d.join("a")).len(), 1);
+        let s = summary(&ix);
+        assert_eq!(s.kinds[0], ("video", 0));
+        assert_eq!(s.kinds[1], ("images", 200));
+        forget(&mut ix, &d.join("z.txt"));
+        assert_eq!(ix.dirs[&d], (200, 1));
+        assert_eq!(children(&ix, &d).len(), 1);
         fs::remove_dir_all(&d).unwrap();
     }
 

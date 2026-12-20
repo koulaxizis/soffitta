@@ -21,11 +21,14 @@ Portable: one file, no installer, no account, no tracking, works offline. Englis
      it never overwrites anything.
 4. Optional: **Every day at HH:MM**, while the app is open (once a day, at or after that time).
 
+A line shows the last backup (for example *Last backup: yesterday 21:00, OK*). While the app is open, it
+notices when the backup disk is plugged in and offers **Back up now** in a yellow box.
+
 Safety (in `src-tauri/src/lib.rs`, with tests): sources are only read, never changed; symlinks are not
 followed; the destination may not be inside a source or the other way round; files are written under a
 temporary name and renamed when complete.
 
-Settings (folders, destination, mode, daily time) are kept in `soffitta-backup.json` next to the app file.
+Settings (folders, destination, mode, daily time, last backup) are kept in `soffitta-backup.json` next to the app file.
 
 ## Build
 
@@ -41,6 +44,10 @@ Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `pac
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.1.0 (2026-12-20)
+- A line with the last backup and whether it went well, e.g. *Last backup: yesterday 21:00, OK*.
+- When the backup disk is plugged in while the app is open, a yellow box offers **Back up now** and the app asks for attention.
 
 ### 1.0.0 (2026-12-19)
 - First version: copy (changes only) or dated zips with keep-last-N, restore to a new folder, daily time.

@@ -2,7 +2,7 @@
 
 Work for 25 minutes, rest for 5, again (Pomodoro), or pick your own lengths. A soft sound tells you when; it keeps running in the tray.
 
-Parts of **focus** (15/25/45/50 min) and **break** (5/10/15/20 min); after 4 focus parts comes a long break (15 min). **Start / Pause / Skip / Reset**. A soft chime (can be turned off) and the window comes forward when a part ends; with **Start the next part by itself** the next one begins on its own. Closing the window keeps it counting in the tray. Choices are kept in the settings file.
+Parts of **focus** (15/25/45/50 min) and **break** (5/10/15/20 min); after 4 focus parts comes a long break (15 min). **Start / Pause / Skip / Reset**. A short sound of your choice (**Chime**, **Bell** or **Soft**; you hear it when you choose it; can be turned off) and the window comes forward when a part ends; with **Start the next part by itself** the next one begins on its own. Closing the window keeps it counting in the tray. Under the clock, **Today: 4 rounds · 1 h 40′** counts the focus parts you finished today (skipped ones do not count); it starts again each day. Choices and today's count are kept in the settings file.
 
 The timing logic is `ui/vendor/focus-core.js` (MIT), shared with orOS.
 
@@ -30,6 +30,10 @@ Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `pac
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.1.0 (2026-12-20)
+- **Today: 4 rounds · 1 h 40′** under the clock: finished focus parts of the day, kept in the settings file, new each day.
+- Pick the end sound: **Chime**, **Bell** or **Soft** (you hear it when you pick it).
 
 ### 1.0.0 (2026-12-19)
 - First version.

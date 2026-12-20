@@ -1,4 +1,4 @@
-// Soffitta Disk space: UI logic. Scanning and hashing run in Rust; bars use the shared orOS space core.
+// Soffitta Disk space: UI logic. Scanning, hashing and the Trash run in Rust; bars use the shared orOS space core.
 {
   const TEXT = {
     en: {
@@ -7,7 +7,10 @@
       again: 'Another folder', folders: 'Folders', files: 'Big files', dups: 'Duplicates', show: 'Show', in: (n) => n + ' files',
       total: (s, n) => s + ' in ' + n + ' files', dupWork: (a, b) => 'Comparing… ' + a + ' / ' + b, dupNone: 'No duplicate files of 1 MB or more.',
       dupHead: (n, s) => n + ' copies of ' + s, dupHint: 'Files of 1 MB or more with exactly the same content.',
-      failed: 'Could not read this folder.'
+      failed: 'Could not read this folder.', bin: 'To the Trash', no: 'No', yes: 'Yes, to the Trash',
+      sure: (n, s) => 'Move "' + n + '" (' + s + ') to the Trash? You can take it back from there.',
+      binFailed: 'Could not move it to the Trash. It may be in use or need permission.',
+      kinds: { video: 'Videos', images: 'Pictures', music: 'Music', docs: 'Documents', archives: 'Archives', other: 'Other' }
     },
     el: {
       title: 'Τι γεμίζει τον δίσκο', other: 'EN', ask: 'Ποιο μέρος να ελέγξω;', home: 'Τα αρχεία μου', choose: 'Άλλος φάκελος ή δίσκος…',
@@ -15,7 +18,10 @@
       again: 'Άλλος φάκελος', folders: 'Φάκελοι', files: 'Μεγάλα αρχεία', dups: 'Διπλότυπα', show: 'Δείξε', in: (n) => n + ' αρχεία',
       total: (s, n) => s + ' σε ' + n + ' αρχεία', dupWork: (a, b) => 'Σύγκριση… ' + a + ' / ' + b, dupNone: 'Δεν βρέθηκαν διπλά αρχεία 1 MB και πάνω.',
       dupHead: (n, s) => n + ' ίδια αντίγραφα των ' + s, dupHint: 'Αρχεία 1 MB και πάνω με ακριβώς ίδιο περιεχόμενο.',
-      failed: 'Δεν μπόρεσα να διαβάσω αυτόν τον φάκελο.'
+      failed: 'Δεν μπόρεσα να διαβάσω αυτόν τον φάκελο.', bin: 'Στον Κάδο', no: 'Όχι', yes: 'Ναι, στον Κάδο',
+      sure: (n, s) => 'Να πάει το «' + n + '» (' + s + ') στον Κάδο; Μπορείς να το πάρεις πίσω από εκεί.',
+      binFailed: 'Δεν πήγε στον Κάδο. Ίσως είναι ανοιχτό ή θέλει άδεια.',
+      kinds: { video: 'Βίντεο', images: 'Εικόνες', music: 'Μουσική', docs: 'Έγγραφα', archives: 'Αρχεία zip/iso', other: 'Άλλα' }
     }
   };
   const $ = (id) => document.getElementById(id);
@@ -29,13 +35,14 @@
   const call = (cmd, args) => {
     if (T) return T.core.invoke(cmd, args);
     if (cmd === 'home_folder') return Promise.resolve(PREVIEW.root);
-    if (cmd === 'scan') return new Promise((r) => setTimeout(() => r({ root: PREVIEW.root, bytes: 89335319756, files: 99581 }), 400));
+    if (cmd === 'scan') return new Promise((r) => setTimeout(() => r({ root: PREVIEW.root, bytes: 89335319756, files: 99581, kinds: [['video', 50e9], ['images', 12e9], ['music', 4e9], ['docs', 3e9], ['archives', 9e9], ['other', 11.3e9]] }), 400));
+    if (cmd === 'to_trash') return Promise.resolve(null);
     if (cmd === 'list') return Promise.resolve((PREVIEW.rows[args.at] || []).map(([name, dir, bytes, files]) => ({ name, dir: !!dir, bytes, files, path: args.at + '\\' + name })));
     if (cmd === 'largest') return Promise.resolve([{ name: 'Wedding 2019.mp4', path: 'C:\\Users\\Maria\\Videos\\Wedding 2019.mp4', dir: false, bytes: 8589934592, files: 1 }, { name: 'Win11.iso', path: 'C:\\Users\\Maria\\Downloads\\Win11.iso', dir: false, bytes: 5905580032, files: 1 }]);
     if (cmd === 'find_duplicates') return Promise.resolve([{ bytes: 2147483648, paths: ['C:\\Users\\Maria\\Downloads\\movie.mkv', 'C:\\Users\\Maria\\Videos\\movie.mkv'] }]);
     return Promise.resolve(null);
   };
-  const st = { lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en', root: '', at: '', sum: null, tab: 'folders', rows: [], dups: null, busy: false, progress: null };
+  const st = { ask: null, lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en', root: '', at: '', sum: null, tab: 'folders', rows: [], dups: null, busy: false, progress: null };
   const t = () => TEXT[st.lang];
   const loc = () => (st.lang === 'el' ? 'el-GR' : 'en-GB');
   function size(bytes) {
@@ -55,6 +62,44 @@
     return b;
   }
 
+  // "To the Trash": asks first in the yellow box, then moves only that one item.
+  function binBtn(path, name, bytes) {
+    const b = el('button', 'ghost bin', t().bin);
+    b.type = 'button';
+    b.addEventListener('click', (ev) => { ev.stopPropagation(); st.ask = { path, name, bytes }; paint(); $('no').focus(); });
+    return b;
+  }
+  const baseName = (p) => p.split(/[\\/]/).filter(Boolean).pop() || p;
+
+  function paintKinds() {
+    const L = t();
+    const bar = $('kinds'), leg = $('legend');
+    bar.textContent = ''; leg.textContent = '';
+    const kinds = (st.sum && st.sum.kinds) || [];
+    const all = kinds.reduce((a, k) => a + k[1], 0);
+    kinds.forEach(([k, b], i) => {
+      if (!b) return;
+      const seg = el('i', 'k' + i);
+      seg.style.width = (100 * b / all) + '%';
+      bar.append(seg);
+      const li = el('li');
+      li.append(el('span', 'dot k' + i), el('span', '', L.kinds[k]), el('b', '', size(b)));
+      leg.append(li);
+    });
+    bar.hidden = leg.hidden = !all;
+  }
+
+  function trashIt() {
+    const a = st.ask;
+    st.ask = null;
+    $('error').hidden = true;
+    call('to_trash', { path: a.path }).then((s) => {
+      if (s) st.sum = s;
+      st.dups = null;
+      if (st.tab === 'dups') tab('dups'); else if (st.tab === 'files') tab('files'); else open(st.at === a.path ? st.root : st.at);
+    }).catch(() => { $('error').textContent = t().binFailed; $('error').hidden = false; paint(); });
+  }
+
   function paintRows() {
     const L = t();
     const ul = $('rows');
@@ -67,7 +112,7 @@
       for (const g of st.dups) {
         const li = el('li', 'group');
         li.append(el('span', 'head', L.dupHead(g.paths.length, size(g.bytes))));
-        for (const p of g.paths) { const row = el('div', 'p'); row.append(el('span', '', p), showBtn(p)); row.firstChild.title = p; li.append(row); }
+        for (const p of g.paths) { const row = el('div', 'p'); row.append(el('span', '', p), showBtn(p), binBtn(p, baseName(p), g.bytes)); row.firstChild.title = p; li.append(row); }
         ul.append(li);
       }
       return;
@@ -84,7 +129,7 @@
       const fill = el('i');
       fill.style.width = core.share(r.bytes, max) + '%';
       bar.append(fill);
-      li.append(n, el('span', 's', size(r.bytes)), showBtn(r.path), bar);
+      li.append(n, el('span', 's', size(r.bytes)), showBtn(r.path), binBtn(r.path, r.name, r.bytes), bar);
       if (r.dir && st.tab === 'folders') {
         li.tabIndex = 0;
         const go = () => open(r.path);
@@ -132,6 +177,11 @@
     if (st.progress && st.progress.stage === 'scan') $('scanning').textContent = L.scanning(st.progress.a.toLocaleString(loc()), size(st.progress.b));
     else $('scanning').textContent = L.scanning(0, size(0));
     if (st.sum) $('total').textContent = L.total(size(st.sum.bytes), st.sum.files.toLocaleString(loc()));
+    $('confirm').hidden = !st.ask;
+    if (st.ask) $('sure').textContent = L.sure(st.ask.name, size(st.ask.bytes));
+    $('no').textContent = L.no;
+    $('yes').textContent = L.yes;
+    paintKinds();
     paintCrumbs();
     paintRows();
   }
@@ -159,8 +209,11 @@
   if (T && T.event) T.event.listen('space', (e) => { st.progress = e.payload; paint(); });
   $('home').addEventListener('click', () => call('home_folder').then(scan));
   $('choose').addEventListener('click', () => call('pick_folder').then(scan));
-  $('again').addEventListener('click', () => { st.sum = null; st.root = ''; st.rows = []; st.dups = null; paint(); });
+  $('again').addEventListener('click', () => { st.ask = null; st.sum = null; st.root = ''; st.rows = []; st.dups = null; paint(); });
   for (const b of document.querySelectorAll('[data-tab]')) b.addEventListener('click', () => tab(b.dataset.tab));
+  $('no').addEventListener('click', () => { st.ask = null; paint(); });
+  $('yes').addEventListener('click', trashIt);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && st.ask) { st.ask = null; paint(); } });
   $('lang').addEventListener('click', () => { st.lang = st.lang === 'el' ? 'en' : 'el'; save(); paint(); });
 
   paint();

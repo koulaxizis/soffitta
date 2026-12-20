@@ -8,6 +8,8 @@
       done: 'Done', copied: (n, s) => n + ' files copied (' + s + ')', unchanged: (n) => n + ' unchanged', failed: (n) => n + ' could not be read',
       removed: (n) => n + ' old zips removed', open: 'Open the backup folder', restore: 'Restore', restoreBtn: 'Restore',
       restored: 'Restored into a new folder; it is now open.', progress: (n, s) => n + ' files · ' + s,
+      last: (when, ok) => 'Last backup: ' + when + ', ' + (ok ? 'OK' : 'with problems'), never: 'No backup yet',
+      today: 'today', yesterday: 'yesterday', plugged: 'The backup disk is connected.', pluggedGo: 'Back up now',
       errors: { overlap: 'The destination cannot be inside a folder you back up, or the other way round.', busy: 'A backup is already running.', other: 'The backup could not run. Check that the disk is connected.' }
     },
     el: {
@@ -17,6 +19,8 @@
       done: 'Έτοιμο', copied: (n, s) => n + ' αρχεία αντιγράφηκαν (' + s + ')', unchanged: (n) => n + ' ίδια', failed: (n) => n + ' δεν διαβάστηκαν',
       removed: (n) => n + ' παλιά zip σβήστηκαν', open: 'Άνοιγμα φακέλου backup', restore: 'Επαναφορά', restoreBtn: 'Επαναφορά',
       restored: 'Η επαναφορά έγινε σε νέο φάκελο, που άνοιξε τώρα.', progress: (n, s) => n + ' αρχεία · ' + s,
+      last: (when, ok) => 'Τελευταίο αντίγραφο: ' + when + ', ' + (ok ? 'ΟΚ' : 'με προβλήματα'), never: 'Δεν έχει γίνει ακόμα backup',
+      today: 'σήμερα', yesterday: 'χθες', plugged: 'Ο δίσκος του backup συνδέθηκε.', pluggedGo: 'Backup τώρα',
       errors: { overlap: 'Ο προορισμός δεν μπορεί να είναι μέσα σε φάκελο που κρατάς, ούτε το αντίθετο.', busy: 'Τρέχει ήδη backup.', other: 'Το backup δεν έγινε. Έλεγξε ότι ο δίσκος είναι συνδεδεμένος.' }
     }
   };
@@ -34,6 +38,8 @@
   const st = {
     lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en',
     sources: [], dest: '', mode: 'copy', keep: 5, daily: false, time: '20:00', lastDay: '',
+    lastAt: 0, lastOk: true, // the last finished backup, kept in the settings file
+    present: null, plugged: false, // is the destination there now; did it just appear
     busy: false, report: null, progress: null, snaps: [], note: ''
   };
   const t = () => TEXT[st.lang];
@@ -48,7 +54,7 @@
   const stamp = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '_' + pad(d.getHours()) + pad(d.getMinutes());
   const today = () => stamp(new Date()).slice(0, 10);
 
-  const save = () => call('save_settings', { json: JSON.stringify({ lang: st.lang, sources: st.sources, dest: st.dest, mode: st.mode, keep: st.keep, daily: st.daily, time: st.time, lastDay: st.lastDay }) }).catch(() => {});
+  const save = () => call('save_settings', { json: JSON.stringify({ lang: st.lang, sources: st.sources, dest: st.dest, mode: st.mode, keep: st.keep, daily: st.daily, time: st.time, lastDay: st.lastDay, lastAt: st.lastAt, lastOk: st.lastOk }) }).catch(() => {});
   const load = () => call('load_settings').then((text) => {
     if (!text) return;
     const s = JSON.parse(text);
@@ -60,7 +66,18 @@
     st.daily = s.daily === true;
     if (typeof s.time === 'string' && /^\d\d:\d\d$/.test(s.time)) st.time = s.time;
     if (typeof s.lastDay === 'string') st.lastDay = s.lastDay;
+    if (Number.isFinite(s.lastAt) && s.lastAt > 0) { st.lastAt = s.lastAt; st.lastOk = s.lastOk !== false; }
   }).catch(() => {});
+
+  function when(ms) {
+    const d = new Date(ms), now = new Date();
+    const day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const diff = Math.round((day(now) - day(d)) / 86400000);
+    const hm = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    if (diff === 0) return t().today + ' ' + hm;
+    if (diff === 1) return t().yesterday + ' ' + hm;
+    return d.toLocaleDateString(loc(), { day: 'numeric', month: 'short' }) + ' ' + hm;
+  }
 
   const refreshSnaps = () => (st.dest && st.mode === 'zip' ? call('list_zips', { dest: st.dest }).then((v) => { st.snaps = v || []; paint(); }).catch(() => {}) : (st.snaps = [], Promise.resolve()));
 
@@ -104,6 +121,12 @@
     $('dest').disabled = st.busy;
     $('go').disabled = st.busy || !st.sources.length || !st.dest;
     $('go').textContent = st.busy ? L.working : L.go;
+    $('lastline').hidden = !st.sources.length;
+    $('lastline').textContent = st.lastAt ? L.last(when(st.lastAt), st.lastOk) : L.never;
+    $('lastline').classList.toggle('bad', !!st.lastAt && !st.lastOk);
+    $('plugged').hidden = !st.plugged || st.busy;
+    $('pluggedText').textContent = L.plugged;
+    $('pluggedGo').textContent = L.pluggedGo;
     const r = st.report;
     $('report').hidden = !(st.busy || r || st.note);
     $('reportTitle').textContent = st.busy ? L.working : (r ? L.done : '');
@@ -144,11 +167,11 @@
   function run() {
     if (st.busy || !st.sources.length || !st.dest) return;
     $('error').hidden = true;
-    st.busy = true; st.report = null; st.note = ''; st.progress = null;
+    st.busy = true; st.report = null; st.note = ''; st.progress = null; st.plugged = false;
     paint();
     call('backup', { job: { sources: st.sources, dest: st.dest, mode: st.mode, keep: st.keep, stamp: stamp(new Date()) } })
-      .then((r) => { st.report = r; st.lastDay = today(); save(); })
-      .catch((e) => showError(String(e).includes('overlap') ? 'overlap' : String(e).includes('busy') ? 'busy' : 'other'))
+      .then((r) => { st.report = r; st.lastDay = today(); st.lastAt = Date.now(); st.lastOk = !r.failed; save(); })
+      .catch((e) => { st.lastAt = Date.now(); st.lastOk = false; save(); showError(String(e).includes('overlap') ? 'overlap' : String(e).includes('busy') ? 'busy' : 'other'); })
       .finally(() => { st.busy = false; paint(); refreshSnaps(); });
   }
 
@@ -159,10 +182,25 @@
     if (pad(now.getHours()) + ':' + pad(now.getMinutes()) >= st.time) run();
   }, 30000);
 
+  // The USB stick or disk: notice when it is plugged in (it was missing, now it is there).
+  function watchDest() {
+    if (!st.dest || st.busy) return;
+    const dest = st.dest;
+    call('dest_present', { dest }).then((here) => {
+      if (dest !== st.dest) return;
+      if (here && st.present === false && st.sources.length) { st.plugged = true; call('notice').catch(() => {}); }
+      if (!here) st.plugged = false;
+      st.present = !!here;
+      paint();
+    }).catch(() => {});
+  }
+  setInterval(watchDest, 4000);
+
   if (T && T.event) T.event.listen('backup', (e) => { st.progress = e.payload; paint(); });
 
   $('addSource').addEventListener('click', () => call('pick_folder').then((p) => { if (p && !st.sources.includes(p)) { st.sources.push(p); save(); paint(); } }));
-  $('dest').addEventListener('click', () => call('pick_folder').then((p) => { if (p) { st.dest = p; save(); paint(); refreshSnaps(); } }));
+  $('dest').addEventListener('click', () => call('pick_folder').then((p) => { if (p) { st.dest = p; st.present = true; st.plugged = false; save(); paint(); refreshSnaps(); } }));
+  $('pluggedGo').addEventListener('click', run);
   for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', () => { st.mode = b.dataset.mode; save(); paint(); refreshSnaps(); });
   $('keep').addEventListener('change', () => { const n = Math.round(Number($('keep').value)); st.keep = Number.isFinite(n) ? Math.min(100, Math.max(1, n)) : 5; save(); paint(); });
   $('daily').addEventListener('change', () => { st.daily = $('daily').checked; save(); paint(); });
@@ -172,5 +210,5 @@
   $('go').addEventListener('click', run);
 
   paint();
-  load().then(() => { paint(); refreshSnaps(); });
+  load().then(() => { paint(); refreshSnaps(); watchDest(); });
 }

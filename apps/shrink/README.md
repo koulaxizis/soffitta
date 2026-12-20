@@ -1,6 +1,8 @@
 # Soffitta Image shrinker
 
 Makes smaller copies of pictures, for e-mail, messages or the web:
+- **Ready choices**: **For email** (1280, JPG 75, under 1 MB), **For the web** (1920, WebP 80) and
+  **For printing** (as is, JPG 92, details kept). They only set the controls below, which you can still change.
 - **Longest side** 1280, 1920 (default), 2560 or as is (never enlarged).
 - **Format** JPG (default), WebP or PNG; **quality** 82 by default.
 - **Under N MB** (optional): lowers the quality step by step, then the size, until it fits; if nothing fits, the smallest try is kept and you are told.
@@ -10,6 +12,7 @@ Makes smaller copies of pictures, for e-mail, messages or the web:
 Drop pictures or folders on the window, or **Choose pictures**. JPG, PNG, WebP, GIF (first frame), BMP and
 AVIF; files over 200 MB are skipped. Each copy is saved next to its original as `Name (small).jpg`
 (`Name (small) 2.jpg` if that is taken). **The originals never change**, and nothing leaves your computer.
+At the end it says how much was saved, for example *12 pictures: from 48 MB to 6,1 MB (87% smaller)*.
 Transparent parts become white in JPG.
 Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
 
@@ -36,6 +39,10 @@ Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `pac
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.1.0 (2026-12-20)
+- Ready choices: **For email**, **For the web**, **For printing**; one click sets size, format, quality and details.
+- The result says *from 48 MB to 6,1 MB (87% smaller)*.
 
 ### 1.0.0 (2026-12-19)
 - First version: size, format, quality, under N MB, hidden details removed, drop folders, copies next to the originals.

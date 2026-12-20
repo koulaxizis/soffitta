@@ -10,7 +10,9 @@
       off: 'Off', in: (m) => (m <= 0 ? 'Now' : 'In ' + m + ' min of use'),
       how: 'Only the time you use the computer counts. A minute away rests your eyes; five minutes away count as standing up.',
       tray: 'It keeps running next to the clock (in the tray). Closing this window does not stop it.',
-      test: 'Show one now', quit: 'Quit'
+      test: 'Show one now', quit: 'Quit',
+      pause: 'Pause for 1 hour', resume: 'Resume reminders', pausedTill: (x) => 'Paused until ' + x,
+      autoQuiet: 'Also paused by itself while a video, a presentation or a game is full screen.'
     },
     el: {
       title: 'Υπενθύμιση διαλείμματος', other: 'EN',
@@ -19,13 +21,18 @@
       off: 'Κλειστό', in: (m) => (m <= 0 ? 'Τώρα' : 'Σε ' + m + ' λεπτά χρήσης'),
       how: 'Μετράει μόνο ο χρόνος που χρησιμοποιείς τον υπολογιστή. Ένα λεπτό μακριά ξεκουράζει τα μάτια· πέντε λεπτά μετράνε για σήκωμα.',
       tray: 'Μένει δίπλα στο ρολόι, στο πλαίσιο συστήματος. Το κλείσιμο του παραθύρου δεν το σταματά.',
-      test: 'Δείξε μία τώρα', quit: 'Έξοδος'
+      test: 'Δείξε μία τώρα', quit: 'Έξοδος',
+      pause: 'Παύση για 1 ώρα', resume: 'Συνέχεια υπενθυμίσεων', pausedTill: (x) => 'Σε παύση μέχρι τις ' + x,
+      autoQuiet: 'Σταματά και μόνο του όσο ένα βίντεο, μια παρουσίαση ή ένα παιχνίδι είναι σε πλήρη οθόνη.'
     }
   };
   const $ = (id) => document.getElementById(id);
   const T = window.__TAURI__;
   const call = (cmd, args) => (T ? T.core.invoke(cmd, args) : Promise.resolve(cmd === 'samples' ? { samples: [], quiet: false } : null));
-  const ui = { lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en' };
+  const ui = { lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en', pauseUntil: 0 };
+  const PAUSE = 60 * 60000;
+  const paused = () => ui.pauseUntil > Date.now();
+  const pad = (n) => String(n).padStart(2, '0');
   let st = B.clean({});
   let shown = '';          // the kind on the card now, '' = none
   let savedAt = 0;
@@ -33,14 +40,33 @@
 
   const save = () => {
     savedAt = Date.now();
-    return call('save_settings', { json: JSON.stringify({ lang: ui.lang, breaks: st }) }).catch(() => {});
+    return call('save_settings', { json: JSON.stringify({ lang: ui.lang, breaks: st, pauseUntil: ui.pauseUntil }) }).catch(() => {});
   };
   const load = () => call('load_settings').then((text) => {
     if (!text) return;
     const s = JSON.parse(text);
     if (s.lang === 'el' || s.lang === 'en') ui.lang = s.lang;
     st = B.clean(s.breaks);
+    if (Number.isFinite(s.pauseUntil) && s.pauseUntil > Date.now() && s.pauseUntil < Date.now() + PAUSE + 60000) ui.pauseUntil = s.pauseUntil;
   }).catch(() => {});
+
+  let lastPauseLabel = '';
+  function paintPause() {
+    const L = t();
+    const p = paused();
+    const label = p ? L.resume : L.pause;
+    $('pause').textContent = label;
+    $('pauseBox').classList.toggle('on', p);
+    const e = new Date(ui.pauseUntil);
+    $('pauseText').textContent = p ? L.pausedTill(pad(e.getHours()) + ':' + pad(e.getMinutes())) : '';
+    if (label !== lastPauseLabel) { lastPauseLabel = label; call('set_pause_label', { text: label }).catch(() => {}); }
+  }
+  function togglePause() {
+    ui.pauseUntil = paused() ? 0 : Date.now() + PAUSE;
+    if (paused()) hide();
+    save();
+    paint();
+  }
 
   function paint() {
     const L = t();
@@ -52,7 +78,8 @@
     $('eyesDesc').textContent = L.eyesDesc;
     $('standName').textContent = L.stand;
     $('standDesc').textContent = L.standDesc;
-    $('how').textContent = L.how;
+    $('how').textContent = L.how + ' ' + L.autoQuiet;
+    paintPause();
     $('tray').textContent = L.tray;
     $('test').textContent = L.test;
     $('quit').textContent = L.quit;
@@ -85,7 +112,7 @@
     return call('samples').then((r) => {
       for (const [now, active] of r.samples) st = B.step(st, now, active);
       const kind = B.due(st);
-      if (r.quiet || !kind) hide();
+      if (r.quiet || paused() || !kind) hide();
       else show(kind);
       if (Date.now() - savedAt > 5 * 60000) save();
       paint();
@@ -112,6 +139,7 @@
     paint();
   });
   $('test').addEventListener('click', () => show(st.stand && !st.eyes ? 'stand' : 'eyes'));
+  $('pause').addEventListener('click', togglePause);
   $('quit').addEventListener('click', () => save().then(() => call('quit')));
 
   if (T) {
@@ -123,6 +151,7 @@
       paint();
     });
     T.event.listen('card-closed', () => { shown = ''; });
+    T.event.listen('tray-pause', togglePause);
   }
 
   load().then(() => {

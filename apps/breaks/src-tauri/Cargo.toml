@@ -1,6 +1,6 @@
 [package]
 name = "soffitta-breaks"
-version = "1.0.0"
+version = "1.1.0"
 description = "Soffitta Break reminder"
 authors = ["Christos Koulaxizis"]
 license = "MIT"
@@ -24,6 +24,7 @@ windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_Inpu
 
 [target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
 zbus = "5"
+x11rb = "0.13"
 
 [profile.release]
 codegen-units = 1

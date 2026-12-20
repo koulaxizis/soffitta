@@ -4,9 +4,15 @@
 //! Every hold is tied to something that ends with the app (a thread, a child process told to
 //! watch our pid, or a D-Bus connection / file descriptor), so a crash never leaves the computer
 //! unable to sleep. The power plan and settings are never changed.
+//!
+//! A tray icon turns it on and off with one click (on Linux the click opens its menu, which has
+//! the same switch) and shows the time left. The timer itself stays in the window's script.
 
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
+use tauri::menu::{Menu, MenuItem};
+use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+use tauri::{AppHandle, Emitter, Manager};
 
 #[cfg(all(unix, not(target_os = "macos")))]
 const WHO: &str = "Soffitta Keep awake";
@@ -203,11 +209,84 @@ fn save_settings(json: String) -> Result<(), String> {
     std::fs::write(path, json).map_err(|e| e.to_string())
 }
 
+// ---------- tray ----------
+
+struct TrayItems {
+    toggle: MenuItem<tauri::Wry>,
+    open: MenuItem<tauri::Wry>,
+    quit: MenuItem<tauri::Wry>,
+}
+
+fn show_main(app: &AppHandle) {
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.unminimize();
+        let _ = w.show();
+        let _ = w.set_focus();
+    }
+}
+
+/// The window tells the tray what to show: the switch's label, the tooltip and (macOS menu bar,
+/// Linux panel) a short text such as "42′" next to the icon.
+#[tauri::command]
+fn tray_state(toggle: String, tooltip: String, short: String, open: String, quit: String, app: AppHandle, items: tauri::State<'_, TrayItems>) {
+    let cut = |s: String| s.chars().take(80).collect::<String>();
+    let _ = items.toggle.set_text(cut(toggle));
+    let _ = items.open.set_text(cut(open));
+    let _ = items.quit.set_text(cut(quit));
+    if let Some(tray) = app.tray_by_id("main") {
+        let _ = tray.set_tooltip(Some(cut(tooltip)));
+        let short = cut(short);
+        let _ = tray.set_title(if short.is_empty() { None } else { Some(short) });
+    }
+}
+
+fn holding(app: &AppHandle) -> bool {
+    app.state::<State>().0.lock().map(|g| g.is_some()).unwrap_or(false)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .manage(State::default())
-        .invoke_handler(tauri::generate_handler![start, stop, load_settings, save_settings])
+        .setup(|app| {
+            let toggle = MenuItem::with_id(app, "toggle", "Start", true, None::<&str>)?;
+            let open = MenuItem::with_id(app, "open", "Open", true, None::<&str>)?;
+            let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
+            let menu = Menu::with_items(app, &[&toggle, &open, &quit])?;
+            let mut tray = TrayIconBuilder::with_id("main")
+                .tooltip("Soffitta Keep awake")
+                .menu(&menu)
+                .show_menu_on_left_click(false)
+                .on_menu_event(|app, e| match e.id().as_ref() {
+                    "toggle" => {
+                        let _ = app.emit_to("main", "tray-toggle", ());
+                    }
+                    "open" => show_main(app),
+                    "quit" => app.exit(0),
+                    _ => {}
+                })
+                .on_tray_icon_event(|tray, e| {
+                    if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. } = e {
+                        let _ = tray.app_handle().emit_to("main", "tray-toggle", ());
+                    }
+                });
+            if let Some(icon) = app.default_window_icon() {
+                tray = tray.icon(icon.clone());
+            }
+            tray.build(app)?;
+            app.manage(TrayItems { toggle, open, quit });
+            Ok(())
+        })
+        .on_window_event(|w, e| {
+            // While it keeps the computer awake, closing the window keeps it going in the tray.
+            if let tauri::WindowEvent::CloseRequested { api, .. } = e {
+                if w.label() == "main" && holding(w.app_handle()) {
+                    api.prevent_close();
+                    let _ = w.hide();
+                }
+            }
+        })
+        .invoke_handler(tauri::generate_handler![start, stop, tray_state, load_settings, save_settings])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Keep awake");
 }

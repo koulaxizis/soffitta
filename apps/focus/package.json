@@ -1,7 +1,7 @@
 {
   "name": "soffitta-focus",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Soffitta Focus timer",
   "license": "MIT",
   "scripts": {

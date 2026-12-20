@@ -11,6 +11,7 @@
 //! internally, so an old copy may survive in a block the system cannot reach. Full-disk
 //! encryption (BitLocker, FileVault, LUKS) is the real answer there.
 
+mod disk;
 mod settings;
 
 use std::fs::{self, OpenOptions};
@@ -335,12 +336,20 @@ fn stop(job: tauri::State<'_, Job>) {
     }
 }
 
+/// The kind of disk the chosen items are on (the worst of them), for the warning in the window.
+#[tauri::command]
+async fn disk_kind(paths: Vec<String>) -> disk::Kind {
+    tauri::async_runtime::spawn_blocking(move || disk::worst(paths.iter().take(200).map(|p| disk::kind_of(Path::new(p)))))
+        .await
+        .unwrap_or(disk::Kind::Unknown)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(Job::default())
-        .invoke_handler(tauri::generate_handler![describe_paths, pick, shred, stop, settings::load_settings, settings::save_settings])
+        .invoke_handler(tauri::generate_handler![describe_paths, pick, shred, stop, disk_kind, settings::load_settings, settings::save_settings])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Secure delete");
 }

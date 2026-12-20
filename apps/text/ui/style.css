@@ -64,6 +64,6 @@ select option{background:var(--bg)}
 .two button{font-weight:700;height:50px}
 .two .primary{margin:0;height:50px;font-size:17px}
 #text{flex:1;min-height:200px;font-size:16px}
-.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .tools button{font-size:14px;padding:4px 6px;line-height:1.2}
 .tools button:disabled,.link:disabled{opacity:.4;cursor:not-allowed}

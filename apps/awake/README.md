@@ -4,6 +4,11 @@ Stops the computer from going to sleep, and if you want the screen from turning 
 1, 2 or 4 hours, or until you stop it.
 Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
 
+**Tray icon**: one click turns it on (with your last choice) or off. On Linux the click opens a small menu
+with the same switch. Hover for the time left; on macOS and many Linux panels it also shows next to the
+icon (for example *42′*). While it is on, closing the window keeps it going in the tray; **Quit** in the
+tray menu ends it.
+
 | System | File | First run |
 |---|---|---|
 | Windows 10/11 | `Soffitta-Awake-<version>-windows-x64.exe` | SmartScreen may warn (unsigned): **More info → Run anyway**. |
@@ -38,6 +43,11 @@ Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `pac
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.1.0 (2026-12-20)
+- Tray icon: one click turns it on or off (on Linux through its small menu), with Open and Quit.
+- The time left shows in the tray tooltip, and next to the icon on macOS and many Linux panels.
+- While it is on, closing the window keeps it going in the tray.
 
 ### 1.0.0 (2026-12-19)
 - First version: screen and computer, or computer only; 30 min to 4 h or until stopped.

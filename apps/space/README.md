@@ -2,7 +2,10 @@
 
 Shows what fills a folder or a disk: the biggest folders (go into any of them), the biggest files, and
 duplicate files (1 MB and up, same SHA-256). **Show** opens the place in your file manager.
-It deletes nothing: you decide what to remove, in your own file manager.
+A coloured bar shows the space by kind of file (videos, pictures, music, documents, archives, other),
+from the file extension. It deletes nothing by itself: **To the Trash** on any row asks first, then moves
+only that file or folder to the system Trash / Recycle Bin, where you can take it back. On macOS the
+first time may ask to let it control Finder.
 Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
 
 | System | File | First run |
@@ -29,6 +32,10 @@ Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `pac
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.1.0 (2026-12-20)
+- A coloured bar and legend: how much space videos, pictures, music, documents, archives and other files take.
+- **To the Trash** on every row (folders, big files, duplicates): a yellow box asks first, then only that item goes to the system Trash / Recycle Bin, never a permanent delete. Totals update at once.
 
 ### 1.0.0 (2026-12-19)
 - First version: folders by size with drill-down, biggest files, duplicates by SHA-256, Show in file manager.

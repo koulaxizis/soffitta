@@ -4,7 +4,8 @@
 use std::path::{Path, PathBuf};
 
 const SETTINGS_FILE: &str = "soffitta-clips.json";
-const SETTINGS_MAX: usize = 8192;
+// Room for up to MAX_PINS pinned texts (the only clipboard texts ever saved, and only when pinned).
+const SETTINGS_MAX: usize = 128 * 1024;
 
 pub fn portable_dir() -> Option<PathBuf> {
     if let Some(appimage) = std::env::var_os("APPIMAGE") {

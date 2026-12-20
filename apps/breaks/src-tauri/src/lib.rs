@@ -96,11 +96,52 @@ mod os {
 
 #[cfg(all(unix, not(target_os = "macos")))]
 mod os {
+    use x11rb::connection::Connection as _;
+    use x11rb::protocol::xproto::{AtomEnum, ConnectionExt, Window};
+
+    /// The active X11 window and the atoms to ask whether it is full screen.
+    pub struct X11 {
+        conn: x11rb::rust_connection::RustConnection,
+        root: Window,
+        active: u32,
+        state: u32,
+        full: u32,
+    }
+
+    impl X11 {
+        fn open() -> Option<X11> {
+            let (conn, n) = x11rb::connect(None).ok()?;
+            let root = conn.setup().roots.get(n)?.root;
+            let atom = |name: &[u8]| conn.intern_atom(false, name).ok()?.reply().ok().map(|r| r.atom);
+            let active = atom(b"_NET_ACTIVE_WINDOW")?;
+            let state = atom(b"_NET_WM_STATE")?;
+            let full = atom(b"_NET_WM_STATE_FULLSCREEN")?;
+            Some(X11 { conn, root, active, state, full })
+        }
+        /// The window in front is full screen (a video, a presentation, a game).
+        fn full_screen(&self) -> bool {
+            let win = self
+                .conn
+                .get_property(false, self.root, self.active, AtomEnum::WINDOW, 0, 1)
+                .ok()
+                .and_then(|c| c.reply().ok())
+                .and_then(|r| r.value32().and_then(|mut v| v.next()));
+            let Some(win) = win.filter(|w| *w != 0) else { return false };
+            self.conn
+                .get_property(false, win, self.state, AtomEnum::ATOM, 0, 32)
+                .ok()
+                .and_then(|c| c.reply().ok())
+                .map(|r| r.value32().map(|mut v| v.any(|a| a == self.full)).unwrap_or(false))
+                .unwrap_or(false)
+        }
+    }
+
     /// GNOME (Mutter) and KDE / others (org.freedesktop.ScreenSaver) tell the idle time over D-Bus.
-    pub struct Probe(Option<zbus::blocking::Connection>);
+    /// X11 (also XWayland windows) tells whether the window in front is full screen.
+    pub struct Probe(Option<zbus::blocking::Connection>, Option<X11>);
     impl Probe {
         pub fn new() -> Self {
-            Probe(zbus::blocking::Connection::session().ok())
+            Probe(zbus::blocking::Connection::session().ok(), X11::open())
         }
         pub fn idle_ms(&self) -> Option<u64> {
             let conn = self.0.as_ref()?;
@@ -129,8 +170,11 @@ mod os {
             .and_then(|m| m.body().deserialize::<u32>().ok())
             .map(u64::from)
         }
-        /// The screen saver or the lock screen is on.
+        /// The screen saver or the lock screen is on, or the window in front is full screen.
         pub fn quiet(&self) -> bool {
+            if self.1.as_ref().map(|x| x.full_screen()).unwrap_or(false) {
+                return true;
+            }
             let Some(conn) = self.0.as_ref() else { return false };
             conn.call_method(
                 Some("org.freedesktop.ScreenSaver"),
@@ -265,6 +309,7 @@ fn answer(app: tauri::AppHandle, kind: String, what: String) -> Result<(), Strin
 // ---------- tray ----------
 
 struct TrayText {
+    pause: MenuItem<tauri::Wry>,
     open: MenuItem<tauri::Wry>,
     quit: MenuItem<tauri::Wry>,
 }
@@ -274,6 +319,12 @@ fn set_lang(lang: String, tray: tauri::State<'_, TrayText>) {
     let el = lang == "el";
     let _ = tray.open.set_text(if el { "Άνοιγμα" } else { "Open" });
     let _ = tray.quit.set_text(if el { "Έξοδος" } else { "Quit" });
+}
+
+/// The window sets the pause item's label ("Pause for 1 hour" / "Resume reminders").
+#[tauri::command]
+fn set_pause_label(text: String, tray: tauri::State<'_, TrayText>) {
+    let _ = tray.pause.set_text(text.chars().take(60).collect::<String>());
 }
 
 #[tauri::command]
@@ -335,14 +386,18 @@ pub fn run() {
     tauri::Builder::default()
         .manage(store)
         .setup(|app| {
+            let pause = MenuItem::with_id(app, "pause", "Pause for 1 hour", true, None::<&str>)?;
             let open = MenuItem::with_id(app, "open", "Open", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
-            let menu = Menu::with_items(app, &[&open, &quit])?;
+            let menu = Menu::with_items(app, &[&pause, &open, &quit])?;
             let mut tray = TrayIconBuilder::with_id("main")
                 .tooltip("Soffitta Break reminder")
                 .menu(&menu)
                 .show_menu_on_left_click(false)
                 .on_menu_event(|app, e| match e.id().as_ref() {
+                    "pause" => {
+                        let _ = app.emit_to("main", "tray-pause", ());
+                    }
                     "open" => show_main(app),
                     "quit" => app.exit(0),
                     _ => {}
@@ -356,7 +411,7 @@ pub fn run() {
                 tray = tray.icon(icon.clone());
             }
             tray.build(app)?;
-            app.manage(TrayText { open, quit });
+            app.manage(TrayText { pause, open, quit });
             Ok(())
         })
         .on_window_event(|w, e| {
@@ -379,6 +434,7 @@ pub fn run() {
             hide_card,
             answer,
             set_lang,
+            set_pause_label,
             quit,
             load_settings,
             save_settings

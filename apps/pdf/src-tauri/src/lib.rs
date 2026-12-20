@@ -232,6 +232,38 @@ fn settle_pages(doc: &mut Document) {
     }
 }
 
+/// A quarter turn the window asked for: 0, 90, 180 or 270 (clockwise), anything else is refused.
+fn turn(deg: i64) -> Result<i64, String> {
+    if [0, 90, 180, 270].contains(&deg) {
+        Ok(deg)
+    } else {
+        Err("bad rotation".into())
+    }
+}
+
+/// Turns pages clockwise by `deg`, added to what they already have (/Rotate, inherited too).
+/// `which`: page numbers from 1, or None for every page.
+fn rotate_pages(doc: &mut Document, deg: i64, which: Option<&[u32]>) {
+    if deg == 0 {
+        return;
+    }
+    for (n, id) in doc.get_pages() {
+        if which.map(|w| !w.contains(&n)).unwrap_or(false) {
+            continue;
+        }
+        let now = inherited(doc, id, b"Rotate").and_then(|o| o.as_i64().ok()).unwrap_or(0);
+        if let Ok(page) = doc.get_dictionary_mut(id) {
+            page.set("Rotate", (now + deg).rem_euclid(360));
+        }
+    }
+}
+
+/// One turn per file (missing ones are 0), each checked.
+fn turns(rotations: Option<Vec<i64>>, n: usize) -> Result<Vec<i64>, String> {
+    let r = rotations.unwrap_or_default();
+    (0..n).map(|i| turn(r.get(i).copied().unwrap_or(0))).collect()
+}
+
 fn merge(docs: Vec<Document>) -> Result<Document, String> {
     let mut max_id = 1;
     let mut pages: Vec<(ObjectId, Dictionary)> = Vec::new();
@@ -351,31 +383,39 @@ struct Done {
 
 /// Pictures → one PDF. Returns None when the person cancels.
 #[tauri::command]
-async fn make_from_pictures(app: AppHandle, paths: Vec<String>, a4: bool, name: String) -> Result<Option<Done>, String> {
+async fn make_from_pictures(app: AppHandle, paths: Vec<String>, a4: bool, name: String, rotations: Option<Vec<i64>>) -> Result<Option<Done>, String> {
     let paths: Vec<PathBuf> = paths.iter().take(MAX_FILES).map(PathBuf::from).collect();
     if paths.is_empty() {
         return Err("nothing".into());
     }
+    let turns = turns(rotations, paths.len())?;
     let Some(out) = ask_save(&app, &name) else { return Ok(None) };
     if paths.iter().any(|p| *p == out) {
         return Err("same".into());
     }
     let mut doc = pictures_to_pdf(&paths, a4)?;
+    for (i, deg) in turns.iter().enumerate() {
+        rotate_pages(&mut doc, *deg, Some(&[i as u32 + 1]));
+    }
     save(&mut doc, &out)?;
     Ok(Some(Done { path: out.to_string_lossy().into_owned(), files: 1, pages: paths.len() as u32 }))
 }
 
 #[tauri::command]
-async fn merge_pdfs(app: AppHandle, paths: Vec<String>, name: String) -> Result<Option<Done>, String> {
+async fn merge_pdfs(app: AppHandle, paths: Vec<String>, name: String, rotations: Option<Vec<i64>>) -> Result<Option<Done>, String> {
     let paths: Vec<PathBuf> = paths.iter().take(MAX_FILES).map(PathBuf::from).collect();
     if paths.len() < 2 {
         return Err("nothing".into());
     }
+    let turns = turns(rotations, paths.len())?;
     let Some(out) = ask_save(&app, &name) else { return Ok(None) };
     if paths.iter().any(|p| *p == out) {
         return Err("same".into());
     }
-    let docs = paths.iter().map(|p| open_pdf(p).map_err(|e| format!("{}: {e}", p.display()))).collect::<Result<Vec<_>, _>>()?;
+    let mut docs = paths.iter().map(|p| open_pdf(p).map_err(|e| format!("{}: {e}", p.display()))).collect::<Result<Vec<_>, _>>()?;
+    for (d, deg) in docs.iter_mut().zip(&turns) {
+        rotate_pages(d, *deg, None);
+    }
     let mut doc = merge(docs)?;
     let pages = doc.get_pages().len() as u32;
     save(&mut doc, &out)?;
@@ -385,9 +425,11 @@ async fn merge_pdfs(app: AppHandle, paths: Vec<String>, name: String) -> Result<
 /// `ranges` empty: every page as its own file, in a folder the person picks. Otherwise the
 /// chosen pages, in that order, in one new PDF.
 #[tauri::command]
-async fn split_pdf(app: AppHandle, path: String, ranges: String) -> Result<Option<Done>, String> {
+async fn split_pdf(app: AppHandle, path: String, ranges: String, rotation: Option<i64>) -> Result<Option<Done>, String> {
     let src = PathBuf::from(&path);
-    let doc = open_pdf(&src)?;
+    let mut doc = open_pdf(&src)?;
+    // The new files are turned; the original file is never changed.
+    rotate_pages(&mut doc, turn(rotation.unwrap_or(0))?, None);
     let total = doc.get_pages().len() as u32;
     let stem = src.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_else(|| "document".into());
     if ranges.trim().is_empty() {
@@ -544,6 +586,27 @@ mod tests {
         let out = d.join("m.pdf");
         save(&mut m, &out).unwrap();
         assert_eq!(widths(&out), vec![75.75, 76.5, 77.25, 75.75, 76.5]);
+        done(&d);
+    }
+
+    fn rotations(p: &Path) -> Vec<i64> {
+        let doc = Document::load(p).unwrap();
+        doc.get_pages().into_values().map(|id| inherited(&doc, id, b"Rotate").and_then(|o| o.as_i64().ok()).unwrap_or(0)).collect()
+    }
+
+    #[test]
+    fn pages_turn_by_quarters_only() {
+        let d = tmp("rotate");
+        let a = pdf_with(&d, "a", 3);
+        let mut doc = open_pdf(&a).unwrap();
+        rotate_pages(&mut doc, 90, Some(&[2]));
+        rotate_pages(&mut doc, 270, None);
+        let out = d.join("r.pdf");
+        save(&mut doc, &out).unwrap();
+        assert_eq!(rotations(&out), vec![270, 0, 270]);
+        assert!(turn(45).is_err());
+        assert_eq!(turns(Some(vec![90]), 3).unwrap(), vec![90, 0, 0]);
+        assert!(turns(Some(vec![1]), 1).is_err());
         done(&d);
     }
 
