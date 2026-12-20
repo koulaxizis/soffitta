@@ -143,9 +143,9 @@
       "description": "Reminds you to rest your eyes (20-20-20) and stand up, counting only time in use; lives in the tray. Portable, one file.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
-      "softwareVersion": "1.1.0",
+      "softwareVersion": "1.1.1",
       "license": "https://opensource.org/licenses/MIT",
-      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/breaks-v1.1.0",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/breaks-v1.1.1",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "author": { "@id": "https://soffitta.site/#author" }
     },
@@ -286,9 +286,9 @@
       "description": "Overwrites files before deleting them, so they cannot be recovered; shows the list first and acts only on what you tick. Portable, one file.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
-      "softwareVersion": "1.1.0",
+      "softwareVersion": "1.1.1",
       "license": "https://opensource.org/licenses/MIT",
-      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/shred-v1.1.0",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/shred-v1.1.1",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "author": { "@id": "https://soffitta.site/#author" }
     },
@@ -355,6 +355,7 @@
   .tool h3{font-size:26px;line-height:1.15}
   .tool .ver{font-size:14px;color:var(--muted);font-weight:400;margin-left:8px}
   .tool p{margin-top:6px;color:var(--muted)}
+  .tool p.note{margin-top:10px;color:var(--ink);font-size:15px;border-left:4px solid var(--lemon);padding:2px 0 2px 10px}
   .dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
   .dl a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 16px;border:2px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:700;line-height:1.2}
   .dl a small{font-weight:400;font-size:13px;color:var(--muted);margin-top:3px}
@@ -598,6 +599,10 @@
         <span lang="en">Shows what fills a folder or disk: the biggest folders, the biggest files and duplicate files. A coloured bar shows the file types. One click opens the place, or sends it to the Trash after you confirm.</span>
         <span lang="el">Σου δείχνει τι γεμίζει έναν φάκελο ή δίσκο: τους μεγαλύτερους φακέλους, τα μεγαλύτερα αρχεία και τα διπλότυπα. Μια χρωματιστή μπάρα δείχνει τα είδη αρχείων. Με ένα κλικ ανοίγει η θέση τους ή πάνε στον Κάδο, αφού επιβεβαιώσεις.</span>
       </p>
+      <p class="note">
+        <span lang="en">Note: <b>To the Trash</b> always asks first, and anything sent there can be put back from the Trash.</span>
+        <span lang="el">Επισήμανση: το <b>Στον Κάδο</b> ρωτά πάντα πρώτα, και ό,τι πάει εκεί επαναφέρεται από τον Κάδο.</span>
+      </p>
       <div class="dl" data-tool="space">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/space-v1.1.0/Soffitta-Space-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
         <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/space-v1.1.0/Soffitta-Space-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
@@ -661,15 +666,19 @@
     <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M180 512 Q512 190 844 512 Q512 834 180 512 Z" fill="#fff"/><circle cx="512" cy="512" r="118" fill="#f2e94e"/><circle cx="512" cy="512" r="52" fill="#0b1a4a"/>
 </svg>
     <div>
-      <h3><span lang="en">Break reminder</span><span lang="el">Υπενθύμιση διαλείμματος</span><span class="ver">1.1.0</span></h3>
+      <h3><span lang="en">Break reminder</span><span lang="el">Υπενθύμιση διαλείμματος</span><span class="ver">1.1.1</span></h3>
       <p>
         <span lang="en">Reminds you to rest your eyes (20-20-20) and to stand up, counting only the time you use the computer. A small card in the corner that takes no focus; it waits during games, videos and presentations.</span>
         <span lang="el">Σου θυμίζει να ξεκουράσεις τα μάτια (20-20-20) και να σηκωθείς, μετρώντας μόνο τον χρόνο που χρησιμοποιείς τον υπολογιστή. Μια μικρή κάρτα στη γωνία που δεν σου κλέβει την εστίαση· περιμένει σε παιχνίδια, βίντεο και παρουσιάσεις.</span>
       </p>
+      <p class="note">
+        <span lang="en">Note: it waits by itself during full screen on Windows, macOS and Linux (X11). On Linux with Wayland a full-screen Wayland app is not seen; use <b>Pause for 1 hour</b> there.</span>
+        <span lang="el">Επισήμανση: περιμένει μόνο του σε πλήρη οθόνη σε Windows, macOS και Linux (X11). Σε Linux με Wayland δεν φαίνεται η πλήρης οθόνη εφαρμογών Wayland· εκεί χρησιμοποίησε την <b>Παύση για 1 ώρα</b>.</span>
+      </p>
       <div class="dl" data-tool="breaks">
-        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.1.0/Soffitta-Breaks-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.1.0/Soffitta-Breaks-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.1.0/Soffitta-Breaks-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.1.1/Soffitta-Breaks-1.1.1-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.1.1/Soffitta-Breaks-1.1.1-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.1.1/Soffitta-Breaks-1.1.1-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -685,7 +694,7 @@
         </ul>
       </details>
       <p class="meta">
-        <a href="https://github.com/koulaxizis/soffitta/releases/tag/breaks-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/breaks-v1.1.1"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/breaks"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
       </p>
     </div>
@@ -1021,15 +1030,19 @@
   <article class="tool" id="shred">
     <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M300 180 H600 L724 304 V520 H300 Z" fill="#fff"/><path d="M600 180 V304 H724" fill="#c9d6fb"/><rect x="250" y="500" width="524" height="80" rx="20" fill="#0b1a4a"/><g stroke="#fff" stroke-width="34" stroke-linecap="round"><path d="M330 620 V820"/><path d="M420 620 V770"/><path d="M510 620 V840"/><path d="M600 620 V760"/><path d="M690 620 V810"/></g><circle cx="740" cy="300" r="96" fill="#f2e94e"/><path d="M700 260 L780 340 M780 260 L700 340" stroke="#0b1a4a" stroke-width="30" stroke-linecap="round"/></svg>
     <div>
-      <h3><span lang="en">Secure delete</span><span lang="el">Ασφαλής διαγραφή</span><span class="ver">1.1.0</span></h3>
+      <h3><span lang="en">Secure delete</span><span lang="el">Ασφαλής διαγραφή</span><span class="ver">1.1.1</span></h3>
       <p>
         <span lang="en">Deletes files and folders for good: overwrites them first, so recovery tools find nothing. Shows the list first and deletes only what you tick; refuses system folders and whole disks.</span>
         <span lang="el">Σβήνει αρχεία και φακέλους οριστικά: πρώτα τα γράφει από πάνω, ώστε να μην τα βρίσκουν προγράμματα ανάκτησης. Δείχνει πρώτα τη λίστα και σβήνει μόνο ό,τι τσεκάρεις· αρνείται φακέλους συστήματος και ολόκληρους δίσκους.</span>
       </p>
+      <p class="note">
+        <span lang="en">Note: on an SSD, a USB stick or a memory card no app can promise 100%, because the disk keeps copies of its own. The app checks the disk on Windows, macOS and Linux and tells you; for a whole disk, disk encryption is the safe way.</span>
+        <span lang="el">Επισήμανση: σε SSD, USB stick ή κάρτα μνήμης καμία εφαρμογή δεν μπορεί να εγγυηθεί 100%, γιατί ο δίσκος κρατά δικά του αντίγραφα. Η εφαρμογή ελέγχει τον δίσκο σε Windows, macOS και Linux και σου το λέει· για ολόκληρο δίσκο, ο ασφαλής τρόπος είναι η κρυπτογράφηση δίσκου.</span>
+      </p>
       <div class="dl" data-tool="shred">
-        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/shred-v1.1.0/Soffitta-Shred-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/shred-v1.1.0/Soffitta-Shred-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/shred-v1.1.0/Soffitta-Shred-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/shred-v1.1.1/Soffitta-Shred-1.1.1-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/shred-v1.1.1/Soffitta-Shred-1.1.1-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/shred-v1.1.1/Soffitta-Shred-1.1.1-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -1047,7 +1060,7 @@
         </ul>
       </details>
       <p class="meta">
-        <a href="https://github.com/koulaxizis/soffitta/releases/tag/shred-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/shred-v1.1.1"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/shred"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
       </p>
     </div>

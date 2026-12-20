@@ -93,10 +93,62 @@ fn plist_kind(plist: &str) -> Kind {
     }
 }
 
-/// Windows: not told here (most computers now have an SSD); the window then warns anyway.
+/// Windows: the drive letter, then PowerShell's Get-PhysicalDisk (MediaType and BusType).
+/// One question per drive letter; the answer is kept while the app runs.
 #[cfg(windows)]
-pub fn kind_of(_path: &Path) -> Kind {
-    Kind::Unknown
+pub fn kind_of(path: &Path) -> Kind {
+    use std::collections::HashMap;
+    use std::os::windows::process::CommandExt;
+    use std::path::{Component, Prefix};
+    use std::process::Command;
+    use std::sync::Mutex;
+    static SEEN: Mutex<Option<HashMap<u8, Kind>>> = Mutex::new(None);
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+
+    let full = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
+    let letter = match full.components().next() {
+        Some(Component::Prefix(p)) => match p.kind() {
+            Prefix::Disk(l) | Prefix::VerbatimDisk(l) => l.to_ascii_uppercase(),
+            _ => return Kind::Unknown, // a network share: not told
+        },
+        _ => return Kind::Unknown,
+    };
+    if let Some(k) = SEEN.lock().ok().and_then(|m| m.as_ref().and_then(|m| m.get(&letter).copied())) {
+        return k;
+    }
+    let script = format!(
+        "$ErrorActionPreference='Stop'; $n=(Get-Partition -DriveLetter {} ).DiskNumber; $d=Get-PhysicalDisk | Where-Object {{ $_.DeviceId -eq \"$n\" }} | Select-Object -First 1; \"$($d.MediaType)|$($d.BusType)\"",
+        letter as char
+    );
+    let kind = Command::new("powershell.exe")
+        .args(["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", &script])
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+        .ok()
+        .filter(|o| o.status.success())
+        .map(|o| win_kind(&String::from_utf8_lossy(&o.stdout)))
+        .unwrap_or(Kind::Unknown);
+    if let Ok(mut m) = SEEN.lock() {
+        m.get_or_insert_with(HashMap::new).insert(letter, kind);
+    }
+    kind
+}
+
+/// "MediaType|BusType" from Get-PhysicalDisk. HDD wins (a USB hard disk is still a hard disk);
+/// SSD / SCM, or a USB / SD / MMC / NVMe bus, is flash.
+#[cfg(any(windows, test))]
+fn win_kind(answer: &str) -> Kind {
+    let line = answer.lines().map(str::trim).find(|l| l.contains('|')).unwrap_or("");
+    let (media, bus) = line.split_once('|').unwrap_or(("", ""));
+    match media.trim().to_ascii_uppercase().as_str() {
+        "HDD" => return Kind::Hdd,
+        "SSD" | "SCM" => return Kind::Flash,
+        _ => {}
+    }
+    match bus.trim().to_ascii_uppercase().as_str() {
+        "USB" | "SD" | "MMC" | "NVME" => Kind::Flash,
+        _ => Kind::Unknown,
+    }
 }
 
 #[cfg(test)]
@@ -120,6 +172,18 @@ mod tests {
         assert_eq!(plist_kind(hdd), Kind::Hdd);
         assert_eq!(plist_kind(usb), Kind::Flash);
         assert_eq!(plist_kind(""), Kind::Unknown);
+    }
+
+    #[test]
+    fn windows_answer_is_read() {
+        assert_eq!(win_kind("SSD|SATA\r\n"), Kind::Flash);
+        assert_eq!(win_kind("HDD|SATA"), Kind::Hdd);
+        assert_eq!(win_kind("HDD|USB"), Kind::Hdd);
+        assert_eq!(win_kind("Unspecified|USB"), Kind::Flash);
+        assert_eq!(win_kind("Unspecified|NVMe"), Kind::Flash);
+        assert_eq!(win_kind("Unspecified|RAID"), Kind::Unknown);
+        assert_eq!(win_kind("|"), Kind::Unknown);
+        assert_eq!(win_kind(""), Kind::Unknown);
     }
 
     #[test]

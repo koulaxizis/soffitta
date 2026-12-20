@@ -88,9 +88,81 @@ mod os {
                 None
             }
         }
+        /// A window of another app covers a whole display: a full-screen app, video or slides.
         pub fn quiet(&self) -> bool {
-            false
+            full_screen()
         }
+    }
+
+    #[repr(C)]
+    #[derive(Clone, Copy, Default)]
+    struct Rect {
+        x: f64,
+        y: f64,
+        w: f64,
+        h: f64,
+    }
+
+    type Ref = *const std::ffi::c_void;
+
+    #[link(name = "CoreGraphics", kind = "framework")]
+    extern "C" {
+        fn CGWindowListCopyWindowInfo(option: u32, relative_to: u32) -> Ref;
+        fn CGGetActiveDisplayList(max: u32, displays: *mut u32, count: *mut u32) -> i32;
+        fn CGDisplayBounds(display: u32) -> Rect;
+        fn CGRectMakeWithDictionaryRepresentation(dict: Ref, rect: *mut Rect) -> bool;
+        static kCGWindowLayer: Ref;
+        static kCGWindowBounds: Ref;
+        static kCGWindowOwnerPID: Ref;
+    }
+    #[link(name = "CoreFoundation", kind = "framework")]
+    extern "C" {
+        fn CFArrayGetCount(array: Ref) -> isize;
+        fn CFArrayGetValueAtIndex(array: Ref, index: isize) -> Ref;
+        fn CFDictionaryGetValue(dict: Ref, key: Ref) -> Ref;
+        fn CFNumberGetValue(number: Ref, kind: isize, out: *mut std::ffi::c_void) -> bool;
+        fn CFRelease(cf: Ref);
+    }
+    /// kCGWindowListOptionOnScreenOnly | kCGWindowListExcludeDesktopElements, kCFNumberSInt32Type.
+    const ON_SCREEN: u32 = 1 | 16;
+    const SINT32: isize = 3;
+
+    fn number(dict: Ref, key: Ref) -> Option<i32> {
+        let n = unsafe { CFDictionaryGetValue(dict, key) };
+        let mut out: i32 = 0;
+        (!n.is_null() && unsafe { CFNumberGetValue(n, SINT32, &mut out as *mut i32 as *mut _) }).then_some(out)
+    }
+
+    /// Window positions and sizes need no screen-recording permission (only titles would).
+    fn full_screen() -> bool {
+        let mut ids = [0u32; 16];
+        let mut count = 0u32;
+        if unsafe { CGGetActiveDisplayList(16, ids.as_mut_ptr(), &mut count) } != 0 || count == 0 {
+            return false;
+        }
+        let screens: Vec<Rect> = ids[..count.min(16) as usize].iter().map(|&d| unsafe { CGDisplayBounds(d) }).collect();
+        let same = |a: &Rect, b: &Rect| (a.x - b.x).abs() < 1.0 && (a.y - b.y).abs() < 1.0 && (a.w - b.w).abs() < 1.0 && (a.h - b.h).abs() < 1.0;
+        let me = std::process::id() as i32;
+        let list = unsafe { CGWindowListCopyWindowInfo(ON_SCREEN, 0) };
+        if list.is_null() {
+            return false;
+        }
+        let mut found = false;
+        for i in 0..unsafe { CFArrayGetCount(list) } {
+            let w = unsafe { CFArrayGetValueAtIndex(list, i) };
+            // Layer 0 = ordinary app windows (not the menu bar, the Dock or a screen saver).
+            if w.is_null() || number(w, unsafe { kCGWindowLayer }) != Some(0) || number(w, unsafe { kCGWindowOwnerPID }) == Some(me) {
+                continue;
+            }
+            let b = unsafe { CFDictionaryGetValue(w, kCGWindowBounds) };
+            let mut r = Rect::default();
+            if !b.is_null() && unsafe { CGRectMakeWithDictionaryRepresentation(b, &mut r) } && screens.iter().any(|s| same(s, &r)) {
+                found = true;
+                break;
+            }
+        }
+        unsafe { CFRelease(list) };
+        found
     }
 }
 
