@@ -19,4 +19,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://soffitta.site/privacy/"/>
     <xhtml:link rel="alternate" hreflang="el" href="https://soffitta.site/privacy/?lang=el"/>
   </url>
+  <url>
+    <loc>https://soffitta.site/media-kit/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soffitta.site/media-kit/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://soffitta.site/media-kit/?lang=el"/>
+  </url>
 </urlset>

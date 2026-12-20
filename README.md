@@ -40,4 +40,4 @@ Support the work: [soffitta.site/support](https://soffitta.site/support/).
 
 Designed and maintained by [Christos Koulaxizis](https://koulaxizis.gr/) (koulaxizis.gr).
 
-More free projects by the same maker: [orOS](https://useoros.online/) · [NULL JSFX](https://nulljsfx.tech/) · [Waymark](https://waymarked.site/) · [Noxpress](https://noxpress.tech/) · [all free projects](https://koulaxizis.gr/support/).
+More free projects by the same maker: [orOS](https://useoros.online/) · [NULL JSFX](https://nulljsfx.tech/) · [Waymark](https://waymarked.site/) · [Noxpress](https://noxpress.tech/) · [all free projects](https://koulaxizis.gr/#open-source) · [media kit](https://soffitta.site/media-kit/).
