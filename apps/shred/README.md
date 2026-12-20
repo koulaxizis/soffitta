@@ -4,7 +4,7 @@ Deletes files and folders for good: overwrites them first, so recovery tools fin
 
 Drop files or folders, or **Choose files** / **Choose a folder**: you first get a list of everything inside, with a tick box each; nothing happens until you press **Delete forever** and confirm. Each file is overwritten with random data, shortened to zero, renamed and then deleted; links are deleted, never followed. It refuses whole disks, system folders, your home folder and its parents, mounted volumes, more than 50,000 files and itself, and says why. Progress and **Stop**.
 
-**SSD and USB sticks** move data around on their own (wear levelling), so no app can promise every old copy is gone there; for a whole disk use full-disk encryption (BitLocker, FileVault, LUKS). The app tells you which case you are in, in a yellow box above the button and again in the confirmation: on Linux and macOS it checks the disk of the ticked items (SSD, USB stick or card, or a spinning hard disk); on Windows, where it does not check, it warns anyway. Drop files or folders on the window, or choose them.
+**SSD and USB sticks** move data around on their own (wear levelling), so no app can promise every old copy is gone there; for a whole disk use full-disk encryption (BitLocker, FileVault, LUKS). The app tells you which case you are in, in a yellow box above the button and again in the confirmation: on Windows, macOS and Linux it checks the disk of the ticked items (SSD, USB stick or card, or a spinning hard disk); a network drive, or a disk it cannot tell, gets the warning anyway. Drop files or folders on the window, or choose them.
 
 Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
 
@@ -30,6 +30,9 @@ Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `pac
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.1.1 (2026-12-20)
+- Windows now checks the disk too (SSD, USB stick or card, or hard disk), so the warning there is as exact as on Linux and macOS.
 
 ### 1.1.0 (2026-12-20)
 - A clear yellow warning above the button and in the confirmation when the ticked items are on an SSD, a USB stick or a memory card (Linux and macOS check the disk; Windows always warns), and a calm note on a spinning hard disk.
