@@ -72,3 +72,6 @@ select option{background:var(--bg)}
 .ctrl .primary{margin:0;height:58px}
 .ctrl button{font-weight:700;font-size:15px}
 .chips{grid-template-columns:repeat(4,minmax(0,1fr))}
+.today{font-weight:700;font-size:15px;color:var(--acc)}
+.soundrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.soundrow select{width:auto;min-width:150px}

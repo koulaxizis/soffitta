@@ -413,6 +413,20 @@ fn open_backup_folder(dest: PathBuf, app: AppHandle) -> Result<(), String> {
     app.opener().open_path(target.to_string_lossy(), None::<&str>).map_err(|e| e.to_string())
 }
 
+/// Is the destination there (the USB stick or disk is plugged in)? Read-only.
+#[tauri::command]
+fn dest_present(dest: PathBuf) -> bool {
+    dest.is_dir()
+}
+
+/// The disk was plugged in: ask for attention without stealing focus.
+#[tauri::command]
+fn notice(app: AppHandle) {
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.request_user_attention(Some(tauri::UserAttentionType::Informational));
+    }
+}
+
 /// Portable: settings live in a small JSON file next to the app.
 const SETTINGS_FILE: &str = "soffitta-backup.json";
 const SETTINGS_MAX: usize = 32 * 1024;
@@ -461,6 +475,8 @@ pub fn run() {
             restore,
             pick_folder,
             open_backup_folder,
+            dest_present,
+            notice,
             load_settings,
             save_settings
         ])

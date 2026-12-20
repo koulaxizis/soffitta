@@ -31,7 +31,7 @@ Clean deletes only files that the last check listed and that are still plain fil
 Symlinks, junctions and other disks are never followed. Files in use are skipped and counted.
 The same list is shared with orOS (`Claude/Κοινό/shared/soffitta-oros/native-clean.md`).
 
-Settings (language, ticked categories) are kept in `soffitta-cleaner.json` next to the app file.
+Settings (language, ticked categories, the last clean) are kept in `soffitta-cleaner.json` next to the app file.
 
 ## Build
 
@@ -48,6 +48,9 @@ to `main`; `.github/workflows/cleaner.yml` (with the shared `app.yml`) builds al
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.1.0 (2026-12-20)
+- Under the total: when you last cleaned, how much it freed, and how much in total so far.
 
 ### 1.0.0 (2026-12-19)
 - First version: seven categories, check first, then clean only what you tick, with a confirmation.

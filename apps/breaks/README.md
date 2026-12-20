@@ -6,9 +6,11 @@ Two gentle reminders, both off until you turn them on:
 
 Only the time you use the computer counts (keyboard or mouse in the last minute). A minute away rests your
 eyes; five minutes away count as standing up. The reminder is a small card in the bottom corner that takes
-no focus and blocks nothing: **Start, 20 s**, **Done**, **Later** (5 more minutes) or **Skip**.
+no focus and blocks nothing: **Start, 20 s**, **Done**, **In 5 min** or **Skip**.
 It waits while Windows says you are in a full-screen game or video, presenting, in Focus / quiet hours, or
-locked; on Linux while the screen is locked.
+locked; on Linux while the window in front is full screen (X11 and XWayland windows) or the screen is locked.
+**Pause for 1 hour** (window or tray menu) holds every reminder for an hour, on every system; on macOS this
+is the way to keep a presentation or a film free of reminders.
 
 It lives in the tray, next to the clock: closing the window keeps it running; **Quit** (window or tray) stops it.
 Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
@@ -36,6 +38,11 @@ Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `pac
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.1.0 (2026-12-20)
+- **Pause for 1 hour**, in the window and in the tray menu, with a yellow *Paused until 15:30* line and **Resume reminders**.
+- Linux: no reminders while the window in front is full screen (a video, a presentation, a game), as on Windows.
+- The card's **Later** button now says what it does: **In 5 min**.
 
 ### 1.0.0 (2026-12-19)
 - First version: eyes 20-20-20 and stand-up reminders by time in use, corner card, tray, quiet moments.

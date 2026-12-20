@@ -8,12 +8,12 @@
     en: {
       eyes: 'Rest your eyes', eyesText: 'Look at something about 6 metres away for 20 seconds.',
       stand: 'Time to stand up', standText: (m) => m + ' min at the screen. Stand up, stretch and walk a little.',
-      start: 'Start, 20 s', done: 'Done', already: 'Done already', later: 'Later', skip: 'Skip', look: 'Look far away…'
+      start: 'Start, 20 s', done: 'Done', already: 'Done already', later: 'In 5 min', skip: 'Skip', look: 'Look far away…'
     },
     el: {
       eyes: 'Ξεκούρασε τα μάτια', eyesText: 'Κοίτα κάτι περίπου 6 μέτρα μακριά για 20 δευτερόλεπτα.',
       stand: 'Ώρα να σηκωθείς', standText: (m) => m + ' λεπτά στην οθόνη. Σηκώσου, τεντώσου και περπάτα λίγο.',
-      start: 'Ξεκίνα, 20″', done: 'Έγινε', already: 'Έγινε ήδη', later: 'Αργότερα', skip: 'Παράλειψη', look: 'Κοίτα μακριά…'
+      start: 'Ξεκίνα, 20″', done: 'Έγινε', already: 'Έγινε ήδη', later: 'Σε 5′', skip: 'Παράλειψη', look: 'Κοίτα μακριά…'
     }
   };
   const L = TEXT[lang];

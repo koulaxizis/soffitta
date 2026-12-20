@@ -6,7 +6,7 @@
   const mode = q.get('mode') === 'color' ? 'color' : 'snap';
   const el = (navigator.language || '').toLowerCase().startsWith('el') || q.get('lang') === 'el';
   const HINT = {
-    color: el ? 'Κλικ για να πάρεις το χρώμα · Esc για ακύρωση' : 'Click to take the colour · Esc to cancel',
+    color: el ? 'Κλικ ή Enter για να πάρεις το χρώμα · Βελάκια: ένα pixel τη φορά · Esc για ακύρωση' : 'Click or Enter to take the colour · Arrow keys: one pixel at a time · Esc to cancel',
     snap: el ? 'Σύρε για να διαλέξεις περιοχή · Κλικ για όλη την οθόνη · Esc για ακύρωση' : 'Drag to choose an area · Click for the whole screen · Esc to cancel'
   };
   const frame = document.getElementById('frame');
@@ -15,6 +15,7 @@
   const tag = document.getElementById('tag');
   document.getElementById('hint').textContent = HINT[mode];
   let W = 0, H = 0, px = null, drag = null, done = false;
+  let last = null; // the pointer in window pixels, moved by the mouse or by the arrow keys
 
   const toImg = (e) => ({ x: Math.max(0, Math.min(W - 1, Math.floor(e.clientX * W / innerWidth))), y: Math.max(0, Math.min(H - 1, Math.floor(e.clientY * H / innerHeight))) });
   const hex = (r, g, b) => '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
@@ -63,13 +64,36 @@
     g.strokeRect(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1);
   }
 
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') cancel(); });
+  function take(p) {
+    if (done) return;
+    done = true;
+    const [r, g, b] = at(p.x, p.y);
+    call('color_picked', { r, g, b }).catch(() => {});
+  }
+
+  // Colour mode: the arrow keys move one screen pixel (Shift: ten), Enter takes it.
+  const KEYS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { cancel(); return; }
+    if (mode !== 'color' || !px) return;
+    if (!last) last = { clientX: innerWidth / 2, clientY: innerHeight / 2 };
+    if (KEYS[e.key]) {
+      e.preventDefault();
+      const step = (e.shiftKey ? 10 : 1) * innerWidth / W;
+      const [dx, dy] = KEYS[e.key];
+      last = { clientX: Math.max(0, Math.min(innerWidth - 0.01, last.clientX + dx * step)), clientY: Math.max(0, Math.min(innerHeight - 0.01, last.clientY + dy * step)) };
+      drawLens(last);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      take(toImg(last));
+    }
+  });
   addEventListener('contextmenu', (e) => { e.preventDefault(); cancel(); });
   addEventListener('blur', () => { /* stays until Esc or a choice */ });
 
   addEventListener('mousemove', (e) => {
     if (!px) return;
-    if (mode === 'color') { drawLens(e); return; }
+    if (mode === 'color') { last = { clientX: e.clientX, clientY: e.clientY }; drawLens(last); return; }
     if (drag) {
       const r = rect(drag, toImg(e));
       drawShade(r);
@@ -85,12 +109,7 @@
   addEventListener('mouseup', (e) => {
     if (!px || e.button !== 0 || done) return;
     const p = toImg(e);
-    if (mode === 'color') {
-      done = true;
-      const [r, g, b] = at(p.x, p.y);
-      call('color_picked', { r, g, b }).catch(() => {});
-      return;
-    }
+    if (mode === 'color') { take(p); return; }
     if (!drag) return;
     let r = rect(drag, p);
     drag = null;

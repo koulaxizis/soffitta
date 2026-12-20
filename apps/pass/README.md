@@ -4,6 +4,10 @@ Makes strong random passwords: pick the length and whether you want symbols, or 
 
 Pick the **length** (8–64) and whether you want **symbols** and **No look-alikes** (leaves out I l 1 O 0 and the like, for passwords typed by hand). Every chosen kind of character appears at least once. Shows how strong it is in plain words. Randomness is the system's secure generator (`crypto.getRandomValues`, no modulo bias). **Copy** clears the clipboard after 30 s if it still holds the password, and marks it so clipboard history and cloud clipboard skip it where the system allows. Nothing is stored; only your choices are kept in the settings file.
 
+**Words** makes a passphrase that is easier to remember and type, such as `Oxidize-ample-tusk7-slogan-reopen-viper`: 4–10 random words (6 by default) from the EFF Large Wordlist (7776 words, about 12.9 bits each), optionally **with a capital and a number**. Its strength is shown the same way.
+
+The word list is `ui/words.js`: the [EFF Large Wordlist](https://www.eff.org/dice) by the Electronic Frontier Foundation, CC BY 3.0 US.
+
 The generator is `ui/vendor/pass-core.js` (MIT), shared with orOS through `Claude/Κοινό/shared/soffitta-oros/`.
 
 Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
@@ -30,6 +34,9 @@ Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `pac
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.1.0 (2026-12-20)
+- **Words** mode: a passphrase of 4–10 random words that is easier to remember (EFF Large Wordlist, CC BY 3.0 US), optionally with a capital and a number, with the same strength meter.
 
 ### 1.0.0 (2026-12-19)
 - First version.

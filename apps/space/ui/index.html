@@ -29,6 +29,15 @@
       <output id="total"></output>
       <button id="again" class="ghost" type="button">Άλλος φάκελος</button>
     </div>
+    <div id="kinds" class="kinds" aria-hidden="true"></div>
+    <ul id="legend" class="legend"></ul>
+    <div id="confirm" class="confirm" role="alertdialog" aria-labelledby="sure" hidden>
+      <p id="sure"></p>
+      <div class="cbtns">
+        <button id="no" class="ghost" type="button">Όχι</button>
+        <button id="yes" class="primary" type="button">Ναι, στον Κάδο</button>
+      </div>
+    </div>
     <div class="tabs" role="tablist">
       <button type="button" role="tab" data-tab="folders" aria-selected="true">Φάκελοι</button>
       <button type="button" role="tab" data-tab="files" aria-selected="false">Μεγάλα αρχεία</button>

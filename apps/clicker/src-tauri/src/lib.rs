@@ -1,5 +1,6 @@
 //! Soffitta Auto-clicker: clicks at a set pace, where the pointer is or at a fixed point.
-//! F6 starts and stops it from anywhere. All values from the window are checked here.
+//! F6 starts and stops it from anywhere; while it clicks, Esc stops it from anywhere too.
+//! All values from the window are checked here.
 
 use enigo::{Button, Coordinate, Direction, Enigo, Mouse, Settings};
 use serde::{Deserialize, Serialize};
@@ -67,6 +68,29 @@ struct Status {
 
 fn emit(app: &AppHandle, running: bool, clicks: u64, error: Option<String>) {
     let _ = app.emit("clicker", Status { running, clicks, error });
+    sync_esc(app);
+}
+
+fn esc() -> Shortcut {
+    Shortcut::new(None, Code::Escape)
+}
+static ESC_LOCK: Mutex<()> = Mutex::new(());
+
+/// Esc is taken from other programs only while clicking. Done on its own thread, so it never
+/// waits on the shortcut handler that called it; the lock and the re-read keep it in step.
+fn sync_esc(app: &AppHandle) {
+    let app = app.clone();
+    std::thread::spawn(move || {
+        let _guard = ESC_LOCK.lock();
+        let want = app.state::<Arc<Clicker>>().running.load(Ordering::SeqCst);
+        let gs = app.global_shortcut();
+        let has = gs.is_registered(esc());
+        if want && !has {
+            let _ = gs.register(esc());
+        } else if !want && has {
+            let _ = gs.unregister(esc());
+        }
+    });
 }
 
 fn start_run(app: &AppHandle, delay_ms: u64) {
@@ -216,7 +240,12 @@ pub fn run() {
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
                 .with_handler(|app, shortcut, event| {
-                    if event.state == ShortcutState::Pressed && *shortcut == Shortcut::new(None, Code::F6) {
+                    if event.state != ShortcutState::Pressed {
+                        return;
+                    }
+                    if *shortcut == esc() {
+                        stop_run(app);
+                    } else if *shortcut == Shortcut::new(None, Code::F6) {
                         if app.state::<Arc<Clicker>>().running.load(Ordering::SeqCst) {
                             stop_run(app);
                         } else {

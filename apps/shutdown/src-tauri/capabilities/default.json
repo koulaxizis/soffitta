@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Main window: core defaults only. The app's own commands are power, bring_to_front, load_settings and save_settings.",
+  "description": "Main window: core defaults only. The app's own commands are power, bring_to_front, release_front, load_settings and save_settings.",
   "windows": ["main"],
   "permissions": ["core:default"]
 }

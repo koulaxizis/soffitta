@@ -65,3 +65,9 @@ input[type=time]{border:2px solid var(--line);border-radius:10px;background:tran
 .snaps button{min-height:34px;padding:0 12px;font-size:14px}
 .progress{font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .path bdi,.destbtn bdi{direction:ltr;unicode-bidi:isolate}
+.lastline{font-weight:700;font-size:15px}
+.lastline.bad{color:#b3261e}
+@media (prefers-color-scheme:dark){.lastline.bad{color:#ff8a80}}
+.plugged{background:#f2e94e;color:#0b1a4a;border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.plugged[hidden]{display:none}
+.plugged button{background:#0b1a4a;color:#fff;border:0;padding:0 16px;font-weight:700}

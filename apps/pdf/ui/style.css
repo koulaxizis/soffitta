@@ -63,7 +63,7 @@ select option{background:var(--bg)}
 .seg.three{grid-template-columns:repeat(3,1fr)}
 .seg button[role=radio][aria-checked=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .files{list-style:none;max-height:210px;overflow:auto;border-top:1px solid var(--line);counter-reset:f}
-.files li{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;padding:5px 2px;border-bottom:1px solid var(--line);font-size:14px;counter-increment:f}
+.files li{display:grid;grid-template-columns:auto auto 1fr auto auto;gap:8px;align-items:center;padding:5px 2px;border-bottom:1px solid var(--line);font-size:14px;counter-increment:f}
 .files li::before{content:counter(f);color:var(--muted);min-width:20px;text-align:right;font-variant-numeric:tabular-nums}
 .files .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .files .s{color:var(--muted);white-space:nowrap}
@@ -79,3 +79,10 @@ select option{background:var(--bg)}
 #ranges{margin-left:34px;width:calc(100% - 34px)}
 .done{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;flex-wrap:wrap;text-align:center}
 .primary:disabled{opacity:.45;cursor:not-allowed}
+.files .grip{cursor:grab;color:var(--muted);font-size:18px;line-height:1;padding:0 4px;touch-action:none;user-select:none}
+.files li.dragging{opacity:.45}
+.files li.over{box-shadow:inset 0 3px 0 var(--acc)}
+.files li.over.after{box-shadow:inset 0 -3px 0 var(--acc)}
+body.sorting,body.sorting *{cursor:grabbing!important}
+.files .rot{font-variant-numeric:tabular-nums}
+.files .rot.on{color:var(--acc);font-weight:700}

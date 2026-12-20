@@ -1,13 +1,15 @@
 # Soffitta Batch rename
 
-Renames all the files of a folder at once:
+Renames the files of a folder at once (all of them, or only the ones you tick):
 - **Numbers**: a name you choose plus 01, 02, 03… (in the order the files are listed).
 - **Date**: the date the photo was taken (EXIF), else a date in the file name, else the date it was changed;
   before the name or instead of it, with or without the time.
 - **Replace**: change a word or part of the name.
 
-You see every new name before anything changes. Clashes are marked and nothing existing is overwritten.
-**Undo** puts the last batch back. Folders, hidden files and links are left alone.
+You see every new name as you type, before anything changes, and a tick box on each line (with **All** /
+**None**) decides which files change. Clashes are marked and nothing existing is overwritten.
+**Undo last rename** puts the last batch back, even after you close and open the app again (the list is kept
+in the settings file; the app opens that folder at start). Folders, hidden files and links are left alone.
 Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
 
 | System | File | First run |
@@ -32,6 +34,10 @@ Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `pac
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.1.0 (2026-12-20)
+- A tick box on every line of the preview, with **All** / **None**: only the ticked files are renamed, and numbering counts only them.
+- **Undo last rename** survives a restart: the last batch is kept in the settings file and its folder opens at start.
 
 ### 1.0.0 (2026-12-19)
 - First version: numbers, photo date (EXIF), find and replace, live preview, safe two-step rename, Undo.

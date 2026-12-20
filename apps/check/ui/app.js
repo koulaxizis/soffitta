@@ -7,8 +7,9 @@
       title: 'File check', other: 'ΕΛ', drop: 'Drop a file here', pick: 'Choose a file', another: 'Choose another file',
       stop: 'Stop', again: 'Work it out again', copy: 'Copy', copied: 'Copied',
       cmp: 'Compare with', ph: 'Paste a checksum to compare…',
-      yes: (a) => '✓ Matches (' + a + '): this is the same file',
-      no: (a) => '✗ Does not match (' + a + '): this is not the same file',
+      yes: (a) => 'Matches (' + a + '): this is the same file',
+      no: (a) => 'Does not match (' + a + '): this is not the same file',
+      sumsFile: 'Or open a checksum file (SHA256SUMS.txt)…', notListed: (n) => 'This list has no line for ' + n + '.',
       unk: 'Not a checksum this app knows (MD5, SHA-1, SHA-256 or SHA-512).',
       what: 'A checksum is the fingerprint of a file. If it matches the one on the download page, the file is whole and is the right one. The file is only read, never changed.',
       failed: 'Could not read this file.'
@@ -17,8 +18,9 @@
       title: 'Έλεγχος αρχείου', other: 'EN', drop: 'Ρίξε εδώ ένα αρχείο', pick: 'Διάλεξε αρχείο', another: 'Διάλεξε άλλο αρχείο',
       stop: 'Διακοπή', again: 'Υπολόγισε ξανά', copy: 'Αντιγραφή', copied: 'Αντιγράφηκε',
       cmp: 'Σύγκριση με', ph: 'Επικόλλησε checksum για σύγκριση…',
-      yes: (a) => '✓ Ταιριάζει (' + a + '): είναι το ίδιο αρχείο',
-      no: (a) => '✗ Δεν ταιριάζει (' + a + '): δεν είναι το ίδιο αρχείο',
+      yes: (a) => 'Ταιριάζει (' + a + '): είναι το ίδιο αρχείο',
+      no: (a) => 'Δεν ταιριάζει (' + a + '): δεν είναι το ίδιο αρχείο',
+      sumsFile: 'Ή άνοιξε αρχείο με checksums (SHA256SUMS.txt)…', notListed: (n) => 'Η λίστα δεν έχει γραμμή για το ' + n + '.',
       unk: 'Δεν είναι checksum που ξέρει η εφαρμογή (MD5, SHA-1, SHA-256 ή SHA-512).',
       what: 'Το checksum είναι το «δακτυλικό αποτύπωμα» ενός αρχείου. Αν ταιριάζει με αυτό της σελίδας λήψης, το αρχείο είναι ακέραιο και το σωστό. Το αρχείο μόνο διαβάζεται, δεν αλλάζει.',
       failed: 'Δεν διαβάζεται αυτό το αρχείο.'
@@ -50,8 +52,21 @@
     if (s.lang === 'el' || s.lang === 'en') ui.lang = s.lang;
   }).catch(() => {});
 
+  // A pasted or opened list (one line per file, like SHA256SUMS.txt): the line for this file.
+  // One line, or no line names the file: the text as it is.
+  function line(text) {
+    const lines = String(text || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    if (lines.length < 2) return text;
+    if (file) {
+      const name = file.name.toLowerCase();
+      const hit = lines.find((l) => { const w = l.toLowerCase().replace(/[()*]/g, ' ').split(/\s+/); return w.includes(name) || w.some((x) => x.endsWith('/' + name)); });
+      if (hit) return hit;
+    }
+    return '';
+  }
+  let listMiss = false;    // a list was given, but it has no line for this file
   function wanted() {
-    const d = H.detect($('cmp').value);
+    const d = H.detect(line($('cmp').value));
     return d ? d.algo : '';
   }
 
@@ -92,17 +107,24 @@
     }));
 
     const v = $('verdict');
-    const text = $('cmp').value.trim();
+    $('sumsFile').textContent = L.sumsFile;
+    const raw = $('cmp').value.trim();
+    const text = line(raw);
+    listMiss = !!raw && !text && !!file;
     const d = H.detect(text);
     v.className = 'verdict';
-    if (!text) v.hidden = true;
+    v.textContent = '';
+    if (!raw) v.hidden = true;
+    else if (listMiss) { v.hidden = false; v.classList.add('unk'); v.textContent = L.notListed(file.name); }
     else if (!d) { v.hidden = false; v.classList.add('unk'); v.textContent = L.unk; }
     else if (!sums[d.algo]) v.hidden = true;
     else {
       const ok = H.same(sums[d.algo], d.hex);
       v.hidden = false;
       v.classList.add(ok ? 'yes' : 'no');
-      v.textContent = ok ? L.yes(H.LABELS[d.algo]) : L.no(H.LABELS[d.algo]);
+      const mark = document.createElement('span'); mark.className = 'mark'; mark.setAttribute('aria-hidden', 'true'); mark.textContent = ok ? '✓' : '✗';
+      const words = document.createElement('span'); words.textContent = ok ? L.yes(H.LABELS[d.algo]) : L.no(H.LABELS[d.algo]);
+      v.append(mark, words);
     }
   }
 
@@ -164,6 +186,11 @@
   $('pick').addEventListener('click', () => call('pick_file').then(choose).catch(() => {}));
   $('stop').addEventListener('click', () => call('stop').catch(() => {}));
   $('again').addEventListener('click', work);
+  $('sumsFile').addEventListener('click', () => call('pick_sums').then((text) => {
+    if (typeof text !== 'string') return;
+    $('cmp').value = text.length > 20000 ? text.slice(0, 20000) : text;
+    paint(); if (file && !running) work();
+  }).catch(() => { $('error').textContent = t().failed; $('error').hidden = false; }));
   $('cmp').addEventListener('input', () => { paint(); if (file && !running) work(); });
   $('lang').addEventListener('click', () => { ui.lang = ui.lang === 'el' ? 'en' : 'el'; save(); paint(); });
 

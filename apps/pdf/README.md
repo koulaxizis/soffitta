@@ -4,6 +4,8 @@ Turns photos and scans into one PDF, joins several PDFs into one, and takes out 
 
 Three tabs. **Pictures → PDF**: JPG, PNG, WebP, GIF, BMP, TIFF in the order you set; A4 that turns with each picture, or each page the size of its picture. JPEGs go in as they are (no quality loss). **Join PDFs**: one after the other, in the order you set. **Split a PDF**: write the pages you want (`1-3, 5, 8-`) and save them as a new PDF. Originals are never changed; a new file is written next to them or where you choose. Password-protected PDFs are refused with a clear message.
 
+Drag **⠿** to put the pictures or PDFs in another order (the ↑ ↓ buttons still work). **⟳** turns by a quarter each time: one page in **Pictures → PDF**, every page of that file in **Join PDFs** and in the new files of **Split a PDF**. Only the new PDF is turned (its pages get a `/Rotate`); originals stay as they are.
+
 Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
 
 | System | File | First run |
@@ -28,6 +30,10 @@ Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `pac
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.1.0 (2026-12-20)
+- Drag ⠿ to change the order of the pictures or PDFs.
+- ⟳ turns a picture's page, or every page of a PDF, by a quarter (90°, 180°, 270°) in the new file; originals never change.
 
 ### 1.0.0 (2026-12-19)
 - First version.

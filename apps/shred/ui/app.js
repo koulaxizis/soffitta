@@ -12,6 +12,11 @@
       done: (n) => n + (n === 1 ? ' file was' : ' files were') + ' deleted for good.', stopped: (n) => 'Stopped. ' + n + ' deleted; the rest were not touched.',
       failed: (n) => n + ' could not be deleted (in use or no permission).',
       why: { system: 'System folder: not allowed', home: 'Your home folder: not allowed', big: 'Over 50,000 files: not allowed', missing: 'Not found' },
+      disk: {
+        flash: 'On an SSD, a USB stick or a memory card: here deleting for good is not 100% certain, because the disk itself may keep old copies of the data. For that, use disk encryption (BitLocker, FileVault).',
+        unknown: 'The kind of disk could not be told. If it is an SSD, a USB stick or a memory card, deleting for good is not 100% certain there; disk encryption (BitLocker, FileVault) is the safe way.',
+        hdd: 'On a hard disk (with a spinning platter): overwriting works there.'
+      },
       note: 'Each file is overwritten with random data and then deleted, so undelete tools cannot bring it back. On SSDs, USB sticks and memory cards an old copy may still survive inside the disk; for those, disk encryption (BitLocker, FileVault) is the safe way.'
     },
     el: {
@@ -23,6 +28,11 @@
       done: (n) => (n === 1 ? 'Σβήστηκε οριστικά 1 αρχείο.' : 'Σβήστηκαν οριστικά ' + n + ' αρχεία.'), stopped: (n) => 'Σταμάτησε. Σβήστηκαν ' + n + '· τα υπόλοιπα δεν πειράχτηκαν.',
       failed: (n) => n + ' δεν σβήστηκαν (είναι ανοιχτά ή δεν υπάρχει άδεια).',
       why: { system: 'Φάκελος συστήματος: δεν επιτρέπεται', home: 'Ο προσωπικός σου φάκελος: δεν επιτρέπεται', big: 'Πάνω από 50.000 αρχεία: δεν επιτρέπεται', missing: 'Δεν βρέθηκε' },
+      disk: {
+        flash: 'Είναι σε SSD, USB ή κάρτα μνήμης: εκεί η οριστική διαγραφή δεν είναι 100% εγγυημένη, γιατί ο ίδιος ο δίσκος μπορεί να κρατά παλιά αντίγραφα των δεδομένων. Για αυτό, χρησιμοποίησε κρυπτογράφηση δίσκου (BitLocker, FileVault).',
+        unknown: 'Δεν φαίνεται τι δίσκος είναι. Αν είναι SSD, USB ή κάρτα μνήμης, εκεί η οριστική διαγραφή δεν είναι 100% εγγυημένη· ο ασφαλής τρόπος είναι η κρυπτογράφηση δίσκου (BitLocker, FileVault).',
+        hdd: 'Είναι σε σκληρό δίσκο (με πλατό που γυρίζει): εκεί η εγγραφή από πάνω δουλεύει.'
+      },
       note: 'Κάθε αρχείο γράφεται από πάνω με τυχαία δεδομένα και μετά σβήνεται, ώστε να μη γυρίζει πίσω με προγράμματα ανάκτησης. Σε SSD, USB και κάρτες μνήμης μπορεί να μείνει παλιό αντίγραφο μέσα στον δίσκο· εκεί ο ασφαλής τρόπος είναι η κρυπτογράφηση δίσκου (BitLocker, FileVault).'
     }
   };
@@ -30,6 +40,14 @@
   let items = [];           // from Rust, plus .on
   let phase = 'list';       // list | confirm | run | done
   let result = null;
+  let disk = '';            // 'flash' | 'unknown' | 'hdd' for the ticked items, '' = none yet
+  let diskSeq = 0;
+  function checkDisk() {
+    const paths = chosen().map((i) => i.path);
+    const my = ++diskSeq;
+    if (!paths.length) { disk = ''; paint(); return; }
+    S.call('disk_kind', { paths }).then((k) => { if (my === diskSeq) { disk = k; paint(); } }, () => { if (my === diskSeq) { disk = 'unknown'; paint(); } });
+  }
   const t = () => TEXT[ui.lang];
   const sz = (b) => S.size(b, ui.lang);
   const chosen = () => items.filter((i) => i.on && !i.refused);
@@ -41,6 +59,7 @@
     (list || []).forEach((i) => { if (!have.has(i.path)) { i.on = !i.refused; items.push(i); } });
     phase = 'list'; result = null;
     paint();
+    checkDisk();
   }
 
   function paint() {
@@ -62,7 +81,7 @@
       const lab = document.createElement('label');
       lab.className = 'check';
       const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = it.on; cb.disabled = !!it.refused || phase === 'run';
-      cb.addEventListener('change', () => { items[idx].on = cb.checked; if (phase === 'confirm') phase = 'list'; paint(); });
+      cb.addEventListener('change', () => { items[idx].on = cb.checked; if (phase === 'confirm') phase = 'list'; paint(); checkDisk(); });
       const box = document.createElement('span'); box.className = 'box';
       const n = document.createElement('span'); n.className = 'n'; n.textContent = (it.dir ? '📁 ' : '') + it.name;
       const p = document.createElement('small'); p.textContent = it.path; n.append(p);
@@ -76,6 +95,12 @@
     $('go').hidden = phase !== 'list';
     $('confirm').hidden = phase !== 'confirm';
     $('confirmText').textContent = L.confirm(count(), sz(bytes()));
+    const warn = disk && count() && phase !== 'done';
+    $('diskWarn').hidden = !warn || phase === 'confirm';
+    $('diskWarn').className = 'diskwarn' + (disk === 'hdd' ? ' ok' : '');
+    $('diskWarn').textContent = warn ? L.disk[disk] || L.disk.unknown : '';
+    $('confirmDisk').hidden = !warn || disk === 'hdd';
+    $('confirmDisk').textContent = warn ? L.disk[disk] || L.disk.unknown : '';
     $('no').textContent = L.no;
     $('yes').textContent = L.yes;
     $('run').hidden = phase !== 'run';
@@ -106,7 +131,7 @@
 
   $('pickFiles').addEventListener('click', () => S.call('pick', { folder: false }).then(add).catch(() => {}));
   $('pickFolder').addEventListener('click', () => S.call('pick', { folder: true }).then(add).catch(() => {}));
-  $('clear').addEventListener('click', () => { items = []; phase = 'list'; result = null; paint(); });
+  $('clear').addEventListener('click', () => { items = []; phase = 'list'; result = null; disk = ''; paint(); });
   $('del').addEventListener('click', () => { if (count()) { phase = 'confirm'; paint(); $('no').focus(); } });
   $('no').addEventListener('click', () => { phase = 'list'; paint(); });
   $('yes').addEventListener('click', start);
@@ -139,6 +164,7 @@
         { path: 'C:\\Users\\maria\\Desktop\\λίστα.txt', name: 'λίστα.txt', dir: false, files: 1, size: 3100, refused: '', on: false },
         { path: 'C:\\Users\\maria', name: 'maria', dir: true, files: 0, size: 0, refused: 'home', on: false }
       ];
+      disk = location.search.includes('hdd') ? 'hdd' : 'flash';
       if (location.search.includes('confirm')) phase = 'confirm';
     }
     paint();

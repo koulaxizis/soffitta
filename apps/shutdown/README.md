@@ -13,7 +13,7 @@ Portable: one file, no installer, no account, no tracking, works offline. Englis
 
 1. Pick **Shut down**, **Restart** or **Sleep**.
 2. Set the minutes with − / + or a preset (15′, 30′, 1 h, 2 h).
-3. Press **Start**. One minute before, the window comes to the front so you can **Cancel** or add 5 minutes.
+3. Press **Start**. One minute before, the window comes to the front and stays on top, with a yellow box that counts the last seconds and a big **Cancel** button. You can also add 5 minutes.
 
 Closing the window cancels the timer.
 
@@ -38,6 +38,10 @@ to `main`; `.github/workflows/shutdown.yml` (with the shared `app.yml`) builds a
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.1.0 (2026-12-20)
+- The last-minute warning is a yellow box with its own big **Cancel** button and a seconds countdown.
+- In the last minute the window stays on top of other windows until you cancel, add time or the action runs.
 
 ### 1.0.0 (2026-12-19)
 - First version: shut down / restart / sleep after N minutes, presets, +5 minutes, cancel.

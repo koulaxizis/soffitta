@@ -5,14 +5,14 @@
       title: 'Shutdown timer', other: 'ΕΛ', ask: 'In how many minutes?', unit: 'minutes',
       less: 'Fewer minutes', more: 'More minutes', start: 'Start', add5: '+5 minutes', cancel: 'Cancel',
       acts: { shutdown: 'Shut down', restart: 'Restart', sleep: 'Sleep' },
-      runIn: (a) => a + ' in', at: 'At', hour: 'h', warn: 'Less than 1 minute left',
+      runIn: (a) => a + ' in', at: 'At', hour: 'h', warn: (a, s) => a + ' in ' + s + ' seconds',
       failed: 'Could not run the action. Your system may need permission.'
     },
     el: {
       title: 'Κλείσιμο υπολογιστή', other: 'EN', ask: 'Σε πόσα λεπτά;', unit: 'λεπτά',
       less: 'Λιγότερα λεπτά', more: 'Περισσότερα λεπτά', start: 'Έναρξη', add5: '+5 λεπτά', cancel: 'Ακύρωση',
       acts: { shutdown: 'Κλείσιμο', restart: 'Επανεκκίνηση', sleep: 'Ύπνος' },
-      runIn: (a) => a + ' σε', at: 'Στις', hour: 'ώρ.', warn: 'Σε λιγότερο από 1 λεπτό',
+      runIn: (a) => a + ' σε', at: 'Στις', hour: 'ώρ.', warn: (a, s) => a + ' σε ' + s + ' δευτερόλεπτα',
       failed: 'Η ενέργεια δεν έγινε. Ίσως το σύστημα θέλει άδεια.'
     }
   };
@@ -53,7 +53,6 @@
     $('start').textContent = T.start;
     $('add5').textContent = T.add5;
     $('cancel').textContent = T.cancel;
-    $('warn').textContent = T.warn;
     $('minutes').textContent = st.minutes;
     for (const b of document.querySelectorAll('[data-act]')) {
       b.textContent = T.acts[b.dataset.act];
@@ -74,6 +73,8 @@
     const end = new Date(st.endsAt);
     $('ends').textContent = T.at + ' ' + pad(end.getHours()) + ':' + pad(end.getMinutes());
     $('runline').textContent = T.runIn(T.acts[st.act]);
+    if (st.warned) $('warntext').textContent = T.warn(T.acts[st.act], s);
+    $('warncancel').textContent = T.cancel;
     $('arc').style.strokeDashoffset = String(Math.round(ARC * (1 - ms / st.total)));
   }
 
@@ -94,6 +95,7 @@
 
   function stop() {
     clearInterval(st.timer);
+    call('release_front').catch(() => {});
     st.timer = null;
     $('run').hidden = true;
     $('setup').hidden = false;
@@ -106,6 +108,7 @@
       st.warned = true;
       $('warn').hidden = false;
       call('bring_to_front').catch(() => {});
+      $('warncancel').focus();
     }
     if (ms <= 0) {
       const act = st.act;
@@ -123,9 +126,10 @@
   $('lang').addEventListener('click', () => { st.lang = st.lang === 'el' ? 'en' : 'el'; save(); paint(); });
   $('start').addEventListener('click', start);
   $('cancel').addEventListener('click', stop);
+  $('warncancel').addEventListener('click', stop);
   $('add5').addEventListener('click', () => {
     st.endsAt += 300000; st.total += 300000;
-    if (st.endsAt - Date.now() > 60000) { st.warned = false; $('warn').hidden = true; }
+    if (st.endsAt - Date.now() > 60000) { st.warned = false; $('warn').hidden = true; call('release_front').catch(() => {}); }
     paintRun();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && st.timer) stop(); });

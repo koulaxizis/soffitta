@@ -1,8 +1,8 @@
 # Soffitta Clipboard history
 
-Keeps the last texts you copied, so you can paste an earlier one again. Press Ctrl+Alt+V, pick it, done. Kept in memory only and gone when you quit; pause it before copying anything private.
+Keeps the last texts you copied, so you can paste an earlier one again. Press Ctrl+Alt+V, pick it, done. Kept in memory only and gone when you quit (except what you pin); pause it before copying anything private.
 
-History lives in memory only: nothing is written to disk, and it is gone when you quit. Up to 10–200 texts (no images), up to 100 KB each; the same text copied again moves to the top. **Ctrl+Alt+V** (Ctrl+Option+V on a Mac) shows the window; click an entry to copy it back, then paste. **Pause** stops recording, for passwords. On Windows, copies made by the app itself are kept out of Windows clipboard history. Closing the window keeps it in the tray; **Quit** is in the tray menu.
+History lives in memory only: nothing is written to disk, and it is gone when you quit. Up to 10–200 texts (no images), up to 100 KB each; the same text copied again moves to the top. **Ctrl+Alt+V** (Ctrl+Option+V on a Mac) shows the window; click an entry to copy it back, then paste. **Search** filters as you type. **☆ Pin** keeps a text you use often at the top: pinned texts are never dropped, survive **Clear all**, and are the only texts saved (up to 20, in the settings file next to the app) so they are back next time; **★** unpins and removes it from the file. **Pause** stops recording, for passwords. Copies that password managers mark as private are skipped on Windows and macOS. On Windows, copies made by the app itself are kept out of Windows clipboard history. Closing the window keeps it in the tray; **Quit** is in the tray menu.
 
 Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
 
@@ -12,7 +12,7 @@ Portable: one file, no installer, no account, no tracking, works offline. Englis
 | Linux (x86_64) | `Soffitta-Clips-<version>-linux-x86_64.AppImage` | `chmod +x` the file, then run it. |
 | macOS 11+ | `Soffitta-Clips-<version>-macos-universal.zip` | Unzip, right-click → **Open**. |
 
-Settings, if any, are kept in `soffitta-clips.json` next to the app.
+Settings (language, list size, pinned texts) are kept in `soffitta-clips.json` next to the app.
 
 ## Build
 
@@ -28,6 +28,10 @@ Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `pac
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.1.0 (2026-12-20)
+- **Pin** (☆/★): pinned texts stay on top, are never dropped and survive **Clear all**. Up to 20 are saved in the settings file, so they come back next time; nothing else is ever saved.
+- macOS: copies that password managers mark as private (concealed) are no longer kept, as on Windows.
 
 ### 1.0.0 (2026-12-19)
 - First version.

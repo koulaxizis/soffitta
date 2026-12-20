@@ -7,6 +7,8 @@
       how: 'The screen freezes: drag over the area you want, or click for the whole screen. Esc cancels. On a Mac, allow “Screen Recording” once.',
       tools: { arrow: '↗ Arrow', box: '▭ Box', blur: '▦ Blur' }, undo: '↶ Undo', again: 'New', save: 'Save PNG', copy: 'Copy',
       copied: 'Copied. Paste it into a message or document.', saved: 'Saved',
+      auto: 'Copy it at once', autoDone: 'Copied at once. After marking it, press Copy again.',
+      keyHint: 'Ctrl+Alt+S (Ctrl+Option+S on a Mac) takes a new screenshot from any program; for the whole screen, just click.',
       fail: 'The screen could not be read. On a Mac, allow Soffitta Snap in System Settings → Privacy & Security → Screen Recording, then try again.'
     },
     el: {
@@ -14,10 +16,12 @@
       how: 'Η οθόνη «παγώνει»: σύρε πάνω από την περιοχή που θέλεις ή κάνε κλικ για όλη την οθόνη. Το Esc ακυρώνει. Σε Mac, επίτρεψε μία φορά την «Εγγραφή οθόνης».',
       tools: { arrow: '↗ Βέλος', box: '▭ Πλαίσιο', blur: '▦ Θόλωμα' }, undo: '↶ Αναίρεση', again: 'Νέο', save: 'Αποθήκευση PNG', copy: 'Αντιγραφή',
       copied: 'Αντιγράφηκε. Επικόλλησέ το σε μήνυμα ή έγγραφο.', saved: 'Αποθηκεύτηκε',
+      auto: 'Αντιγραφή αμέσως', autoDone: 'Αντιγράφηκε αμέσως. Αν το σημειώσεις, πάτα ξανά Αντιγραφή.',
+      keyHint: 'Με Ctrl+Alt+S (Ctrl+Option+S σε Mac) βγάζεις νέο στιγμιότυπο από οποιοδήποτε πρόγραμμα· για όλη την οθόνη, απλώς κάνε κλικ.',
       fail: 'Δεν διαβάστηκε η οθόνη. Σε Mac, επίτρεψε το Soffitta Snap στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια → Εγγραφή οθόνης και ξαναδοκίμασε.'
     }
   };
-  const ui = { lang: S.lang, delay: 0, tool: 'arrow', color: '#e5312b' };
+  const ui = { lang: S.lang, delay: 0, tool: 'arrow', color: '#e5312b', auto: true };
   const canvas = $('canvas');
   const base = document.createElement('canvas');
   let ops = [], draft = null, startPt = null, toastTimer = 0;
@@ -107,7 +111,7 @@
     return new Promise((res, rej) => canvas.toBlob((b) => (b ? b.arrayBuffer().then((a) => res(new Uint8Array(a))) : rej(new Error('no image'))), 'image/png'));
   }
   const stamp = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return 'screenshot ' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + '-' + p(d.getMinutes()) + '-' + p(d.getSeconds()); };
-  async function copy() { try { await S.call('copy_png', await png()); toast(t().copied); } catch (e) { /* nothing to copy */ } }
+  async function copy(note) { try { await S.call('copy_png', await png()); toast(typeof note === 'string' ? note : t().copied); } catch (e) { /* nothing to copy */ } }
   async function save() {
     try {
       const bytes = await png();
@@ -129,6 +133,7 @@
       base.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(buf, 8, w * h * 4), w, h), 0, 0);
       ops = []; draft = null;
       show(true);
+      if (ui.auto) copy(t().autoDone);
     });
   }
 
@@ -148,6 +153,9 @@
     $('take').textContent = L.take;
     $('delayLabel').textContent = L.delay;
     $('how').textContent = L.how;
+    $('autoLabel').textContent = L.auto;
+    $('auto').checked = ui.auto;
+    $('keyHint').textContent = L.keyHint;
     $('delays').querySelectorAll('button').forEach((b) => { if (b.dataset.v === '0') b.textContent = L.now; b.setAttribute('aria-pressed', String(+b.dataset.v === ui.delay)); });
     $('tools').querySelectorAll('button').forEach((b) => { b.textContent = L.tools[b.dataset.tool]; b.setAttribute('aria-pressed', String(b.dataset.tool === ui.tool)); });
     $('colors').querySelectorAll('button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.c === ui.color)); b.title = b.dataset.c; b.setAttribute('aria-label', b.dataset.c); });
@@ -157,7 +165,8 @@
     $('size').textContent = W() ? W() + ' × ' + H() : '';
   }
 
-  const store = () => S.save({ lang: ui.lang, delay: ui.delay, tool: ui.tool, color: ui.color });
+  const store = () => S.save({ lang: ui.lang, delay: ui.delay, tool: ui.tool, color: ui.color, auto: ui.auto });
+  $('auto').addEventListener('change', (e) => { ui.auto = e.target.checked; store(); });
   $('take').addEventListener('click', take);
   $('again').addEventListener('click', take);
   $('delays').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { ui.delay = +b.dataset.v; store(); paint(); } });
@@ -177,6 +186,7 @@
   });
   if (S.T) {
     S.T.event.listen('shot', () => load().catch(() => {}));
+    S.T.event.listen('hotkey', take);
   }
 
   S.load().then((s) => {
@@ -184,6 +194,7 @@
     if ([0, 3, 5, 10].includes(s.delay)) ui.delay = s.delay;
     if (['arrow', 'box', 'blur'].includes(s.tool)) ui.tool = s.tool;
     if (['#e5312b', '#f2e94e', '#1f4fd8'].includes(s.color)) ui.color = s.color;
+    ui.auto = s.auto !== false;
     if (!S.T && location.search.includes('demo')) {
       // A drawn stand-in for a screenshot, for screenshots of the app itself.
       base.width = canvas.width = 1200; base.height = canvas.height = 700;

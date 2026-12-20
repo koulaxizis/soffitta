@@ -4,12 +4,14 @@
   const TEXT = {
     en: {
       title: 'Colour picker', other: 'ΕΛ', pick: 'Take a colour from the screen', recent: 'Recent', copy: 'Copy', copied: (v) => 'Copied ' + v,
-      note: 'The screen is frozen while you choose: move over it with the magnifier and click. Esc cancels. On a Mac, allow “Screen Recording” once.',
+      note: 'The screen is frozen while you choose: move over it with the magnifier and click (or use the arrow keys for one pixel at a time, then Enter). Esc cancels. On a Mac, allow “Screen Recording” once.',
+      contrast: (w, b) => 'Contrast as text: on white ' + w + ', on black ' + b + '. 4.5:1 or more reads well.',
       none: 'No colour yet', fail: 'The screen could not be read. On a Mac, allow Soffitta Color in System Settings → Privacy & Security → Screen Recording, then try again.'
     },
     el: {
       title: 'Χρώμα από την οθόνη', other: 'EN', pick: 'Πάρε χρώμα από την οθόνη', recent: 'Πρόσφατα', copy: 'Αντιγραφή', copied: (v) => 'Αντιγράφηκε ' + v,
-      note: 'Η οθόνη «παγώνει» όσο διαλέγεις: πέρνα από πάνω με τον μεγεθυντικό φακό και κάνε κλικ. Το Esc ακυρώνει. Σε Mac, επίτρεψε μία φορά την «Εγγραφή οθόνης».',
+      note: 'Η οθόνη «παγώνει» όσο διαλέγεις: πέρνα από πάνω με τον μεγεθυντικό φακό και κάνε κλικ (ή μετακινήσου ένα pixel τη φορά με τα βελάκια και πάτα Enter). Το Esc ακυρώνει. Σε Mac, επίτρεψε μία φορά την «Εγγραφή οθόνης».',
+      contrast: (w, b) => 'Αντίθεση ως κείμενο: σε λευκό ' + w + ', σε μαύρο ' + b + '. Από 4,5:1 και πάνω διαβάζεται καλά.',
       none: 'Κανένα χρώμα ακόμα', fail: 'Δεν διαβάστηκε η οθόνη. Σε Mac, επίτρεψε το Soffitta Color στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια → Εγγραφή οθόνης και ξαναδοκίμασε.'
     }
   };
@@ -32,6 +34,12 @@
     }
     return 'hsl(' + Math.round(h) + ', ' + Math.round(s * 100) + '%, ' + Math.round(l * 100) + '%)';
   }
+  // WCAG 2 contrast ratio against white and black.
+  function lum(c) {
+    const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   const fromHex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 
   function toast(text) {
@@ -62,6 +70,16 @@
       b.addEventListener('click', () => copy(v));
       return [dt, dd, b];
     }));
+    $('contrast').hidden = !cur;
+    if (cur) {
+      const L1 = lum(cur), fmt = (r) => S.num(r, ui.lang, 1) + ':1';
+      const w = ratio(L1, 1), b = ratio(L1, 0);
+      $('onWhite').style.color = $('onBlack').style.color = hex(cur);
+      $('onWhite').style.background = '#fff';
+      $('onBlack').style.background = '#000';
+      $('onWhite').title = fmt(w); $('onBlack').title = fmt(b);
+      $('contrastText').textContent = L.contrast(fmt(w), fmt(b));
+    }
     $('recentBox').hidden = !ui.recent.length;
     $('recent').replaceChildren(...ui.recent.map((h) => {
       const b = document.createElement('button'); b.type = 'button'; b.style.background = h; b.title = h; b.setAttribute('aria-label', h);

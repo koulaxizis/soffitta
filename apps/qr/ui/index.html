@@ -15,9 +15,10 @@
   </header>
 
   <section>
-    <div class="seg" role="radiogroup" id="modes">
+    <div class="seg three" role="radiogroup" id="modes">
       <button type="button" role="radio" data-mode="text" aria-checked="true"></button>
       <button type="button" role="radio" data-mode="wifi" aria-checked="false"></button>
+      <button type="button" role="radio" data-mode="card" aria-checked="false"></button>
     </div>
 
     <div class="field" id="textBox">
@@ -37,6 +38,13 @@
         </div>
       </div>
       <label class="check"><input type="checkbox" id="hidden"><span class="box"></span><span id="hiddenT"></span></label>
+    </div>
+
+    <div id="cardBox" class="wifi" hidden>
+      <div class="field"><label class="label" for="cname" id="cnameLabel"></label><input id="cname" type="text" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label class="label" for="cphone" id="cphoneLabel"></label><input id="cphone" type="text" autocomplete="off" spellcheck="false" inputmode="tel"></div>
+      <div class="field"><label class="label" for="cmail" id="cmailLabel"></label><input id="cmail" type="text" autocomplete="off" spellcheck="false" inputmode="email"></div>
+      <div class="field"><label class="label" for="corg" id="corgLabel"></label><input id="corg" type="text" autocomplete="off" spellcheck="false"></div>
     </div>
 
     <div class="code"><canvas id="canvas" width="264" height="264" aria-label="QR"></canvas><p class="muted center" id="hint"></p></div>

@@ -8,7 +8,8 @@
       dateNote: 'From the photo (EXIF), the name, or the date it was changed.', find: 'Find', with: 'Replace with',
       undo: 'Undo', go: (n) => (n ? 'Rename ' + n + ' files' : 'Nothing to rename'), empty: 'No files in this folder.',
       sum: (n, c) => n + ' files' + (c ? ' · ' + c + ' name clashes, fix them first' : ''), done: (n) => n + ' files renamed. Undo puts them back.',
-      undone: 'Names put back.', failed: 'Could not rename. Nothing was changed.'
+      undone: 'Names put back.', failed: 'Could not rename. Nothing was changed.',
+      all: 'All', none: 'None', undoN: (n) => 'Undo last rename (' + n + ')', pick: (n, m) => n + ' of ' + m + ' files ticked'
     },
     el: {
       title: 'Μαζική μετονομασία', other: 'EN', folder: 'Διάλεξε φάκελο', number: 'Αρίθμηση', date: 'Ημερομηνία', replace: 'Αντικατάσταση',
@@ -16,7 +17,8 @@
       dateNote: 'Από τη φωτογραφία (EXIF), το όνομα ή την ημερομηνία αλλαγής.', find: 'Βρες', with: 'Βάλε',
       undo: 'Αναίρεση', go: (n) => (n ? 'Μετονόμασε ' + n + ' αρχεία' : 'Τίποτα για αλλαγή'), empty: 'Δεν υπάρχουν αρχεία σε αυτόν τον φάκελο.',
       sum: (n, c) => n + ' αρχεία' + (c ? ' · ' + c + ' ίδια ονόματα, διόρθωσέ τα πρώτα' : ''), done: (n) => 'Μετονομάστηκαν ' + n + ' αρχεία. Η Αναίρεση τα επαναφέρει.',
-      undone: 'Τα ονόματα επανήλθαν.', failed: 'Η μετονομασία δεν έγινε. Δεν άλλαξε τίποτα.'
+      undone: 'Τα ονόματα επανήλθαν.', failed: 'Η μετονομασία δεν έγινε. Δεν άλλαξε τίποτα.',
+      all: 'Όλα', none: 'Κανένα', undoN: (n) => 'Αναίρεση τελευταίας μετονομασίας (' + n + ')', pick: (n, m) => n + ' από ' + m + ' αρχεία επιλεγμένα'
     }
   };
   const $ = (id) => document.getElementById(id);
@@ -36,7 +38,7 @@
   };
   const st = {
     lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en',
-    dir: '', files: [], mode: 'number', base: '', start: 1, where: 'before', fmt: 'datetime', find: '', with: '', undo: null, note: ''
+    dir: '', files: [], skip: new Set(), mode: 'number', base: '', start: 1, where: 'before', fmt: 'datetime', find: '', with: '', undo: null, note: ''
   };
   const t = () => TEXT[st.lang];
   const pad = (n, w) => String(n).padStart(w || 2, '0');
@@ -64,13 +66,17 @@
   }
   const dateStamp = (p, fmt) => p[0] + '-' + pad(p[1]) + '-' + pad(p[2]) + (fmt === 'date' ? '' : '_' + pad(p[3]) + pad(p[4]) + pad(p[5]));
 
+  // Only ticked files change; numbers count the ticked files only.
   function plan() {
-    const n = st.files.length;
+    const n = st.files.filter((f) => !st.skip.has(f.name)).length;
     const width = Math.max(2, String(st.start + n - 1).length);
     const seen = {};
-    return st.files.map((f, i) => {
+    let i = -1;
+    return st.files.map((f) => {
       const [stem, ext] = splitExt(f.name);
       let to = f.name;
+      if (st.skip.has(f.name)) return { from: f.name, to, off: true };
+      i++;
       if (st.mode === 'number') {
         const num = pad(st.start + i, width);
         to = (st.base.trim() ? clean(st.base.trim()) + ' ' : '') + num + ext;
@@ -108,8 +114,11 @@
     $('baseLabel').textContent = L.base; $('startLabel').textContent = L.start;
     $('findLabel').textContent = L.find; $('withLabel').textContent = L.with;
     $('dateNote').textContent = L.dateNote;
-    $('undo').textContent = L.undo;
-    $('undo').disabled = !st.undo;
+    const undoHere = st.undo && st.undo.dir === st.dir ? st.undo.pairs : null;
+    $('undo').textContent = undoHere ? L.undoN(undoHere.length) : L.undo;
+    $('undo').disabled = !undoHere;
+    $('picks').hidden = !st.files.length;
+    $('all').textContent = L.all; $('none').textContent = L.none;
     const pairs = plan();
     const bad = clashes(pairs);
     const ul = $('preview');
@@ -117,21 +126,26 @@
     if (st.dir && !st.files.length) { const li = document.createElement('li'); li.textContent = L.empty; ul.append(li); }
     pairs.forEach((p, i) => {
       const li = document.createElement('li');
-      li.className = bad[i] ? 'bad' : (p.from === p.to ? 'same' : '');
+      li.className = p.off ? 'off' : (bad[i] ? 'bad' : (p.from === p.to ? 'same' : ''));
+      const box = document.createElement('input');
+      box.type = 'checkbox'; box.checked = !p.off; box.setAttribute('aria-label', p.from);
+      box.addEventListener('change', () => { if (box.checked) st.skip.delete(p.from); else st.skip.add(p.from); st.note = ''; paint(); });
       const a = document.createElement('span'); a.textContent = p.from; a.title = p.from;
       const ar = document.createElement('span'); ar.className = 'arrow'; ar.textContent = '→';
       const z = document.createElement('span'); z.className = 'to'; z.textContent = p.to; z.title = p.to;
-      li.append(a, ar, z);
+      li.append(box, a, ar, z);
       ul.append(li);
     });
     const changes = pairs.filter((p) => p.from !== p.to).length;
     const nBad = bad.filter(Boolean).length;
-    $('summary').textContent = st.note || (st.dir ? L.sum(pairs.length, nBad) : '');
+    const ticked = pairs.length - st.skip.size;
+    $('summary').textContent = st.note || (st.dir ? (st.skip.size ? L.pick(ticked, pairs.length) + (nBad ? ' · ' + L.sum(0, nBad).replace(/^0[^·]*· /, '') : '') : L.sum(pairs.length, nBad)) : '');
     $('go').textContent = L.go(changes);
     $('go').disabled = !changes || nBad > 0;
   }
 
-  const save = () => call('save_settings', { json: JSON.stringify({ lang: st.lang, mode: st.mode, where: st.where, fmt: st.fmt }) }).catch(() => {});
+  // The last rename's Undo list is saved too, so Undo still works after the app is closed.
+  const save = () => call('save_settings', { json: JSON.stringify({ lang: st.lang, mode: st.mode, where: st.where, fmt: st.fmt, undo: st.undo }) }).catch(() => {});
   const load = () => call('load_settings').then((text) => {
     if (!text) return;
     const s = JSON.parse(text);
@@ -139,11 +153,13 @@
     if (['number', 'date', 'replace'].includes(s.mode)) st.mode = s.mode;
     if (s.where === 'before' || s.where === 'instead') st.where = s.where;
     if (s.fmt === 'date' || s.fmt === 'datetime') st.fmt = s.fmt;
+    const u = s.undo;
+    if (u && typeof u.dir === 'string' && Array.isArray(u.pairs) && u.pairs.length && u.pairs.every((p) => p && typeof p.from === 'string' && typeof p.to === 'string')) st.undo = { dir: u.dir, pairs: u.pairs };
   }).catch(() => {});
 
   function openDir(dir) {
     if (!dir) return;
-    st.dir = dir; st.undo = null; st.note = '';
+    st.dir = dir; st.skip = new Set(); st.note = '';
     if (!st.base) { st.base = dir.split(/[\\/]/).filter(Boolean).pop() || ''; $('base').value = st.base; }
     return call('list', { dir }).then((f) => { st.files = f || []; paint(); }).catch(() => { st.files = []; paint(); });
   }
@@ -152,7 +168,7 @@
   function go(pairs, note) {
     $('error').hidden = true;
     call('rename', { dir: st.dir, pairs: pairs.filter((p) => p.from !== p.to) })
-      .then((r) => { st.undo = note === 'undo' ? null : r.undo; st.note = note === 'undo' ? t().undone : t().done(r.renamed); return reload(); })
+      .then((r) => { st.undo = note === 'undo' || !r.undo.length ? null : { dir: st.dir, pairs: r.undo }; st.skip = new Set(); save(); st.note = note === 'undo' ? t().undone : t().done(r.renamed); return reload(); })
       .catch(() => { $('error').textContent = t().failed; $('error').hidden = false; });
   }
 
@@ -165,9 +181,12 @@
   $('find').addEventListener('input', () => { st.find = $('find').value; st.note = ''; paint(); });
   $('with').addEventListener('input', () => { st.with = $('with').value; st.note = ''; paint(); });
   $('go').addEventListener('click', () => go(plan()));
-  $('undo').addEventListener('click', () => { if (st.undo) go(st.undo, 'undo'); });
+  $('undo').addEventListener('click', () => { if (st.undo && st.undo.dir === st.dir) go(st.undo.pairs, 'undo'); });
+  $('all').addEventListener('click', () => { st.skip = new Set(); st.note = ''; paint(); });
+  $('none').addEventListener('click', () => { st.skip = new Set(st.files.map((f) => f.name)); st.note = ''; paint(); });
   $('lang').addEventListener('click', () => { st.lang = st.lang === 'el' ? 'en' : 'el'; save(); paint(); });
 
   paint();
-  load().then(paint);
+  // After a restart, open the folder of the last rename so its Undo is one click away.
+  load().then(() => { paint(); if (st.undo && !st.dir) openDir(st.undo.dir); });
 }

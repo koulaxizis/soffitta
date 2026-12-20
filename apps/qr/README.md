@@ -2,7 +2,7 @@
 
 Makes a QR code for a link, any text or your Wi-Fi, so guests join with their phone camera. Save as PNG or SVG for print, or copy.
 
-**Link or text** or **Wi-Fi** (network name, password, WPA/WEP/none, hidden network). The code updates as you type. **Save PNG** (large, for print), **Save SVG** (sharp at any size) or **Copy** the picture. Error correction M with a quiet margin, so it scans from paper and screens.
+**Link or text**, **Wi-Fi** (network name, password, WPA/WEP/none, hidden network) or **Contact** (name, phone, email, company: a vCard that phone cameras offer to save as a new contact, handy on a business card or a shop window). The code updates as you type. **Save PNG** (large, for print), **Save SVG** (sharp at any size) or **Copy** the picture. Error correction M with a quiet margin, so it scans from paper and screens.
 
 Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
 
@@ -28,6 +28,9 @@ Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `pac
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.1.0 (2026-12-20)
+- **Contact**: a QR code with a name, phone, email and company (vCard); phone cameras offer to save it as a new contact.
 
 ### 1.0.0 (2026-12-19)
 - First version.

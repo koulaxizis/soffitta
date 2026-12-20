@@ -16,7 +16,8 @@
         shader: ['Graphics caches', 'Older than 7 days'],
         browser: ['Browser cache', 'Only for closed browsers']
       },
-      open: (b) => 'Close ' + b + ' first', perm: 'Needs permission (Full Disk Access)'
+      open: (b) => 'Close ' + b + ' first', perm: 'Needs permission (Full Disk Access)',
+      last: (d, s, all) => 'Last clean: ' + d + ', ' + s + ' · ' + all + ' in total'
     },
     el: {
       title: 'Καθαρισμός άχρηστων', other: 'EN', canFree: 'Μπορείς να ελευθερώσεις', scanning: 'Έλεγχος…',
@@ -33,7 +34,8 @@
         shader: ['Cache γραφικών', 'Παλιότερη από 7 μέρες'],
         browser: ['Cache περιηγητή', 'Μόνο για κλειστούς περιηγητές']
       },
-      open: (b) => 'Κλείσε πρώτα: ' + b, perm: 'Θέλει άδεια (Πλήρης πρόσβαση δίσκου)'
+      open: (b) => 'Κλείσε πρώτα: ' + b, perm: 'Θέλει άδεια (Πλήρης πρόσβαση δίσκου)',
+      last: (d, s, all) => 'Τελευταίος καθαρισμός: ' + d + ', ' + s + ' · ' + all + ' συνολικά'
     }
   };
   const IDS = ['temp', 'thumbs', 'trash', 'crash', 'logs', 'shader', 'browser'];
@@ -63,17 +65,20 @@
 
   const st = {
     lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en',
-    on: new Set(DEFAULT_ON), os: '', found: [], busy: true, phase: 'pick', result: null
+    on: new Set(DEFAULT_ON), os: '', found: [], busy: true, phase: 'pick', result: null,
+    last: null // { at: ms, bytes, total } of the last clean, kept in the settings file
   };
   const t = () => TEXT[st.lang];
 
   // Portable: settings are kept in soffitta-cleaner.json next to the app.
-  const save = () => { call('save_settings', { json: JSON.stringify({ lang: st.lang, on: [...st.on] }) }).catch(() => {}); };
+  const save = () => { call('save_settings', { json: JSON.stringify({ lang: st.lang, on: [...st.on], last: st.last }) }).catch(() => {}); };
   const load = () => call('load_settings').then((text) => {
     if (!text) return;
     const s = JSON.parse(text);
     if (s.lang === 'el' || s.lang === 'en') st.lang = s.lang;
     if (Array.isArray(s.on)) st.on = new Set(s.on.filter((id) => IDS.includes(id)));
+    const l = s.last;
+    if (l && Number.isFinite(l.at) && Number.isFinite(l.bytes) && Number.isFinite(l.total) && l.bytes >= 0 && l.total >= l.bytes) st.last = { at: l.at, bytes: l.bytes, total: l.total };
   }).catch(() => {});
 
   function size(bytes) {
@@ -156,6 +161,11 @@
     const scanning = st.busy && st.phase === 'pick';
     $('totalLabel').textContent = T.canFree;
     $('total').textContent = scanning ? T.scanning : size(chosenBytes());
+    $('last').hidden = !st.last;
+    if (st.last) {
+      const d = new Date(st.last.at).toLocaleDateString(st.lang === 'el' ? 'el-GR' : 'en-GB', { day: 'numeric', month: 'short' });
+      $('last').textContent = T.last(d, size(st.last.bytes), size(st.last.total));
+    }
     paintList();
     const n = chosen().length;
     $('cleanBtn').textContent = st.phase === 'cleaning' ? T.cleaning : (n ? T.clean(size(chosenBytes())) : T.nothing);
@@ -180,6 +190,8 @@
     paint();
     call('clean', { ids }).then((res) => {
       st.result = res.reduce((a, r) => ({ bytes: a.bytes + r.bytes, skipped: a.skipped + r.skipped }), { bytes: 0, skipped: 0 });
+      st.last = { at: Date.now(), bytes: st.result.bytes, total: (st.last ? st.last.total : 0) + st.result.bytes };
+      save();
       st.phase = 'done';
     }).catch(() => { st.phase = 'pick'; showError(); })
       .finally(() => { st.busy = false; paint(); if (st.phase === 'done') $('again').focus(); });

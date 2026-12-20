@@ -1,6 +1,6 @@
 [package]
 name = "soffitta-snap"
-version = "1.0.0"
+version = "1.1.0"
 description = "Soffitta Screenshot"
 authors = ["Christos Koulaxizis"]
 license = "MIT"
@@ -20,6 +20,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 image = { version = "0.25", default-features = false, features = ["png"] }
 tauri-plugin-dialog = "2"
+tauri-plugin-global-shortcut = "2"
 arboard = "3"
 
 [target.'cfg(windows)'.dependencies]

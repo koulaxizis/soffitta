@@ -7,14 +7,18 @@
       ph: 'https://… or any text', ssid: 'Network name', wpass: 'Password', sec: 'Security', open: 'None',
       hidden: 'Hidden network', copy: 'Copy', copied: 'Copied as a picture', saved: 'Saved',
       hint: 'Point a phone camera at it.', wifiHint: 'Point a phone camera at it to join the network.',
-      empty: 'Type something to make a code.', long: 'Too long for a QR code. Shorten the text.'
+      empty: 'Type something to make a code.', long: 'Too long for a QR code. Shorten the text.',
+      card: 'Contact', cname: 'Name', cphone: 'Phone', cmail: 'Email', corg: 'Company (if any)',
+      cardHint: 'Point a phone camera at it to save the contact.'
     },
     el: {
       title: 'QR', other: 'EN', text: 'Κείμενο ή link', wifi: 'Wi‑Fi', textLabel: 'Κείμενο ή link',
       ph: 'https://… ή οποιοδήποτε κείμενο', ssid: 'Όνομα δικτύου', wpass: 'Κωδικός', sec: 'Ασφάλεια', open: 'Καμία',
       hidden: 'Κρυφό δίκτυο', copy: 'Αντιγραφή', copied: 'Αντιγράφηκε ως εικόνα', saved: 'Αποθηκεύτηκε',
       hint: 'Στόχευσε με την κάμερα του κινητού.', wifiHint: 'Στόχευσε με την κάμερα του κινητού για να συνδεθεί στο δίκτυο.',
-      empty: 'Γράψε κάτι για να φτιαχτεί ο κωδικός.', long: 'Πολύ μεγάλο για QR. Κάνε το κείμενο πιο σύντομο.'
+      empty: 'Γράψε κάτι για να φτιαχτεί ο κωδικός.', long: 'Πολύ μεγάλο για QR. Κάνε το κείμενο πιο σύντομο.',
+      card: 'Επαφή', cname: 'Όνομα', cphone: 'Τηλέφωνο', cmail: 'Email', corg: 'Εταιρεία (αν υπάρχει)',
+      cardHint: 'Στόχευσε με την κάμερα του κινητού για να αποθηκευτεί η επαφή.'
     }
   };
   const ui = { lang: S.lang, mode: 'text', sec: 'WPA' };
@@ -25,8 +29,21 @@
 
   // Wi‑Fi join text (the format phones read): special characters get a backslash.
   const esc = (s) => s.replace(/([\\;,:"])/g, '\\$1');
+  // Contact: a vCard 3.0, which phone cameras offer to save as a new contact.
+  const vesc = (s) => s.replace(/([\\;,])/g, '\\$1').replace(/\r?\n/g, ' ');
+  function vcard() {
+    const v = (id) => $(id).value.trim();
+    if (!v('cname') && !v('cphone') && !v('cmail')) return '';
+    const lines = ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + vesc(v('cname')), 'N:' + vesc(v('cname')) + ';;;;'];
+    if (v('corg')) lines.push('ORG:' + vesc(v('corg')));
+    if (v('cphone')) lines.push('TEL;TYPE=CELL:' + v('cphone').replace(/[^0-9+()#* -]/g, ''));
+    if (v('cmail')) lines.push('EMAIL:' + vesc(v('cmail')));
+    lines.push('END:VCARD');
+    return lines.join('\r\n');
+  }
   function payload() {
     if (ui.mode === 'text') return $('text').value.trim();
+    if (ui.mode === 'card') return vcard();
     const ssid = $('ssid').value;
     if (!ssid) return '';
     const pass = ui.sec === 'nopass' ? '' : $('wpass').value;
@@ -34,6 +51,7 @@
   }
   function fileName() {
     if (ui.mode === 'wifi') return 'wifi-' + $('ssid').value;
+    if (ui.mode === 'card') return 'contact-' + ($('cname').value.trim() || 'qr');
     const v = $('text').value.trim().replace(/^https?:\/\//, '').replace(/[^\p{L}\p{N}._-]+/gu, '-');
     return 'qr-' + v.slice(0, 40);
   }
@@ -72,6 +90,8 @@
     });
     $('textBox').hidden = ui.mode !== 'text';
     $('wifiBox').hidden = ui.mode !== 'wifi';
+    $('cardBox').hidden = ui.mode !== 'card';
+    ['cname', 'cphone', 'cmail', 'corg'].forEach((id) => { $(id + 'Label').textContent = L[id]; });
     $('textLabel').textContent = L.textLabel;
     $('text').placeholder = L.ph;
     $('ssidLabel').textContent = L.ssid;
@@ -82,7 +102,7 @@
     $('wpass').disabled = ui.sec === 'nopass';
     $('hiddenT').textContent = L.hidden;
     $('copy').textContent = L.copy;
-    $('hint').textContent = state === 'ok' ? (ui.mode === 'wifi' ? L.wifiHint : L.hint) : (state === 'long' ? L.long : L.empty);
+    $('hint').textContent = state === 'ok' ? (ui.mode === 'wifi' ? L.wifiHint : ui.mode === 'card' ? L.cardHint : L.hint) : (state === 'long' ? L.long : L.empty);
     ['png', 'svg', 'copy'].forEach((id) => { $(id).disabled = state !== 'ok'; });
     draw();
   }
@@ -104,7 +124,7 @@
     if (!b) return;
     ui.sec = b.dataset.sec; refresh();
   });
-  ['text', 'ssid', 'wpass'].forEach((id) => $(id).addEventListener('input', refresh));
+  ['text', 'ssid', 'wpass', 'cname', 'cphone', 'cmail', 'corg'].forEach((id) => $(id).addEventListener('input', refresh));
   $('hidden').addEventListener('change', refresh);
   ['png', 'svg'].forEach((kind) => $(kind).addEventListener('click', () => {
     S.call('save', { text: payload(), kind, name: fileName() }).then((p) => { if (p) toast(t().saved); }).catch(() => {});
@@ -124,6 +144,7 @@
       }
       current = { width: w, modules: m.join('') }; state = 'ok';
       $('text').value = 'https://soffitta.site/';
+      if (location.search.includes('card')) { ui.mode = 'card'; $('cname').value = 'Μαρία Παπαδοπούλου'; $('cphone').value = '+30 690 000 0000'; $('cmail').value = 'maria@example.com'; }
       if (location.search.includes('wifi')) { ui.mode = 'wifi'; $('ssid').value = 'Σπίτι 5G'; $('wpass').value = 'kalimera-2026'; }
     }
     paint();
