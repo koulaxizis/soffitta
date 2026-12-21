@@ -2,6 +2,10 @@
 
 > Small, free desktop tools that do one thing well, for Windows, Linux and macOS. Portable (one file, no installer), no account, no ads, no tracking, works offline. Open source, MIT licence. English and Greek.
 
+## Hub
+
+- [Soffitta Hub 1.0.0](https://soffitta.site/#hub): one app to download, update, open and remove all the tools with one click, with each tool's description and changelog (English and Greek); every file checked with SHA-256; portable, tools go in a folder next to it. Reads https://soffitta.site/catalog.json. Downloads: [Windows .exe](https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.0/Soffitta-Hub-1.0.0-windows-x64.exe), [macOS .zip](https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.0/Soffitta-Hub-1.0.0-macos-universal.zip), [Linux .AppImage](https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.0/Soffitta-Hub-1.0.0-linux-x86_64.AppImage), [checksums](https://github.com/koulaxizis/soffitta/releases/tag/hub-v1.0.0).
+
 ## Tools
 
 - [Shutdown timer 1.1.0](https://soffitta.site/#shutdown): shut down, restart or put the computer to sleep after a set number of minutes. Downloads: [Windows .exe](https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-windows-x64.exe), [macOS .zip](https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-macos-universal.zip), [Linux .AppImage](https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-linux-x86_64.AppImage), [checksums](https://github.com/koulaxizis/soffitta/releases/tag/shutdown-v1.1.0).

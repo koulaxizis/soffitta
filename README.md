@@ -7,8 +7,11 @@
 Small, free, everyday desktop tools for Windows, Linux and macOS. Portable, no account, no tracking, MIT.
 Home and downloads: **[soffitta.site](https://soffitta.site/)**
 
+**[Soffitta Hub](apps/hub)** gets, updates and opens all the tools with one click (also portable).
+
 | Tool | Folder | Status |
 |---|---|---|
+| Soffitta Hub | [apps/hub](apps/hub) | 1.0.0 |
 | Shutdown timer | [apps/shutdown](apps/shutdown) | 1.1.0 |
 | Junk cleaner | [apps/cleaner](apps/cleaner) | 1.1.0 |
 | Auto-clicker | [apps/clicker](apps/clicker) | 1.1.0 |
