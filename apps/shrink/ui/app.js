@@ -12,7 +12,7 @@
       working: (i, n) => 'Working… ' + i + ' / ' + n,
       sum: (n, a, b) => n + (n === 1 ? ' picture, ' : ' pictures, ') + a + ' → ' + b,
       over: (n) => n + ' did not fit under the size; the smallest try was kept.',
-      skipped: 'skipped', big: 'over 200 MB', failed: 'could not open', show: 'Show the new files',
+      skipped: 'skipped', big: 'over 200 MB', failed: 'could not open', show: 'Show the new files', newFolder: 'In a new folder "Small"', folder: 'Small',
       none: 'No pictures there (JPG, PNG, WebP, GIF, BMP, AVIF).',
       for: 'Ready choices', uses: { email: 'For email', web: 'For the web', print: 'For printing' },
       sumFrom: (n, a, b, p) => n + (n === 1 ? ' picture' : ' pictures') + ': from ' + a + ' to ' + b + (p > 0 ? ' (' + p + '% smaller)' : '')
@@ -26,7 +26,7 @@
       working: (i, n) => 'Δουλεύω… ' + i + ' / ' + n,
       sum: (n, a, b) => n + (n === 1 ? ' εικόνα, ' : ' εικόνες, ') + a + ' → ' + b,
       over: (n) => n + ' δεν χώρεσαν στο μέγεθος· κράτησα τη μικρότερη δοκιμή.',
-      skipped: 'παράλειψη', big: 'πάνω από 200 MB', failed: 'δεν ανοίγει', show: 'Δείξε τα νέα αρχεία',
+      skipped: 'παράλειψη', big: 'πάνω από 200 MB', failed: 'δεν ανοίγει', show: 'Δείξε τα νέα αρχεία', newFolder: 'Σε νέο φάκελο «Μικρές»', folder: 'Μικρές',
       none: 'Δεν βρέθηκαν εικόνες (JPG, PNG, WebP, GIF, BMP, AVIF).',
       for: 'Έτοιμες επιλογές', uses: { email: 'Για email', web: 'Για web', print: 'Για εκτύπωση' },
       sumFrom: (n, a, b, p) => n + (n === 1 ? ' εικόνα' : ' εικόνες') + ': από ' + a + ' σε ' + b + (p > 0 ? ' (' + p + '% μικρότερες)' : '')
@@ -35,7 +35,7 @@
   const $ = (id) => document.getElementById(id);
   const T = window.__TAURI__;
   const call = (cmd, args, opts) => (T ? T.core.invoke(cmd, args, opts) : Promise.reject(new Error('no app')));
-  const ui = { lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en', side: 1920, fmt: 'jpg', q: 82, underOn: false, underMb: 2, strip: true };
+  const ui = { lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en', side: 1920, fmt: 'jpg', q: 82, underOn: false, underMb: 2, strip: true, folder: false };
   let pics = [];           // { path, name, size, big, status, out }
   let busy = false;
   let made = [];           // paths of new files
@@ -59,7 +59,7 @@
     return (ui.lang === 'el' ? s.replace('.', ',') : s) + unit;
   };
 
-  const save = () => call('save_settings', { json: JSON.stringify({ lang: ui.lang, side: ui.side, fmt: ui.fmt, q: ui.q, underOn: ui.underOn, underMb: ui.underMb, strip: ui.strip }) }).catch(() => {});
+  const save = () => call('save_settings', { json: JSON.stringify({ lang: ui.lang, side: ui.side, fmt: ui.fmt, q: ui.q, underOn: ui.underOn, underMb: ui.underMb, strip: ui.strip, folder: ui.folder }) }).catch(() => {});
   const load = () => call('load_settings').then((text) => {
     if (!text) return;
     const s = JSON.parse(text);
@@ -68,6 +68,7 @@
     if (['jpg', 'webp', 'png'].includes(s.fmt)) ui.fmt = s.fmt;
     if (Number.isFinite(s.q) && s.q >= 40 && s.q <= 95) ui.q = Math.round(s.q);
     ui.underOn = s.underOn === true;
+    ui.folder = s.folder === true;
     if (Number.isFinite(s.underMb) && s.underMb >= 0.1 && s.underMb <= 100) ui.underMb = s.underMb;
     ui.strip = s.strip !== false;
   }).catch(() => {});
@@ -111,6 +112,8 @@
     $('underMb').value = ui.underMb;
     $('underMb').disabled = !ui.underOn;
     $('strip').checked = ui.strip;
+    $('folder').checked = ui.folder;
+    $('folderLabel').textContent = L.newFolder;
     const usable = pics.filter((p) => !p.big).length;
     $('listHead').hidden = $('list').hidden = !pics.length;
     $('count').textContent = L.count(pics.length);
@@ -205,7 +208,7 @@
       try {
         const bytes = await call('read', { path: p.path });
         const r = await shrinkOne(bytes, opt);
-        const path = await call('save', r.bytes, { headers: { 'x-orig': encodeURIComponent(p.path), 'x-name': encodeURIComponent(K.outName(p.name, opt.fmt)) } });
+        const path = await call('save', r.bytes, { headers: { 'x-orig': encodeURIComponent(p.path), 'x-name': encodeURIComponent(K.outName(p.name, opt.fmt)), 'x-folder': encodeURIComponent(ui.folder ? t().folder : '') } });
         p.out = r.bytes.length; p.status = 'done';
         made.push(path);
         before += p.size; after += p.out; n++;
@@ -245,6 +248,7 @@
     save(); paint();
   });
   $('strip').addEventListener('change', (e) => { ui.strip = e.target.checked; save(); paint(); });
+  $('folder').addEventListener('change', (e) => { ui.folder = e.target.checked; save(); paint(); });
   $('go').addEventListener('click', run);
   $('show').addEventListener('click', () => { if (made.length) call('reveal', { path: made[0] }).catch(() => {}); });
   $('lang').addEventListener('click', () => { ui.lang = ui.lang === 'el' ? 'en' : 'el'; save(); paint(); });

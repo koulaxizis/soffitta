@@ -40,6 +40,9 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- **Only** between two times and, if you like, **Mon–Fri**: outside working hours there are no reminders and the time does not count (overnight spans such as 22:00–06:00 work too).
+
 ### 1.1.1 (2026-12-20)
 - macOS: no reminders while another app is full screen (a video, slides, a game), as on Windows and Linux.
 

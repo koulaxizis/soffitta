@@ -31,6 +31,10 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- **What am I working on?**: one line under the clock, shown in the tray while you focus.
+- Seven small bars show the minutes of focus for each of the last seven days.
+
 ### 1.1.0 (2026-12-20)
 - **Today: 4 rounds · 1 h 40′** under the clock: finished focus parts of the day, kept in the settings file, new each day.
 - Pick the end sound: **Chime**, **Bell** or **Soft** (you hear it when you pick it).

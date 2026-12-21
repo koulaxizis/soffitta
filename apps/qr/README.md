@@ -25,9 +25,13 @@ cargo test --manifest-path src-tauri/Cargo.toml
 Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge to
 `main`; `.github/workflows/qr.yml` (with the shared `app.yml`) publishes `qr-vX.Y.Z`.
 
-Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
+Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). QR reading: [rqrr](https://github.com/WanzenBug/rqrr) (MIT or Apache-2.0). Code: MIT.
 
 ## Changelog
+
+### 1.2.0 (2026-12-21)
+- **Print a Wi‑Fi card** (A6): network name, password and the code on one card for the fridge or the front desk.
+- **Read a QR code from a picture**: a photo or a screenshot; Wi‑Fi and contact codes fill their own form. Reading uses rqrr (MIT/Apache-2.0).
 
 ### 1.1.0 (2026-12-20)
 - **Contact**: a QR code with a name, phone, email and company (vCard); phone cameras offer to save it as a new contact.

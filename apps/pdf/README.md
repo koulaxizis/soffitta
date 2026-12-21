@@ -31,6 +31,9 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- Pictures → PDF: **Smaller, for email** makes every picture at most 1600 px and stores it as JPEG, for a much smaller file.
+
 ### 1.1.0 (2026-12-20)
 - Drag ⠿ to change the order of the pictures or PDFs.
 - ⟳ turns a picture's page, or every page of a PDF, by a quarter (90°, 180°, 270°) in the new file; originals never change.

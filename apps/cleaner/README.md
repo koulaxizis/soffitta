@@ -49,6 +49,10 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- An ⓘ next to each kind of file explains in one line what it is and why it is safe to clean.
+- A bar shows the free space on the disk, and how much it grows once the selection is cleaned.
+
 ### 1.1.0 (2026-12-20)
 - Under the total: when you last cleaned, how much it freed, and how much in total so far.
 

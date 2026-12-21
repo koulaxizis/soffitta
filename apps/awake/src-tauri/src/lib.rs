@@ -153,6 +153,49 @@ fn hold(screen: bool) -> Result<(Hold, bool), String> {
 #[derive(Default)]
 struct State(Mutex<Option<Hold>>);
 
+/// True only when the computer is sure to be running on its battery (unplugged). A desktop, or a
+/// system that cannot tell, answers false, so "only while plugged in" never stops it there.
+#[tauri::command]
+fn on_battery() -> bool {
+    on_battery_now()
+}
+
+#[cfg(windows)]
+fn on_battery_now() -> bool {
+    use windows_sys::Win32::System::Power::{GetSystemPowerStatus, SYSTEM_POWER_STATUS};
+    let mut s: SYSTEM_POWER_STATUS = unsafe { std::mem::zeroed() };
+    // ACLineStatus: 0 = on battery, 1 = plugged in, 255 = unknown.
+    let ok = unsafe { GetSystemPowerStatus(&mut s) };
+    ok != 0 && s.ACLineStatus == 0
+}
+
+#[cfg(target_os = "macos")]
+fn on_battery_now() -> bool {
+    std::process::Command::new("/usr/bin/pmset")
+        .args(["-g", "batt"])
+        .output()
+        .map(|o| String::from_utf8_lossy(&o.stdout).contains("'Battery Power'"))
+        .unwrap_or(false)
+}
+
+#[cfg(all(unix, not(target_os = "macos")))]
+fn on_battery_now() -> bool {
+    let Ok(rd) = std::fs::read_dir("/sys/class/power_supply") else { return false };
+    let read = |p: &std::path::Path, f: &str| std::fs::read_to_string(p.join(f)).map(|s| s.trim().to_string()).unwrap_or_default();
+    let mut discharging = false;
+    for e in rd.flatten() {
+        let p = e.path();
+        let kind = read(&p, "type");
+        if kind == "Mains" && read(&p, "online") == "1" {
+            return false;
+        }
+        if kind == "Battery" && read(&p, "scope") != "Device" && read(&p, "status") == "Discharging" {
+            discharging = true;
+        }
+    }
+    discharging
+}
+
 #[tauri::command]
 fn start(screen: bool, state: tauri::State<'_, State>) -> Result<Started, String> {
     let mut slot = state.0.lock().map_err(|_| "busy")?;
@@ -286,7 +329,7 @@ pub fn run() {
                 }
             }
         })
-        .invoke_handler(tauri::generate_handler![start, stop, tray_state, load_settings, save_settings])
+        .invoke_handler(tauri::generate_handler![on_battery, start, stop, tray_state, load_settings, save_settings])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Keep awake");
 }
@@ -294,6 +337,11 @@ pub fn run() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_power_source_can_be_asked() {
+        let _ = on_battery();
+    }
 
     /// Holding and releasing must not panic, even where no inhibitor service exists (CI).
     #[test]

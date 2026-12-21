@@ -29,6 +29,9 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- After Ctrl+Alt+V, the keys **1–9** paste-pick a text at once (Alt+1–9 while you search). Each of the first nine shows its number.
+
 ### 1.1.0 (2026-12-20)
 - **Pin** (☆/★): pinned texts stay on top, are never dropped and survive **Clear all**. Up to 20 are saved in the settings file, so they come back next time; nothing else is ever saved.
 - macOS: copies that password managers mark as private (concealed) are no longer kept, as on Windows.

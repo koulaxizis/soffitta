@@ -54,9 +54,20 @@
       <button id="svg" type="button">SVG</button>
       <button id="copy" type="button"></button>
     </div>
+    <button id="printBtn" type="button" hidden></button>
+    <button id="readBtn" class="link left" type="button"></button>
   </section>
   <p id="toast" class="toast" role="status" hidden></p>
 </main>
+<div class="printcard" id="printCard" aria-hidden="true">
+  <p class="pc-title" id="pcTitle">Wi‑Fi</p>
+  <img id="pcCode" alt="">
+  <dl>
+    <dt id="pcNetL"></dt><dd id="pcNet"></dd>
+    <dt id="pcPassL"></dt><dd id="pcPass"></dd>
+  </dl>
+  <p class="pc-hint" id="pcHint"></p>
+</div>
 <script src="base.js"></script>
 <script src="app.js"></script>
 </body>

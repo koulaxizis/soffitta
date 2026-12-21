@@ -45,6 +45,10 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- **Skip temporary files** (on by default): caches, node_modules, Thumbs.db, .DS_Store, half-downloaded files and the like are left out.
+- Every copy is checked after it is made (each file read back and compared; a ZIP fully read); the last line says «checked ✓». Old ZIPs are only removed after the new one checks out.
+
 ### 1.1.0 (2026-12-20)
 - A line with the last backup and whether it went well, e.g. *Last backup: yesterday 21:00, OK*.
 - When the backup disk is plugged in while the app is open, a yellow box offers **Back up now** and the app asks for attention.

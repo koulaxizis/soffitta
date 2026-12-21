@@ -12,7 +12,8 @@
       tray: 'It keeps running next to the clock (in the tray). Closing this window does not stop it.',
       test: 'Show one now', quit: 'Quit',
       pause: 'Pause for 1 hour', resume: 'Resume reminders', pausedTill: (x) => 'Paused until ' + x,
-      autoQuiet: 'Also paused by itself while a video, a presentation or a game is full screen.'
+      autoQuiet: 'Also paused by itself while a video, a presentation or a game is full screen.',
+      only: 'Only', weekdays: 'Mon–Fri', from: 'from', to: 'to', outside: 'Outside working hours now: no reminders.'
     },
     el: {
       title: 'Υπενθύμιση διαλείμματος', other: 'EN',
@@ -23,13 +24,40 @@
       tray: 'Μένει δίπλα στο ρολόι, στο πλαίσιο συστήματος. Το κλείσιμο του παραθύρου δεν το σταματά.',
       test: 'Δείξε μία τώρα', quit: 'Έξοδος',
       pause: 'Παύση για 1 ώρα', resume: 'Συνέχεια υπενθυμίσεων', pausedTill: (x) => 'Σε παύση μέχρι τις ' + x,
-      autoQuiet: 'Σταματά και μόνο του όσο ένα βίντεο, μια παρουσίαση ή ένα παιχνίδι είναι σε πλήρη οθόνη.'
+      autoQuiet: 'Σταματά και μόνο του όσο ένα βίντεο, μια παρουσίαση ή ένα παιχνίδι είναι σε πλήρη οθόνη.',
+      only: 'Μόνο', weekdays: 'Δευ–Παρ', from: 'από', to: 'έως', outside: 'Τώρα είναι εκτός ωραρίου: καμία υπενθύμιση.'
     }
   };
   const $ = (id) => document.getElementById(id);
   const T = window.__TAURI__;
   const call = (cmd, args) => (T ? T.core.invoke(cmd, args) : Promise.resolve(cmd === 'samples' ? { samples: [], quiet: false } : null));
-  const ui = { lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en', pauseUntil: 0 };
+  const ui = { lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en', pauseUntil: 0,
+    hours: { on: false, from: '09:00', to: '18:00', weekdays: true } };
+  const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
+  const mins = (hhmm) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3));
+  // Working hours: reminders and the count only inside them (an overnight span such as 22:00–06:00 works too).
+  function inHours(ms) {
+    const h = ui.hours;
+    if (!h.on) return true;
+    const d = new Date(ms);
+    const day = d.getDay();
+    const m = d.getHours() * 60 + d.getMinutes();
+    const a = mins(h.from), b = mins(h.to);
+    if (a === b) return !h.weekdays || (day >= 1 && day <= 5);
+    const inside = a < b ? m >= a && m < b : m >= a || m < b;
+    // for an overnight span the weekday is the day it started on
+    const startDay = a < b || m >= a ? day : (day + 6) % 7;
+    return inside && (!h.weekdays || (startDay >= 1 && startDay <= 5));
+  }
+  function cleanHours(v) {
+    v = v && typeof v === 'object' ? v : {};
+    return {
+      on: v.on === true,
+      from: HHMM.test(v.from) ? v.from : '09:00',
+      to: HHMM.test(v.to) ? v.to : '18:00',
+      weekdays: v.weekdays !== false
+    };
+  }
   const PAUSE = 60 * 60000;
   const paused = () => ui.pauseUntil > Date.now();
   const pad = (n) => String(n).padStart(2, '0');
@@ -40,13 +68,14 @@
 
   const save = () => {
     savedAt = Date.now();
-    return call('save_settings', { json: JSON.stringify({ lang: ui.lang, breaks: st, pauseUntil: ui.pauseUntil }) }).catch(() => {});
+    return call('save_settings', { json: JSON.stringify({ lang: ui.lang, breaks: st, pauseUntil: ui.pauseUntil, hours: ui.hours }) }).catch(() => {});
   };
   const load = () => call('load_settings').then((text) => {
     if (!text) return;
     const s = JSON.parse(text);
     if (s.lang === 'el' || s.lang === 'en') ui.lang = s.lang;
     st = B.clean(s.breaks);
+    ui.hours = cleanHours(s.hours);
     if (Number.isFinite(s.pauseUntil) && s.pauseUntil > Date.now() && s.pauseUntil < Date.now() + PAUSE + 60000) ui.pauseUntil = s.pauseUntil;
   }).catch(() => {});
 
@@ -83,6 +112,20 @@
     $('tray').textContent = L.tray;
     $('test').textContent = L.test;
     $('quit').textContent = L.quit;
+    $('hoursOnly').textContent = L.only;
+    $('weekdaysText').textContent = L.weekdays;
+    $('hFrom').setAttribute('aria-label', L.from);
+    $('hTo').setAttribute('aria-label', L.to);
+    $('hoursOn').checked = ui.hours.on;
+    $('weekdays').checked = ui.hours.weekdays;
+    if (document.activeElement !== $('hFrom')) $('hFrom').value = ui.hours.from;
+    if (document.activeElement !== $('hTo')) $('hTo').value = ui.hours.to;
+    $('hoursBox').classList.toggle('on', ui.hours.on);
+    let off = $('hoursOff');
+    if (!inHours(Date.now()) && (st.eyes || st.stand)) {
+      if (!off) { off = document.createElement('span'); off.id = 'hoursOff'; off.className = 'off'; $('hoursBox').appendChild(off); }
+      off.textContent = L.outside;
+    } else if (off) off.remove();
     $('eyes').checked = st.eyes;
     $('stand').checked = st.stand;
     $('eyesBox').classList.toggle('on', st.eyes);
@@ -110,9 +153,10 @@
   // Feed every sample to the core, then show, keep or hide the card.
   function tick() {
     return call('samples').then((r) => {
-      for (const [now, active] of r.samples) st = B.step(st, now, active);
+      // outside working hours nothing counts, like time away
+      for (const [now, active] of r.samples) st = B.step(st, now, active && inHours(now));
       const kind = B.due(st);
-      if (r.quiet || paused() || !kind) hide();
+      if (r.quiet || paused() || !inHours(Date.now()) || !kind) hide();
       else show(kind);
       if (Date.now() - savedAt > 5 * 60000) save();
       paint();
@@ -140,6 +184,11 @@
   });
   $('test').addEventListener('click', () => show(st.stand && !st.eyes ? 'stand' : 'eyes'));
   $('pause').addEventListener('click', togglePause);
+  const setHours = (patch) => { ui.hours = cleanHours({ ...ui.hours, ...patch }); if (!inHours(Date.now())) hide(); save(); paint(); };
+  $('hoursOn').addEventListener('change', (e) => setHours({ on: e.target.checked }));
+  $('weekdays').addEventListener('change', (e) => setHours({ weekdays: e.target.checked }));
+  $('hFrom').addEventListener('change', (e) => { if (HHMM.test(e.target.value)) setHours({ from: e.target.value }); });
+  $('hTo').addEventListener('change', (e) => { if (HHMM.test(e.target.value)) setHours({ to: e.target.value }); });
   $('quit').addEventListener('click', () => save().then(() => call('quit')));
 
   if (T) {

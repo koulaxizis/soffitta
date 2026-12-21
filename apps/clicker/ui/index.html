@@ -57,12 +57,18 @@
     </div>
 
     <button id="start" class="primary" type="button">Έναρξη</button>
-    <p id="hint" class="muted center">F6: έναρξη και σταμάτημα από παντού. Το Esc το σταματά πάντα.</p>
+    <p class="muted center hotkey">
+      <label for="hotkey" id="hotkeyLabel">Έναρξη και σταμάτημα από παντού:</label>
+      <select id="hotkey"></select>
+      <span id="hint">Το Esc το σταματά πάντα.</span>
+    </p>
+    <p id="hotkeyBusy" class="muted center" hidden></p>
   </section>
 
   <section id="run" hidden>
     <p id="status" class="muted center">Κλικ</p>
     <output id="big">3</output>
+    <p id="elapsed" class="muted center" hidden></p>
     <button id="stop" class="danger" type="button">Σταμάτημα (F6 ή Esc)</button>
   </section>
 

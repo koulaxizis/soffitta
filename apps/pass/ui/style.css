@@ -72,3 +72,8 @@ select option{background:var(--bg)}
 .slide output{min-width:34px;font-size:20px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
 .opts .check:last-child{grid-column:1/-1}
+.seg.three{grid-template-columns:1fr 1fr .7fr}
+.pw.pin{letter-spacing:.18em}
+.mine{display:flex;flex-direction:column;gap:8px;border:2px solid var(--line);border-radius:12px;padding:12px}
+.mine input[type=password],.mine input[type=text]{height:46px;border:2px solid var(--line);border-radius:10px;background:transparent;padding:0 12px;font:16px ui-monospace,Consolas,Menlo,monospace;color:var(--ink)}
+.link.left{align-self:flex-start}

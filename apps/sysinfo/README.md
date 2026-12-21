@@ -29,6 +29,9 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- On laptops, a **Battery** section: charge now, health (how much it holds compared with when it was new) and charge cycles, where the system tells them.
+
 ### 1.1.0 (2026-12-20)
 - **Hide personal details**: one tick leaves out the computer name, the user name (also inside paths) and the IP addresses, in the window, the copy and the saved file.
 - The copy button is now **Copy for tech support**.

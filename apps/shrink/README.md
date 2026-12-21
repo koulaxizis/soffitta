@@ -40,6 +40,9 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- **In a new folder "Small"**: the smaller copies go into a "Small" folder next to the originals instead of beside them.
+
 ### 1.1.0 (2026-12-20)
 - Ready choices: **For email**, **For the web**, **For printing**; one click sets size, format, quality and details.
 - The result says *from 48 MB to 6,1 MB (87% smaller)*.

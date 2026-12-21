@@ -3,7 +3,8 @@
   const TEXT = {
     en: {
       title: 'Disk space', other: 'ΕΛ', ask: 'Which part should I check?', home: 'My files', choose: 'Another folder or disk…',
-      readonly: 'It deletes nothing. It shows you where things are, so you decide.', scanning: (n, s) => 'Checking… ' + n + ' files, ' + s,
+      readonly: 'It deletes nothing by itself. It shows you where things are, so you decide.',
+      since: (d, s) => 'Since last time (' + d + '): ' + s, sinceNone: (d) => 'Since last time (' + d + '): about the same', scanning: (n, s) => 'Checking… ' + n + ' files, ' + s,
       again: 'Another folder', folders: 'Folders', files: 'Big files', dups: 'Duplicates', show: 'Show', in: (n) => n + ' files',
       total: (s, n) => s + ' in ' + n + ' files', dupWork: (a, b) => 'Comparing… ' + a + ' / ' + b, dupNone: 'No duplicate files of 1 MB or more.',
       dupHead: (n, s) => n + ' copies of ' + s, dupHint: 'Files of 1 MB or more with exactly the same content.',
@@ -14,7 +15,8 @@
     },
     el: {
       title: 'Τι γεμίζει τον δίσκο', other: 'EN', ask: 'Ποιο μέρος να ελέγξω;', home: 'Τα αρχεία μου', choose: 'Άλλος φάκελος ή δίσκος…',
-      readonly: 'Δεν σβήνει τίποτα. Σου δείχνει πού είναι κάτι, για να αποφασίσεις εσύ.', scanning: (n, s) => 'Έλεγχος… ' + n + ' αρχεία, ' + s,
+      readonly: 'Δεν σβήνει τίποτα μόνο του. Σου δείχνει πού είναι κάτι, για να αποφασίσεις εσύ.',
+      since: (d, s) => 'Από την προηγούμενη φορά (' + d + '): ' + s, sinceNone: (d) => 'Από την προηγούμενη φορά (' + d + '): περίπου ίδια', scanning: (n, s) => 'Έλεγχος… ' + n + ' αρχεία, ' + s,
       again: 'Άλλος φάκελος', folders: 'Φάκελοι', files: 'Μεγάλα αρχεία', dups: 'Διπλότυπα', show: 'Δείξε', in: (n) => n + ' αρχεία',
       total: (s, n) => s + ' σε ' + n + ' αρχεία', dupWork: (a, b) => 'Σύγκριση… ' + a + ' / ' + b, dupNone: 'Δεν βρέθηκαν διπλά αρχεία 1 MB και πάνω.',
       dupHead: (n, s) => n + ' ίδια αντίγραφα των ' + s, dupHint: 'Αρχεία 1 MB και πάνω με ακριβώς ίδιο περιεχόμενο.',
@@ -42,7 +44,11 @@
     if (cmd === 'find_duplicates') return Promise.resolve([{ bytes: 2147483648, paths: ['C:\\Users\\Maria\\Downloads\\movie.mkv', 'C:\\Users\\Maria\\Videos\\movie.mkv'] }]);
     return Promise.resolve(null);
   };
-  const st = { ask: null, lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en', root: '', at: '', sum: null, tab: 'folders', rows: [], dups: null, busy: false, progress: null };
+  // The last scan of each place (total and first-level folders), kept in the settings file, so
+  // the next scan can say what grew. Only sizes and names, at most 5 places × 60 folders.
+  const SNAP_PLACES = 5, SNAP_DIRS = 60, NOISE = 50 * 1024 * 1024;
+  let snaps = {};
+  const st = { diff: null, ask: null, lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en', root: '', at: '', sum: null, tab: 'folders', rows: [], dups: null, busy: false, progress: null };
   const t = () => TEXT[st.lang];
   const loc = () => (st.lang === 'el' ? 'el-GR' : 'en-GB');
   function size(bytes) {
@@ -51,8 +57,46 @@
     const d = i >= 3 ? 1 : 0;
     return n.toLocaleString(loc(), { maximumFractionDigits: d, minimumFractionDigits: d }) + ' ' + u[i];
   }
-  const save = () => call('save_settings', { json: JSON.stringify({ lang: st.lang }) }).catch(() => {});
-  const load = () => call('load_settings').then((text) => { if (text) { const s = JSON.parse(text); if (s.lang === 'el' || s.lang === 'en') st.lang = s.lang; } }).catch(() => {});
+  const save = () => call('save_settings', { json: JSON.stringify({ lang: st.lang, snaps }) }).catch(() => {});
+  const load = () => call('load_settings').then((text) => {
+    if (!text) return;
+    const s = JSON.parse(text);
+    if (s.lang === 'el' || s.lang === 'en') st.lang = s.lang;
+    if (s.snaps && typeof s.snaps === 'object') {
+      for (const [root, v] of Object.entries(s.snaps)) {
+        if (v && Number.isFinite(v.at) && Number.isFinite(v.bytes) && v.dirs && typeof v.dirs === 'object') snaps[root] = v;
+      }
+    }
+  }).catch(() => {});
+  const signed = (b) => (b >= 0 ? '+' : '−') + size(Math.abs(b));
+
+  // Compares this scan of the root with the last one, then keeps this one for next time.
+  function compare(root, total, rows) {
+    const old = snaps[root];
+    const dirs = {};
+    for (const r of rows.filter((x) => x.dir).slice(0, SNAP_DIRS)) dirs[r.name] = r.bytes;
+    st.diff = null;
+    if (old) {
+      const grew = rows.filter((r) => r.dir).map((r) => [r.name, r.bytes - (old.dirs[r.name] || 0)])
+        .filter(([, d]) => Math.abs(d) >= NOISE).sort((a, b) => b[1] - a[1]);
+      st.diff = { at: old.at, delta: total - old.bytes, grew, by: Object.fromEntries(grew) };
+    }
+    snaps[root] = { at: Date.now(), bytes: total, dirs };
+    const keep = Object.entries(snaps).sort((a, b) => b[1].at - a[1].at).slice(0, SNAP_PLACES);
+    snaps = Object.fromEntries(keep);
+    save();
+  }
+
+  function paintSince() {
+    const L = t();
+    const d = st.diff;
+    const show = !!d && st.tab === 'folders' && st.at === st.root;
+    $('since').hidden = !show;
+    if (!show) return;
+    const when = new Date(d.at).toLocaleDateString(loc(), { day: 'numeric', month: 'numeric' });
+    $('sinceHead').textContent = Math.abs(d.delta) < NOISE ? L.sinceNone(when) : L.since(when, signed(d.delta));
+    $('sinceText').textContent = d.grew.filter(([, b]) => b > 0).slice(0, 3).map(([n, b]) => n + ' ' + signed(b)).join(' · ');
+  }
 
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function showBtn(path) {
@@ -123,6 +167,8 @@
       const n = el('span', 'n');
       const name = el('b', '', r.dir ? r.name + SEP : r.name);
       n.append(name);
+      const grew = st.diff && st.tab === 'folders' && st.at === st.root && r.dir ? st.diff.by[r.name] : 0;
+      if (grew) n.append(el('span', 'grow', (grew > 0 ? '▲ ' : '▼ ') + size(Math.abs(grew))));
       if (st.tab === 'files') { n.append(el('span', 'muted', ' · ' + r.path)); n.title = r.path; }
       else if (r.dir) n.append(el('span', 'muted', ' · ' + L.in(r.files.toLocaleString(loc()))));
       const bar = el('div', 'bar');
@@ -182,6 +228,7 @@
     $('no').textContent = L.no;
     $('yes').textContent = L.yes;
     paintKinds();
+    paintSince();
     paintCrumbs();
     paintRows();
   }
@@ -193,7 +240,11 @@
     $('error').hidden = true;
     st.busy = true; st.progress = null; st.dups = null; st.tab = 'folders';
     paint();
-    call('scan', { root }).then((s) => { st.sum = s; st.root = s.root; open(s.root); })
+    st.diff = null;
+    call('scan', { root }).then((s) => {
+      st.sum = s; st.root = s.root; st.at = s.root;
+      return call('list', { at: s.root }).then((r) => { st.rows = r || []; compare(s.root, s.bytes, st.rows); });
+    })
       .catch(() => { $('error').textContent = t().failed; $('error').hidden = false; })
       .finally(() => { st.busy = false; paint(); });
   }

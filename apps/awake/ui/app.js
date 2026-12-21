@@ -8,6 +8,7 @@
       noScreen: 'The computer stays awake, but this desktop may still turn the screen off.',
       failed: 'Could not keep the computer awake here.',
       trayOn: 'Keep awake', trayOff: 'Stop keeping awake', open: 'Open', quit: 'Quit',
+      onlyAC: 'Only while plugged in', paused: 'On battery: paused until it is plugged in again.',
       tipOff: 'Keep awake: off (click to turn on)', tipOn: (x) => 'Keep awake: on · ' + x, left: (x) => x + ' left'
     },
     el: {
@@ -17,24 +18,42 @@
       noScreen: 'Ο υπολογιστής μένει ξύπνιος, αλλά εδώ η οθόνη μπορεί να σβήσει.',
       failed: 'Δεν γίνεται να μείνει ξύπνιος ο υπολογιστής εδώ.',
       trayOn: 'Μείνε ξύπνιος', trayOff: 'Σταμάτα να μένεις ξύπνιος', open: 'Άνοιγμα', quit: 'Έξοδος',
+      onlyAC: 'Μόνο όσο είναι στην πρίζα', paused: 'Σε μπαταρία: σε παύση μέχρι να μπει ξανά στην πρίζα.',
       tipOff: 'Μείνε ξύπνιος: κλειστό (κλικ για άνοιγμα)', tipOn: (x) => 'Μείνε ξύπνιος: ανοιχτό · ' + x, left: (x) => 'απομένουν ' + x
     }
   };
   const $ = (id) => document.getElementById(id);
   const T = window.__TAURI__;
   const call = (cmd, args) => (T ? T.core.invoke(cmd, args) : Promise.resolve(cmd === 'start' ? { screen_held: true } : null));
-  const st = { lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en', mode: 'screen', minutes: 60, endsAt: 0, running: false, timer: null, screenHeld: true };
+  const st = { lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en', mode: 'screen', minutes: 60, endsAt: 0, running: false, timer: null, screenHeld: true,
+    onlyAC: false, paused: false, lastPower: 0 };
   const t = () => TEXT[st.lang];
   const pad = (n) => String(n).padStart(2, '0');
 
-  const save = () => call('save_settings', { json: JSON.stringify({ lang: st.lang, mode: st.mode, minutes: st.minutes }) }).catch(() => {});
+  const save = () => call('save_settings', { json: JSON.stringify({ lang: st.lang, mode: st.mode, minutes: st.minutes, onlyAC: st.onlyAC }) }).catch(() => {});
   const load = () => call('load_settings').then((text) => {
     if (!text) return;
     const s = JSON.parse(text);
     if (s.lang === 'el' || s.lang === 'en') st.lang = s.lang;
     if (s.mode === 'screen' || s.mode === 'system') st.mode = s.mode;
     if ([0, 30, 60, 120, 240].includes(s.minutes)) st.minutes = s.minutes;
+    st.onlyAC = s.onlyAC === true;
   }).catch(() => {});
+
+  // "Only while plugged in": every 20 s while running, let go on battery and hold again on power.
+  function checkPower() {
+    if (!st.running || Date.now() - st.lastPower < 20000) return;
+    st.lastPower = Date.now();
+    if (!st.onlyAC) { if (st.paused) resume(); return; }
+    call('on_battery').then((battery) => {
+      if (!st.running) return;
+      if (battery === true && !st.paused) { call('stop'); st.paused = true; paint(); }
+      else if (battery !== true && st.paused) resume();
+    }).catch(() => {});
+  }
+  function resume() {
+    call('start', { screen: st.mode === 'screen' }).then((r) => { st.screenHeld = !r || r.screen_held !== false; st.paused = false; paint(); }).catch(() => {});
+  }
 
   // The tray mirrors the window: switch label, tooltip with the time left, short text by the icon.
   let lastTray = '';
@@ -64,6 +83,8 @@
     $('forLabel').textContent = L.for;
     $('start').textContent = L.start;
     $('stop').textContent = L.stop;
+    $('onlyAC').checked = st.onlyAC;
+    $('onlyACLabel').textContent = L.onlyAC;
     for (const b of document.querySelectorAll('[data-mode]')) { b.textContent = L[b.dataset.mode]; b.setAttribute('aria-checked', String(b.dataset.mode === st.mode)); }
     for (const b of document.querySelectorAll('[data-min]')) {
       const m = Number(b.dataset.min);
@@ -83,8 +104,8 @@
         $('left').textContent = L.forever;
         $('left').style.fontSize = '20px';
       }
-      $('note').hidden = st.screenHeld;
-      $('note').textContent = L.noScreen;
+      $('note').hidden = st.screenHeld && !st.paused;
+      $('note').textContent = st.paused ? L.paused : L.noScreen;
     }
   }
 
@@ -93,9 +114,12 @@
     call('start', { screen: st.mode === 'screen' }).then((r) => {
       st.screenHeld = !r || r.screen_held !== false;
       st.running = true;
+      st.paused = false;
+      st.lastPower = 0;
       st.endsAt = st.minutes ? Date.now() + st.minutes * 60000 : 0;
       $('left').style.fontSize = '';
-      st.timer = setInterval(() => { if (st.endsAt && Date.now() >= st.endsAt) stop(); else paint(); }, 1000);
+      st.timer = setInterval(() => { if (st.endsAt && Date.now() >= st.endsAt) stop(); else { checkPower(); paint(); } }, 1000);
+      checkPower();
       paint();
       $('stop').focus();
     }).catch(() => { $('error').textContent = t().failed; $('error').hidden = false; });
@@ -105,12 +129,14 @@
     clearInterval(st.timer);
     call('stop');
     st.running = false;
+    st.paused = false;
     paint();
     $('start').focus();
   }
 
   for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', () => { st.mode = b.dataset.mode; save(); paint(); });
   for (const b of document.querySelectorAll('[data-min]')) b.addEventListener('click', () => { st.minutes = Number(b.dataset.min); save(); paint(); });
+  $('onlyAC').addEventListener('change', () => { st.onlyAC = $('onlyAC').checked; st.lastPower = 0; save(); paint(); });
   $('lang').addEventListener('click', () => { st.lang = st.lang === 'el' ? 'en' : 'el'; save(); paint(); });
   $('start').addEventListener('click', start);
   $('stop').addEventListener('click', stop);

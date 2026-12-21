@@ -167,6 +167,149 @@ fn stop(job: tauri::State<'_, Job>) {
     }
 }
 
+/// Folder check: the folder the person picked or dropped (the only one these commands touch).
+#[derive(Default)]
+struct Folder(Mutex<Option<PathBuf>>);
+
+const MAX_FILES: usize = 10_000;
+const SUMS_NAMES: [&str; 3] = ["SHA256SUMS.txt", "SHA256SUMS", "sha256sums.txt"];
+
+#[derive(serde::Serialize)]
+struct FolderInfo {
+    name: String,
+    files: usize,
+    /// The folder's own SHA256SUMS list, when it has one.
+    sums: Option<String>,
+}
+
+/// Every file under `dir` (sub-folders too, no links), as "a/b.txt" paths, sorted.
+/// The checksum lists themselves are left out.
+fn files_in(dir: &Path) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut todo = vec![dir.to_path_buf()];
+    while let Some(d) = todo.pop() {
+        let Ok(rd) = std::fs::read_dir(&d) else { continue };
+        for e in rd.flatten() {
+            let Ok(ft) = e.file_type() else { continue };
+            let p = e.path();
+            if ft.is_dir() {
+                todo.push(p);
+            } else if ft.is_file() {
+                let Ok(rel) = p.strip_prefix(dir) else { continue };
+                let rel = rel.components().map(|c| c.as_os_str().to_string_lossy()).collect::<Vec<_>>().join("/");
+                if !SUMS_NAMES.iter().any(|n| rel.eq_ignore_ascii_case(n)) && !rel.starts_with("SHA256SUMS ") {
+                    out.push(rel);
+                }
+            }
+            if out.len() >= MAX_FILES {
+                break;
+            }
+        }
+    }
+    out.sort();
+    out
+}
+
+fn folder_info(dir: &Path) -> Option<FolderInfo> {
+    if !dir.is_dir() {
+        return None;
+    }
+    let sums = SUMS_NAMES.iter().map(|n| dir.join(n)).find(|p| p.is_file()).and_then(|p| read_sums(&p).ok());
+    Some(FolderInfo {
+        name: dir.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| dir.to_string_lossy().into_owned()),
+        files: files_in(dir).len(),
+        sums,
+    })
+}
+
+#[tauri::command]
+async fn pick_folder(app: AppHandle, folder: tauri::State<'_, Folder>) -> Result<Option<FolderInfo>, String> {
+    let Some(picked) = app.dialog().file().blocking_pick_folder() else { return Ok(None) };
+    let dir = picked.as_path().ok_or("not a folder")?.to_path_buf();
+    let info = folder_info(&dir);
+    if info.is_some() {
+        *folder.0.lock().map_err(|_| "busy")? = Some(dir);
+    }
+    Ok(info)
+}
+
+/// A folder dropped on the window.
+#[tauri::command]
+fn drop_folder(paths: Vec<String>, folder: tauri::State<'_, Folder>) -> Result<Option<FolderInfo>, String> {
+    let Some(dir) = paths.iter().take(100).map(PathBuf::from).find(|p| p.is_dir()) else { return Ok(None) };
+    let info = folder_info(&dir);
+    *folder.0.lock().map_err(|_| "busy")? = Some(dir);
+    Ok(info)
+}
+
+#[derive(serde::Serialize)]
+struct Entry {
+    path: String,
+    sha256: String,
+}
+
+/// SHA-256 of every file in the chosen folder, with "folder-progress" events (files done / all).
+#[tauri::command]
+async fn hash_folder(app: AppHandle, job: tauri::State<'_, Job>, folder: tauri::State<'_, Folder>) -> Result<Vec<Entry>, String> {
+    let dir = folder.0.lock().map_err(|_| "busy")?.clone().ok_or("no folder")?;
+    let stop = Arc::new(AtomicBool::new(false));
+    if let Some(old) = job.stop.lock().map_err(|_| "busy")?.replace(stop.clone()) {
+        old.store(true, Ordering::Relaxed);
+    }
+    tauri::async_runtime::spawn_blocking(move || {
+        let files = files_in(&dir);
+        let total = files.len();
+        let mut out = Vec::with_capacity(total);
+        for (i, rel) in files.into_iter().enumerate() {
+            let _ = app.emit("folder-progress", (i, total));
+            let sha256 = match std::fs::File::open(dir.join(&rel)) {
+                Ok(f) => hash_reader(std::io::BufReader::with_capacity(PART, f), "sha256", &stop, |_| {})?,
+                Err(_) => String::new(),
+            };
+            out.push(Entry { path: rel, sha256 });
+        }
+        let _ = app.emit("folder-progress", (total, total));
+        Ok(out)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+/// The SHA256SUMS text for these entries ("hex  path", the usual sha256sum form).
+fn sums_text(entries: &[(String, String)]) -> String {
+    entries.iter().filter(|(_, h)| h.len() == 64).map(|(p, h)| format!("{h}  {p}\n")).collect()
+}
+
+/// Writes SHA256SUMS.txt into the chosen folder. Never overwrites: a taken name gets a number.
+#[tauri::command]
+fn write_sums(entries: Vec<(String, String)>, folder: tauri::State<'_, Folder>) -> Result<String, String> {
+    let dir = folder.0.lock().map_err(|_| "busy")?.clone().ok_or("no folder")?;
+    if entries.is_empty() || entries.len() > MAX_FILES {
+        return Err("nothing to write".into());
+    }
+    if entries.iter().any(|(p, h)| p.contains(['\n', '\r']) || !h.chars().all(|c| c.is_ascii_hexdigit())) {
+        return Err("bad line".into());
+    }
+    write_new(&dir, &sums_text(&entries))
+}
+
+fn write_new(dir: &Path, text: &str) -> Result<String, String> {
+    use std::io::Write;
+    for n in 1..100 {
+        let name = if n == 1 { "SHA256SUMS.txt".to_string() } else { format!("SHA256SUMS {n}.txt") };
+        let target = dir.join(&name);
+        match std::fs::OpenOptions::new().write(true).create_new(true).open(&target) {
+            Ok(mut f) => {
+                f.write_all(text.as_bytes()).map_err(|e| e.to_string())?;
+                return Ok(name);
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(e.to_string()),
+        }
+    }
+    Err("no free name".into())
+}
+
 /// Portable: settings live in a small JSON file next to the app.
 const SETTINGS_FILE: &str = "soffitta-check.json";
 const SETTINGS_MAX: usize = 4096;
@@ -208,7 +351,20 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(Job::default())
-        .invoke_handler(tauri::generate_handler![pick_sums, pick_file, file_info, hash, stop, load_settings, save_settings])
+        .manage(Folder::default())
+        .invoke_handler(tauri::generate_handler![
+            pick_sums,
+            pick_file,
+            file_info,
+            hash,
+            stop,
+            pick_folder,
+            drop_folder,
+            hash_folder,
+            write_sums,
+            load_settings,
+            save_settings
+        ])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta File check");
 }
@@ -261,6 +417,25 @@ mod tests {
     fn stop_ends_it() {
         let stop = AtomicBool::new(true);
         assert_eq!(hash_reader(&b"abc"[..], "sha256", &stop, |_| {}), Err("stopped".into()));
+    }
+
+    #[test]
+    fn a_folder_lists_its_files_and_gets_a_new_sums_file() {
+        let d = std::env::temp_dir().join(format!("soffitta-check-folder-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join("sub")).unwrap();
+        std::fs::write(d.join("a.txt"), b"abc").unwrap();
+        std::fs::write(d.join("sub/b.txt"), b"").unwrap();
+        assert_eq!(files_in(&d), vec!["a.txt", "sub/b.txt"]);
+        let info = folder_info(&d).unwrap();
+        assert_eq!((info.files, info.sums.is_none()), (2, true));
+        let text = sums_text(&[("a.txt".into(), h(b"abc", "sha256"))]);
+        assert_eq!(write_new(&d, &text).unwrap(), "SHA256SUMS.txt");
+        assert_eq!(write_new(&d, &text).unwrap(), "SHA256SUMS 2.txt");
+        // the lists are not files to check
+        assert_eq!(files_in(&d), vec!["a.txt", "sub/b.txt"]);
+        assert_eq!(folder_info(&d).unwrap().sums.unwrap(), text);
+        std::fs::remove_dir_all(&d).unwrap();
     }
 
     #[test]

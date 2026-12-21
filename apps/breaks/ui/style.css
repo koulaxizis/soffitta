@@ -70,3 +70,7 @@ input[type=number]{width:100%;height:52px;border:2px solid var(--line);border-ra
 .pause.on{background:#f2e94e;color:#0b1a4a;border-radius:12px;padding:10px 12px;font-weight:700}
 .pause button{padding:0 14px}
 .pause.on button{background:#0b1a4a;color:#fff;border:0}
+.hours{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}
+.hours input[type=time]{height:40px;border:2px solid var(--line);border-radius:10px;background:transparent;padding:0 8px;font-variant-numeric:tabular-nums}
+.hours:not(.on) input[type=time],.hours:not(.on) .check:last-child{opacity:.5}
+.hours .off{flex-basis:100%;color:var(--muted)}

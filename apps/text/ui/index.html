@@ -20,7 +20,14 @@
       <button id="copy" class="primary" type="button"></button>
     </div>
     <textarea id="text" spellcheck="false"></textarea>
-    <div class="row"><span class="muted" id="counts"></span><span><button id="undo" class="link" type="button"></button><button id="clear" class="link" type="button"></button></span></div>
+    <div class="row"><span class="muted" id="counts"></span><span><button id="findBtn" class="link" type="button" aria-expanded="false"></button><button id="undo" class="link" type="button"></button><button id="clear" class="link" type="button"></button></span></div>
+    <div class="find" id="findBox" hidden>
+      <input id="find" type="text" autocomplete="off" spellcheck="false">
+      <span class="arrow" aria-hidden="true">→</span>
+      <input id="by" type="text" autocomplete="off" spellcheck="false">
+      <button id="replace" type="button"></button>
+      <span class="muted small" id="found" aria-live="polite"></span>
+    </div>
     <div class="tools" id="tools">
       <button type="button" data-op="spaces"></button>
       <button type="button" data-op="joinLines"></button>
@@ -32,12 +39,15 @@
       <button type="button" data-op="lower"></button>
       <button type="button" data-op="title"></button>
       <button type="button" data-op="sentence"></button>
+      <button type="button" data-op="sortLines"></button>
+      <button type="button" data-op="noRepeats"></button>
     </div>
   </section>
   <p id="toast" class="toast" role="status" hidden></p>
 </main>
 <script src="base.js"></script>
 <script src="vendor/text-core.js"></script>
+<script src="lines-core.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

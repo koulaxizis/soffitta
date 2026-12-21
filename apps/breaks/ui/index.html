@@ -32,6 +32,14 @@
       <p class="when" id="standWhen" aria-live="polite"></p>
     </div>
 
+    <div class="hours" id="hoursBox">
+      <label class="check"><input type="checkbox" id="hoursOn"><span class="box"></span><span id="hoursOnly">Μόνο</span></label>
+      <input type="time" id="hFrom" value="09:00" aria-label="from">
+      <span>–</span>
+      <input type="time" id="hTo" value="18:00" aria-label="to">
+      <label class="check"><input type="checkbox" id="weekdays" checked><span class="box"></span><span id="weekdaysText">Δευ–Παρ</span></label>
+    </div>
+
     <div class="pause" id="pauseBox">
       <span id="pauseText"></span>
       <button id="pause" type="button"></button>

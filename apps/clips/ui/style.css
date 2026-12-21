@@ -78,3 +78,6 @@ section{min-height:0}
 .foot{flex-wrap:wrap}
 .foot select{width:auto;height:36px;padding:0 8px}
 .small{font-size:13px}
+.clips .use{position:relative;padding-left:34px}
+.clips .k{position:absolute;left:9px;top:9px;width:18px;height:18px;border-radius:5px;border:1px solid var(--line);color:var(--muted);font-size:12px;line-height:16px;text-align:center;font-weight:700}
+.clips .sel .k{border-color:var(--acc);color:var(--acc)}

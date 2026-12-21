@@ -1,6 +1,6 @@
 [package]
 name = "soffitta-focus"
-version = "1.1.0"
+version = "1.2.0"
 description = "Soffitta Focus timer"
 authors = ["Christos Koulaxizis"]
 license = "MIT"

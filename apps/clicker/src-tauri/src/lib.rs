@@ -1,5 +1,6 @@
 //! Soffitta Auto-clicker: clicks at a set pace, where the pointer is or at a fixed point.
-//! F6 starts and stops it from anywhere; while it clicks, Esc stops it from anywhere too.
+//! F6 (or another F key chosen in the window) starts and stops it from anywhere; while it clicks,
+//! Esc stops it from anywhere too.
 //! All values from the window are checked here.
 
 use enigo::{Button, Coordinate, Direction, Enigo, Mouse, Settings};
@@ -69,6 +70,49 @@ struct Status {
 fn emit(app: &AppHandle, running: bool, clicks: u64, error: Option<String>) {
     let _ = app.emit("clicker", Status { running, clicks, error });
     sync_esc(app);
+}
+
+/// The F key that starts and stops clicking from anywhere (F6 unless changed in the window).
+static HOTKEY: Mutex<Code> = Mutex::new(Code::F6);
+
+fn hotkey() -> Shortcut {
+    Shortcut::new(None, HOTKEY.lock().map(|c| *c).unwrap_or(Code::F6))
+}
+
+/// "F1" … "F12" from the window; anything else is refused.
+fn f_key(name: &str) -> Option<Code> {
+    Some(match name {
+        "F1" => Code::F1,
+        "F2" => Code::F2,
+        "F3" => Code::F3,
+        "F4" => Code::F4,
+        "F5" => Code::F5,
+        "F6" => Code::F6,
+        "F7" => Code::F7,
+        "F8" => Code::F8,
+        "F9" => Code::F9,
+        "F10" => Code::F10,
+        "F11" => Code::F11,
+        "F12" => Code::F12,
+        _ => return None,
+    })
+}
+
+/// Moves the start/stop key to another F key. Ok(false): another program owns it (the window
+/// buttons still work).
+#[tauri::command]
+fn set_hotkey(key: String, app: AppHandle) -> Result<bool, String> {
+    let code = f_key(&key).ok_or("unknown key")?;
+    let gs = app.global_shortcut();
+    let old = hotkey();
+    let new = Shortcut::new(None, code);
+    if old != new && gs.is_registered(old) {
+        let _ = gs.unregister(old);
+    }
+    if let Ok(mut c) = HOTKEY.lock() {
+        *c = code;
+    }
+    Ok(gs.is_registered(new) || gs.register(new).is_ok())
 }
 
 fn esc() -> Shortcut {
@@ -245,7 +289,7 @@ pub fn run() {
                     }
                     if *shortcut == esc() {
                         stop_run(app);
-                    } else if *shortcut == Shortcut::new(None, Code::F6) {
+                    } else if *shortcut == hotkey() {
                         if app.state::<Arc<Clicker>>().running.load(Ordering::SeqCst) {
                             stop_run(app);
                         } else {
@@ -256,11 +300,12 @@ pub fn run() {
                 .build(),
         )
         .setup(|app| {
-            // If another program already owns F6, the buttons in the window still work.
-            let _ = app.global_shortcut().register(Shortcut::new(None, Code::F6));
+            // If another program already owns F6, the buttons in the window still work; the
+            // window then moves it to the key saved in the settings (set_hotkey).
+            let _ = app.global_shortcut().register(hotkey());
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![set_config, start, stop, pick_point, load_settings, save_settings])
+        .invoke_handler(tauri::generate_handler![set_config, start, stop, pick_point, set_hotkey, load_settings, save_settings])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Auto-clicker");
 }
@@ -271,6 +316,15 @@ mod tests {
 
     fn cfg(interval_ms: u64, button: &str, count: u32) -> Config {
         Config { interval_ms, button: button.into(), double: false, count, point: None }
+    }
+
+    #[test]
+    fn only_f_keys_can_start_it() {
+        assert_eq!(f_key("F6"), Some(Code::F6));
+        assert_eq!(f_key("F12"), Some(Code::F12));
+        assert_eq!(f_key("Escape"), None);
+        assert_eq!(f_key("f6"), None);
+        assert_eq!(f_key(""), None);
     }
 
     #[test]

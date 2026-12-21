@@ -75,3 +75,13 @@ select option{background:var(--bg)}
 .today{font-weight:700;font-size:15px;color:var(--acc)}
 .soundrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .soundrow select{width:auto;min-width:150px}
+.task{width:100%;max-width:340px;height:38px;border:0;border-bottom:2px solid var(--line);background:transparent;text-align:center;font:inherit;font-size:16px;color:var(--ink)}
+.task:focus-visible{outline:none;border-bottom-color:var(--acc)}
+.task::placeholder{color:var(--muted)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;width:100%;max-width:300px;height:64px;margin-top:4px}
+.week .day{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:0}
+.week b{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line)}
+.week i{display:block;width:70%;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--acc) 45%,transparent)}
+.week .now i{background:var(--acc)}
+.week span{font-size:11px;color:var(--muted)}
+.week .now span{color:var(--acc);font-weight:700}

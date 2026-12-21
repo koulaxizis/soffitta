@@ -13,6 +13,7 @@
 
 mod disk;
 mod settings;
+mod trash;
 
 use std::fs::{self, OpenOptions};
 use std::io::{Seek, SeekFrom, Write};
@@ -129,6 +130,7 @@ fn absolute(p: &Path) -> PathBuf {
 fn describe(path: &Path) -> Item {
     let p = absolute(path);
     let name = p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| p.to_string_lossy().into_owned());
+    let name = trash::original_name(&p).unwrap_or(name);
     let mut item = Item { path: p.to_string_lossy().into_owned(), name, dir: false, files: 0, size: 0.0, refused: String::new() };
     let Ok(meta) = fs::symlink_metadata(&p) else {
         item.refused = "missing".into();
@@ -229,8 +231,27 @@ struct Report {
     stopped: bool,
 }
 
-/// Deletes one chosen item (file, link or folder) and everything in it.
+/// Deletes one chosen item and, when it was in the Trash and is gone, the Trash's record of it.
 fn shred_item(p: &Path, stop: &AtomicBool, report: &mut Report, tick: &mut dyn FnMut(u64, &Path, bool)) {
+    let record = trash::record(p);
+    shred_one(p, stop, report, tick);
+    if let Some(r) = record {
+        if fs::symlink_metadata(p).is_err() {
+            let _ = fs::remove_file(r);
+        }
+    }
+}
+
+/// The items in the Trash, described like chosen files (for the list; nothing is deleted).
+#[tauri::command]
+async fn trash_items() -> Result<Vec<Item>, String> {
+    tauri::async_runtime::spawn_blocking(|| trash::items().map(|v| v.iter().take(500).map(|p| describe(p)).collect()))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+/// Deletes one chosen item (file, link or folder) and everything in it.
+fn shred_one(p: &Path, stop: &AtomicBool, report: &mut Report, tick: &mut dyn FnMut(u64, &Path, bool)) {
     let Ok(meta) = fs::symlink_metadata(p) else { return };
     if !meta.is_dir() {
         match shred_file(p, stop, |n| tick(n, p, false)) {
@@ -349,7 +370,16 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(Job::default())
-        .invoke_handler(tauri::generate_handler![describe_paths, pick, shred, stop, disk_kind, settings::load_settings, settings::save_settings])
+        .invoke_handler(tauri::generate_handler![
+            describe_paths,
+            pick,
+            trash_items,
+            shred,
+            stop,
+            disk_kind,
+            settings::load_settings,
+            settings::save_settings
+        ])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Secure delete");
 }
@@ -435,6 +465,27 @@ mod tests {
         assert_eq!(err.kind(), std::io::ErrorKind::Interrupted);
         assert!(f.exists());
         fs::remove_dir_all(&d).unwrap();
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_trash_is_listed_and_its_records_go_too() {
+        let d = tmp("trash");
+        std::fs::create_dir_all(d.join("Trash/files")).unwrap();
+        std::fs::create_dir_all(d.join("Trash/info")).unwrap();
+        std::fs::write(d.join("Trash/files/old.txt"), b"secret").unwrap();
+        std::fs::write(d.join("Trash/info/old.txt.trashinfo"), b"[Trash Info]\n").unwrap();
+        std::env::set_var("XDG_DATA_HOME", &d);
+        let items = trash::items().unwrap();
+        assert_eq!(items, vec![d.join("Trash/files/old.txt")]);
+        let mut report = Report::default();
+        shred_item(&items[0], &AtomicBool::new(false), &mut report, &mut |_, _, _| {});
+        assert_eq!(report.files, 1);
+        assert!(!d.join("Trash/files/old.txt").exists());
+        assert!(!d.join("Trash/info/old.txt.trashinfo").exists());
+        assert!(trash::items().unwrap().is_empty());
+        std::env::remove_var("XDG_DATA_HOME");
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]

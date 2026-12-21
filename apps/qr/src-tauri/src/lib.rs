@@ -125,11 +125,62 @@ fn copy_image(text: String) -> Result<(), String> {
     Ok(())
 }
 
+/// The text of the first QR code found in a picture (a photo or a screenshot).
+fn read_picture(path: &std::path::Path) -> Result<String, String> {
+    let meta = std::fs::metadata(path).map_err(|e| e.to_string())?;
+    if meta.len() > 60 * 1024 * 1024 {
+        return Err("too large".into());
+    }
+    let img = image::ImageReader::open(path)
+        .map_err(|e| e.to_string())?
+        .with_guessed_format()
+        .map_err(|e| e.to_string())?
+        .decode()
+        .map_err(|_| "not a picture".to_string())?;
+    // Big photos are read faster and just as well at about 2000 px.
+    let img = if img.width().max(img.height()) > 2000 { img.resize(2000, 2000, image::imageops::FilterType::Triangle) } else { img };
+    let grey = img.to_luma8();
+    let mut prepared = rqrr::PreparedImage::prepare(grey);
+    for grid in prepared.detect_grids() {
+        if let Ok((_, text)) = grid.decode() {
+            return Ok(text);
+        }
+    }
+    Err("no code".into())
+}
+
+/// Asks for a picture and reads the QR code in it. Nothing when the person cancels.
+#[tauri::command]
+async fn read_qr(app: AppHandle) -> Result<Option<String>, String> {
+    let Some(picked) = app
+        .dialog()
+        .file()
+        .add_filter("Pictures", &["png", "jpg", "jpeg", "webp", "bmp", "gif"])
+        .blocking_pick_file()
+    else {
+        return Ok(None);
+    };
+    let path = picked.into_path().map_err(|e| e.to_string())?;
+    read_picture(&path).map(Some)
+}
+
+/// Prints the page: only the Wi‑Fi card is on paper (the page's print styles).
+#[tauri::command]
+fn print_card(window: tauri::WebviewWindow) -> Result<(), String> {
+    window.print().map_err(|e| e.to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![preview, save, copy_image, settings::load_settings, settings::save_settings])
+        .invoke_handler(tauri::generate_handler![
+            preview,
+            save,
+            copy_image,
+            read_qr,
+            print_card,
+            settings::load_settings, settings::save_settings])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta QR code");
 }
@@ -147,6 +198,24 @@ mod tests {
         assert!(m.dark[0]);
         assert!(encode("").is_err());
         assert!(encode(&"x".repeat(5000)).is_err());
+    }
+
+    #[test]
+    fn reads_a_code_back_from_a_picture() {
+        let text = "WIFI:T:WPA;S:Σπίτι;P:kalimera-2026;;";
+        let m = encode(text).unwrap();
+        let (side, px) = pixels(&m);
+        let dir = std::env::temp_dir().join(format!("soffitta-qr-read-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let p = dir.join("code.png");
+        image::GrayImage::from_raw(side as u32, side as u32, px).unwrap().save(&p).unwrap();
+        assert_eq!(read_picture(&p).unwrap(), text);
+        let blank = dir.join("blank.png");
+        image::GrayImage::from_pixel(200, 200, image::Luma([255])).save(&blank).unwrap();
+        assert!(read_picture(&blank).is_err());
+        std::fs::write(dir.join("x.png"), b"nope").unwrap();
+        assert!(read_picture(&dir.join("x.png")).is_err());
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

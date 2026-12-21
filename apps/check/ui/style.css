@@ -71,3 +71,16 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .verdict.no{background:#b3261e;color:#fff}
 .verdict.unk{border:2px solid var(--line);color:var(--muted);font-weight:400;font-size:15px}
 .link.left{align-self:flex-start}
+.folder{display:flex;flex-direction:column;gap:10px}
+.fsum{font-weight:700;font-size:17px;white-space:pre-line}
+.fsum.yes{color:#1b7a3a}.fsum.no{color:#b3261e}
+@media (prefers-color-scheme:dark){.fsum.yes{color:#7ee2a0}.fsum.no{color:#ff8a80}}
+.rows{list-style:none;border:1px solid var(--line);border-radius:10px;max-height:300px;overflow:auto}
+.rows li{display:flex;gap:10px;align-items:baseline;padding:7px 12px;border-top:1px solid var(--line);font-size:15px}
+.rows li:first-child{border-top:0}
+.rows .m{flex:none;width:1.2em;font-weight:700;text-align:center}
+.rows .ok .m{color:#1b7a3a}.rows .bad .m{color:#b3261e}.rows .gone .m,.rows .new .m{color:var(--muted)}
+@media (prefers-color-scheme:dark){.rows .ok .m{color:#7ee2a0}.rows .bad .m{color:#ff8a80}}
+.rows .p{flex:1;overflow-wrap:anywhere}
+.rows .w{flex:none;color:var(--muted);font-size:13px}
+#makeSums{font-weight:700;border-width:2px}

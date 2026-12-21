@@ -109,3 +109,7 @@ section{min-height:0}
 .cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .confirm .ghost{color:#0b1a4a;border-color:#0b1a4a}
 .confirm .primary{background:#0b1a4a;color:#fff;border:0;font-weight:700}
+
+.since{display:flex;flex-direction:column;gap:2px;background:rgba(242,233,78,.28);border-radius:10px;padding:8px 12px;margin:6px 0}
+.since .muted{font-size:14px}
+.grow{font-size:13px;font-weight:700;color:var(--muted);margin-left:6px;white-space:nowrap}

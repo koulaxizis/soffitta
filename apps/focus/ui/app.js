@@ -10,7 +10,9 @@
       hint: { focus: 'Work on one thing. Close the window: it keeps counting in the tray.', short: 'Stand up, look away from the screen.', long: 'Well done. Take a longer break.' },
       long: (n) => 'Long break after ' + n + ' parts',
       today: (n, m) => 'Today: ' + n + (n === 1 ? ' round' : ' rounds') + ' · ' + m, none: 'Today: no rounds yet',
-      tones: { chime: 'Chime', bell: 'Bell', soft: 'Soft' }
+      tones: { chime: 'Chime', bell: 'Bell', soft: 'Soft' },
+      task: 'What am I working on?', days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      weekSum: (m) => 'This week, day by day: ' + m
     },
     el: {
       title: 'Συγκέντρωση', other: 'EN', phase: { focus: 'Συγκέντρωση', short: 'Διάλειμμα', long: 'Μεγάλο διάλειμμα' },
@@ -19,12 +21,20 @@
       hint: { focus: 'Δούλεψε σε ένα πράγμα. Κλείσε το παράθυρο: συνεχίζει να μετρά στο tray.', short: 'Σήκω, κοίτα μακριά από την οθόνη.', long: 'Μπράβο. Κάνε ένα μεγαλύτερο διάλειμμα.' },
       long: (n) => 'Μεγάλο διάλειμμα μετά από ' + n + ' γύρους',
       today: (n, m) => 'Σήμερα: ' + n + (n === 1 ? ' κύκλος' : ' κύκλοι') + ' · ' + m, none: 'Σήμερα: κανένας κύκλος ακόμα',
-      tones: { chime: 'Καμπανάκι', bell: 'Καμπάνα', soft: 'Απαλό' }
+      tones: { chime: 'Καμπανάκι', bell: 'Καμπάνα', soft: 'Απαλό' },
+      task: 'Τι δουλεύω τώρα;', days: ['Κυρ', 'Δευ', 'Τρί', 'Τετ', 'Πέμ', 'Παρ', 'Σάβ'],
+      weekSum: (m) => 'Αυτή η εβδομάδα, μέρα με τη μέρα: ' + m
     }
   };
   const ui = { lang: S.lang, focus: 25, short: 5, long: 15, every: 4, auto: false, sound: true, tone: 'chime' };
   // Finished focus parts today: { day: 'YYYY-MM-DD', n, min }, kept in the settings file.
   let today = { day: '', n: 0, min: 0 };
+  // Minutes of focus for each of the last 7 days: { 'YYYY-MM-DD': min }.
+  let week = {};
+  let task = '';
+  const keyOf = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const last7 = () => Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - 6 + i); return d; });
+  const prune = (w) => { const keep = {}; for (const d of last7()) { const k = keyOf(d); if (Number.isInteger(w[k]) && w[k] > 0) keep[k] = Math.min(w[k], 1440); } return keep; };
   const dayKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   const todayNow = () => (today.day === dayKey() ? today : { day: dayKey(), n: 0, min: 0 });
   const opts = () => ({ focus: ui.focus, short: ui.short, long: ui.long, every: ui.every, auto: ui.auto });
@@ -36,11 +46,12 @@
     return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
   };
 
-  function store() { S.save({ lang: ui.lang, focus: ui.focus, short: ui.short, auto: ui.auto, sound: ui.sound, tone: ui.tone, today }); }
+  function store() { S.save({ lang: ui.lang, focus: ui.focus, short: ui.short, auto: ui.auto, sound: ui.sound, tone: ui.tone, today, week: prune(week), task }); }
 
   function sync() {
     const L = t();
-    S.call('set_alarm', { at: s.running ? s.endsAt : null, label: s.running ? L.phase[s.phase] : L.paused, lang: ui.lang }).catch(() => {});
+    const what = s.running ? L.phase[s.phase] + (s.phase === 'focus' && task ? ': ' + task : '') : L.paused;
+    S.call('set_alarm', { at: s.running ? s.endsAt : null, label: what, lang: ui.lang }).catch(() => {});
   }
 
   // Three short sounds, made here (no sound files): notes [Hz], their start [s], how long they ring.
@@ -72,7 +83,7 @@
   function paintTime() {
     const left = F.left(s, Date.now());
     $('big').textContent = mmss(left);
-    document.title = s.running ? mmss(left) + ' · ' + t().phase[s.phase] : t().title;
+    document.title = s.running ? mmss(left) + ' · ' + (s.phase === 'focus' && task ? task : t().phase[s.phase]) : t().title;
   }
 
   function paint() {
@@ -103,15 +114,39 @@
     const d = todayNow();
     const mins = d.min >= 60 ? Math.floor(d.min / 60) + (ui.lang === 'el' ? ' ώρ. ' : ' h ') + (d.min % 60) + '′' : d.min + '′';
     $('today').textContent = d.n ? L.today(d.n, mins) : L.none;
+    $('task').placeholder = L.task;
+    $('task').setAttribute('aria-label', L.task);
+    if (document.activeElement !== $('task')) $('task').value = task;
+    $('task').hidden = s.phase !== 'focus';
+    paintWeek(L);
     $('focusChips').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.v === ui.focus)));
     $('shortChips').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.v === ui.short)));
     paintTime();
+  }
+
+  function paintWeek(L) {
+    const days = last7();
+    const mins = days.map((d) => week[keyOf(d)] || 0);
+    const top = Math.max(60, ...mins);
+    const hm = (m) => (m >= 60 ? Math.floor(m / 60) + (ui.lang === 'el' ? 'ώ' : 'h') + (m % 60 ? ' ' + (m % 60) + '′' : '') : m + '′');
+    $('week').replaceChildren(...days.map((d, i) => {
+      const col = document.createElement('div'); col.className = 'day' + (i === 6 ? ' now' : '');
+      col.title = L.days[d.getDay()] + ' ' + d.getDate() + ': ' + hm(mins[i]);
+      const bar = document.createElement('i'); bar.style.height = (mins[i] ? Math.max(6, Math.round((mins[i] / top) * 100)) : 0) + '%';
+      const lab = document.createElement('span'); lab.textContent = L.days[d.getDay()].slice(0, ui.lang === 'el' ? 2 : 2);
+      const bw = document.createElement('b'); bw.append(bar);
+      col.append(bw, lab);
+      return col;
+    }));
+    $('week').setAttribute('aria-label', L.weekSum(days.map((d, i) => L.days[d.getDay()] + ' ' + hm(mins[i])).join(', ')));
   }
 
   function ended(phase) {
     if (phase === 'focus') {
       const d = todayNow();
       today = { day: d.day, n: d.n + 1, min: d.min + ui.focus };
+      week = prune(week);
+      week[dayKey()] = (week[dayKey()] || 0) + ui.focus;
       store();
     }
     chime();
@@ -141,6 +176,9 @@
   $('reset').addEventListener('click', () => { s = F.reset(opts()); sync(); paint(); });
   $('focusChips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setLength('focus', +b.dataset.v); });
   $('shortChips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setLength('short', +b.dataset.v); });
+  $('task').addEventListener('input', (e) => { task = e.target.value.slice(0, 80); paintTime(); });
+  $('task').addEventListener('change', () => { task = task.trim(); store(); sync(); });
+  $('task').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
   $('auto').addEventListener('change', (e) => { ui.auto = e.target.checked; store(); });
   $('sound').addEventListener('change', (e) => { ui.sound = e.target.checked; store(); paint(); });
   $('tone').addEventListener('change', (e) => { if (TONES[e.target.value]) { ui.tone = e.target.value; store(); chime(true); } });
@@ -163,11 +201,17 @@
     if (TONES[st.tone]) ui.tone = st.tone;
     const d = st.today;
     if (d && typeof d.day === 'string' && Number.isInteger(d.n) && Number.isInteger(d.min) && d.n >= 0 && d.min >= 0) today = { day: d.day, n: d.n, min: d.min };
+    if (st.week && typeof st.week === 'object') week = prune(st.week);
+    // the days before the week was kept: today's count still shows
+    if (today.day === dayKey() && !week[dayKey()] && today.min) week[dayKey()] = today.min;
+    if (typeof st.task === 'string') task = st.task.slice(0, 80);
     s = F.create(opts());
     S.call('set_lang', { lang: ui.lang }).catch(() => {});
     if (!S.T && location.search.includes('demo')) {
       F.start(s, Date.now() - (7 * 60 + 18) * 1000); s.done = 2;
       today = { day: dayKey(), n: 4, min: 100 };
+      week = {}; last7().forEach((d, i) => { week[keyOf(d)] = [75, 125, 0, 150, 50, 25, 100][i]; });
+      task = 'Προσφορά για τον πελάτη';
       if (location.search.includes('break')) { s = F.create(opts()); s.done = 3; s.phase = 'short'; s.left = 5 * 60000; }
     }
     sync(); paint();

@@ -35,6 +35,10 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- **PIN** mode: 4–12 digits, never an easy one (1234, 1111, 1212, a year).
+- **How strong is mine?**: a local check of a password you already have, with tips. It is not sent, saved or copied, and is cleared when the check closes.
+
 ### 1.1.0 (2026-12-20)
 - **Words** mode: a passphrase of 4–10 random words that is easier to remember (EFF Large Wordlist, CC BY 3.0 US), optionally with a capital and a number, with the same strength meter.
 

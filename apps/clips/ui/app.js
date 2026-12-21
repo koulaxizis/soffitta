@@ -6,7 +6,7 @@
       title: 'Clipboard history', other: 'ΕΛ', search: 'Search…', pause: 'Pause', clear: 'Clear all', keep: (n) => 'Keep ' + n,
       empty: 'Copy some text in any app and it appears here.', none: 'Nothing matches.',
       copied: 'Copied. Paste it with Ctrl+V (⌘V on a Mac).',
-      note: 'Ctrl+Alt+V opens this window. Kept in memory only: nothing is saved, and the list is gone when you quit. Closing the window keeps it in the tray.',
+      note: 'Ctrl+Alt+V opens this window; then 1–9 pick a text straight away (Alt+1–9 while you search). Kept in memory only: nothing is saved, and the list is gone when you quit. Closing the window keeps it in the tray.',
       ago: (m) => m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.floor(m / 60) + ' h ago', remove: 'Remove',
       pin: 'Pin to the top (kept next time too)', unpin: 'Unpin', pinned: 'Pinned', pinFull: 'Up to 20 pinned texts, of up to 4000 characters each.',
       pinNote: 'Pinned texts are the only ones saved (in the settings file next to the app).'
@@ -15,7 +15,7 @@
       title: 'Ιστορικό πρόχειρου', other: 'EN', search: 'Αναζήτηση…', pause: 'Παύση', clear: 'Άδειασμα', keep: (n) => 'Κράτα ' + n,
       empty: 'Αντίγραψε κείμενο σε οποιαδήποτε εφαρμογή και θα εμφανιστεί εδώ.', none: 'Δεν βρέθηκε κάτι.',
       copied: 'Αντιγράφηκε. Κάνε επικόλληση με Ctrl+V (⌘V σε Mac).',
-      note: 'Με Ctrl+Alt+V ανοίγει αυτό το παράθυρο. Κρατιέται μόνο στη μνήμη: τίποτα δεν αποθηκεύεται και η λίστα χάνεται όταν κλείσεις την εφαρμογή. Αν κλείσεις το παράθυρο, μένει στο tray.',
+      note: 'Με Ctrl+Alt+V ανοίγει αυτό το παράθυρο· μετά τα πλήκτρα 1–9 διαλέγουν αμέσως ένα κείμενο (Alt+1–9 όσο ψάχνεις). Κρατιέται μόνο στη μνήμη: τίποτα δεν αποθηκεύεται και η λίστα χάνεται όταν κλείσεις την εφαρμογή. Αν κλείσεις το παράθυρο, μένει στο tray.',
       ago: (m) => m < 1 ? 'τώρα' : m < 60 ? 'πριν ' + m + '′' : 'πριν ' + Math.floor(m / 60) + ' ώρ.', remove: 'Αφαίρεση',
       pin: 'Καρφίτσωμα στην κορυφή (μένει και την επόμενη φορά)', unpin: 'Ξεκαρφίτσωμα', pinned: 'Καρφιτσωμένο', pinFull: 'Έως 20 καρφιτσωμένα κείμενα, έως 4000 χαρακτήρες το καθένα.',
       pinNote: 'Μόνο τα καρφιτσωμένα αποθηκεύονται (στο αρχείο ρυθμίσεων δίπλα στην εφαρμογή).'
@@ -83,6 +83,7 @@
       const b = document.createElement('button'); b.type = 'button'; b.className = 'use';
       const tx = document.createElement('span'); tx.className = 't'; tx.textContent = e.text.length > 600 ? e.text.slice(0, 600) + '…' : e.text;
       const w = document.createElement('span'); w.className = 'w'; w.textContent = e.pinned ? L.pinned : L.ago(Math.floor((now - e.at) / 60000));
+      if (i < 9) { const k = document.createElement('span'); k.className = 'k'; k.textContent = String(i + 1); k.setAttribute('aria-hidden', 'true'); b.append(k); }
       b.append(tx, w);
       b.addEventListener('click', () => use(e));
       const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '×'; x.title = L.remove; x.setAttribute('aria-label', L.remove);
@@ -102,6 +103,11 @@
   $('q').addEventListener('input', () => { sel = 0; paint(); });
   $('q').addEventListener('keydown', (ev) => {
     const list = shown();
+    // 1–9 pick straight away while the search is empty; Alt+1–9 always do.
+    const digit = /^Digit[1-9]$/.test(ev.code) ? Number(ev.code.slice(5)) : /^[1-9]$/.test(ev.key) ? Number(ev.key) : 0;
+    if (digit && !ev.ctrlKey && !ev.metaKey && (ev.altKey || !$('q').value) && list[digit - 1]) {
+      ev.preventDefault(); sel = digit - 1; use(list[digit - 1]); return;
+    }
     if (ev.key === 'ArrowDown') { sel = Math.min(list.length - 1, sel + 1); paint(); ev.preventDefault(); }
     else if (ev.key === 'ArrowUp') { sel = Math.max(0, sel - 1); paint(); ev.preventDefault(); }
     else if (ev.key === 'Enter' && list[sel]) { use(list[sel]); }

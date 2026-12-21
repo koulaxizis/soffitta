@@ -5,7 +5,9 @@
     en: {
       title: 'System info', other: 'ΕΛ', copy: 'Copy for tech support', hide: 'Hide personal details (computer name, user name, addresses)', hidden: 'hidden', save: 'Save .txt', copied: 'Copied. Paste it in your message to tech support.', saved: 'Saved',
       note: 'Read from this computer only. Nothing is sent anywhere.',
-      g: { pc: 'Computer', os: 'System', hw: 'Processor and memory', disks: 'Disks', net: 'Network (this computer’s addresses)', screens: 'Screens' },
+      g: { pc: 'Computer', os: 'System', hw: 'Processor and memory', disks: 'Disks', net: 'Network (this computer’s addresses)', screens: 'Screens', bat: 'Battery' },
+      charge: 'Charge now', charging: 'charging', onBattery: 'on battery', health: 'Health', healthV: (p) => p + '% of what it held new',
+      cycles: 'Charge cycles', worn: 'worn: a new battery would last longer',
       name: 'Name', user: 'User', maker: 'Maker', model: 'Model', os: 'Operating system', version: 'Version', kernel: 'Kernel', arch: 'Type',
       uptime: 'On for', cpu: 'Processor', cores: (c, t) => c + ' cores · ' + t + ' threads', ram: 'Memory (RAM)', ramv: (f, t) => f + ' free of ' + t,
       free: (f, t) => f + ' free of ' + t, removable: 'removable', none: 'Not connected', main: 'main', at: 'Made on',
@@ -14,7 +16,9 @@
     el: {
       title: 'Πληροφορίες συστήματος', other: 'EN', copy: 'Αντιγραφή για τεχνικό', hide: 'Απόκρυψη προσωπικών (όνομα υπολογιστή, χρήστη, διευθύνσεις)', hidden: 'κρυμμένο', save: 'Αποθήκευση .txt', copied: 'Αντιγράφηκε. Επικόλλησέ το στο μήνυμα για την τεχνική υποστήριξη.', saved: 'Αποθηκεύτηκε',
       note: 'Διαβάζονται μόνο από αυτόν τον υπολογιστή. Τίποτα δεν στέλνεται πουθενά.',
-      g: { pc: 'Υπολογιστής', os: 'Σύστημα', hw: 'Επεξεργαστής και μνήμη', disks: 'Δίσκοι', net: 'Δίκτυο (διευθύνσεις του υπολογιστή)', screens: 'Οθόνες' },
+      g: { pc: 'Υπολογιστής', os: 'Σύστημα', hw: 'Επεξεργαστής και μνήμη', disks: 'Δίσκοι', net: 'Δίκτυο (διευθύνσεις του υπολογιστή)', screens: 'Οθόνες', bat: 'Μπαταρία' },
+      charge: 'Φόρτιση τώρα', charging: 'φορτίζει', onBattery: 'από μπαταρία', health: 'Υγεία', healthV: (p) => p + '% από όσο κρατούσε καινούργια',
+      cycles: 'Κύκλοι φόρτισης', worn: 'φθαρμένη: μια καινούργια θα κρατούσε περισσότερο',
       name: 'Όνομα', user: 'Χρήστης', maker: 'Κατασκευαστής', model: 'Μοντέλο', os: 'Λειτουργικό', version: 'Έκδοση', kernel: 'Πυρήνας', arch: 'Τύπος',
       uptime: 'Ανοιχτός εδώ και', cpu: 'Επεξεργαστής', cores: (c, t) => c + ' πυρήνες · ' + t + ' νήματα', ram: 'Μνήμη (RAM)', ramv: (f, t) => f + ' ελεύθερα από ' + t,
       free: (f, t) => f + ' ελεύθερα από ' + t, removable: 'αφαιρούμενος', none: 'Χωρίς σύνδεση', main: 'κύρια', at: 'Στις',
@@ -37,6 +41,7 @@
     });
   }
   let data = null;
+  let bat = null;   // the laptop battery, or null
   let toastTimer = 0;
   const t = () => TEXT[ui.lang];
   const sz = (b) => S.size(b, ui.lang);
@@ -52,6 +57,11 @@
       { title: L.g.hw, rows: [[L.cpu, d.cpu, d.threads ? L.cores(d.cores || '?', d.threads) : ''], [L.ram, sz(d.ram_total), L.ramv(sz(d.ram_free), sz(d.ram_total))]] },
       { title: L.g.disks, rows: d.disks.map((k) => [k.mount, L.free(sz(k.free), sz(k.total)), [k.fs, k.removable ? L.removable : ''].filter(Boolean).join(' · ')]) },
       { title: L.g.net, rows: d.addresses.length ? d.addresses.map((a) => [a.adapter, a.ip]) : [['', L.none]] },
+      { title: L.g.bat, rows: bat ? [
+        [L.charge, bat.charge != null ? bat.charge + '%' : '', bat.charging == null ? '' : bat.charging ? L.charging : L.onBattery],
+        [L.health, bat.health != null ? L.healthV(bat.health) : '', bat.health != null && bat.health < 80 ? L.worn : ''],
+        [L.cycles, bat.cycles != null ? String(bat.cycles) : '']
+      ] : [] },
       { title: L.g.screens, rows: d.screens.map((s, i) => [String(i + 1), s.width + ' × ' + s.height, ['×' + S.num(s.scale, ui.lang, s.scale % 1 ? 2 : 0), s.primary ? L.main : ''].filter(Boolean).join(' · ')]) }
     ];
     out.forEach((g) => { g.rows = g.rows.filter((r) => r[1]); });
@@ -125,10 +135,16 @@
         addresses: [{ adapter: 'Wi-Fi', ip: '192.168.1.34', v6: false }],
         screens: [{ width: 1920, height: 1200, scale: 1.25, primary: true }, { width: 2560, height: 1440, scale: 1, primary: false }]
       };
+      bat = { charge: 83, charging: false, health: 91, cycles: 214 };
       paint();
       return;
     }
     S.call('info').then((d) => { data = d; paint(); }).catch(() => {});
+    S.call('battery').then((b) => { bat = b || null; paint(); }).catch(() => {});
   });
-  window.addEventListener('focus', () => { if (S.T) S.call('info').then((d) => { data = d; paint(); }).catch(() => {}); });
+  window.addEventListener('focus', () => {
+    if (!S.T) return;
+    S.call('info').then((d) => { data = d; paint(); }).catch(() => {});
+    S.call('battery').then((b) => { bat = b || null; paint(); }).catch(() => {});
+  });
 }

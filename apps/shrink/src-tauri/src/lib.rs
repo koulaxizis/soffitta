@@ -148,8 +148,25 @@ fn header(req: &Request<'_>, key: &str) -> Result<String, String> {
     percent_encoding::percent_decode_str(raw).decode_utf8().map(|s| s.into_owned()).map_err(|e| e.to_string())
 }
 
-/// Writes the new copy next to its original (headers x-orig, x-name; body = the bytes).
-/// Never overwrites: a taken name gets a number.
+/// The only sub-folders the copies may go into ("Small" in English, "Μικρές" in Greek).
+const FOLDERS: [&str; 2] = ["Small", "Μικρές"];
+
+/// Where the copy goes: next to the original, or in its "Small" folder (made when needed).
+fn out_dir(orig: &Path, folder: &str) -> Result<PathBuf, String> {
+    let dir = orig.parent().ok_or("no folder")?;
+    if folder.is_empty() {
+        return Ok(dir.to_path_buf());
+    }
+    if !FOLDERS.contains(&folder) {
+        return Err("bad folder".into());
+    }
+    let sub = dir.join(folder);
+    std::fs::create_dir_all(&sub).map_err(|e| e.to_string())?;
+    Ok(sub)
+}
+
+/// Writes the new copy next to its original or in its "Small" folder (headers x-orig, x-name,
+/// x-folder; body = the bytes). Never overwrites: a taken name gets a number.
 #[tauri::command]
 fn save(request: Request<'_>, allowed: tauri::State<'_, Allowed>) -> Result<String, String> {
     let orig = allowed_original(&header(&request, "x-orig")?, &allowed)?;
@@ -161,7 +178,9 @@ fn save(request: Request<'_>, allowed: tauri::State<'_, Allowed>) -> Result<Stri
     if bytes.is_empty() || bytes.len() as u64 > MAX_BYTES {
         return Err("bad picture".into());
     }
-    let dir = orig.parent().ok_or("no folder")?;
+    let folder = header(&request, "x-folder").unwrap_or_default();
+    let dir = out_dir(&orig, &folder)?;
+    let dir = dir.as_path();
     let mut tries = 0;
     loop {
         let target = free_name(dir, &name).ok_or("no free name")?;
@@ -268,6 +287,17 @@ mod tests {
         assert!(!valid_name(".hidden.jpg"));
         assert!(!valid_name("Beach.exe"));
         assert!(!valid_name(""));
+    }
+
+    #[test]
+    fn copies_go_next_to_the_original_or_into_small_only() {
+        let d = temp("folder");
+        let orig = d.join("a.jpg");
+        assert_eq!(out_dir(&orig, "").unwrap(), d);
+        assert_eq!(out_dir(&orig, "Μικρές").unwrap(), d.join("Μικρές"));
+        assert!(d.join("Μικρές").is_dir());
+        assert!(out_dir(&orig, "..").is_err());
+        assert!(out_dir(&orig, "x/../../y").is_err());
     }
 
     #[test]

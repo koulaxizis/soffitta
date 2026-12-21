@@ -2,7 +2,7 @@
 
 Clicks for you at a set pace. Left or right button, single or double click, until you stop it or a
 set number of times, where the pointer is or at a fixed point you pick.
-**F6** starts and stops it from any program. While it clicks, **Esc** stops it from any program too (Esc goes back to the other programs as soon as it stops).
+**F6** (or another key from F1–F12 that you choose in the window) starts and stops it from any program. While it clicks, **Esc** stops it from any program too (Esc goes back to the other programs as soon as it stops).
 Portable: one file, no installer, no account, no tracking, works offline. English and Greek.
 
 | System | File | First run |
@@ -36,6 +36,10 @@ Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `pac
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.2.0 (2026-12-21)
+- While it clicks, the window shows the clicks so far and the time; in count mode also how many are left.
+- The start/stop key can be any of F1–F12 (F6 by default). Esc still always stops it.
 
 ### 1.1.0 (2026-12-20)
 - Esc stops the clicking from any program, not only from its own window. Esc is only taken while it clicks.
