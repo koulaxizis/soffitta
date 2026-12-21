@@ -1,0 +1,1481 @@
+{
+ "schema": 1,
+ "repo": "koulaxizis/soffitta",
+ "tools": [
+  {
+   "id": "shutdown",
+   "name": {
+    "en": "Shutdown timer",
+    "el": "Κλείσιμο υπολογιστή"
+   },
+   "desc": {
+    "en": "Shut down, restart or put the computer to sleep in a few minutes. Pick the minutes, press Start. One minute before, the window comes up so you can cancel.",
+    "el": "Κλείνει, επανεκκινεί ή βάζει τον υπολογιστή σε ύπνο σε όσα λεπτά θέλεις. Διαλέγεις λεπτά, πατάς Έναρξη. Ένα λεπτό πριν, το παράθυρο εμφανίζεται για να το ακυρώσεις αν θέλεις."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#1f4fd8\"/><path d=\"M22 22a14 14 0 1 0 20 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M32 14v17\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "shutdown-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Shutdown-1.1.0-linux-x86_64.AppImage",
+     "size": 80230904,
+     "sha256": "60e3482357f86215e20c7f6a037b436accd7ff8f2b5acb46e6787c6af83b8249",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Shutdown-1.1.0-macos-universal.zip",
+     "size": 3089581,
+     "sha256": "bbd58068ff8f42ce7ab54e5e7c24ecb6062dba4a5340af7e7fc6df74331ad74f",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Shutdown-1.1.0-windows-x64.exe",
+     "size": 3302400,
+     "sha256": "a75cab51e8a87188cb03ae6bfa6abae4922de3cc4bf12ac30ff1caad63c62e85",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "The last-minute warning is a yellow box with its own big **Cancel** button and a seconds countdown.",
+       "In the last minute the window stays on top of other windows until you cancel, add time or the action runs."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version: shut down / restart / sleep after N minutes, presets, +5 minutes, cancel.",
+       "Window comes to the front one minute before the action.",
+       "Portable settings file next to the app.",
+       "English and Greek; light and dark follow the system."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Η προειδοποίηση του τελευταίου λεπτού είναι κίτρινο πλαίσιο με δικό του μεγάλο κουμπί **Ακύρωση** και αντίστροφη μέτρηση δευτερολέπτων.",
+       "Στο τελευταίο λεπτό το παράθυρο μένει πάνω από τα άλλα μέχρι να ακυρώσεις, να προσθέσεις χρόνο ή να γίνει η ενέργεια."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση: κλείσιμο / επανεκκίνηση / ύπνος σε Ν λεπτά, έτοιμοι χρόνοι, +5 λεπτά, ακύρωση.",
+       "Το παράθυρο έρχεται μπροστά ένα λεπτό πριν από την ενέργεια.",
+       "Φορητό αρχείο ρυθμίσεων δίπλα στην εφαρμογή.",
+       "Ελληνικά και αγγλικά· φωτεινό και σκοτεινό θέμα από το σύστημα."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/shutdown"
+  },
+  {
+   "id": "cleaner",
+   "name": {
+    "en": "Junk cleaner",
+    "el": "Καθαρισμός άχρηστων"
+   },
+   "desc": {
+    "en": "Frees up space: temporary files, thumbnails, crash reports, caches and the trash. It shows what it found and how big it is, and deletes only what you tick, after you confirm. Never your own files.",
+    "el": "Ελευθερώνει χώρο: προσωρινά αρχεία, μικρογραφίες, αναφορές σφαλμάτων, cache και κάδο. Σου δείχνει τι βρήκε και πόσο πιάνει, και σβήνει μόνο ό,τι τσεκάρεις, αφού το επιβεβαιώσεις. Ποτέ τα δικά σου αρχεία."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M610 214 L470 520\" stroke=\"#fff\" stroke-width=\"64\" stroke-linecap=\"round\"/><path d=\"M352 500 L600 600 L540 800 Q420 790 300 730 Q250 700 262 650 Z\" fill=\"#fff\"/><path d=\"M380 700 L345 760 M450 725 L425 790\" stroke=\"#1f4fd8\" stroke-width=\"28\" stroke-linecap=\"round\"/><path d=\"M760 610 l22 54 54 22 -54 22 -22 54 -22 -54 -54 -22 54 -22z\" fill=\"#f2e94e\"/><path d=\"M300 280 l14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z\" fill=\"#f2e94e\"/></svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "cleaner-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Cleaner-1.1.0-linux-x86_64.AppImage",
+     "size": 80255480,
+     "sha256": "a8c823152562f8396d2cb19782fb3c80fec7dd8398d1568305d43f86ca5dae63",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.1.0/Soffitta-Cleaner-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Cleaner-1.1.0-macos-universal.zip",
+     "size": 3081486,
+     "sha256": "d23ca5defc22f591a68654d21c580e7074c6cdcfd14a59262a73623b4aaf6142",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.1.0/Soffitta-Cleaner-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Cleaner-1.1.0-windows-x64.exe",
+     "size": 3339776,
+     "sha256": "6449c3ff0542e0efab8f8d3d99a5af7fb6a9e502f1e142536799ef451e707e6d",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.1.0/Soffitta-Cleaner-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Under the total: when you last cleaned, how much it freed, and how much in total so far."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version: seven categories, check first, then clean only what you tick, with a confirmation.",
+       "Browser caches only for closed browsers; files in use are skipped and counted.",
+       "Portable settings file next to the app. English and Greek; light and dark follow the system."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Κάτω από το σύνολο: πότε καθάρισες τελευταία φορά, πόσο χώρο ελευθέρωσε και πόσο συνολικά ως τώρα."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση: επτά κατηγορίες, πρώτα έλεγχος και μετά καθαρίζει μόνο ό,τι τσεκάρεις, με επιβεβαίωση.",
+       "Προσωρινά αρχεία φυλλομετρητών μόνο όταν είναι κλειστοί· τα αρχεία σε χρήση παραλείπονται και μετριούνται.",
+       "Φορητό αρχείο ρυθμίσεων δίπλα στην εφαρμογή. Ελληνικά και αγγλικά· φωτεινό και σκοτεινό θέμα από το σύστημα."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/cleaner"
+  },
+  {
+   "id": "clicker",
+   "name": {
+    "en": "Auto-clicker",
+    "el": "Αυτόματο κλικ"
+   },
+   "desc": {
+    "en": "Clicks for you at a set pace: left or right, single or double, until you stop it or a set number of times, where the pointer is or at a fixed point. F6 starts and stops it from anywhere.",
+    "el": "Κάνει κλικ για σένα με σταθερό ρυθμό: αριστερό ή δεξί, απλό ή διπλό, μέχρι να το σταματήσεις ή για όσες φορές θέλεις, όπου είναι ο δείκτης ή σε σταθερό σημείο. Το F6 το ξεκινά και το σταματά από παντού."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M380 250 L380 760 L500 640 L590 820 L670 780 L580 610 L740 610 Z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"30\" stroke-linejoin=\"round\"/><path d=\"M250 260 l-70 -50 M300 190 l-30 -80 M230 350 l-85 0\" stroke=\"#f2e94e\" stroke-width=\"44\" stroke-linecap=\"round\"/></svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "clicker-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Clicker-1.1.0-linux-x86_64.AppImage",
+     "size": 80361976,
+     "sha256": "a66c6ae1e5086fa7f1be7d39c803118459905e1b8b9154b297145d02b9bd1f81",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.1.0/Soffitta-Clicker-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Clicker-1.1.0-macos-universal.zip",
+     "size": 3084496,
+     "sha256": "e21e75778ff57c61c0825d5aff97a7fbcf47f86a2006bf55c071ec88dd2a0df9",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.1.0/Soffitta-Clicker-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Clicker-1.1.0-windows-x64.exe",
+     "size": 3330560,
+     "sha256": "337f9dbad26b2db5ec8023940b9ff7a8adf49673584a335abf59f9566977170d",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.1.0/Soffitta-Clicker-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Esc stops the clicking from any program, not only from its own window. Esc is only taken while it clicks."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version: pace, left/right, single/double, count or until stopped, pointer or fixed point, F6."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Το Esc σταματά τα κλικ από οποιοδήποτε πρόγραμμα, όχι μόνο από το δικό του παράθυρο. Το Esc πιάνεται μόνο όσο κάνει κλικ."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση: ρυθμός, αριστερό/δεξί, μονό/διπλό, πλήθος ή μέχρι να σταματήσει, δείκτης ή σταθερό σημείο, F6."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/clicker"
+  },
+  {
+   "id": "backup",
+   "name": {
+    "en": "Simple backup",
+    "el": "Απλό backup"
+   },
+   "desc": {
+    "en": "Copies your folders to a USB stick or second disk: either a normal copy that only adds what changed, or a dated zip each time that keeps the last few. Restore with one click into a new folder. Can run every day at a set time.",
+    "el": "Αντιγράφει τους φακέλους σου σε USB ή δεύτερο δίσκο: είτε ως κανονικό αντίγραφο που προσθέτει μόνο ό,τι άλλαξε, είτε ως zip με ημερομηνία που κρατά τα τελευταία. Επαναφορά με ένα κλικ σε νέο φάκελο. Μπορεί να τρέχει κάθε μέρα σε συγκεκριμένη ώρα."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"250\" y=\"300\" width=\"524\" height=\"440\" rx=\"60\" fill=\"none\" stroke=\"#fff\" stroke-width=\"56\"/><path d=\"M250 420 H774\" stroke=\"#fff\" stroke-width=\"56\"/><path d=\"M512 500 V660 M440 590 L512 662 L584 590\" fill=\"none\" stroke=\"#f2e94e\" stroke-width=\"56\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "backup-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Backup-1.1.0-linux-x86_64.AppImage",
+     "size": 80857592,
+     "sha256": "98b0d49405e666525c2e63a9a266ade536770da1732fbb7ddda314483ca15d16",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/backup-v1.1.0/Soffitta-Backup-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Backup-1.1.0-macos-universal.zip",
+     "size": 3549282,
+     "sha256": "b4173eac4ecb829dc83ca7052593f03a58ffe186287f589ac9983fec6c23dc67",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/backup-v1.1.0/Soffitta-Backup-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Backup-1.1.0-windows-x64.exe",
+     "size": 3771392,
+     "sha256": "b94e532295d5cd6aa6cdb30054d58a5a64550f93d5b85f1ac6e475421b576693",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/backup-v1.1.0/Soffitta-Backup-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "A line with the last backup and whether it went well, e.g. *Last backup: yesterday 21:00, OK*.",
+       "When the backup disk is plugged in while the app is open, a yellow box offers **Back up now** and the app asks for attention."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version: copy (changes only) or dated zips with keep-last-N, restore to a new folder, daily time."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Μια γραμμή με το τελευταίο αντίγραφο και αν πήγε καλά, π.χ. *Τελευταίο αντίγραφο: χθες 21:00, εντάξει*.",
+       "Όταν συνδέεις τον δίσκο των αντιγράφων με την εφαρμογή ανοιχτή, ένα κίτρινο πλαίσιο προτείνει **Αντίγραφο τώρα** και η εφαρμογή σού τραβά την προσοχή."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση: αντιγραφή (μόνο οι αλλαγές) ή zip με ημερομηνία που κρατά τα τελευταία Ν, επαναφορά σε νέο φάκελο, καθημερινή ώρα."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/backup"
+  },
+  {
+   "id": "awake",
+   "name": {
+    "en": "Keep awake",
+    "el": "Μείνε ξύπνιος"
+   },
+   "desc": {
+    "en": "Stops the computer from sleeping, and the screen from turning off if you want, for 30 minutes to 4 hours or until you stop it. Handy for downloads, presentations and long copies. Your power settings are never changed.",
+    "el": "Δεν αφήνει τον υπολογιστή να κοιμηθεί, και αν θέλεις ούτε την οθόνη να σβήσει, από 30 λεπτά ως 4 ώρες ή μέχρι να το σταματήσεις. Χρήσιμο για λήψεις, παρουσιάσεις και μεγάλες αντιγραφές. Οι ρυθμίσεις ενέργειας δεν αλλάζουν ποτέ."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M290 430 H690 V600 A200 200 0 0 1 290 600 Z\" fill=\"#fff\"/><path d=\"M690 470 h40 a70 70 0 0 1 0 140 h-50\" fill=\"none\" stroke=\"#fff\" stroke-width=\"44\"/><path d=\"M400 250 q-40 50 0 100 M500 230 q-40 60 0 120 M600 250 q-40 50 0 100\" fill=\"none\" stroke=\"#f2e94e\" stroke-width=\"36\" stroke-linecap=\"round\"/><rect x=\"260\" y=\"790\" width=\"460\" height=\"40\" rx=\"20\" fill=\"#fff\"/></svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "awake-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Awake-1.1.0-linux-x86_64.AppImage",
+     "size": 80800248,
+     "sha256": "f61e183d2b468bd3f2b9041539b791e1fca7025ace02239384634d1f99070bbb",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.1.0/Soffitta-Awake-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Awake-1.1.0-macos-universal.zip",
+     "size": 3139347,
+     "sha256": "b6a45f01fc030823465b0121e0f8358f92d114b6b4d64b4a58bcf7ea6e87eab9",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.1.0/Soffitta-Awake-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Awake-1.1.0-windows-x64.exe",
+     "size": 3339264,
+     "sha256": "14388ef4ee24466f53fe20c96348837f692616e34bb80c75f04397c05d702d3e",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.1.0/Soffitta-Awake-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Tray icon: one click turns it on or off (on Linux through its small menu), with Open and Quit.",
+       "The time left shows in the tray tooltip, and next to the icon on macOS and many Linux panels.",
+       "While it is on, closing the window keeps it going in the tray."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version: screen and computer, or computer only; 30 min to 4 h or until stopped."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Εικονίδιο στην περιοχή ειδοποιήσεων: ένα κλικ το ανοίγει ή το κλείνει (στο Linux από το μικρό του μενού), με Άνοιγμα και Έξοδο.",
+       "Ο χρόνος που μένει φαίνεται όταν περνάς το ποντίκι πάνω από το εικονίδιο, και δίπλα του σε macOS και σε πολλά πάνελ του Linux.",
+       "Όσο είναι ενεργό, αν κλείσεις το παράθυρο συνεχίζει από την περιοχή ειδοποιήσεων."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση: οθόνη και υπολογιστής ή μόνο υπολογιστής· από 30 λεπτά έως 4 ώρες ή μέχρι να το σταματήσεις."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/awake"
+  },
+  {
+   "id": "space",
+   "name": {
+    "en": "Disk space",
+    "el": "Τι γεμίζει τον δίσκο"
+   },
+   "desc": {
+    "en": "Shows what fills a folder or disk: the biggest folders, the biggest files and duplicate files. A coloured bar shows the file types. One click opens the place, or sends it to the Trash after you confirm.",
+    "el": "Σου δείχνει τι γεμίζει έναν φάκελο ή δίσκο: τους μεγαλύτερους φακέλους, τα μεγαλύτερα αρχεία και τα διπλότυπα. Μια χρωματιστή μπάρα δείχνει τα είδη αρχείων. Με ένα κλικ ανοίγει η θέση τους ή πάνε στον Κάδο, αφού επιβεβαιώσεις."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><circle cx=\"512\" cy=\"512\" r=\"270\" fill=\"none\" stroke=\"#fff\" stroke-width=\"70\"/><path d=\"M512 242 A270 270 0 0 1 760 620 L512 512 Z\" fill=\"#f2e94e\"/></svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "space-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Space-1.1.0-linux-x86_64.AppImage",
+     "size": 80865784,
+     "sha256": "294201e7ca168bd280de19c346a3e05b68ebbe3743e857c361d6a8f4a63be954",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/space-v1.1.0/Soffitta-Space-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Space-1.1.0-macos-universal.zip",
+     "size": 3438903,
+     "sha256": "9b5576d548e1bfa05966fdacaf907f86ad23e86702c7e93976e190bf3a8e28a1",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/space-v1.1.0/Soffitta-Space-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Space-1.1.0-windows-x64.exe",
+     "size": 3602432,
+     "sha256": "e92ed2ab3535bf93503551f69953f185225d339ac019f7e44f9d80647ae8ddd8",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/space-v1.1.0/Soffitta-Space-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "A coloured bar and legend: how much space videos, pictures, music, documents, archives and other files take.",
+       "**To the Trash** on every row (folders, big files, duplicates): a yellow box asks first, then only that item goes to the system Trash / Recycle Bin, never a permanent delete. Totals update at once."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version: folders by size with drill-down, biggest files, duplicates by SHA-256, Show in file manager."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Χρωματιστή μπάρα με υπόμνημα: πόσο χώρο πιάνουν βίντεο, εικόνες, μουσική, έγγραφα, αρχεία συμπίεσης και τα υπόλοιπα.",
+       "**Στα Απορρίμματα** σε κάθε γραμμή (φάκελοι, μεγάλα αρχεία, διπλότυπα): ένα κίτρινο πλαίσιο ρωτά πρώτα και μετά μόνο εκείνο πηγαίνει στα Απορρίμματα / στον Κάδο του συστήματος, ποτέ οριστική διαγραφή. Τα σύνολα ενημερώνονται αμέσως."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση: φάκελοι κατά μέγεθος με εμβάθυνση, μεγαλύτερα αρχεία, διπλότυπα με SHA-256, Εμφάνιση στη διαχείριση αρχείων."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/space"
+  },
+  {
+   "id": "rename",
+   "name": {
+    "en": "Batch rename",
+    "el": "Μαζική μετονομασία"
+   },
+   "desc": {
+    "en": "Renames all the files of a folder at once: with numbers, with the date the photo was taken, or by replacing a word. You see the new names before anything changes, and Undo puts them back.",
+    "el": "Μετονομάζει όλα τα αρχεία ενός φακέλου μαζί: με αρίθμηση, με την ημερομηνία λήψης της φωτογραφίας ή αντικαθιστώντας μια λέξη. Βλέπεις τα νέα ονόματα πριν αλλάξει οτιδήποτε, και η Αναίρεση τα επαναφέρει."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"200\" y=\"380\" width=\"624\" height=\"260\" rx=\"40\" fill=\"none\" stroke=\"#fff\" stroke-width=\"56\"/><path d=\"M300 510 H520\" stroke=\"#fff\" stroke-width=\"56\" stroke-linecap=\"round\"/><path d=\"M640 300 V720 M580 300 H700 M580 720 H700\" stroke=\"#f2e94e\" stroke-width=\"48\" stroke-linecap=\"round\"/>\n</svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "rename-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Rename-1.1.0-linux-x86_64.AppImage",
+     "size": 80292344,
+     "sha256": "3185d921955206ef7012e0c536d218ee9ca9d697c0e9466fd5e3b01569ccd980",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/rename-v1.1.0/Soffitta-Rename-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Rename-1.1.0-macos-universal.zip",
+     "size": 3188034,
+     "sha256": "f6f54a152cda7dbb47c1e6ae9d762da77c34371f45b7d7396741e02c42806ef3",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/rename-v1.1.0/Soffitta-Rename-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Rename-1.1.0-windows-x64.exe",
+     "size": 3427328,
+     "sha256": "60bc61a47109cfa83a29466786a348ddd8944e45cf485cd2c685fbc6e3e53ae8",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/rename-v1.1.0/Soffitta-Rename-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "A tick box on every line of the preview, with **All** / **None**: only the ticked files are renamed, and numbering counts only them.",
+       "**Undo last rename** survives a restart: the last batch is kept in the settings file and its folder opens at start."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version: numbers, photo date (EXIF), find and replace, live preview, safe two-step rename, Undo."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Κουτάκι σε κάθε γραμμή της προεπισκόπησης, με **Όλα** / **Κανένα**: μετονομάζονται μόνο τα τσεκαρισμένα και η αρίθμηση μετρά μόνο αυτά.",
+       "Η **Αναίρεση τελευταίας μετονομασίας** αντέχει και μετά από επανεκκίνηση: η τελευταία παρτίδα φυλάγεται στο αρχείο ρυθμίσεων και ο φάκελός της ανοίγει στην αρχή."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση: αριθμοί, ημερομηνία φωτογραφίας (EXIF), εύρεση και αντικατάσταση, ζωντανή προεπισκόπηση, ασφαλής μετονομασία σε δύο βήματα, Αναίρεση."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/rename"
+  },
+  {
+   "id": "breaks",
+   "name": {
+    "en": "Break reminder",
+    "el": "Υπενθύμιση διαλείμματος"
+   },
+   "desc": {
+    "en": "Reminds you to rest your eyes (20-20-20) and to stand up, counting only the time you use the computer. A small card in the corner that takes no focus; it waits during games, videos and presentations.",
+    "el": "Σου θυμίζει να ξεκουράσεις τα μάτια (20-20-20) και να σηκωθείς, μετρώντας μόνο τον χρόνο που χρησιμοποιείς τον υπολογιστή. Μια μικρή κάρτα στη γωνία που δεν σου κλέβει την εστίαση· περιμένει σε παιχνίδια, βίντεο και παρουσιάσεις."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M180 512 Q512 190 844 512 Q512 834 180 512 Z\" fill=\"#fff\"/><circle cx=\"512\" cy=\"512\" r=\"118\" fill=\"#f2e94e\"/><circle cx=\"512\" cy=\"512\" r=\"52\" fill=\"#0b1a4a\"/>\n</svg>",
+   "version": "1.1.1",
+   "date": "2026-12-20",
+   "tag": "breaks-v1.1.1",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Breaks-1.1.1-linux-x86_64.AppImage",
+     "size": 80837112,
+     "sha256": "cdbfbd0bdb8dd62f35717795de31c476bd5fc0b5313082132e543988ec877e1e",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.1.1/Soffitta-Breaks-1.1.1-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Breaks-1.1.1-macos-universal.zip",
+     "size": 3131894,
+     "sha256": "e7f6b6ef2467245d572af03c11b9c982f409049cedcb96a17da4f5c910d74123",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.1.1/Soffitta-Breaks-1.1.1-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Breaks-1.1.1-windows-x64.exe",
+     "size": 3371008,
+     "sha256": "61c41f6b54d48e1d9f1a5e8c4e2e2b8642f2e5df259ef1063e474a77da82a946",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.1.1/Soffitta-Breaks-1.1.1-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.1",
+      "date": "2026-12-20",
+      "items": [
+       "macOS: no reminders while another app is full screen (a video, slides, a game), as on Windows and Linux."
+      ]
+     },
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "**Pause for 1 hour**, in the window and in the tray menu, with a yellow *Paused until 15:30* line and **Resume reminders**.",
+       "Linux: no reminders while the window in front is full screen (a video, a presentation, a game), as on Windows.",
+       "The card's **Later** button now says what it does: **In 5 min**."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version: eyes 20-20-20 and stand-up reminders by time in use, corner card, tray, quiet moments."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.1",
+      "date": "2026-12-20",
+      "items": [
+       "macOS: καμία υπενθύμιση όσο άλλη εφαρμογή είναι σε πλήρη οθόνη (βίντεο, παρουσίαση, παιχνίδι), όπως σε Windows και Linux."
+      ]
+     },
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "**Παύση για 1 ώρα**, στο παράθυρο και στο μενού του εικονιδίου, με κίτρινη γραμμή *Σε παύση έως 15:30* και **Συνέχεια υπενθυμίσεων**.",
+       "Linux: καμία υπενθύμιση όσο το μπροστινό παράθυρο είναι σε πλήρη οθόνη (βίντεο, παρουσίαση, παιχνίδι), όπως στα Windows.",
+       "Το κουμπί **Αργότερα** της κάρτας λέει πλέον τι κάνει: **Σε 5 λεπτά**."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση: 20-20-20 για τα μάτια και «σήκω να περπατήσεις» με βάση τον χρόνο χρήσης, κάρτα στη γωνία, εικονίδιο, ήσυχες στιγμές."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/breaks"
+  },
+  {
+   "id": "shrink",
+   "name": {
+    "en": "Image shrinker",
+    "el": "Σμίκρυνση εικόνων"
+   },
+   "desc": {
+    "en": "Makes smaller copies of your photos for e-mail or the web: a smaller size, JPG, WebP or PNG, even under a set number of MB. It removes the location and camera details, and the originals never change.",
+    "el": "Φτιάχνει μικρότερα αντίγραφα των φωτογραφιών σου για e-mail ή το web: μικρότερο μέγεθος, JPG, WebP ή PNG, ακόμη και κάτω από όσα MB θέλεις. Αφαιρεί τοποθεσία και στοιχεία κάμερας, και τα πρωτότυπα δεν αλλάζουν ποτέ."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"220\" y=\"220\" width=\"584\" height=\"584\" rx=\"56\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"40\" stroke-dasharray=\"80 60\"/><rect x=\"300\" y=\"444\" width=\"280\" height=\"280\" rx=\"36\" fill=\"#fff\"/><path d=\"M350 670 L430 560 L480 620 L510 585 L540 670 Z\" fill=\"#1f4fd8\"/><path d=\"M720 304 L600 424 M600 424 H692 M600 424 V332\" stroke=\"#f2e94e\" stroke-width=\"52\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>\n</svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "shrink-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Shrink-1.1.0-linux-x86_64.AppImage",
+     "size": 80714232,
+     "sha256": "b895565223196f5de93af366d1d8adb097c1774be21698ecc5f0a9af8da65129",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.1.0/Soffitta-Shrink-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Shrink-1.1.0-macos-universal.zip",
+     "size": 3292633,
+     "sha256": "269d27cb25b4d3ba2234313a809b48af866009b5ce3d470c8999d07feac062af",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.1.0/Soffitta-Shrink-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Shrink-1.1.0-windows-x64.exe",
+     "size": 3518976,
+     "sha256": "d249c9d51706612720d5e8cfea84b34d9c510d57516e55df7c7003e2d194f233",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.1.0/Soffitta-Shrink-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Ready choices: **For email**, **For the web**, **For printing**; one click sets size, format, quality and details.",
+       "The result says *from 48 MB to 6,1 MB (87% smaller)*."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version: size, format, quality, under N MB, hidden details removed, drop folders, copies next to the originals."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Έτοιμες επιλογές: **Για email**, **Για το web**, **Για εκτύπωση**· ένα κλικ ρυθμίζει μέγεθος, μορφή, ποιότητα και στοιχεία.",
+       "Το αποτέλεσμα λέει *από 48 MB σε 6,1 MB (87% μικρότερο)*."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση: μέγεθος, μορφή, ποιότητα, κάτω από Ν MB, αφαίρεση κρυφών στοιχείων, ρίξιμο φακέλων, αντίγραφα δίπλα στα πρωτότυπα."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/shrink"
+  },
+  {
+   "id": "check",
+   "name": {
+    "en": "File check",
+    "el": "Έλεγχος αρχείου"
+   },
+   "desc": {
+    "en": "Is the file you downloaded whole, and the right one? Drop it in, paste the checksum from the download page, and you get a clear yes or no. SHA-256, and MD5, SHA-1 or SHA-512 when that is what you paste.",
+    "el": "Είναι ακέραιο και σωστό το αρχείο που κατέβασες; Ρίξ’ το μέσα, επικόλλησε το checksum της σελίδας λήψης και παίρνεις ένα καθαρό ναι ή όχι. SHA-256, και MD5, SHA-1 ή SHA-512 όταν είναι αυτό που επικολλάς."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M300 200 H600 L740 340 V824 H300 Z\" fill=\"#fff\"/><path d=\"M600 200 V340 H740\" fill=\"#c9d6fb\"/><circle cx=\"640\" cy=\"700\" r=\"170\" fill=\"#f2e94e\"/><path d=\"M565 700 L620 755 L720 650\" stroke=\"#0b1a4a\" stroke-width=\"50\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M370 420 H560 M370 510 H500\" stroke=\"#1f4fd8\" stroke-width=\"40\" stroke-linecap=\"round\"/>\n</svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "check-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Check-1.1.0-linux-x86_64.AppImage",
+     "size": 80316920,
+     "sha256": "4111b01ddeb50f16c43a1b60626bd5da6877717720f777fc81cba6b0aea6a826",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/check-v1.1.0/Soffitta-Check-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Check-1.1.0-macos-universal.zip",
+     "size": 3250652,
+     "sha256": "3209aa0d721f3788ee6acd4d51736ec81e9b22100598e87623c4ba0fd0ade1c5",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/check-v1.1.0/Soffitta-Check-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Check-1.1.0-windows-x64.exe",
+     "size": 3464192,
+     "sha256": "5a113d195abfa9afd3f52776718e93f3284026fb5ac459531902b3506b5c6fa1",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/check-v1.1.0/Soffitta-Check-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "The answer is a big green ✓ or red ✗.",
+       "Paste a whole checksum list, or open a file like `SHA256SUMS.txt`: the line for your file is found by its name (handy for Soffitta's own downloads)."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version: SHA-256 with Copy, compare with a pasted MD5 / SHA-1 / SHA-256 / SHA-512, progress and Stop."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Η απάντηση είναι ένα μεγάλο πράσινο ✓ ή κόκκινο ✗.",
+       "Επικόλλησε μια ολόκληρη λίστα με checksums ή άνοιξε ένα αρχείο όπως το `SHA256SUMS.txt`: η γραμμή του αρχείου σου βρίσκεται από το όνομά του (βολικό για τις λήψεις του Soffitta)."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση: SHA-256 με Αντιγραφή, σύγκριση με MD5 / SHA-1 / SHA-256 / SHA-512 που επικολλάς, πρόοδος και Διακοπή."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/check"
+  },
+  {
+   "id": "clips",
+   "name": {
+    "en": "Clipboard history",
+    "el": "Ιστορικό προχείρου"
+   },
+   "desc": {
+    "en": "Keeps the last texts you copied, so you can paste an earlier one again. Press Ctrl+Alt+V, pick it, done. Kept in memory only and gone when you quit; pause it before copying anything private.",
+    "el": "Κρατά τα τελευταία κείμενα που αντέγραψες, για να επικολλήσεις ξανά ένα παλιότερο. Πατάς Ctrl+Alt+V, το διαλέγεις, τέλος. Μένουν μόνο στη μνήμη και χάνονται όταν το κλείσεις· βάλε παύση πριν αντιγράψεις κάτι ιδιωτικό."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"330\" y=\"190\" width=\"440\" height=\"540\" rx=\"40\" fill=\"#c9d6fb\"/><rect x=\"254\" y=\"270\" width=\"440\" height=\"560\" rx=\"40\" fill=\"#fff\"/><rect x=\"380\" y=\"226\" width=\"190\" height=\"90\" rx=\"30\" fill=\"#0b1a4a\"/><path d=\"M330 430 H610 M330 530 H560 M330 630 H600\" stroke=\"#1f4fd8\" stroke-width=\"40\" stroke-linecap=\"round\"/><circle cx=\"720\" cy=\"740\" r=\"110\" fill=\"#f2e94e\"/><path d=\"M720 690 V745 L760 770\" stroke=\"#0b1a4a\" stroke-width=\"30\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "clips-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Clips-1.1.0-linux-x86_64.AppImage",
+     "size": 80599544,
+     "sha256": "8682092b739ff44e9382ab7c71e73912769d95abfe0e0e880f3cf4adf464c92a",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.1.0/Soffitta-Clips-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Clips-1.1.0-macos-universal.zip",
+     "size": 3168346,
+     "sha256": "fee9584a2da78e068abac2e3cb9c53c025a315666c5d7ff93e5a39ff54ce6bcb",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.1.0/Soffitta-Clips-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Clips-1.1.0-windows-x64.exe",
+     "size": 3415040,
+     "sha256": "648f1a1322af1bf12310c3eb748345b72ac1d38672c4abca5a151e39a0e49fee",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.1.0/Soffitta-Clips-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "**Pin** (☆/★): pinned texts stay on top, are never dropped and survive **Clear all**. Up to 20 are saved in the settings file, so they come back next time; nothing else is ever saved.",
+       "macOS: copies that password managers mark as private (concealed) are no longer kept, as on Windows."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "**Καρφίτσωμα** (☆/★): τα καρφιτσωμένα κείμενα μένουν πάνω, δεν σβήνονται ποτέ και αντέχουν το **Καθάρισμα όλων**. Έως 20 φυλάγονται στο αρχείο ρυθμίσεων και ξαναεμφανίζονται την επόμενη φορά· τίποτε άλλο δεν φυλάγεται ποτέ.",
+       "macOS: ό,τι αντιγράφεται από διαχειριστές κωδικών ως ιδιωτικό δεν κρατιέται πια, όπως στα Windows."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/clips"
+  },
+  {
+   "id": "color",
+   "name": {
+    "en": "Colour picker",
+    "el": "Επιλογή χρώματος"
+   },
+   "desc": {
+    "en": "Picks any colour on the screen with a magnifier and copies it as HEX, RGB or HSL. Keeps your last 12 colours.",
+    "el": "Παίρνει οποιοδήποτε χρώμα από την οθόνη με μεγεθυντικό φακό και το αντιγράφει ως HEX, RGB ή HSL. Κρατά τα 12 τελευταία χρώματα."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M700 210 a80 80 0 0 1 113 113 l-80 80 l-113 -113 z\" fill=\"#0b1a4a\"/><path d=\"M590 300 l134 134 -40 40 -134 -134 z\" fill=\"#fff\"/><path d=\"M570 400 L330 640 Q300 670 300 710 L280 760 L330 740 Q370 740 400 710 L640 470 Z\" fill=\"#fff\"/><circle cx=\"300\" cy=\"300\" r=\"110\" fill=\"#f2e94e\"/><circle cx=\"300\" cy=\"300\" r=\"110\" fill=\"none\" stroke=\"#fff\" stroke-width=\"16\"/><rect x=\"560\" y=\"640\" width=\"220\" height=\"150\" rx=\"36\" fill=\"#f2e94e\"/></svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "color-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Color-1.1.0-linux-x86_64.AppImage",
+     "size": 80656888,
+     "sha256": "01abe9204abc489b1952f47c56948296ba8e465236f35ccaf08335c78b795239",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/color-v1.1.0/Soffitta-Color-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Color-1.1.0-macos-universal.zip",
+     "size": 3130184,
+     "sha256": "572ac1a99eda0e4e4bf92d9ed3ed432703e74fdf5e0e84f371b4c461d36471c9",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/color-v1.1.0/Soffitta-Color-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Color-1.1.0-windows-x64.exe",
+     "size": 3277824,
+     "sha256": "fa7d31a4a2dfb3dfd9a9c31fd4747e7c8352e1f63bc4c0f1b3edf413b151ef1b",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/color-v1.1.0/Soffitta-Color-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Arrow keys move the magnifier one pixel at a time (Shift: ten), Enter takes the colour.",
+       "Contrast of the colour as text on white and on black (WCAG ratio), with a small sample."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Τα βελάκια μετακινούν τον μεγεθυντικό φακό κατά ένα pixel (με Shift κατά δέκα), το Enter παίρνει το χρώμα.",
+       "Αντίθεση του χρώματος ως κείμενο σε λευκό και σε μαύρο (λόγος WCAG), με μικρό δείγμα."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/color"
+  },
+  {
+   "id": "snap",
+   "name": {
+    "en": "Screenshot",
+    "el": "Στιγμιότυπο οθόνης"
+   },
+   "desc": {
+    "en": "Captures a part of the screen or all of it, then lets you add arrows and boxes and blur what should stay hidden. Save as PNG or copy, ready to paste.",
+    "el": "Τραβά ένα κομμάτι της οθόνης ή όλη, και μετά βάζεις βέλη, πλαίσια και θόλωμα σε ό,τι πρέπει να μη φαίνεται. Αποθήκευση PNG ή αντιγραφή, έτοιμο για επικόλληση."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M200 340 V220 H340 M684 220 H824 V340 M824 684 V804 H684 M340 804 H200 V684\" stroke=\"#fff\" stroke-width=\"56\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"330\" y=\"350\" width=\"364\" height=\"324\" rx=\"30\" fill=\"#fff\"/><path d=\"M420 600 L560 460\" stroke=\"#1f4fd8\" stroke-width=\"40\" stroke-linecap=\"round\"/><path d=\"M500 450 H570 V520\" stroke=\"#1f4fd8\" stroke-width=\"40\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"760\" cy=\"760\" r=\"100\" fill=\"#f2e94e\"/></svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "snap-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Snap-1.1.0-linux-x86_64.AppImage",
+     "size": 80833016,
+     "sha256": "b083e8805dda32e46951b65ffc35a6cce016665d93bb283b9f77ffe360eec64d",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/snap-v1.1.0/Soffitta-Snap-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Snap-1.1.0-macos-universal.zip",
+     "size": 3802754,
+     "sha256": "4872098aeb893fe3004f8e4fc5299a01b410c8b9223afcfed079153d079824d3",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/snap-v1.1.0/Soffitta-Snap-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Snap-1.1.0-windows-x64.exe",
+     "size": 3692032,
+     "sha256": "9014e55818ca9916162e2c2c32e7a95375e0a0906a0d5c67d8efe22158c56950",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/snap-v1.1.0/Soffitta-Snap-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "**Copy it at once**: each new screenshot goes to the clipboard as soon as it is taken (on by default).",
+       "**Ctrl+Alt+S** (Ctrl+Option+S on a Mac) takes a new screenshot from any program; drag for an area or click for the whole screen."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "**Αντιγραφή αμέσως**: κάθε νέο στιγμιότυπο πηγαίνει στο πρόχειρο μόλις τραβηχτεί (ενεργό από την αρχή).",
+       "Το **Ctrl+Alt+S** (Ctrl+Option+S σε Mac) τραβά νέο στιγμιότυπο από οποιοδήποτε πρόγραμμα· σύρε για περιοχή ή κάνε κλικ για όλη την οθόνη."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/snap"
+  },
+  {
+   "id": "pass",
+   "name": {
+    "en": "Password generator",
+    "el": "Δημιουργία κωδικών"
+   },
+   "desc": {
+    "en": "Makes strong random passwords: pick the length and whether you want symbols, or no look-alike characters (I l 1 O 0) for passwords you will type by hand. Copy clears the clipboard after 30 seconds. Nothing is stored or sent anywhere.",
+    "el": "Φτιάχνει δυνατούς τυχαίους κωδικούς: διαλέγεις μήκος, αν θέλεις σύμβολα ή χωρίς όμοιους χαρακτήρες (I l 1 O 0) για κωδικούς που θα πληκτρολογήσεις. Η Αντιγραφή καθαρίζει το πρόχειρο μετά από 30 δευτερόλεπτα. Τίποτα δεν αποθηκεύεται ούτε στέλνεται πουθενά."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"170\" y=\"392\" width=\"684\" height=\"240\" rx=\"120\" fill=\"#fff\"/><g fill=\"#0b1a4a\"><circle cx=\"320\" cy=\"512\" r=\"44\"/><circle cx=\"460\" cy=\"512\" r=\"44\"/><circle cx=\"600\" cy=\"512\" r=\"44\"/></g><rect x=\"704\" y=\"440\" width=\"36\" height=\"144\" rx=\"18\" fill=\"#1f4fd8\"/><circle cx=\"760\" cy=\"300\" r=\"92\" fill=\"#f2e94e\"/><path d=\"M720 300 L750 330 L806 274\" stroke=\"#0b1a4a\" stroke-width=\"30\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "pass-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Password-1.1.0-linux-x86_64.AppImage",
+     "size": 80292344,
+     "sha256": "09a62778acdbfe982eba5db7666abfee95751413a6c8831bb3dba751a42443df",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.1.0/Soffitta-Password-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Password-1.1.0-macos-universal.zip",
+     "size": 3014040,
+     "sha256": "6dcb173fe6732c3f475bd473585bb167a1be064415e4413c90e61bd3d6a21c26",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.1.0/Soffitta-Password-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Password-1.1.0-windows-x64.exe",
+     "size": 3260416,
+     "sha256": "a7433597e084d2c984164496e2f0f34a0bc423d36a0d616a507c9caa2a03ebd8",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.1.0/Soffitta-Password-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "**Words** mode: a passphrase of 4–10 random words that is easier to remember (EFF Large Wordlist, CC BY 3.0 US), optionally with a capital and a number, with the same strength meter."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Τρόπος **Λέξεις**: φράση από 4–10 τυχαίες λέξεις που θυμάσαι πιο εύκολα (EFF Large Wordlist, CC BY 3.0 US), προαιρετικά με κεφαλαίο και αριθμό, με τον ίδιο δείκτη ισχύος."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/pass"
+  },
+  {
+   "id": "pdf",
+   "name": {
+    "en": "PDF tools",
+    "el": "Εργαλεία PDF"
+   },
+   "desc": {
+    "en": "Turns photos and scans into one PDF, joins several PDFs into one, and takes out the pages you need. Everything happens on your computer; your files are never uploaded.",
+    "el": "Κάνει φωτογραφίες και σαρώσεις ένα PDF, ενώνει πολλά PDF σε ένα και βγάζει τις σελίδες που χρειάζεσαι. Όλα γίνονται στον υπολογιστή σου· τα αρχεία δεν ανεβαίνουν πουθενά."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M220 230 H460 L560 330 V720 H220 Z\" fill=\"#c9d6fb\"/><path d=\"M400 300 H660 L780 420 V820 H400 Z\" fill=\"#fff\"/><path d=\"M660 300 V420 H780\" fill=\"#c9d6fb\"/><path d=\"M470 520 H700 M470 600 H700 M470 680 H620\" stroke=\"#1f4fd8\" stroke-width=\"36\" stroke-linecap=\"round\"/><circle cx=\"300\" cy=\"790\" r=\"110\" fill=\"#f2e94e\"/><path d=\"M250 790 H350 M310 750 L350 790 L310 830\" stroke=\"#0b1a4a\" stroke-width=\"30\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "pdf-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-PDF-1.1.0-linux-x86_64.AppImage",
+     "size": 81484280,
+     "sha256": "51c2224225f2a516d9b50962930e5d386e305c52cf9246ffd4dad44c35611a24",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.1.0/Soffitta-PDF-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-PDF-1.1.0-macos-universal.zip",
+     "size": 4772863,
+     "sha256": "e13fbb3af2b38c106906baa5813add3b1c3425c31cde5309b3a5a8023f48c1d2",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.1.0/Soffitta-PDF-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-PDF-1.1.0-windows-x64.exe",
+     "size": 5174272,
+     "sha256": "073d8d616c7fcf16591e7a7e349b7cf717e09e6b9e6d3da1528425b991baf108",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.1.0/Soffitta-PDF-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Drag ⠿ to change the order of the pictures or PDFs.",
+       "⟳ turns a picture's page, or every page of a PDF, by a quarter (90°, 180°, 270°) in the new file; originals never change."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Σύρε το ⠿ για να αλλάξεις τη σειρά των εικόνων ή των PDF.",
+       "Το ⟳ γυρίζει τη σελίδα μιας εικόνας ή όλες τις σελίδες ενός PDF κατά ένα τέταρτο (90°, 180°, 270°) στο νέο αρχείο· τα πρωτότυπα δεν αλλάζουν ποτέ."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/pdf"
+  },
+  {
+   "id": "focus",
+   "name": {
+    "en": "Focus timer",
+    "el": "Χρονόμετρο συγκέντρωσης"
+   },
+   "desc": {
+    "en": "Work for 25 minutes, rest for 5, again (Pomodoro), or pick your own lengths. A soft sound tells you when; it keeps running in the tray.",
+    "el": "Δουλεύεις 25 λεπτά, ξεκουράζεσαι 5, ξανά (Pomodoro), ή διαλέγεις δικές σου διάρκειες. Ένας απαλός ήχος σε ειδοποιεί· συνεχίζει στη γωνία της γραμμής εργασιών."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><circle cx=\"512\" cy=\"560\" r=\"270\" fill=\"#fff\"/><path d=\"M512 560 L512 290 A270 270 0 0 1 778 520 Z\" fill=\"#f2e94e\"/><path d=\"M512 560 V380 M512 560 L620 610\" stroke=\"#0b1a4a\" stroke-width=\"40\" stroke-linecap=\"round\"/><rect x=\"452\" y=\"200\" width=\"120\" height=\"70\" rx=\"20\" fill=\"#fff\"/><circle cx=\"512\" cy=\"560\" r=\"30\" fill=\"#0b1a4a\"/></svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "focus-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Focus-1.1.0-linux-x86_64.AppImage",
+     "size": 80484856,
+     "sha256": "c3f48beba7c4b17bab227106a46b9e969067ac4ef07cd9c1cd9b75bb213e47df",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/focus-v1.1.0/Soffitta-Focus-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Focus-1.1.0-macos-universal.zip",
+     "size": 3073062,
+     "sha256": "e01256b0a3e746ed131fe79795873fbb3bca0ad34b8c0b6e2300132d9d3e513b",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/focus-v1.1.0/Soffitta-Focus-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Focus-1.1.0-windows-x64.exe",
+     "size": 3335680,
+     "sha256": "ab4435e2419bd58677828c46686078ecf4b8580c80791e612b6e8c7531c573a5",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/focus-v1.1.0/Soffitta-Focus-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "**Today: 4 rounds · 1 h 40′** under the clock: finished focus parts of the day, kept in the settings file, new each day.",
+       "Pick the end sound: **Chime**, **Bell** or **Soft** (you hear it when you pick it)."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "**Σήμερα: 4 γύροι · 1 ώ 40′** κάτω από το ρολόι: τα ολοκληρωμένα διαστήματα συγκέντρωσης της ημέρας, φυλαγμένα στο αρχείο ρυθμίσεων, από την αρχή κάθε μέρα.",
+       "Διάλεξε τον ήχο του τέλους: **Καμπανάκι**, **Καμπάνα** ή **Απαλό** (τον ακούς μόλις τον διαλέξεις)."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/focus"
+  },
+  {
+   "id": "qr",
+   "name": {
+    "en": "QR code",
+    "el": "Κωδικός QR"
+   },
+   "desc": {
+    "en": "Makes a QR code for a link, any text or your Wi-Fi, so guests join with their phone camera. Save as PNG or SVG for print, or copy.",
+    "el": "Φτιάχνει κωδικό QR για σύνδεσμο, κείμενο ή το Wi‑Fi σου, για να συνδέονται οι επισκέπτες με την κάμερα του κινητού. Αποθήκευση PNG ή SVG για εκτύπωση, ή αντιγραφή."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><g fill=\"#fff\"><path fill-rule=\"evenodd\" d=\"M200 200h260v260H200z M260 260v140h140V260z\"/><path fill-rule=\"evenodd\" d=\"M564 200h260v260H564z M624 260v140h140V260z\"/><path fill-rule=\"evenodd\" d=\"M200 564h260v260H200z M260 624v140h140V624z\"/><rect x=\"300\" y=\"300\" width=\"60\" height=\"60\"/><rect x=\"664\" y=\"300\" width=\"60\" height=\"60\"/><rect x=\"300\" y=\"664\" width=\"60\" height=\"60\"/><rect x=\"564\" y=\"564\" width=\"80\" height=\"80\"/><rect x=\"744\" y=\"564\" width=\"80\" height=\"80\"/></g><rect x=\"644\" y=\"644\" width=\"180\" height=\"180\" rx=\"40\" fill=\"#f2e94e\"/></svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "qr-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-QR-1.1.0-linux-x86_64.AppImage",
+     "size": 80402936,
+     "sha256": "1e7bcedfdcfb996afbc5f021584d87dcdbd30b5c7772f1b7b0620044067cf9a9",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-QR-1.1.0-macos-universal.zip",
+     "size": 3123250,
+     "sha256": "5e24c6ebd9f37ad0a91f8fb0873ef413a54e82908dc6a7c4820214fc47297609",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-QR-1.1.0-windows-x64.exe",
+     "size": 3530752,
+     "sha256": "c29b9ee0a2f53c79bda0b8afc661399356af3063db37139b0cf8ef216e8e8129",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "**Contact**: a QR code with a name, phone, email and company (vCard); phone cameras offer to save it as a new contact."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "**Επαφή**: κωδικός QR με όνομα, τηλέφωνο, email και εταιρεία (vCard)· οι κάμερες των κινητών προτείνουν να την αποθηκεύσουν ως νέα επαφή."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/qr"
+  },
+  {
+   "id": "text",
+   "name": {
+    "en": "Clean text",
+    "el": "Καθαρό κείμενο"
+   },
+   "desc": {
+    "en": "Paste text from a PDF or an email and fix it with one click: extra spaces, broken lines, empty lines, UPPER / lower / Title case, accents off (Greek capitals done right). Counts words and characters.",
+    "el": "Επικόλλησε κείμενο από PDF ή email και διόρθωσέ το με ένα κλικ: διπλά κενά, σπασμένες γραμμές, κενές γραμμές, ΚΕΦΑΛΑΙΑ / πεζά / Κεφαλαίο Πρώτο, χωρίς τόνους (σωστά ελληνικά κεφαλαία). Μετρά λέξεις και χαρακτήρες."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M230 290 H560 M230 410 H700 M230 530 H560 M230 650 H440\" stroke=\"#fff\" stroke-width=\"56\" stroke-linecap=\"round\"/><circle cx=\"700\" cy=\"690\" r=\"160\" fill=\"#f2e94e\"/><path d=\"M630 770 L700 600 L770 770 M655 712 H745\" stroke=\"#0b1a4a\" stroke-width=\"40\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "text-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Text-1.1.0-linux-x86_64.AppImage",
+     "size": 80267768,
+     "sha256": "23cfdbd7e53a92642181a4ca4164ae0726da75c00431d87cc86aa0bfd1b14cdb",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.1.0/Soffitta-Text-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Text-1.1.0-macos-universal.zip",
+     "size": 2964202,
+     "sha256": "7ba1c1426653ac38dd4e2c9fb13096795fe1b6026030d3a7ac8b87330f4c18f7",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.1.0/Soffitta-Text-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Text-1.1.0-windows-x64.exe",
+     "size": 3232768,
+     "sha256": "fadc686207cc894dba593dc0e53746a9a4b20d3e5cbd3e28763bc41c72672c53",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.1.0/Soffitta-Text-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "**Greeklish**: Greek letters to Latin ones, close to ELOT 743 (*Καλημέρα* → *Kalimera*, *ευχαριστώ* → *efcharisto*).",
+       "**No emoji**: removes emoji and picture characters, keeps © ® ™.",
+       "Reading time next to the word count."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "**Greeklish**: ελληνικά γράμματα σε λατινικά, κοντά στο ΕΛΟΤ 743 (*Καλημέρα* → *Kalimera*, *ευχαριστώ* → *efcharisto*).",
+       "**Χωρίς emoji**: αφαιρεί emoji και χαρακτήρες-εικόνες, κρατά τα © ® ™.",
+       "Χρόνος ανάγνωσης δίπλα στο πλήθος λέξεων."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/text"
+  },
+  {
+   "id": "shred",
+   "name": {
+    "en": "Secure delete",
+    "el": "Ασφαλής διαγραφή"
+   },
+   "desc": {
+    "en": "Deletes files and folders for good: overwrites them first, so recovery tools find nothing. Shows the list first and deletes only what you tick; refuses system folders and whole disks.",
+    "el": "Σβήνει αρχεία και φακέλους οριστικά: πρώτα τα γράφει από πάνω, ώστε να μην τα βρίσκουν προγράμματα ανάκτησης. Δείχνει πρώτα τη λίστα και σβήνει μόνο ό,τι τσεκάρεις· αρνείται φακέλους συστήματος και ολόκληρους δίσκους."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M300 180 H600 L724 304 V520 H300 Z\" fill=\"#fff\"/><path d=\"M600 180 V304 H724\" fill=\"#c9d6fb\"/><rect x=\"250\" y=\"500\" width=\"524\" height=\"80\" rx=\"20\" fill=\"#0b1a4a\"/><g stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"><path d=\"M330 620 V820\"/><path d=\"M420 620 V770\"/><path d=\"M510 620 V840\"/><path d=\"M600 620 V760\"/><path d=\"M690 620 V810\"/></g><circle cx=\"740\" cy=\"300\" r=\"96\" fill=\"#f2e94e\"/><path d=\"M700 260 L780 340 M780 260 L700 340\" stroke=\"#0b1a4a\" stroke-width=\"30\" stroke-linecap=\"round\"/></svg>",
+   "version": "1.1.1",
+   "date": "2026-12-20",
+   "tag": "shred-v1.1.1",
+   "files": {
+    "linux": {
+     "name": "Soffitta-Shred-1.1.1-linux-x86_64.AppImage",
+     "size": 80292344,
+     "sha256": "fb8291bb791ad40873cda38a8fd576e32ca9b9abfa0ece21bb2826f21f9e6e4a",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.1.1/Soffitta-Shred-1.1.1-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Shred-1.1.1-macos-universal.zip",
+     "size": 3197896,
+     "sha256": "0bab70274b4c02710d5384ddbf4dbb9f2f9ad4b146d0fbc9fa47b52cd2c96674",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.1.1/Soffitta-Shred-1.1.1-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-Shred-1.1.1-windows-x64.exe",
+     "size": 3505664,
+     "sha256": "7250a341709ca8f3847c2e1a6d72aa4bbff06663d7ca470cac81a1604ebdd6e6",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.1.1/Soffitta-Shred-1.1.1-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.1",
+      "date": "2026-12-20",
+      "items": [
+       "Windows now checks the disk too (SSD, USB stick or card, or hard disk), so the warning there is as exact as on Linux and macOS."
+      ]
+     },
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "A clear yellow warning above the button and in the confirmation when the ticked items are on an SSD, a USB stick or a memory card (Linux and macOS check the disk; Windows always warns), and a calm note on a spinning hard disk."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.1",
+      "date": "2026-12-20",
+      "items": [
+       "Τα Windows ελέγχουν πλέον κι αυτά τον δίσκο (SSD, USB stick ή κάρτα, ή σκληρός δίσκος), οπότε η προειδοποίηση είναι εξίσου ακριβής με Linux και macOS."
+      ]
+     },
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "Καθαρή κίτρινη προειδοποίηση πάνω από το κουμπί και στην επιβεβαίωση όταν τα τσεκαρισμένα είναι σε SSD, USB stick ή κάρτα μνήμης (Linux και macOS ελέγχουν τον δίσκο· τα Windows προειδοποιούν πάντα), και ήρεμη σημείωση σε μηχανικό σκληρό δίσκο."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/shred"
+  },
+  {
+   "id": "sysinfo",
+   "name": {
+    "en": "System info",
+    "el": "Πληροφορίες συστήματος"
+   },
+   "desc": {
+    "en": "What computer is this? Model, system version, processor, memory, disks, screens and network address on one page. Copy or save as text, handy when you ask for help.",
+    "el": "Τι υπολογιστής είναι αυτός; Μοντέλο, έκδοση συστήματος, επεξεργαστής, μνήμη, δίσκοι, οθόνες και διεύθυνση δικτύου σε μία σελίδα. Αντιγραφή ή αποθήκευση ως κείμενο, χρήσιμο όταν ζητάς βοήθεια."
+   },
+   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"180\" y=\"230\" width=\"664\" height=\"450\" rx=\"48\" fill=\"#fff\"/><path d=\"M420 800 H604 M512 690 V800\" stroke=\"#fff\" stroke-width=\"56\" stroke-linecap=\"round\"/><path d=\"M290 360 H560 M290 450 H500 M290 540 H540\" stroke=\"#1f4fd8\" stroke-width=\"40\" stroke-linecap=\"round\"/><circle cx=\"700\" cy=\"560\" r=\"130\" fill=\"#f2e94e\"/><circle cx=\"700\" cy=\"500\" r=\"20\" fill=\"#0b1a4a\"/><path d=\"M700 550 V620\" stroke=\"#0b1a4a\" stroke-width=\"40\" stroke-linecap=\"round\"/></svg>",
+   "version": "1.1.0",
+   "date": "2026-12-20",
+   "tag": "sysinfo-v1.1.0",
+   "files": {
+    "linux": {
+     "name": "Soffitta-SysInfo-1.1.0-linux-x86_64.AppImage",
+     "size": 80329208,
+     "sha256": "ab8087f388125ecb9e332c9c92b3980207b4efd78e01b3b86c63d176a2eecfec",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-SysInfo-1.1.0-macos-universal.zip",
+     "size": 3197460,
+     "sha256": "6d56c35bbd621100f31f2c19702c7c2e9ca0918d0de882d54f2054499ce358cd",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-macos-universal.zip"
+    },
+    "windows": {
+     "name": "Soffitta-SysInfo-1.1.0-windows-x64.exe",
+     "size": 3454976,
+     "sha256": "9dc4994772cf8e4841af55efbc669b24bb5f6328fafcecfe869173cded835d73",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-windows-x64.exe"
+    }
+   },
+   "changelog": {
+    "en": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "**Hide personal details**: one tick leaves out the computer name, the user name (also inside paths) and the IP addresses, in the window, the copy and the saved file.",
+       "The copy button is now **Copy for tech support**."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "First version."
+      ]
+     }
+    ],
+    "el": [
+     {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+       "**Απόκρυψη προσωπικών στοιχείων**: ένα τσεκ αφήνει έξω το όνομα του υπολογιστή, το όνομα χρήστη (και μέσα σε διαδρομές) και τις διευθύνσεις IP, στο παράθυρο, στην αντιγραφή και στο αρχείο που αποθηκεύεις.",
+       "Το κουμπί αντιγραφής λέγεται τώρα **Αντιγραφή για τεχνική υποστήριξη**."
+      ]
+     },
+     {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "items": [
+       "Πρώτη έκδοση."
+      ]
+     }
+    ]
+   },
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/sysinfo"
+  }
+ ],
+ "generated": "2026-12-21T22:44:58Z"
+}
