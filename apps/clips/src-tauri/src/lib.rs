@@ -141,15 +141,55 @@ fn now_ms() -> f64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as f64).unwrap_or(0.0)
 }
 
-/// Windows: password managers and others mark private copies with these formats.
+/// Windows: password managers and others mark private copies. "ExcludeClipboardContentFromMonitorProcessing"
+/// and "Clipboard Viewer Ignore" by being there; "CanIncludeInClipboardHistory" and
+/// "CanUploadToCloudClipboard" (what Soffitta Password generator and Windows' own history use)
+/// when they hold 0. If such a value cannot be read, the copy counts as private.
 #[cfg(windows)]
 fn private_copy() -> bool {
-    use windows_sys::Win32::System::DataExchange::{IsClipboardFormatAvailable, RegisterClipboardFormatW};
-    ["ExcludeClipboardContentFromMonitorProcessing", "Clipboard Viewer Ignore"].iter().any(|name| {
+    use windows_sys::Win32::System::DataExchange::{CloseClipboard, GetClipboardData, IsClipboardFormatAvailable, OpenClipboard, RegisterClipboardFormatW};
+    use windows_sys::Win32::System::Memory::{GlobalLock, GlobalSize, GlobalUnlock};
+    let format = |name: &str| {
         let wide: Vec<u16> = name.encode_utf16().chain(std::iter::once(0)).collect();
         let f = unsafe { RegisterClipboardFormatW(wide.as_ptr()) };
-        f != 0 && unsafe { IsClipboardFormatAvailable(f) } != 0
-    })
+        (f != 0 && unsafe { IsClipboardFormatAvailable(f) } != 0).then_some(f)
+    };
+    if ["ExcludeClipboardContentFromMonitorProcessing", "Clipboard Viewer Ignore"].iter().any(|n| format(n).is_some()) {
+        return true;
+    }
+    let flags: Vec<u32> = ["CanIncludeInClipboardHistory", "CanUploadToCloudClipboard"].iter().filter_map(|n| format(n)).collect();
+    if flags.is_empty() {
+        return false;
+    }
+    let mut opened = false;
+    for _ in 0..5 {
+        if unsafe { OpenClipboard(std::ptr::null_mut()) } != 0 {
+            opened = true;
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    if !opened {
+        return true;
+    }
+    let private = flags.iter().any(|&f| unsafe {
+        let h = GetClipboardData(f);
+        if h.is_null() {
+            return true;
+        }
+        if GlobalSize(h) < 4 {
+            return true;
+        }
+        let p = GlobalLock(h) as *const u32;
+        if p.is_null() {
+            return true;
+        }
+        let v = std::ptr::read_unaligned(p);
+        GlobalUnlock(h);
+        v == 0
+    });
+    unsafe { CloseClipboard() };
+    private
 }
 
 /// macOS: password managers (1Password, Bitwarden, KeePassXC…) add the
