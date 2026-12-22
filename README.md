@@ -30,7 +30,7 @@ Home and downloads: **[soffitta.site](https://soffitta.site/)**
 | Focus timer | [apps/focus](apps/focus) | 1.1.0 |
 | QR code | [apps/qr](apps/qr) | 1.1.0 |
 | Clean text | [apps/text](apps/text) | 1.1.0 |
-| Secure delete | [apps/shred](apps/shred) | 1.1.1 |
+| Secure delete | [apps/shred](apps/shred) | 1.2.0 |
 | System info | [apps/sysinfo](apps/sysinfo) | 1.1.0 |
 
 The site [soffitta.site](https://soffitta.site/) is this repository's root (GitHub Pages): `index.html`

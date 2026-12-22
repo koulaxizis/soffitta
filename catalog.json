@@ -1599,27 +1599,27 @@
     "el": "Σβήνει αρχεία και φακέλους οριστικά: πρώτα τα γράφει από πάνω, ώστε να μην τα βρίσκουν προγράμματα ανάκτησης. Δείχνει πρώτα τη λίστα και σβήνει μόνο ό,τι τσεκάρεις· αρνείται φακέλους συστήματος και ολόκληρους δίσκους."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M300 180 H600 L724 304 V520 H300 Z\" fill=\"#fff\"/><path d=\"M600 180 V304 H724\" fill=\"#c9d6fb\"/><rect x=\"250\" y=\"500\" width=\"524\" height=\"80\" rx=\"20\" fill=\"#0b1a4a\"/><g stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"><path d=\"M330 620 V820\"/><path d=\"M420 620 V770\"/><path d=\"M510 620 V840\"/><path d=\"M600 620 V760\"/><path d=\"M690 620 V810\"/></g><circle cx=\"740\" cy=\"300\" r=\"96\" fill=\"#f2e94e\"/><path d=\"M700 260 L780 340 M780 260 L700 340\" stroke=\"#0b1a4a\" stroke-width=\"30\" stroke-linecap=\"round\"/></svg>",
-   "version": "1.1.1",
-   "date": "2026-12-20",
-   "tag": "shred-v1.1.1",
+   "version": "1.2.0",
+   "date": "2026-12-22",
+   "tag": "shred-v1.2.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Shred-1.1.1-linux-x86_64.AppImage",
-     "size": 80292344,
-     "sha256": "fb8291bb791ad40873cda38a8fd576e32ca9b9abfa0ece21bb2826f21f9e6e4a",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.1.1/Soffitta-Shred-1.1.1-linux-x86_64.AppImage"
+     "name": "Soffitta-Shred-1.2.0-linux-x86_64.AppImage",
+     "size": 80300536,
+     "sha256": "73cdb8f3201359cb2b8d527ff6c6bacdd558dd316beb338590378323f8d69ae4",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.2.0/Soffitta-Shred-1.2.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Shred-1.1.1-macos-universal.zip",
-     "size": 3197896,
-     "sha256": "0bab70274b4c02710d5384ddbf4dbb9f2f9ad4b146d0fbc9fa47b52cd2c96674",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.1.1/Soffitta-Shred-1.1.1-macos-universal.zip"
+     "name": "Soffitta-Shred-1.2.0-macos-universal.zip",
+     "size": 3213859,
+     "sha256": "e41db81d68a8d4c47e55c84dac2cbe73d07837704fc1150f43af633929013bf5",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.2.0/Soffitta-Shred-1.2.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Shred-1.1.1-windows-x64.exe",
-     "size": 3505664,
-     "sha256": "7250a341709ca8f3847c2e1a6d72aa4bbff06663d7ca470cac81a1604ebdd6e6",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.1.1/Soffitta-Shred-1.1.1-windows-x64.exe"
+     "name": "Soffitta-Shred-1.2.0-windows-x64.exe",
+     "size": 3520000,
+     "sha256": "e83d7f0b7eccdcc725eea4e1813f86e88b4d9d620eeaf4d3319512962683563c",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.2.0/Soffitta-Shred-1.2.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1824,5 +1824,5 @@
    ]
   }
  },
- "generated": "2026-12-22T20:33:02Z"
+ "generated": "2026-12-22T22:27:23Z"
 }
