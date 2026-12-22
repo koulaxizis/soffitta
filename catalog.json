@@ -105,27 +105,27 @@
     "el": "Ελευθερώνει χώρο: προσωρινά αρχεία, μικρογραφίες, αναφορές σφαλμάτων, cache και κάδο. Σου δείχνει τι βρήκε και πόσο πιάνει, και σβήνει μόνο ό,τι τσεκάρεις, αφού το επιβεβαιώσεις. Ποτέ τα δικά σου αρχεία."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M610 214 L470 520\" stroke=\"#fff\" stroke-width=\"64\" stroke-linecap=\"round\"/><path d=\"M352 500 L600 600 L540 800 Q420 790 300 730 Q250 700 262 650 Z\" fill=\"#fff\"/><path d=\"M380 700 L345 760 M450 725 L425 790\" stroke=\"#1f4fd8\" stroke-width=\"28\" stroke-linecap=\"round\"/><path d=\"M760 610 l22 54 54 22 -54 22 -22 54 -22 -54 -54 -22 54 -22z\" fill=\"#f2e94e\"/><path d=\"M300 280 l14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z\" fill=\"#f2e94e\"/></svg>",
-   "version": "1.1.0",
-   "date": "2026-12-20",
-   "tag": "cleaner-v1.1.0",
+   "version": "1.2.0",
+   "date": "2026-12-22",
+   "tag": "cleaner-v1.2.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Cleaner-1.1.0-linux-x86_64.AppImage",
-     "size": 80255480,
-     "sha256": "a8c823152562f8396d2cb19782fb3c80fec7dd8398d1568305d43f86ca5dae63",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.1.0/Soffitta-Cleaner-1.1.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Cleaner-1.2.0-linux-x86_64.AppImage",
+     "size": 80259576,
+     "sha256": "0f4ab799b66aca3081d63ce1dc10b87611a0fac79f7c5b8be95aed8a89376f7b",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.2.0/Soffitta-Cleaner-1.2.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Cleaner-1.1.0-macos-universal.zip",
-     "size": 3081486,
-     "sha256": "d23ca5defc22f591a68654d21c580e7074c6cdcfd14a59262a73623b4aaf6142",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.1.0/Soffitta-Cleaner-1.1.0-macos-universal.zip"
+     "name": "Soffitta-Cleaner-1.2.0-macos-universal.zip",
+     "size": 3084299,
+     "sha256": "0df9c9260d635b44c30719ddafad19d37da3b56330d7303c344a41091f838553",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.2.0/Soffitta-Cleaner-1.2.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Cleaner-1.1.0-windows-x64.exe",
-     "size": 3339776,
-     "sha256": "6449c3ff0542e0efab8f8d3d99a5af7fb6a9e502f1e142536799ef451e707e6d",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.1.0/Soffitta-Cleaner-1.1.0-windows-x64.exe"
+     "name": "Soffitta-Cleaner-1.2.0-windows-x64.exe",
+     "size": 3343360,
+     "sha256": "3bdd589351886b8cdee11248f56e8c70eb70d030e33b7562060eba5c82b01ab5",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.2.0/Soffitta-Cleaner-1.2.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1824,5 +1824,5 @@
    ]
   }
  },
- "generated": "2026-12-22T22:27:23Z"
+ "generated": "2026-12-22T23:16:08Z"
 }
