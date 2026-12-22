@@ -65,6 +65,26 @@ fn valid_stamp(s: &str) -> bool {
     })
 }
 
+/// A zip's stamp: the minute it was made, plus "-2" … "-9" when more than one was made in
+/// that minute (so a second zip never replaces the first).
+fn zip_stamp_ok(s: &str) -> bool {
+    let b = s.as_bytes();
+    match b.len() {
+        15 => valid_stamp(s),
+        17 => b[15] == b'-' && (b'2'..=b'9').contains(&b[16]) && valid_stamp(&s[..15]),
+        _ => false,
+    }
+}
+
+/// The first zip name for this minute that is not taken yet.
+fn free_zip(root: &Path, name: &str, stamp: &str) -> PathBuf {
+    let first = root.join(zip_name(name, stamp));
+    if !first.exists() {
+        return first;
+    }
+    (2..=9).map(|n| root.join(zip_name(name, &format!("{stamp}-{n}")))).find(|p| !p.exists()).unwrap_or(first)
+}
+
 /// A short, safe folder name for a source ("Documents", "Photos-2" …).
 fn safe_name(p: &Path) -> String {
     let raw = p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| "Disk".into());
@@ -299,13 +319,17 @@ fn own_zips(root: &Path, name: &str) -> Vec<PathBuf> {
                     let f = p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
                     f.strip_prefix(&prefix)
                         .and_then(|rest| rest.strip_suffix(".zip"))
-                        .is_some_and(valid_stamp)
+                        .is_some_and(zip_stamp_ok)
                         && p.is_file()
                 })
                 .collect()
         })
         .unwrap_or_default();
-    v.sort();
+    // By stamp, a minute's first zip before its "-2": plain name order would put "-2" first.
+    v.sort_by_key(|p| {
+        let f = p.file_stem().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+        if f.len() >= 2 && f.as_bytes()[f.len() - 2] == b'-' { f } else { f + "-1" }
+    });
     v
 }
 
@@ -347,7 +371,7 @@ fn run_zip(srcs: &[PathBuf], names: &[String], root: &Path, stamp: &str, keep: u
     let mut last = Instant::now();
     let keep = keep.clamp(1, MAX_KEEP) as usize;
     for (src, name) in srcs.iter().zip(names) {
-        let out = root.join(zip_name(name, stamp));
+        let out = free_zip(root, name, stamp);
         let before = r.copied;
         if write_zip(src, &out, skip_temp, &mut p, &mut r, app, &mut last).is_err() {
             r.failed += 1;
@@ -420,7 +444,7 @@ fn list_zips(dest: PathBuf) -> Vec<Snapshot> {
                     let f = e.file_name().to_string_lossy().into_owned();
                     let base = f.strip_suffix(".zip")?;
                     let (name, stamp) = base.rsplit_once(' ')?;
-                    if !valid_stamp(stamp) {
+                    if !zip_stamp_ok(stamp) {
                         return None;
                     }
                     let bytes = e.metadata().ok()?.len();
@@ -671,6 +695,21 @@ mod tests {
         assert_eq!(fs::read(src.join("sub/b.txt")).unwrap(), b"two");
         fs::remove_dir_all(&src).unwrap();
         fs::remove_dir_all(&dest).unwrap();
+    }
+
+    #[test]
+    fn two_zips_in_one_minute_both_stay() {
+        let t = std::env::temp_dir().join(format!("soffitta-backup-minute-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&t);
+        fs::create_dir_all(&t).unwrap();
+        let a = free_zip(&t, "Docs", "2026-12-22_1830");
+        fs::write(&a, b"x").unwrap();
+        let b = free_zip(&t, "Docs", "2026-12-22_1830");
+        assert_ne!(a, b);
+        fs::write(&b, b"y").unwrap();
+        assert_eq!(own_zips(&t, "Docs"), vec![a, b]);
+        assert!(zip_stamp_ok("2026-12-22_1830-2") && !zip_stamp_ok("2026-12-22_1830-1") && !zip_stamp_ok("2026-12-22_1830-x"));
+        fs::remove_dir_all(&t).unwrap();
     }
 
     #[test]

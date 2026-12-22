@@ -246,7 +246,7 @@
     paint();
     return Promise.all([call('scan', { ids: IDS }).then((found) => { st.found = found; }), readSpace()])
       .catch(() => { showError(); if (st.chain) window.SoffittaChain.fail('scan failed'); })
-      .finally(() => { st.busy = false; paint(); if (!st.chain) $('cleanBtn').focus(); });
+      .finally(() => { st.busy = false; paint(); });
   }
 
   function clean() {
