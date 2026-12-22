@@ -1,0 +1,23 @@
+name: Soffitta Hub
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/hub/**", ".github/workflows/hub.yml", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/hub/**", ".github/workflows/hub.yml", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: hub-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: write
+    with:
+      app: hub
+      file: Hub
+      title: Soffitta Hub
