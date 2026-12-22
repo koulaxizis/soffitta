@@ -1,6 +1,6 @@
 [package]
 name = "soffitta-clicker"
-version = "1.3.0"
+version = "1.4.0"
 description = "Soffitta Auto-clicker"
 authors = ["Christos Koulaxizis"]
 license = "MIT"

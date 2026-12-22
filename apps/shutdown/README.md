@@ -39,6 +39,10 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.4.0 (2026-12-22)
+- **Chains**: the Soffitta Hub (1.1.0 or newer) can now run this tool as a step of a chain, for example clean up, click for 10 minutes, then sleep. It starts the countdown set in the chain (shut down, restart or sleep); Cancel works as always and stops the chain.
+- While it is a chain step, a strip at the top names the chain and has **Stop chain**; the values of the step do not replace your own settings. Opened by hand, the tool works as before.
+
 ### 1.3.0 (2026-12-22)
 - The dark look is now a softer grey-blue ("steel") instead of deep navy, easier on the eyes.
 - The window opens without a white flash, in the light or dark look of your system.

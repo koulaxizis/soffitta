@@ -1,0 +1,4 @@
+/* Soffitta chain step: the same file in every tool that can be a step of a Hub chain (keep the copies identical). */
+.chain-bar{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:8px 12px;border-radius:10px;border:1px solid #f2e94e;border-left:6px solid #f2e94e;font-size:14px;font-weight:700}
+.chain-bar span{flex:1;min-width:0;overflow-wrap:anywhere}
+.chain-stop{font:inherit;font-weight:700;min-height:32px;padding:0 12px;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}

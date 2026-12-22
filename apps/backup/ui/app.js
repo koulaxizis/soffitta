@@ -43,7 +43,8 @@
     lastAt: 0, lastOk: true, lastChecked: false, // the last finished backup, kept in the settings file
     skipTemp: true, // leave out caches and half-written files
     present: null, plugged: false, // is the destination there now; did it just appear
-    busy: false, report: null, progress: null, snaps: [], note: ''
+    busy: false, report: null, progress: null, snaps: [], note: '',
+    chain: null // the Hub step this window runs, if any
   };
   const t = () => TEXT[st.lang];
   const loc = () => (st.lang === 'el' ? 'el-GR' : 'en-GB');
@@ -174,21 +175,21 @@
   function showError(key) { $('error').textContent = t().errors[key] || t().errors.other; $('error').toggleAttribute('data-noreport', key === 'busy' || key === 'overlap'); $('error').hidden = false; }
 
   function run() {
-    if (st.busy || !st.sources.length || !st.dest) return;
+    if (st.busy || !st.sources.length || !st.dest) return Promise.reject(new Error('not ready'));
     $('error').hidden = true;
     st.busy = true; st.report = null; st.note = ''; st.progress = null; st.plugged = false;
     paint();
-    call('backup', { job: { sources: st.sources, dest: st.dest, mode: st.mode, keep: st.keep, stamp: stamp(new Date()), skipTemp: st.skipTemp } })
-      .then((r) => { st.report = r; st.lastDay = today(); st.lastAt = Date.now(); st.lastOk = !r.failed && !r.bad; st.lastChecked = !r.bad; save(); })
-      .catch((e) => { st.lastAt = Date.now(); st.lastOk = false; save(); showError(String(e).includes('overlap') ? 'overlap' : String(e).includes('busy') ? 'busy' : 'other'); })
+    return call('backup', { job: { sources: st.sources, dest: st.dest, mode: st.mode, keep: st.keep, stamp: stamp(new Date()), skipTemp: st.skipTemp } })
+      .then((r) => { st.report = r; st.lastDay = today(); st.lastAt = Date.now(); st.lastOk = !r.failed && !r.bad; st.lastChecked = !r.bad; save(); return r; })
+      .catch((e) => { st.lastAt = Date.now(); st.lastOk = false; save(); showError(String(e).includes('overlap') ? 'overlap' : String(e).includes('busy') ? 'busy' : 'other'); throw e; })
       .finally(() => { st.busy = false; paint(); refreshSnaps(); });
   }
 
   // Daily: once a day, at or after the set time, while the app is open.
   setInterval(() => {
-    if (!st.daily || st.busy || st.lastDay === today()) return;
+    if (!st.daily || st.busy || st.chain || st.lastDay === today()) return;
     const now = new Date();
-    if (pad(now.getHours()) + ':' + pad(now.getMinutes()) >= st.time) run();
+    if (pad(now.getHours()) + ':' + pad(now.getMinutes()) >= st.time) run().catch(() => {});
   }, 30000);
 
   // The USB stick or disk: notice when it is plugged in (it was missing, now it is there).
@@ -220,7 +221,7 @@
     });
   }
   $('dest').addEventListener('click', () => call('pick_folder').then((p) => { if (p) { st.dest = p; st.present = true; st.plugged = false; save(); paint(); refreshSnaps(); } }));
-  $('pluggedGo').addEventListener('click', run);
+  $('pluggedGo').addEventListener('click', () => run().catch(() => {}));
   for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', () => { st.mode = b.dataset.mode; save(); paint(); refreshSnaps(); });
   $('keep').addEventListener('change', () => { const n = Math.round(Number($('keep').value)); st.keep = Number.isFinite(n) ? Math.min(100, Math.max(1, n)) : 5; save(); paint(); });
   $('skipTemp').addEventListener('change', () => { st.skipTemp = $('skipTemp').checked; save(); paint(); });
@@ -228,8 +229,19 @@
   $('time').addEventListener('change', () => { if (/^\d\d:\d\d$/.test($('time').value)) { st.time = $('time').value; save(); } });
   $('openDest').addEventListener('click', () => call('open_backup_folder', { dest: st.dest }));
   $('lang').addEventListener('click', () => { st.lang = st.lang === 'el' ? 'en' : 'el'; save(); paint(); });
-  $('go').addEventListener('click', run);
+  $('go').addEventListener('click', () => run().catch(() => {}));
+
+  // A step of a Hub chain (no values of its own): runs the backup set up here, once.
+  // It counts as done when it ran, even if some files could not be read (the report says so).
+  function runChain(step) {
+    st.chain = step;
+    window.SoffittaChain.bar(step);
+    if (!st.sources.length || !st.dest) { window.SoffittaChain.fail('not set up'); return; }
+    run().then((r) => window.SoffittaChain.done('files:' + r.copied + (r.failed || r.bad ? ':problems' : '')))
+      .catch((e) => window.SoffittaChain.fail(String(e).includes('overlap') ? 'overlap' : 'backup failed'));
+  }
 
   paint();
-  load().then(() => { paint(); refreshSnaps(); watchDest(); });
+  load().then(() => { paint(); refreshSnaps(); watchDest(); })
+    .then(() => window.SoffittaChain.get()).then((step) => { if (step) runChain(step); });
 }
