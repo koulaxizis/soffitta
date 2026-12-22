@@ -2,27 +2,27 @@
 {
   const TEXT = {
     en: {
-      title: 'Disk space', other: 'ΕΛ', ask: 'Which part should I check?', home: 'My files', choose: 'Another folder or disk…',
+      title: 'Disk space', other: 'ΕΛ', ask: 'Which part should I check?', home: 'My files', choose: 'Another folder or disk…', dropHint: 'or drag a folder here',
       readonly: 'It deletes nothing by itself. It shows you where things are, so you decide.',
       since: (d, s) => 'Since last time (' + d + '): ' + s, sinceNone: (d) => 'Since last time (' + d + '): about the same', scanning: (n, s) => 'Checking… ' + n + ' files, ' + s,
       again: 'Another folder', folders: 'Folders', files: 'Big files', dups: 'Duplicates', show: 'Show', in: (n) => n + ' files',
       total: (s, n) => s + ' in ' + n + ' files', dupWork: (a, b) => 'Comparing… ' + a + ' / ' + b, dupNone: 'No duplicate files of 1 MB or more.',
       dupHead: (n, s) => n + ' copies of ' + s, dupHint: 'Files of 1 MB or more with exactly the same content.',
-      failed: 'Could not read this folder.', bin: 'To the Trash', no: 'No', yes: 'Yes, to the Trash',
+      failed: 'This folder could not be read. Choose another one, or one you have permission to open.', bin: 'To the Trash', no: 'No', yes: 'Yes, to the Trash',
       sure: (n, s) => 'Move "' + n + '" (' + s + ') to the Trash? You can take it back from there.',
-      binFailed: 'Could not move it to the Trash. It may be in use or need permission.',
+      binFailed: 'It did not go to the Trash. Close any program that uses it and try again.',
       kinds: { video: 'Videos', images: 'Pictures', music: 'Music', docs: 'Documents', archives: 'Archives', other: 'Other' }
     },
     el: {
-      title: 'Τι γεμίζει τον δίσκο', other: 'EN', ask: 'Ποιο μέρος να ελέγξω;', home: 'Τα αρχεία μου', choose: 'Άλλος φάκελος ή δίσκος…',
+      title: 'Τι γεμίζει τον δίσκο', other: 'EN', ask: 'Ποιο μέρος να ελέγξω;', home: 'Τα αρχεία μου', dropHint: 'ή σύρε εδώ έναν φάκελο', choose: 'Άλλος φάκελος ή δίσκος…',
       readonly: 'Δεν σβήνει τίποτα μόνο του. Σου δείχνει πού είναι κάτι, για να αποφασίσεις εσύ.',
       since: (d, s) => 'Από την προηγούμενη φορά (' + d + '): ' + s, sinceNone: (d) => 'Από την προηγούμενη φορά (' + d + '): περίπου ίδια', scanning: (n, s) => 'Έλεγχος… ' + n + ' αρχεία, ' + s,
       again: 'Άλλος φάκελος', folders: 'Φάκελοι', files: 'Μεγάλα αρχεία', dups: 'Διπλότυπα', show: 'Δείξε', in: (n) => n + ' αρχεία',
       total: (s, n) => s + ' σε ' + n + ' αρχεία', dupWork: (a, b) => 'Σύγκριση… ' + a + ' / ' + b, dupNone: 'Δεν βρέθηκαν διπλά αρχεία 1 MB και πάνω.',
       dupHead: (n, s) => n + ' ίδια αντίγραφα των ' + s, dupHint: 'Αρχεία 1 MB και πάνω με ακριβώς ίδιο περιεχόμενο.',
-      failed: 'Δεν μπόρεσα να διαβάσω αυτόν τον φάκελο.', bin: 'Στον Κάδο', no: 'Όχι', yes: 'Ναι, στον Κάδο',
+      failed: 'Αυτός ο φάκελος δεν διαβάστηκε. Διάλεξε άλλον, ή έναν που έχεις άδεια να ανοίξεις.', bin: 'Στον Κάδο', no: 'Όχι', yes: 'Ναι, στον Κάδο',
       sure: (n, s) => 'Να πάει το «' + n + '» (' + s + ') στον Κάδο; Μπορείς να το πάρεις πίσω από εκεί.',
-      binFailed: 'Δεν πήγε στον Κάδο. Ίσως είναι ανοιχτό ή θέλει άδεια.',
+      binFailed: 'Δεν πήγε στον Κάδο. Κλείσε όποιο πρόγραμμα το χρησιμοποιεί και ξαναδοκίμασε.',
       kinds: { video: 'Βίντεο', images: 'Εικόνες', music: 'Μουσική', docs: 'Έγγραφα', archives: 'Αρχεία zip/iso', other: 'Άλλα' }
     }
   };
@@ -220,6 +220,8 @@
     $('results').hidden = !st.sum;
     $('home').disabled = $('choose').disabled = st.busy;
     $('scanning').hidden = !(st.busy && !st.sum);
+    $('dropHint').textContent = t().dropHint;
+    $('dropHint').hidden = st.busy;
     if (st.progress && st.progress.stage === 'scan') $('scanning').textContent = L.scanning(st.progress.a.toLocaleString(loc()), size(st.progress.b));
     else $('scanning').textContent = L.scanning(0, size(0));
     if (st.sum) $('total').textContent = L.total(size(st.sum.bytes), st.sum.files.toLocaleString(loc()));
@@ -260,6 +262,7 @@
   if (T && T.event) T.event.listen('space', (e) => { st.progress = e.payload; paint(); });
   $('home').addEventListener('click', () => call('home_folder').then(scan));
   $('choose').addEventListener('click', () => call('pick_folder').then(scan));
+  if (T && T.event) T.event.listen('tauri://drag-drop', (e) => { if (!st.busy && !st.ask) call('dropped_folder', { paths: (e.payload && e.payload.paths) || [] }).then(scan).catch(() => {}); });
   $('again').addEventListener('click', () => { st.ask = null; st.sum = null; st.root = ''; st.rows = []; st.dups = null; paint(); });
   for (const b of document.querySelectorAll('[data-tab]')) b.addEventListener('click', () => tab(b.dataset.tab));
   $('no').addEventListener('click', () => { st.ask = null; paint(); });

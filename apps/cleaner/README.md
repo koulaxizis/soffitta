@@ -49,6 +49,13 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.3.0 (2026-12-22)
+- The window opens without a white flash, in the light or dark look of your system.
+- It comes back at the size and place you left it, and stays on screen if that screen is gone.
+- **Ctrl +** / **Ctrl −** make the text bigger or smaller (80–150 %), **Ctrl 0** resets it; the size is kept.
+- Works fully from the keyboard: Tab reaches every button and shows where you are; Enter runs the main button, Esc cancels.
+- Error messages say in plain words what to do next, with a **Report a problem** link that opens a new GitHub issue with the tool, its version and the system (no file paths, nothing sent until you send it).
+
 ### 1.2.0 (2026-12-21)
 - An ⓘ next to each kind of file explains in one line what it is and why it is safe to clean.
 - A bar shows the free space on the disk, and how much it grows once the selection is cleaned.

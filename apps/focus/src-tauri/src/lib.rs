@@ -114,12 +114,15 @@ fn quit(app: AppHandle) {
     app.exit(0);
 }
 
+mod window;
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let alarm = Alarm::default();
     tauri::Builder::default()
         .manage(alarm.clone())
         .setup(move |app| {
+            window::setup(app.handle(), settings::settings_path());
             let open = MenuItem::with_id(app, "open", "Open", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&open, &quit])?;
@@ -155,7 +158,7 @@ pub fn run() {
                 }
             }
         })
-        .invoke_handler(tauri::generate_handler![set_alarm, set_lang, quit, settings::load_settings, settings::save_settings])
+        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::report_problem, set_alarm, set_lang, quit, settings::load_settings, settings::save_settings])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Focus timer");
 }

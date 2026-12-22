@@ -1,0 +1,6 @@
+/* Soffitta window: the same file in every tool (keep the copies identical). */
+a:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[role=button]:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.win-report{margin:-4px 0 0;font-size:14px}
+.win-report-link{font:inherit;font-weight:700;color:var(--acc);background:none;border:0;min-height:32px;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.win-report-link:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+body.win-drop main{outline:3px dashed var(--acc);outline-offset:-8px;border-radius:14px}

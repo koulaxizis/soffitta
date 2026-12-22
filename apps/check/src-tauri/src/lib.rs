@@ -326,6 +326,11 @@ fn portable_dir() -> Option<PathBuf> {
     Some(dir)
 }
 
+/// The settings file, for the window's size, place and text size.
+fn settings_path() -> Option<std::path::PathBuf> {
+    portable_dir().map(|d| d.join(SETTINGS_FILE))
+}
+
 #[tauri::command]
 fn load_settings() -> Option<String> {
     let text = std::fs::read_to_string(portable_dir()?.join(SETTINGS_FILE)).ok()?;
@@ -343,8 +348,10 @@ fn save_settings(json: String) -> Result<(), String> {
     }
     serde_json::from_str::<serde_json::Value>(&json).map_err(|e| e.to_string())?;
     let path = portable_dir().ok_or("no folder")?.join(SETTINGS_FILE);
-    std::fs::write(path, json).map_err(|e| e.to_string())
+    std::fs::write(&path, crate::window::carry(&path, &json)).map_err(|e| e.to_string())
 }
+
+mod window;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -352,7 +359,14 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .manage(Job::default())
         .manage(Folder::default())
+        .setup(|app| {
+            window::setup(app.handle(), settings_path());
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
+            window::win_ready,
+            window::win_zoom,
+            window::report_problem,
             pick_sums,
             pick_file,
             file_info,

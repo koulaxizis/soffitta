@@ -6,14 +6,14 @@
       less: 'Fewer minutes', more: 'More minutes', start: 'Start', add5: '+5 minutes', cancel: 'Cancel',
       acts: { shutdown: 'Shut down', restart: 'Restart', sleep: 'Sleep' },
       runIn: (a) => a + ' in', at: 'At', atBtn: 'At…', askAt: 'At what time?', hour: 'h', warn: (a, s) => a + ' in ' + s + ' seconds',
-      failed: 'Could not run the action. Your system may need permission.'
+      failed: 'Your computer did not accept the command. Close open programs and press Start again; if it keeps happening, use the system menu instead.'
     },
     el: {
       title: 'Κλείσιμο υπολογιστή', other: 'EN', ask: 'Σε πόσα λεπτά;', unit: 'λεπτά',
       less: 'Λιγότερα λεπτά', more: 'Περισσότερα λεπτά', start: 'Έναρξη', add5: '+5 λεπτά', cancel: 'Ακύρωση',
       acts: { shutdown: 'Κλείσιμο', restart: 'Επανεκκίνηση', sleep: 'Ύπνος' },
       runIn: (a) => a + ' σε', at: 'Στις', atBtn: 'Στις…', askAt: 'Τι ώρα;', hour: 'ώρ.', warn: (a, s) => a + ' σε ' + s + ' δευτερόλεπτα',
-      failed: 'Η ενέργεια δεν έγινε. Ίσως το σύστημα θέλει άδεια.'
+      failed: 'Ο υπολογιστής δεν δέχτηκε την εντολή. Κλείσε τα ανοιχτά προγράμματα και πάτα ξανά Έναρξη· αν επιμένει, κάν’ το από το μενού του συστήματος.'
     }
   };
   const ARC = 691;

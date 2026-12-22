@@ -222,11 +222,17 @@ async fn battery() -> Option<battery::Battery> {
     tauri::async_runtime::spawn_blocking(battery::read).await.ok().flatten()
 }
 
+mod window;
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![info, battery, save_text, settings::load_settings, settings::save_settings])
+        .setup(|app| {
+            window::setup(app.handle(), settings::settings_path());
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::report_problem, info, battery, save_text, settings::load_settings, settings::save_settings])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta System info");
 }

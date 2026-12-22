@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data: blob:">
 <title>Screenshot</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="win.css">
 </head>
 <body>
 <main class="wide">
@@ -15,7 +16,7 @@
   </header>
 
   <section id="start" class="start">
-    <button id="take" class="primary" type="button"></button>
+    <button id="take" data-main class="primary" type="button"></button>
     <div class="field">
       <span class="label" id="delayLabel"></span>
       <div class="chips" id="delays"><button type="button" data-v="0"></button><button type="button" data-v="3">3″</button><button type="button" data-v="5">5″</button><button type="button" data-v="10">10″</button></div>
@@ -54,5 +55,6 @@
 </main>
 <script src="base.js"></script>
 <script src="app.js"></script>
+<script src="win.js"></script>
 </body>
 </html>

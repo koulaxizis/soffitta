@@ -3,23 +3,23 @@
 {
   const TEXT = {
     en: {
-      title: 'Batch rename', other: 'ΕΛ', folder: 'Pick a folder', number: 'Numbers', date: 'Date', replace: 'Replace', tidy: 'Tidy up',
+      title: 'Batch rename', other: 'ΕΛ', folder: 'Pick a folder, or drag it here', number: 'Numbers', date: 'Date', replace: 'Replace', tidy: 'Tidy up',
       cases: { keep: 'As they are', lower: 'lower case', title: 'Capital Each Word' }, dashes: 'spaces → -', noAcc: 'no accents', grk: 'greeklish',
       base: 'Name', start: 'Starting at', before: 'Before the name', instead: 'Instead of the name', datetime: 'Date and time', dateOnly: 'Date only',
       dateNote: 'From the photo (EXIF), the name, or the date it was changed.', find: 'Find', with: 'Replace with',
       undo: 'Undo', go: (n) => (n ? 'Rename ' + n + ' files' : 'Nothing to rename'), empty: 'No files in this folder.',
       sum: (n, c) => n + ' files' + (c ? ' · ' + c + ' name clashes, fix them first' : ''), done: (n) => n + ' files renamed. Undo puts them back.',
-      undone: 'Names put back.', failed: 'Could not rename. Nothing was changed.',
+      undone: 'Names put back.', failed: 'The renaming did not happen and nothing was changed. Close any program that has these files open and try again.',
       all: 'All', none: 'None', undoN: (n) => 'Undo last rename (' + n + ')', pick: (n, m) => n + ' of ' + m + ' files ticked'
     },
     el: {
-      title: 'Μαζική μετονομασία', other: 'EN', folder: 'Διάλεξε φάκελο', number: 'Αρίθμηση', date: 'Ημερομηνία', replace: 'Αντικατάσταση', tidy: 'Τακτοποίηση',
+      title: 'Μαζική μετονομασία', other: 'EN', folder: 'Διάλεξε φάκελο ή σύρε τον εδώ', number: 'Αρίθμηση', date: 'Ημερομηνία', replace: 'Αντικατάσταση', tidy: 'Τακτοποίηση',
       cases: { keep: 'Ως έχουν', lower: 'πεζά', title: 'Κεφαλαίο Σε Κάθε Λέξη' }, dashes: 'κενά → -', noAcc: 'χωρίς τόνους', grk: 'greeklish',
       base: 'Όνομα', start: 'Από τον αριθμό', before: 'Πριν από το όνομα', instead: 'Αντί για το όνομα', datetime: 'Ημερομηνία και ώρα', dateOnly: 'Μόνο ημερομηνία',
       dateNote: 'Από τη φωτογραφία (EXIF), το όνομα ή την ημερομηνία αλλαγής.', find: 'Βρες', with: 'Βάλε',
       undo: 'Αναίρεση', go: (n) => (n ? 'Μετονόμασε ' + n + ' αρχεία' : 'Τίποτα για αλλαγή'), empty: 'Δεν υπάρχουν αρχεία σε αυτόν τον φάκελο.',
       sum: (n, c) => n + ' αρχεία' + (c ? ' · ' + c + ' ίδια ονόματα, διόρθωσέ τα πρώτα' : ''), done: (n) => 'Μετονομάστηκαν ' + n + ' αρχεία. Η Αναίρεση τα επαναφέρει.',
-      undone: 'Τα ονόματα επανήλθαν.', failed: 'Η μετονομασία δεν έγινε. Δεν άλλαξε τίποτα.',
+      undone: 'Τα ονόματα επανήλθαν.', failed: 'Η μετονομασία δεν έγινε και δεν άλλαξε τίποτα. Κλείσε όποιο πρόγραμμα έχει ανοιχτά αυτά τα αρχεία και ξαναδοκίμασε.',
       all: 'Όλα', none: 'Κανένα', undoN: (n) => 'Αναίρεση τελευταίας μετονομασίας (' + n + ')', pick: (n, m) => n + ' από ' + m + ' αρχεία επιλεγμένα'
     }
   };
@@ -186,6 +186,7 @@
   }
 
   $('folder').addEventListener('click', () => call('pick_folder').then(openDir));
+  if (T) T.event.listen('tauri://drag-drop', (e) => call('dropped_folder', { paths: (e.payload && e.payload.paths) || [] }).then(openDir).catch(() => {}));
   for (const x of document.querySelectorAll('[data-mode]')) x.addEventListener('click', () => { st.mode = x.dataset.mode; st.note = ''; save(); paint(); });
   for (const x of document.querySelectorAll('[data-where]')) x.addEventListener('click', () => { st.where = x.dataset.where; st.note = ''; save(); paint(); });
   for (const x of document.querySelectorAll('[data-fmt]')) x.addEventListener('click', () => { st.fmt = x.dataset.fmt; st.note = ''; save(); paint(); });

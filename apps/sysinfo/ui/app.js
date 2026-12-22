@@ -3,7 +3,7 @@
   const S = window.Soffitta, $ = S.$;
   const TEXT = {
     en: {
-      title: 'System info', other: 'ΕΛ', copy: 'Copy for tech support', hide: 'Hide personal details (computer name, user name, addresses)', hidden: 'hidden', save: 'Save .txt', copied: 'Copied. Paste it in your message to tech support.', saved: 'Saved',
+      title: 'System info', other: 'ΕΛ', copy: 'Copy for tech support', hide: 'Hide personal details (computer name, user name, addresses)', hidden: 'hidden', save: 'Save .txt', copied: 'Copied. Paste it in your message to tech support.', saved: 'Saved', saveFail: 'The file was not saved. Choose another folder, one that is not read-only, and try again.',
       note: 'Read from this computer only. Nothing is sent anywhere.',
       g: { pc: 'Computer', os: 'System', hw: 'Processor and memory', disks: 'Disks', net: 'Network (this computer’s addresses)', screens: 'Screens', bat: 'Battery' },
       charge: 'Charge now', charging: 'charging', onBattery: 'on battery', health: 'Health', healthV: (p) => p + '% of what it held new',
@@ -14,7 +14,7 @@
       up: (d, h, m) => (d ? d + ' d ' : '') + h + ' h ' + m + ' min'
     },
     el: {
-      title: 'Πληροφορίες συστήματος', other: 'EN', copy: 'Αντιγραφή για τεχνικό', hide: 'Απόκρυψη προσωπικών (όνομα υπολογιστή, χρήστη, διευθύνσεις)', hidden: 'κρυμμένο', save: 'Αποθήκευση .txt', copied: 'Αντιγράφηκε. Επικόλλησέ το στο μήνυμα για την τεχνική υποστήριξη.', saved: 'Αποθηκεύτηκε',
+      title: 'Πληροφορίες συστήματος', other: 'EN', copy: 'Αντιγραφή για τεχνικό', hide: 'Απόκρυψη προσωπικών (όνομα υπολογιστή, χρήστη, διευθύνσεις)', hidden: 'κρυμμένο', save: 'Αποθήκευση .txt', copied: 'Αντιγράφηκε. Επικόλλησέ το στο μήνυμα για την τεχνική υποστήριξη.', saved: 'Αποθηκεύτηκε', saveFail: 'Το αρχείο δεν αποθηκεύτηκε. Διάλεξε άλλον φάκελο, που να μην είναι μόνο για ανάγνωση, και ξαναδοκίμασε.',
       note: 'Διαβάζονται μόνο από αυτόν τον υπολογιστή. Τίποτα δεν στέλνεται πουθενά.',
       g: { pc: 'Υπολογιστής', os: 'Σύστημα', hw: 'Επεξεργαστής και μνήμη', disks: 'Δίσκοι', net: 'Δίκτυο (διευθύνσεις του υπολογιστή)', screens: 'Οθόνες', bat: 'Μπαταρία' },
       charge: 'Φόρτιση τώρα', charging: 'φορτίζει', onBattery: 'από μπαταρία', health: 'Υγεία', healthV: (p) => p + '% από όσο κρατούσε καινούργια',
@@ -116,7 +116,7 @@
 
   $('copy').addEventListener('click', () => S.copy(asText()).then(() => toast(t().copied)));
   $('save').addEventListener('click', () => {
-    S.call('save_text', { text: asText(), name: 'system-info-' + ((!ui.hide && data && data.computer) || '') }).then((ok) => { if (ok) toast(t().saved); }).catch(() => {});
+    S.call('save_text', { text: asText(), name: 'system-info-' + ((!ui.hide && data && data.computer) || '') }).then((ok) => { $('error').hidden = true; if (ok) toast(t().saved); }).catch(() => { $('error').textContent = t().saveFail; $('error').hidden = false; });
   });
   $('hide').addEventListener('change', (e) => { ui.hide = e.target.checked; store(); paint(); });
   $('lang').addEventListener('click', () => { ui.lang = ui.lang === 'el' ? 'en' : 'el'; store(); paint(); });

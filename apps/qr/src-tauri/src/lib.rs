@@ -164,17 +164,34 @@ async fn read_qr(app: AppHandle) -> Result<Option<String>, String> {
     read_picture(&path).map(Some)
 }
 
+/// Reads the QR code in a picture dropped on the window.
+#[tauri::command]
+async fn read_dropped(paths: Vec<String>) -> Result<String, String> {
+    let first = paths.first().ok_or("no file")?;
+    read_picture(std::path::Path::new(first))
+}
+
 /// Prints the page: only the Wi‑Fi card is on paper (the page's print styles).
 #[tauri::command]
 fn print_card(window: tauri::WebviewWindow) -> Result<(), String> {
     window.print().map_err(|e| e.to_string())
 }
 
+mod window;
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .setup(|app| {
+            window::setup(app.handle(), settings::settings_path());
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
+            window::win_ready,
+            window::win_zoom,
+            window::report_problem,
+            read_dropped,
             preview,
             save,
             copy_image,

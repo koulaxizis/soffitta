@@ -365,12 +365,21 @@ async fn disk_kind(paths: Vec<String>) -> disk::Kind {
         .unwrap_or(disk::Kind::Unknown)
 }
 
+mod window;
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(Job::default())
+        .setup(|app| {
+            window::setup(app.handle(), settings::settings_path());
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
+            window::win_ready,
+            window::win_zoom,
+            window::report_problem,
             describe_paths,
             pick,
             trash_items,

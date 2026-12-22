@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
 <title>Junk cleaner</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="win.css">
 </head>
 <body>
 <main>
@@ -27,7 +28,7 @@
   <section id="pick">
     <ul id="list" class="list"></ul>
     <div class="buttons">
-      <button id="cleanBtn" class="primary" type="button" disabled>Καθάρισε τα επιλεγμένα</button>
+      <button id="cleanBtn" data-main class="primary" type="button" disabled>Καθάρισε τα επιλεγμένα</button>
       <div id="confirm" class="confirm" hidden>
         <p id="sure" class="sure">Σίγουρα;</p>
         <div class="row">
@@ -47,5 +48,6 @@
   <p id="error" class="error" role="alert" hidden></p>
 </main>
 <script src="app.js"></script>
+<script src="win.js"></script>
 </body>
 </html>

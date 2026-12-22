@@ -6,7 +6,7 @@
       for: 'For how long', hour: 'h', loop: 'Until I stop it', start: 'Start', stop: 'Stop',
       runScreen: 'The screen stays on', runSystem: 'The computer stays awake', until: (t) => 'Until ' + t, forever: 'Until you stop it',
       noScreen: 'The computer stays awake, but this desktop may still turn the screen off.',
-      failed: 'Could not keep the computer awake here.',
+      failed: 'The computer did not accept the request to stay awake. Press Start again; if it keeps happening, change the sleep time in the system settings instead.',
       trayOn: 'Keep awake', trayOff: 'Stop keeping awake', open: 'Open', quit: 'Quit',
       onlyAC: 'Only while plugged in', paused: 'On battery: paused until it is plugged in again.',
       tipOff: 'Keep awake: off (click to turn on)', tipOn: (x) => 'Keep awake: on · ' + x, left: (x) => x + ' left'
@@ -16,7 +16,7 @@
       for: 'Για πόσο', hour: 'ώρ.', loop: 'Μέχρι να το σταματήσω', start: 'Έναρξη', stop: 'Διακοπή',
       runScreen: 'Η οθόνη μένει ανοιχτή', runSystem: 'Ο υπολογιστής μένει ξύπνιος', until: (t) => 'Μέχρι τις ' + t, forever: 'Μέχρι να το σταματήσεις',
       noScreen: 'Ο υπολογιστής μένει ξύπνιος, αλλά εδώ η οθόνη μπορεί να σβήσει.',
-      failed: 'Δεν γίνεται να μείνει ξύπνιος ο υπολογιστής εδώ.',
+      failed: 'Ο υπολογιστής δεν δέχτηκε να μείνει ξύπνιος. Πάτα ξανά Έναρξη· αν επιμένει, άλλαξε τον χρόνο ύπνου από τις ρυθμίσεις του συστήματος.',
       trayOn: 'Μείνε ξύπνιος', trayOff: 'Σταμάτα να μένεις ξύπνιος', open: 'Άνοιγμα', quit: 'Έξοδος',
       onlyAC: 'Μόνο όσο είναι στην πρίζα', paused: 'Σε μπαταρία: σε παύση μέχρι να μπει ξανά στην πρίζα.',
       tipOff: 'Μείνε ξύπνιος: κλειστό (κλικ για άνοιγμα)', tipOn: (x) => 'Μείνε ξύπνιος: ανοιχτό · ' + x, left: (x) => 'απομένουν ' + x

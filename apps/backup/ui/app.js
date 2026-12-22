@@ -2,7 +2,7 @@
 {
   const TEXT = {
     en: {
-      title: 'Simple backup', other: 'ΕΛ', what: 'What to keep safe', add: '+ Add a folder', remove: 'Remove',
+      title: 'Simple backup', other: 'ΕΛ', what: 'What to keep safe', add: '+ Add a folder', dropHint: 'or drag folders here', dropNone: 'Only folders can be added here. Drag a folder, or press + Add a folder.', remove: 'Remove',
       where: 'Where', pickDest: 'Pick a USB stick or disk', how: 'How', copy: 'Copy (changes only)', zip: 'Zip with date',
       keep: 'Keep the last', daily: 'Every day at', dailyNote: 'While the app is open', go: 'Back up now', working: 'Backing up…',
       done: 'Done', copied: (n, s) => n + ' files copied (' + s + ')', unchanged: (n) => n + ' unchanged', failed: (n) => n + ' could not be read',
@@ -11,10 +11,10 @@
       last: (when, ok) => 'Last backup: ' + when + ', ' + (ok ? 'OK' : 'with problems'), never: 'No backup yet',
       checked: ' · checked ✓', badCopies: (n) => n + ' did not read back the same', skipTemp: 'Skip temporary files (cache, .tmp)',
       today: 'today', yesterday: 'yesterday', plugged: 'The backup disk is connected.', pluggedGo: 'Back up now',
-      errors: { overlap: 'The destination cannot be inside a folder you back up, or the other way round.', busy: 'A backup is already running.', other: 'The backup could not run. Check that the disk is connected.' }
+      errors: { overlap: 'The destination cannot be inside a folder you back up, or the other way round.', busy: 'A backup is already running. Wait for it to finish.', other: 'The backup did not run. Check that the disk is connected and has free space, then press Back up now again.' }
     },
     el: {
-      title: 'Απλό backup', other: 'EN', what: 'Τι να κρατάω', add: '+ Πρόσθεσε φάκελο', remove: 'Αφαίρεση',
+      title: 'Απλό backup', other: 'EN', what: 'Τι να κρατάω', add: '+ Πρόσθεσε φάκελο', dropHint: 'ή σύρε φακέλους εδώ', dropNone: 'Εδώ μπαίνουν μόνο φάκελοι. Σύρε έναν φάκελο ή πάτα + Πρόσθεσε φάκελο.', remove: 'Αφαίρεση',
       where: 'Πού', pickDest: 'Διάλεξε USB ή δίσκο', how: 'Πώς', copy: 'Αντίγραφο (μόνο αλλαγές)', zip: 'Zip με ημερομηνία',
       keep: 'Κράτα τα τελευταία', daily: 'Κάθε μέρα στις', dailyNote: 'Όσο η εφαρμογή είναι ανοιχτή', go: 'Backup τώρα', working: 'Backup σε εξέλιξη…',
       done: 'Έτοιμο', copied: (n, s) => n + ' αρχεία αντιγράφηκαν (' + s + ')', unchanged: (n) => n + ' ίδια', failed: (n) => n + ' δεν διαβάστηκαν',
@@ -23,7 +23,7 @@
       last: (when, ok) => 'Τελευταίο αντίγραφο: ' + when + ', ' + (ok ? 'ΟΚ' : 'με προβλήματα'), never: 'Δεν έχει γίνει ακόμα backup',
       checked: ' · ελέγχθηκε ✓', badCopies: (n) => n + ' δεν διαβάστηκαν σωστά από το αντίγραφο', skipTemp: 'Παράλειψη προσωρινών αρχείων (cache, .tmp)',
       today: 'σήμερα', yesterday: 'χθες', plugged: 'Ο δίσκος του backup συνδέθηκε.', pluggedGo: 'Backup τώρα',
-      errors: { overlap: 'Ο προορισμός δεν μπορεί να είναι μέσα σε φάκελο που κρατάς, ούτε το αντίθετο.', busy: 'Τρέχει ήδη backup.', other: 'Το backup δεν έγινε. Έλεγξε ότι ο δίσκος είναι συνδεδεμένος.' }
+      errors: { overlap: 'Ο προορισμός δεν μπορεί να είναι μέσα σε φάκελο που κρατάς, ούτε το αντίθετο.', busy: 'Τρέχει ήδη backup. Περίμενε να τελειώσει.', other: 'Το backup δεν έγινε. Δες ότι ο δίσκος είναι συνδεδεμένος και έχει χώρο, και πάτα ξανά Backup τώρα.' }
     }
   };
   const $ = (id) => document.getElementById(id);
@@ -93,6 +93,8 @@
     $('lang').textContent = L.other;
     $('whatLabel').textContent = L.what;
     $('addSource').textContent = L.add;
+    $('dropHint').textContent = L.dropHint;
+    $('dropHint').hidden = st.sources.length >= 20;
     $('whereLabel').textContent = L.where;
     $('dest').textContent = '';
     const db = document.createElement('bdi'); db.textContent = st.dest || L.pickDest; $('dest').append(db);
@@ -169,7 +171,7 @@
     }
   }
 
-  function showError(key) { $('error').textContent = t().errors[key] || t().errors.other; $('error').hidden = false; }
+  function showError(key) { $('error').textContent = t().errors[key] || t().errors.other; $('error').toggleAttribute('data-noreport', key === 'busy' || key === 'overlap'); $('error').hidden = false; }
 
   function run() {
     if (st.busy || !st.sources.length || !st.dest) return;
@@ -206,6 +208,17 @@
   if (T && T.event) T.event.listen('backup', (e) => { st.progress = e.payload; paint(); });
 
   $('addSource').addEventListener('click', () => call('pick_folder').then((p) => { if (p && !st.sources.includes(p)) { st.sources.push(p); save(); paint(); } }));
+  if (T) {
+    T.event.listen('tauri://drag-drop', (e) => {
+      if (st.busy) return;
+      call('dropped_folders', { paths: (e.payload && e.payload.paths) || [] }).then((dirs) => {
+        if (!dirs.length) { $('error').textContent = t().dropNone; $('error').setAttribute('data-noreport', ''); $('error').hidden = false; return; }
+        $('error').hidden = true;
+        dirs.forEach((p) => { if (!st.sources.includes(p) && st.sources.length < 20) st.sources.push(p); });
+        save(); paint();
+      }).catch(() => {});
+    });
+  }
   $('dest').addEventListener('click', () => call('pick_folder').then((p) => { if (p) { st.dest = p; st.present = true; st.plugged = false; save(); paint(); refreshSnaps(); } }));
   $('pluggedGo').addEventListener('click', run);
   for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', () => { st.mode = b.dataset.mode; save(); paint(); refreshSnaps(); });

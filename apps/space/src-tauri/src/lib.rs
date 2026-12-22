@@ -422,6 +422,11 @@ fn portable_dir() -> Option<PathBuf> {
     Some(dir)
 }
 
+/// The settings file, for the window's size, place and text size.
+fn settings_path() -> Option<std::path::PathBuf> {
+    portable_dir().map(|d| d.join(SETTINGS_FILE))
+}
+
 #[tauri::command]
 fn load_settings() -> Option<String> {
     let text = fs::read_to_string(portable_dir()?.join(SETTINGS_FILE)).ok()?;
@@ -439,8 +444,18 @@ fn save_settings(json: String) -> Result<(), String> {
     }
     serde_json::from_str::<serde_json::Value>(&json).map_err(|e| e.to_string())?;
     let path = portable_dir().ok_or("no folder")?.join(SETTINGS_FILE);
-    fs::write(path, json).map_err(|e| e.to_string())
+    fs::write(&path, crate::window::carry(&path, &json)).map_err(|e| e.to_string())
 }
+
+/// The folder dropped on the window; for a dropped file, the folder it is in.
+#[tauri::command]
+fn dropped_folder(paths: Vec<String>) -> Option<String> {
+    let p = std::path::PathBuf::from(paths.first()?);
+    let dir = if p.is_dir() { p } else { p.parent()?.to_path_buf() };
+    dir.is_dir().then(|| dir.to_string_lossy().into_owned())
+}
+
+mod window;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -448,7 +463,15 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .manage(State::default())
+        .setup(|app| {
+            window::setup(app.handle(), settings_path());
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
+            window::win_ready,
+            window::win_zoom,
+            window::report_problem,
+            dropped_folder,
             scan,
             list,
             largest,

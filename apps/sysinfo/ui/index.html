@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
 <title>System info</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="win.css">
 </head>
 <body>
 <main>
@@ -20,12 +21,14 @@
     <p class="muted" id="note"></p>
     <div class="two">
       <button id="save" type="button"></button>
-      <button id="copy" class="primary" type="button"></button>
+      <button id="copy" data-main class="primary" type="button"></button>
     </div>
   </section>
+  <p id="error" class="error" role="alert" hidden></p>
   <p id="toast" class="toast" role="status" hidden></p>
 </main>
 <script src="base.js"></script>
 <script src="app.js"></script>
+<script src="win.js"></script>
 </body>
 </html>

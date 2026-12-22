@@ -348,6 +348,8 @@ fn hotkey() -> Shortcut {
     Shortcut::new(Some(Modifiers::CONTROL | Modifiers::ALT), Code::KeyV)
 }
 
+mod window;
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let store = Store::default();
@@ -364,6 +366,7 @@ pub fn run() {
         .manage(store.clone())
         .manage(Clip::default())
         .setup(move |app| {
+            window::setup(app.handle(), settings::settings_path());
             let open = MenuItem::with_id(app, "open", "Open (Ctrl+Alt+V)", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&open, &quit])?;
@@ -402,6 +405,9 @@ pub fn run() {
             }
         })
         .invoke_handler(tauri::generate_handler![
+            window::win_ready,
+            window::win_zoom,
+            window::report_problem,
             list,
             use_entry,
             remove,

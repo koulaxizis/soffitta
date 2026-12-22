@@ -232,6 +232,11 @@ fn portable_dir() -> Option<PathBuf> {
     Some(dir)
 }
 
+/// The settings file, for the window's size, place and text size.
+fn settings_path() -> Option<std::path::PathBuf> {
+    portable_dir().map(|d| d.join(SETTINGS_FILE))
+}
+
 #[tauri::command]
 fn load_settings() -> Option<String> {
     let text = std::fs::read_to_string(portable_dir()?.join(SETTINGS_FILE)).ok()?;
@@ -249,7 +254,7 @@ fn save_settings(json: String) -> Result<(), String> {
     }
     serde_json::from_str::<serde_json::Value>(&json).map_err(|e| e.to_string())?;
     let path = portable_dir().ok_or("no folder")?.join(SETTINGS_FILE);
-    std::fs::write(path, json).map_err(|e| e.to_string())
+    std::fs::write(&path, crate::window::carry(&path, &json)).map_err(|e| e.to_string())
 }
 
 // ---------- tray ----------
@@ -287,11 +292,14 @@ fn holding(app: &AppHandle) -> bool {
     app.state::<State>().0.lock().map(|g| g.is_some()).unwrap_or(false)
 }
 
+mod window;
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .manage(State::default())
         .setup(|app| {
+            window::setup(app.handle(), settings_path());
             let toggle = MenuItem::with_id(app, "toggle", "Start", true, None::<&str>)?;
             let open = MenuItem::with_id(app, "open", "Open", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
@@ -329,7 +337,7 @@ pub fn run() {
                 }
             }
         })
-        .invoke_handler(tauri::generate_handler![on_battery, start, stop, tray_state, load_settings, save_settings])
+        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::report_problem, on_battery, start, stop, tray_state, load_settings, save_settings])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Keep awake");
 }

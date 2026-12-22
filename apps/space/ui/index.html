@@ -6,8 +6,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
 <title>Disk space</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="win.css">
 </head>
-<body>
+<body data-drop>
 <main>
   <header>
     <h1 id="title">Τι γεμίζει τον δίσκο</h1>
@@ -20,6 +21,7 @@
       <button id="home" class="ghost" type="button">Τα αρχεία μου</button>
       <button id="choose" class="ghost" type="button">Άλλος φάκελος ή δίσκος…</button>
     </div>
+    <p id="dropHint" class="muted">ή σύρε εδώ έναν φάκελο</p>
     <p id="scanning" class="muted" hidden aria-live="polite"></p>
     <p id="readonly" class="muted">Δεν σβήνει τίποτα. Σου δείχνει πού είναι κάτι, για να αποφασίσεις εσύ.</p>
   </section>
@@ -53,5 +55,6 @@
 </main>
 <script src="vendor/space-core.js"></script>
 <script src="app.js"></script>
+<script src="win.js"></script>
 </body>
 </html>
