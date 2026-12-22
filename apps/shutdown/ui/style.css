@@ -51,3 +51,26 @@ output{min-width:130px;text-align:center;font-size:72px;font-weight:700;line-hei
 .warn button{background:#0b1a4a;color:#fff;border:0;height:52px;font-size:18px;font-weight:700}
 .error{color:#b3261e;font-weight:700}
 @media (prefers-color-scheme:dark){.error{color:#ff8a80}}
+
+/* Wake at… (1.4.0) */
+.wake{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.wakeline{flex:1;display:flex;align-items:center;gap:12px;font-weight:700;cursor:pointer;min-height:44px}
+.wakeline input{appearance:none;-webkit-appearance:none;margin:0;flex:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;cursor:pointer;transition:background .15s}
+.wakeline input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.wakeline input:checked{background:var(--acc)}
+.wakeline input:checked::after{left:21px}
+.wakeline input:disabled{opacity:.5;cursor:default}
+.wake.off{opacity:.6}
+.waketime{font:inherit;font-size:22px;font-weight:700;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:10px;padding:2px 8px}
+.waketime:disabled{opacity:.5}
+.hint{font-size:13px;color:var(--muted);margin-top:-14px}
+.chip{background:var(--warn);color:#0b1a4a;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+#woke{align-items:center}
+.morning{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.sun{width:86px;height:86px}
+.sunbg{fill:var(--warn)}
+.sunfg{fill:#0b1a4a}
+.sunray{stroke:#0b1a4a;stroke-width:4;stroke-linecap:round}
+.morning h2{font-size:26px}
+#woke .primary{width:100%}
+@media (prefers-reduced-motion:reduce){.wakeline input,.wakeline input::after{transition:none}}

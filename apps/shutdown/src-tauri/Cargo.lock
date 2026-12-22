@@ -2523,11 +2523,12 @@ dependencies = [
 
 [[package]]
 name = "soffitta-shutdown"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "serde_json",
  "tauri",
  "tauri-build",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
