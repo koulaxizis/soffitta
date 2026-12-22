@@ -65,6 +65,9 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.0.1 (2026-12-22)
+- The Hub's dark look is now a softer grey-blue ("steel") instead of deep navy, easier on the eyes.
+
 ### 1.0.0 (2026-12-21)
 - First version: every Soffitta tool with its description and changelog, one-click download, update, open and remove.
 - Each file is checked with SHA-256; tools go in a portable folder next to the Hub.

@@ -38,6 +38,7 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 ## Changelog
 
 ### 1.3.0 (2026-12-22)
+- The dark look is now a softer grey-blue ("steel") instead of deep navy, easier on the eyes.
 - The window opens without a white flash, in the light or dark look of your system.
 - It comes back at the size and place you left it, and stays on screen if that screen is gone.
 - **Ctrl +** / **Ctrl −** make the text bigger or smaller (80–150 %), **Ctrl 0** resets it; the size is kept.
