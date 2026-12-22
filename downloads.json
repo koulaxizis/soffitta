@@ -1,28 +1,28 @@
 {
- "total": 130,
+ "total": 141,
  "tools": {
-  "awake": 6,
-  "backup": 6,
+  "awake": 7,
+  "backup": 8,
   "breaks": 9,
   "check": 6,
-  "cleaner": 8,
-  "clicker": 6,
+  "cleaner": 10,
+  "clicker": 8,
   "clips": 6,
   "color": 6,
   "focus": 6,
   "pass": 6,
   "pdf": 6,
-  "qr": 6,
+  "qr": 7,
   "rename": 6,
   "shred": 9,
   "shrink": 6,
-  "shutdown": 8,
+  "shutdown": 11,
   "snap": 6,
   "space": 6,
   "sysinfo": 6,
   "text": 6
  },
- "updated": "2026-12-20T15:50Z",
+ "updated": "2026-12-22T10:12Z",
  "note": "GitHub release download counts, checksum files left out. No analytics.",
  "ledger": {
   "906363202": {
@@ -275,7 +275,7 @@
   },
   "910473305": {
    "tool": "awake",
-   "n": 1
+   "n": 2
   },
   "910600924": {
    "tool": "space",
@@ -319,7 +319,7 @@
   },
   "910755315": {
    "tool": "qr",
-   "n": 1
+   "n": 2
   },
   "910755317": {
    "tool": "qr",
@@ -327,11 +327,11 @@
   },
   "910756271": {
    "tool": "cleaner",
-   "n": 1
+   "n": 2
   },
   "910756275": {
    "tool": "cleaner",
-   "n": 1
+   "n": 2
   },
   "910756276": {
    "tool": "cleaner",
@@ -447,15 +447,15 @@
   },
   "910760185": {
    "tool": "shutdown",
-   "n": 1
+   "n": 2
   },
   "910760191": {
    "tool": "shutdown",
-   "n": 1
+   "n": 2
   },
   "910760192": {
    "tool": "shutdown",
-   "n": 1
+   "n": 2
   },
   "910760345": {
    "tool": "clicker",
@@ -463,11 +463,11 @@
   },
   "910760347": {
    "tool": "clicker",
-   "n": 1
+   "n": 2
   },
   "910760349": {
    "tool": "clicker",
-   "n": 1
+   "n": 2
   },
   "910764531": {
    "tool": "sysinfo",
@@ -487,11 +487,11 @@
   },
   "910769536": {
    "tool": "backup",
-   "n": 1
+   "n": 2
   },
   "910769538": {
    "tool": "backup",
-   "n": 1
+   "n": 2
   },
   "910774892": {
    "tool": "rename",
