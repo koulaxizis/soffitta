@@ -1625,5 +1625,56 @@
    "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/sysinfo"
   }
  ],
- "generated": "2026-12-21T23:24:00Z"
+ "hub": {
+  "version": "1.0.0",
+  "date": "2026-12-22",
+  "tag": "hub-v1.0.0",
+  "files": {
+   "linux": {
+    "name": "Soffitta-Hub-1.0.0-linux-x86_64.AppImage",
+    "size": 80923128,
+    "sha256": "d6a3d7d8abb39c051eae40a898019c3612e10c4b59ce42bca3dd368fc5f0e6cf",
+    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.0/Soffitta-Hub-1.0.0-linux-x86_64.AppImage"
+   },
+   "macos": {
+    "name": "Soffitta-Hub-1.0.0-macos-universal.zip",
+    "size": 4388103,
+    "sha256": "04ec9c5a52c84bf0c79c3b263f70c111dcfe7f815765d33eee0defc605d21b7f",
+    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.0/Soffitta-Hub-1.0.0-macos-universal.zip"
+   },
+   "windows": {
+    "name": "Soffitta-Hub-1.0.0-windows-x64.exe",
+    "size": 4609024,
+    "sha256": "86ac4f82c30f5b6e1b065bb72b362595b040782aae142e8581c3c5a76bb48acd",
+    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.0/Soffitta-Hub-1.0.0-windows-x64.exe"
+   }
+  },
+  "changelog": {
+   "en": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-21",
+     "items": [
+      "First version: every Soffitta tool with its description and changelog, one-click download, update, open and remove.",
+      "Each file is checked with SHA-256; tools go in a portable folder next to the Hub.",
+      "Update all, search, Mine and Updates filters, desktop shortcuts (optional), offline list, self-update.",
+      "English and Greek; light and dark follow the system."
+     ]
+    }
+   ],
+   "el": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-21",
+     "items": [
+      "Πρώτη έκδοση: όλα τα εργαλεία του Soffitta με περιγραφή και «Τι άλλαξε», λήψη, ενημέρωση, άνοιγμα και αφαίρεση με ένα κλικ.",
+      "Κάθε αρχείο ελέγχεται με SHA-256· τα εργαλεία μπαίνουν σε φορητό φάκελο δίπλα στο Hub.",
+      "Ενημέρωση όλων, αναζήτηση, φίλτρα «Τα δικά μου» και «Ενημερώσεις», συντομεύσεις στην επιφάνεια εργασίας (προαιρετικά), λίστα χωρίς σύνδεση, αυτοενημέρωση.",
+      "Ελληνικά και αγγλικά· φωτεινό και σκοτεινό θέμα από το σύστημα."
+     ]
+    }
+   ]
+  }
+ },
+ "generated": "2026-12-22T11:49:32Z"
 }
