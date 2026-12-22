@@ -629,27 +629,27 @@
     "el": "Σου θυμίζει να ξεκουράσεις τα μάτια (20-20-20) και να σηκωθείς, μετρώντας μόνο τον χρόνο που χρησιμοποιείς τον υπολογιστή. Μια μικρή κάρτα στη γωνία που δεν σου κλέβει την εστίαση· περιμένει σε παιχνίδια, βίντεο και παρουσιάσεις."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M180 512 Q512 190 844 512 Q512 834 180 512 Z\" fill=\"#fff\"/><circle cx=\"512\" cy=\"512\" r=\"118\" fill=\"#f2e94e\"/><circle cx=\"512\" cy=\"512\" r=\"52\" fill=\"#0b1a4a\"/>\n</svg>",
-   "version": "1.1.1",
-   "date": "2026-12-20",
-   "tag": "breaks-v1.1.1",
+   "version": "1.2.0",
+   "date": "2026-12-22",
+   "tag": "breaks-v1.2.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Breaks-1.1.1-linux-x86_64.AppImage",
-     "size": 80837112,
-     "sha256": "cdbfbd0bdb8dd62f35717795de31c476bd5fc0b5313082132e543988ec877e1e",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.1.1/Soffitta-Breaks-1.1.1-linux-x86_64.AppImage"
+     "name": "Soffitta-Breaks-1.2.0-linux-x86_64.AppImage",
+     "size": 80841208,
+     "sha256": "aa0e385aa9db996b0963782d4d5668429ff2285073b71e66a89622ed0d961d4c",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.2.0/Soffitta-Breaks-1.2.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Breaks-1.1.1-macos-universal.zip",
-     "size": 3131894,
-     "sha256": "e7f6b6ef2467245d572af03c11b9c982f409049cedcb96a17da4f5c910d74123",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.1.1/Soffitta-Breaks-1.1.1-macos-universal.zip"
+     "name": "Soffitta-Breaks-1.2.0-macos-universal.zip",
+     "size": 3133650,
+     "sha256": "bc0b91b09ea9418efa534b930c53b4f54a91f90c84bf1fcb8d2d94fa82390694",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.2.0/Soffitta-Breaks-1.2.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Breaks-1.1.1-windows-x64.exe",
-     "size": 3371008,
-     "sha256": "61c41f6b54d48e1d9f1a5e8c4e2e2b8642f2e5df259ef1063e474a77da82a946",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.1.1/Soffitta-Breaks-1.1.1-windows-x64.exe"
+     "name": "Soffitta-Breaks-1.2.0-windows-x64.exe",
+     "size": 3372032,
+     "sha256": "c09dd1ad89e48c2537d6b27b3d8ba0eb0cbbeffdfbb6228789d84a9ee6a05843",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.2.0/Soffitta-Breaks-1.2.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1824,5 +1824,5 @@
    ]
   }
  },
- "generated": "2026-12-22T18:17:02Z"
+ "generated": "2026-12-22T20:12:39Z"
 }
