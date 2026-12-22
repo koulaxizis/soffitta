@@ -323,9 +323,10 @@ fn valid_kind(kind: &str) -> bool {
     kind == "eyes" || kind == "stand"
 }
 
-/// Shows the small card. It takes no focus and blocks nothing.
+/// Shows the small card. It takes no focus and blocks nothing. Async: on Windows a window made
+/// from a synchronous command waits on the thread that has to draw it, and everything stops.
 #[tauri::command]
-fn show_card(app: tauri::AppHandle, kind: String, lang: String, every: u32) -> Result<(), String> {
+async fn show_card(app: tauri::AppHandle, kind: String, lang: String, every: u32) -> Result<(), String> {
     if !valid_kind(&kind) || ![30, 45, 60].contains(&every) {
         return Err("bad reminder".into());
     }

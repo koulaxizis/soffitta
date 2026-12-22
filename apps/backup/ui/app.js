@@ -159,7 +159,7 @@
     for (const s of st.snaps.slice(0, 6)) {
       const li = document.createElement('li');
       const span = document.createElement('span');
-      span.textContent = s.name + ' · ' + s.stamp.replace('_', ' ').replace(/(\d\d)(\d\d)$/, '$1:$2') + ' · ' + size(s.bytes);
+      span.textContent = s.name + ' · ' + s.stamp.replace('_', ' ').replace(/(\d\d)(\d\d)(?=(-\d)?$)/, '$1:$2') + ' · ' + size(s.bytes);
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'ghost'; b.textContent = L.restoreBtn; b.disabled = st.busy;
       b.addEventListener('click', () => {

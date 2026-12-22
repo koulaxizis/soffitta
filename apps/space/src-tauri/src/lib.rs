@@ -300,7 +300,7 @@ async fn scan(root: PathBuf, app: AppHandle) -> Result<Summary, String> {
     }
     let app2 = app.clone();
     let res = tauri::async_runtime::spawn_blocking(move || {
-        let root = fs::canonicalize(&root).map_err(|e| e.to_string())?;
+        let root = canon(&root).map_err(|e| e.to_string())?;
         if !root.is_dir() {
             return Err("not a folder".to_string());
         }
@@ -354,11 +354,30 @@ async fn find_duplicates(app: AppHandle) -> Result<Vec<Group>, String> {
     res
 }
 
+/// The full, real path, written the way people know it: on Windows without the `\\?\`
+/// prefix that canonicalize() adds (it showed up in the list).
+fn canon(p: &Path) -> std::io::Result<PathBuf> {
+    Ok(plain(fs::canonicalize(p)?))
+}
+
+fn plain(p: PathBuf) -> PathBuf {
+    let s = p.to_string_lossy();
+    if let Some(rest) = s.strip_prefix("\\\\?\\UNC\\") {
+        return PathBuf::from(format!("\\\\{rest}"));
+    }
+    if let Some(rest) = s.strip_prefix("\\\\?\\") {
+        if rest.as_bytes().get(1) == Some(&b':') {
+            return PathBuf::from(rest);
+        }
+    }
+    p
+}
+
 /// Opens the file manager at a file or folder from the last scan.
 #[tauri::command]
 fn show(path: PathBuf, app: AppHandle) -> Result<(), String> {
     // Canonical, so "folder/../.." cannot step outside the scanned folder.
-    let path = fs::canonicalize(&path).map_err(|e| e.to_string())?;
+    let path = canon(&path).map_err(|e| e.to_string())?;
     {
         let st = app.state::<State>();
         let g = st.index.lock().map_err(|_| "busy")?;
@@ -490,6 +509,13 @@ pub fn run() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn paths_lose_the_long_path_prefix() {
+        assert_eq!(plain(PathBuf::from(r"\\?\C:\Users\x")), PathBuf::from(r"C:\Users\x"));
+        assert_eq!(plain(PathBuf::from(r"\\?\UNC\server\share")), PathBuf::from(r"\\server\share"));
+        assert_eq!(plain(PathBuf::from("/home/x")), PathBuf::from("/home/x"));
+    }
 
     fn tmp(name: &str) -> PathBuf {
         let d = std::env::temp_dir().join(format!("soffitta-space-test-{name}-{}", std::process::id()));
