@@ -81,3 +81,6 @@ main.wide{max-width:none;height:100%}
 .foot .muted{margin-right:auto;font-size:14px}
 .foot button{padding:0 18px;font-weight:700;min-height:48px}
 .foot .primary{width:auto;margin:0;height:48px;padding:0 26px;font-size:17px}
+.stage{position:relative}
+.typing{position:absolute;z-index:2;min-width:180px;height:36px;padding:0 10px;font:700 18px "IBM Plex Sans",system-ui,sans-serif;background:rgba(255,255,255,.95);border:2px solid currentColor;border-radius:8px}
+.typing::placeholder{color:#4a5578;font-weight:400}

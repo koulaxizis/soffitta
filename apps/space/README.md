@@ -33,6 +33,9 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- **Since last time**: for a folder scanned before, it says how much it grew or shrank, and which folders grew the most (▲/▼ next to them). Kept for up to 5 places in the settings file.
+
 ### 1.1.0 (2026-12-20)
 - A coloured bar and legend: how much space videos, pictures, music, documents, archives and other files take.
 - **To the Trash** on every row (folders, big files, duplicates): a yellow box asks first, then only that item goes to the system Trash / Recycle Bin, never a permanent delete. Totals update at once.

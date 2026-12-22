@@ -2,6 +2,7 @@
 //! processor, memory, disks, network addresses, screens, uptime), with Copy all and Save as
 //! text. Read only, and nothing goes on the internet (no public IP lookup).
 
+mod battery;
 mod settings;
 
 use std::net::IpAddr;
@@ -215,11 +216,17 @@ async fn save_text(app: AppHandle, text: String, name: String) -> Result<bool, S
     Ok(true)
 }
 
+/// The battery, on laptops (None on a desktop). Separate, because Windows takes a moment.
+#[tauri::command]
+async fn battery() -> Option<battery::Battery> {
+    tauri::async_runtime::spawn_blocking(battery::read).await.ok().flatten()
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![info, save_text, settings::load_settings, settings::save_settings])
+        .invoke_handler(tauri::generate_handler![info, battery, save_text, settings::load_settings, settings::save_settings])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta System info");
 }

@@ -23,17 +23,19 @@
 
     <div class="dial">
       <span id="ask" class="muted">Σε πόσα λεπτά;</span>
-      <div class="stepper">
+      <div id="stepper" class="stepper">
         <button id="minus" class="round" type="button" aria-label="Λιγότερα">−</button>
         <output id="minutes" aria-live="polite">30</output>
         <button id="plus" class="round" type="button" aria-label="Περισσότερα">+</button>
       </div>
       <span id="unit" class="muted">λεπτά</span>
+      <input id="atTime" class="attime" type="time" value="23:30" hidden>
       <div class="presets">
         <button type="button" data-min="15">15′</button>
         <button type="button" data-min="30">30′</button>
         <button type="button" data-min="60">1 ώρ.</button>
         <button type="button" data-min="120">2 ώρ.</button>
+        <button id="atBtn" type="button" aria-pressed="false">Στις…</button>
       </div>
     </div>
 

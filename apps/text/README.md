@@ -31,6 +31,10 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- **Find**: find and replace all (any case), with how many were found.
+- **Sort A→Z** (Greek order, 2 before 10) and **Repeated lines** (each line once).
+
 ### 1.1.0 (2026-12-20)
 - **Greeklish**: Greek letters to Latin ones, close to ELOT 743 (*Καλημέρα* → *Kalimera*, *ευχαριστώ* → *efcharisto*).
 - **No emoji**: removes emoji and picture characters, keeps © ® ™.

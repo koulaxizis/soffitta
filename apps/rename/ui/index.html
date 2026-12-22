@@ -17,10 +17,11 @@
   <section id="work">
     <button id="folder" class="ghost destbtn" type="button">Διάλεξε φάκελο</button>
 
-    <div class="seg three" role="radiogroup" id="modes">
+    <div class="seg four" role="radiogroup" id="modes">
       <button type="button" role="radio" data-mode="number" aria-checked="true">Αρίθμηση</button>
       <button type="button" role="radio" data-mode="date" aria-checked="false">Ημερομηνία</button>
       <button type="button" role="radio" data-mode="replace" aria-checked="false">Αντικατάσταση</button>
+      <button type="button" role="radio" data-mode="tidy" aria-checked="false">Τακτοποίηση</button>
     </div>
 
     <div class="opts" id="optNumber">
@@ -49,6 +50,19 @@
       </div>
     </div>
 
+    <div class="opts" id="optTidy" hidden>
+      <div class="seg three" role="radiogroup" id="cases">
+        <button type="button" role="radio" data-case="keep" aria-checked="true">Ως έχουν</button>
+        <button type="button" role="radio" data-case="lower" aria-checked="false">πεζά</button>
+        <button type="button" role="radio" data-case="title" aria-checked="false">Κεφαλαίο Σε Κάθε Λέξη</button>
+      </div>
+      <div class="checks">
+        <label class="check"><input id="dashes" type="checkbox"><span class="box"></span><span id="dashesLabel">κενά → -</span></label>
+        <label class="check"><input id="noAcc" type="checkbox"><span class="box"></span><span id="noAccLabel">χωρίς τόνους</span></label>
+        <label class="check"><input id="grk" type="checkbox"><span class="box"></span><span id="grkLabel">greeklish</span></label>
+      </div>
+    </div>
+
     <div class="picks" id="picks" hidden>
       <button id="all" class="ghost" type="button">Όλα</button>
       <button id="none" class="ghost" type="button">Κανένα</button>
@@ -64,6 +78,7 @@
 
   <p id="error" class="error" role="alert" hidden></p>
 </main>
+<script src="tidy-core.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

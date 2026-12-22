@@ -20,12 +20,19 @@
       <div class="file" id="file" hidden><b id="name"></b><span class="muted" id="size"></span></div>
       <button id="pick" class="pick" type="button"></button>
       <div class="prog" id="prog" hidden><div class="bar"><i id="barFill"></i></div><span id="pct">0%</span><button id="stop" type="button"></button></div>
+      <button id="pickFolder" class="link" type="button"></button>
+    </div>
+
+    <div class="folder" id="folderBox" hidden>
+      <p class="fsum" id="fsum" role="status"></p>
+      <ul class="rows" id="rows"></ul>
+      <button id="makeSums" type="button" hidden></button>
     </div>
 
     <div class="sum" id="sums" hidden></div>
     <button id="again" class="primary" type="button" hidden></button>
 
-    <div class="field">
+    <div class="field" id="cmpBox">
       <label class="label" for="cmp" id="cmpLabel"></label>
       <textarea id="cmp" spellcheck="false" autocomplete="off"></textarea>
       <button id="sumsFile" class="link left" type="button"></button>

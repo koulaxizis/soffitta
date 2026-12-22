@@ -39,6 +39,9 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- **At…**: pick a clock time (for example 23:30) instead of a number of minutes; a time already past means tomorrow.
+
 ### 1.1.0 (2026-12-20)
 - The last-minute warning is a yellow box with its own big **Cancel** button and a seconds countdown.
 - In the last minute the window stays on top of other windows until you cancel, add time or the action runs.

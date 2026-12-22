@@ -8,7 +8,7 @@
       drop: { images: 'Drop pictures here (JPG, PNG, WebP…)', merge: 'Drop PDF files here', split: 'Drop a PDF here' },
       pick: { images: 'Choose pictures', merge: 'Choose PDFs', split: 'Choose a PDF' },
       clear: 'Clear', count: (n) => n + (n === 1 ? ' file' : ' files'), pages: (n) => n + (n === 1 ? ' page' : ' pages'),
-      size: 'Page size', a4: 'A4', own: 'As the picture', every: 'Every page as its own file', some: 'Only these pages, into one file:',
+      size: 'Page size', small: 'Smaller, for email (pictures up to 1600 px)', a4: 'A4', own: 'As the picture', every: 'Every page as its own file', some: 'Only these pages, into one file:',
       go: { images: 'Make the PDF', merge: 'Join into one PDF', split: 'Split' },
       up: 'Move up', down: 'Move down', remove: 'Remove', grip: 'Drag to change the order', rot: (d) => 'Turn right (now ' + d + '°)',
       rotNote: 'Drag ⠿ to change the order. ⟳ turns a page (pictures) or every page of a file by a quarter.',
@@ -22,7 +22,7 @@
       drop: { images: 'Ρίξε εδώ εικόνες (JPG, PNG, WebP…)', merge: 'Ρίξε εδώ αρχεία PDF', split: 'Ρίξε εδώ ένα PDF' },
       pick: { images: 'Διάλεξε εικόνες', merge: 'Διάλεξε PDF', split: 'Διάλεξε PDF' },
       clear: 'Άδειασμα', count: (n) => n + (n === 1 ? ' αρχείο' : ' αρχεία'), pages: (n) => n + (n === 1 ? ' σελίδα' : ' σελίδες'),
-      size: 'Μέγεθος σελίδας', a4: 'A4', own: 'Όσο η εικόνα', every: 'Κάθε σελίδα σε δικό της αρχείο', some: 'Μόνο αυτές τις σελίδες, σε ένα αρχείο:',
+      size: 'Μέγεθος σελίδας', small: 'Μικρότερο, για email (εικόνες έως 1600 px)', a4: 'A4', own: 'Όσο η εικόνα', every: 'Κάθε σελίδα σε δικό της αρχείο', some: 'Μόνο αυτές τις σελίδες, σε ένα αρχείο:',
       go: { images: 'Φτιάξε το PDF', merge: 'Ένωσέ τα σε ένα PDF', split: 'Χώρισε' },
       up: 'Πάνω', down: 'Κάτω', remove: 'Αφαίρεση', grip: 'Σύρε για να αλλάξεις τη σειρά', rot: (d) => 'Στροφή δεξιά (τώρα ' + d + '°)',
       rotNote: 'Σύρε το ⠿ για να αλλάξεις τη σειρά. Το ⟳ στρίβει μια σελίδα (εικόνες) ή όλες τις σελίδες ενός αρχείου κατά ένα τέταρτο.',
@@ -31,7 +31,8 @@
       err: { same: 'Διάλεξε άλλο όνομα: αυτό είναι ένα από τα αρχεία που χρησιμοποιείς.', range: (r) => 'Έλεγξε τις σελίδες: το «' + r + '» δεν υπάρχει σε αυτό το PDF.', other: 'Δεν έγινε. ' }
     }
   };
-  const ui = { lang: S.lang, mode: 'images', a4: true };
+  const ui = { lang: S.lang, mode: 'images', a4: true, small: false };
+  const keep = () => S.save({ lang: ui.lang, a4: ui.a4, small: ui.small });
   const lists = { images: [], merge: [], split: [] };
   let busy = false, done = null, error = '';
   const t = () => TEXT[ui.lang];
@@ -127,6 +128,7 @@
     $('sizeBox').hidden = m !== 'images';
     $('sizeLabel').textContent = L.size;
     $('a4').textContent = L.a4; $('own').textContent = L.own;
+    $('smallT').textContent = L.small; $('small').checked = ui.small;
     $('a4').setAttribute('aria-pressed', String(ui.a4)); $('own').setAttribute('aria-pressed', String(!ui.a4));
     $('splitBox').hidden = m !== 'split';
     $('everyT').textContent = L.every; $('someT').textContent = L.some;
@@ -152,7 +154,7 @@
     busy = true; done = null; error = ''; paint();
     try {
       let r = null;
-      if (ui.mode === 'images') r = await S.call('make_from_pictures', { paths, a4: ui.a4, name: baseName(), rotations });
+      if (ui.mode === 'images') r = await S.call('make_from_pictures', { paths, a4: ui.a4, small: ui.small, name: baseName(), rotations });
       else if (ui.mode === 'merge') r = await S.call('merge_pdfs', { paths, name: baseName(), rotations });
       else r = await S.call('split_pdf', { path: paths[0], ranges: $('some').checked ? $('ranges').value : '', rotation: rotations[0] });
       done = r;
@@ -168,13 +170,14 @@
   $('modes').addEventListener('click', (e) => { const b = e.target.closest('button[data-mode]'); if (b) { ui.mode = b.dataset.mode; done = null; error = ''; paint(); } });
   $('pick').addEventListener('click', () => S.call('pick', { kind: kind(), many: ui.mode !== 'split' }).then(add).catch(() => {}));
   $('clear').addEventListener('click', () => { lists[ui.mode] = []; done = null; error = ''; paint(); });
-  $('a4').addEventListener('click', () => { ui.a4 = true; S.save({ lang: ui.lang, a4: ui.a4 }); paint(); });
-  $('own').addEventListener('click', () => { ui.a4 = false; S.save({ lang: ui.lang, a4: ui.a4 }); paint(); });
+  $('a4').addEventListener('click', () => { ui.a4 = true; keep(); paint(); });
+  $('small').addEventListener('change', (e) => { ui.small = e.target.checked; keep(); paint(); });
+  $('own').addEventListener('click', () => { ui.a4 = false; keep(); paint(); });
   ['every', 'some'].forEach((id) => $(id).addEventListener('change', () => { paint(); if (id === 'some') $('ranges').focus(); }));
   $('ranges').addEventListener('input', paint);
   $('go').addEventListener('click', go);
   $('show').addEventListener('click', () => { if (done) S.call('reveal', { path: done.path }).catch(() => {}); });
-  $('lang').addEventListener('click', () => { ui.lang = ui.lang === 'el' ? 'en' : 'el'; S.save({ lang: ui.lang, a4: ui.a4 }); paint(); });
+  $('lang').addEventListener('click', () => { ui.lang = ui.lang === 'el' ? 'en' : 'el'; keep(); paint(); });
 
   if (S.T) {
     const drop = $('drop');
@@ -191,6 +194,7 @@
   S.load().then((s) => {
     if (s.lang === 'el' || s.lang === 'en') ui.lang = s.lang;
     if (typeof s.a4 === 'boolean') ui.a4 = s.a4;
+    ui.small = s.small === true;
     if (!S.T && location.search.includes('demo')) {
       const K = 1024;
       lists.images = [

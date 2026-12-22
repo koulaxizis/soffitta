@@ -35,6 +35,9 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- A fourth way, **Tidy up**: lower case or Every Word, spaces to dashes, no accents, Greek to Latin letters (greeklish). Preview first, as always.
+
 ### 1.1.0 (2026-12-20)
 - A tick box on every line of the preview, with **All** / **None**: only the ticked files are renamed, and numbering counts only them.
 - **Undo last rename** survives a restart: the last batch is kept in the settings file and its folder opens at start.

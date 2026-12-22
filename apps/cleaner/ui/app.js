@@ -17,7 +17,18 @@
         browser: ['Browser cache', 'Only for closed browsers']
       },
       open: (b) => 'Close ' + b + ' first', perm: 'Needs permission (Full Disk Access)',
-      last: (d, s, all) => 'Last clean: ' + d + ', ' + s + ' · ' + all + ' in total'
+      last: (d, s, all) => 'Last clean: ' + d + ', ' + s + ' · ' + all + ' in total',
+      space: (a, b) => 'Free space: ' + a + ' → ' + b + ' after cleaning', spaceNow: (a) => 'Free space: ' + a,
+      info: 'What is this?',
+      why: {
+        temp: 'Files programs leave behind while they work. Nobody needs them once a day has passed.',
+        thumbs: 'Small previews of your pictures and videos. The system makes them again when you open a folder.',
+        trash: 'Files you already deleted. After this they cannot be taken back.',
+        crash: 'Reports written when a program crashed. Only useful to its makers, and only for a few days.',
+        logs: 'Diaries the system and programs keep about what they did. Old ones are not read by anyone.',
+        shader: 'Ready-made pieces of graphics for games and the screen. They are made again when needed.',
+        browser: 'Copies of web pages the browser kept to load them faster. Your passwords and history stay.'
+      }
     },
     el: {
       title: 'Καθαρισμός άχρηστων', other: 'EN', canFree: 'Μπορείς να ελευθερώσεις', scanning: 'Έλεγχος…',
@@ -35,7 +46,18 @@
         browser: ['Cache περιηγητή', 'Μόνο για κλειστούς περιηγητές']
       },
       open: (b) => 'Κλείσε πρώτα: ' + b, perm: 'Θέλει άδεια (Πλήρης πρόσβαση δίσκου)',
-      last: (d, s, all) => 'Τελευταίος καθαρισμός: ' + d + ', ' + s + ' · ' + all + ' συνολικά'
+      last: (d, s, all) => 'Τελευταίος καθαρισμός: ' + d + ', ' + s + ' · ' + all + ' συνολικά',
+      space: (a, b) => 'Ελεύθερος χώρος: ' + a + ' → ' + b + ' μετά τον καθαρισμό', spaceNow: (a) => 'Ελεύθερος χώρος: ' + a,
+      info: 'Τι είναι αυτό;',
+      why: {
+        temp: 'Αρχεία που αφήνουν τα προγράμματα όσο δουλεύουν. Μετά από μία μέρα δεν τα χρειάζεται κανείς.',
+        thumbs: 'Μικρές προεπισκοπήσεις των εικόνων και βίντεό σου. Το σύστημα τις ξαναφτιάχνει όταν ανοίξεις έναν φάκελο.',
+        trash: 'Αρχεία που έχεις ήδη σβήσει. Μετά από αυτό δεν επανέρχονται.',
+        crash: 'Αναφορές που γράφονται όταν ένα πρόγραμμα κολλήσει. Χρήσιμες μόνο στους κατασκευαστές του, και μόνο για λίγες μέρες.',
+        logs: 'Ημερολόγια που κρατούν το σύστημα και τα προγράμματα για ό,τι έκαναν. Τα παλιά δεν τα διαβάζει κανείς.',
+        shader: 'Έτοιμα κομμάτια γραφικών για παιχνίδια και οθόνη. Ξαναφτιάχνονται όταν χρειαστούν.',
+        browser: 'Αντίγραφα σελίδων που κράτησε ο περιηγητής για να ανοίγουν πιο γρήγορα. Οι κωδικοί και το ιστορικό σου μένουν.'
+      }
     }
   };
   const IDS = ['temp', 'thumbs', 'trash', 'crash', 'logs', 'shader', 'browser'];
@@ -58,6 +80,7 @@
   const call = (cmd, args) => {
     if (tauri) return tauri.invoke(cmd, args);
     if (cmd === 'platform') return Promise.resolve(PREVIEW.platform);
+    if (cmd === 'disk_space') return Promise.resolve([40802189312, 255999344640]);
     if (cmd === 'scan') return new Promise((r) => setTimeout(() => r(PREVIEW.scan), 400));
     if (cmd === 'clean') return Promise.resolve(args.ids.map((id) => { const f = PREVIEW.scan.find((x) => x.id === id); return { id, files: f.files, bytes: f.bytes - (id === 'temp' ? 4096 : 0), skipped: id === 'temp' ? 2 : 0 }; }));
     return Promise.resolve(null);
@@ -66,7 +89,9 @@
   const st = {
     lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en',
     on: new Set(DEFAULT_ON), os: '', found: [], busy: true, phase: 'pick', result: null,
-    last: null // { at: ms, bytes, total } of the last clean, kept in the settings file
+    last: null, // { at: ms, bytes, total } of the last clean, kept in the settings file
+    disk: null, // [free, total] bytes of the home disk
+    why: new Set() // categories whose ⓘ explanation is open
   };
   const t = () => TEXT[st.lang];
 
@@ -118,10 +143,30 @@
       const strong = document.createElement('span');
       strong.className = 'name';
       strong.textContent = name;
+      const info = document.createElement('button');
+      info.type = 'button';
+      info.className = 'info';
+      info.textContent = 'ⓘ';
+      info.title = T.info;
+      info.setAttribute('aria-label', T.info + ' ' + name);
+      info.setAttribute('aria-expanded', String(st.why.has(f.id)));
+      info.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (st.why.has(f.id)) st.why.delete(f.id); else st.why.add(f.id);
+        paint();
+      });
+      strong.append(info);
       const small = document.createElement('span');
       small.className = 'note';
       small.textContent = note;
       text.append(strong, small);
+      if (st.why.has(f.id)) {
+        const w = document.createElement('span');
+        w.className = 'why';
+        w.textContent = T.why[f.id];
+        text.append(w);
+      }
       const extra = f.needs_permission ? T.perm : (f.open && f.open.length ? T.open(f.open.join(', ')) : '');
       if (extra) {
         const a = document.createElement('span');
@@ -166,6 +211,7 @@
       const d = new Date(st.last.at).toLocaleDateString(st.lang === 'el' ? 'el-GR' : 'en-GB', { day: 'numeric', month: 'short' });
       $('last').textContent = T.last(d, size(st.last.bytes), size(st.last.total));
     }
+    paintSpace(scanning);
     paintList();
     const n = chosen().length;
     $('cleanBtn').textContent = st.phase === 'cleaning' ? T.cleaning : (n ? T.clean(size(chosenBytes())) : T.nothing);
@@ -175,12 +221,26 @@
     $('sure').textContent = T.sure(size(chosenBytes()));
   }
 
+  function paintSpace(scanning) {
+    const T = t();
+    const d = st.disk;
+    $('space').hidden = !d || !(d[1] > 0);
+    if ($('space').hidden) return;
+    const [free, total] = d;
+    const gain = scanning ? 0 : Math.min(chosenBytes(), total - free);
+    $('spaceNow').style.width = (100 * free / total).toFixed(2) + '%';
+    $('spaceGain').style.width = (100 * gain / total).toFixed(2) + '%';
+    $('spaceText').textContent = gain > 0 ? T.space(size(free), size(free + gain)) : T.spaceNow(size(free));
+  }
+
+  const readSpace = () => call('disk_space').then((d) => { st.disk = Array.isArray(d) ? d : null; }).catch(() => { st.disk = null; });
+
   function showError() { $('error').textContent = t().failed; $('error').hidden = false; }
 
   function scan() {
     st.busy = true; st.phase = 'pick'; $('error').hidden = true;
     paint();
-    return call('scan', { ids: IDS }).then((found) => { st.found = found; }).catch(showError)
+    return Promise.all([call('scan', { ids: IDS }).then((found) => { st.found = found; }), readSpace()]).catch(showError)
       .finally(() => { st.busy = false; paint(); $('cleanBtn').focus(); });
   }
 

@@ -113,16 +113,21 @@ fn deflate(raw: &[u8]) -> Result<Vec<u8>, String> {
     z.finish().map_err(|e| e.to_string())
 }
 
+/// "Smaller, for email": longest side at most this many pixels, JPEG at this quality.
+const SMALL_SIDE: u32 = 1600;
+const SMALL_QUALITY: u8 = 72;
+
 /// A JPEG in RGB or grey and upright goes in unchanged (no quality loss); anything else is
 /// decoded, turned upright, put on white (no transparency in the page) and stored losslessly.
-fn load_picture(p: &Path) -> Result<Picture, String> {
+/// With `small`, every picture is made at most 1600 px on its longest side and stored as JPEG.
+fn load_picture(p: &Path, small: bool) -> Result<Picture, String> {
     let reader = ImageReader::open(p).map_err(|e| e.to_string())?.with_guessed_format().map_err(|e| e.to_string())?;
     let is_jpeg = reader.format() == Some(image::ImageFormat::Jpeg);
     let mut decoder = reader.into_decoder().map_err(|e| e.to_string())?;
     let orientation = decoder.orientation().unwrap_or(image::metadata::Orientation::NoTransforms);
     let original = decoder.original_color_type();
     let (w, h) = decoder.dimensions();
-    if is_jpeg && orientation == image::metadata::Orientation::NoTransforms {
+    if !small && is_jpeg && orientation == image::metadata::Orientation::NoTransforms {
         let space = match original {
             image::ExtendedColorType::Rgb8 => Some("DeviceRGB"),
             image::ExtendedColorType::L8 => Some("DeviceGray"),
@@ -135,6 +140,9 @@ fn load_picture(p: &Path) -> Result<Picture, String> {
     }
     let mut img = image::DynamicImage::from_decoder(decoder).map_err(|e| e.to_string())?;
     img.apply_orientation(orientation);
+    if small && img.width().max(img.height()) > SMALL_SIDE {
+        img = img.resize(SMALL_SIDE, SMALL_SIDE, image::imageops::FilterType::Triangle);
+    }
     let rgba = img.to_rgba8();
     let (w, h) = rgba.dimensions();
     let mut rgb = Vec::with_capacity((w * h * 3) as usize);
@@ -143,6 +151,13 @@ fn load_picture(p: &Path) -> Result<Picture, String> {
         for c in 0..3 {
             rgb.push(((px[c] as u32 * a + 255 * (255 - a)) / 255) as u8);
         }
+    }
+    if small {
+        let mut data = Vec::new();
+        image::codecs::jpeg::JpegEncoder::new_with_quality(&mut data, SMALL_QUALITY)
+            .encode(&rgb, w, h, image::ExtendedColorType::Rgb8)
+            .map_err(|e| e.to_string())?;
+        return Ok(Picture { width: w, height: h, space: "DeviceRGB", filter: "DCTDecode", data });
     }
     Ok(Picture { width: w, height: h, space: "DeviceRGB", filter: "FlateDecode", data: deflate(&rgb)? })
 }
@@ -161,12 +176,12 @@ fn place(px_w: u32, px_h: u32, a4: bool) -> (f64, f64, f64, f64, f64, f64) {
     (pw, ph, (pw - w) / 2.0, (ph - h) / 2.0, w, h)
 }
 
-fn pictures_to_pdf(paths: &[PathBuf], a4: bool) -> Result<Document, String> {
+fn pictures_to_pdf(paths: &[PathBuf], a4: bool, small: bool) -> Result<Document, String> {
     let mut doc = Document::with_version("1.7");
     let pages_id = doc.new_object_id();
     let mut kids = Vec::new();
     for p in paths {
-        let pic = load_picture(p).map_err(|e| format!("{}: {e}", p.display()))?;
+        let pic = load_picture(p, small).map_err(|e| format!("{}: {e}", p.display()))?;
         let mut idict = dictionary! {
             "Type" => "XObject",
             "Subtype" => "Image",
@@ -383,7 +398,14 @@ struct Done {
 
 /// Pictures → one PDF. Returns None when the person cancels.
 #[tauri::command]
-async fn make_from_pictures(app: AppHandle, paths: Vec<String>, a4: bool, name: String, rotations: Option<Vec<i64>>) -> Result<Option<Done>, String> {
+async fn make_from_pictures(
+    app: AppHandle,
+    paths: Vec<String>,
+    a4: bool,
+    small: Option<bool>,
+    name: String,
+    rotations: Option<Vec<i64>>,
+) -> Result<Option<Done>, String> {
     let paths: Vec<PathBuf> = paths.iter().take(MAX_FILES).map(PathBuf::from).collect();
     if paths.is_empty() {
         return Err("nothing".into());
@@ -393,7 +415,7 @@ async fn make_from_pictures(app: AppHandle, paths: Vec<String>, a4: bool, name: 
     if paths.iter().any(|p| *p == out) {
         return Err("same".into());
     }
-    let mut doc = pictures_to_pdf(&paths, a4)?;
+    let mut doc = pictures_to_pdf(&paths, a4, small.unwrap_or(false))?;
     for (i, deg) in turns.iter().enumerate() {
         rotate_pages(&mut doc, *deg, Some(&[i as u32 + 1]));
     }
@@ -531,7 +553,7 @@ mod tests {
     /// A PDF with `n` pages made from pictures of different widths (page n is 100+n px wide).
     fn pdf_with(dir: &Path, name: &str, n: u32) -> PathBuf {
         let pics: Vec<PathBuf> = (1..=n).map(|i| picture(dir, &format!("{name}-{i}.png"), 100 + i, 50, i as u8)).collect();
-        let mut doc = pictures_to_pdf(&pics, false).unwrap();
+        let mut doc = pictures_to_pdf(&pics, false, false).unwrap();
         let p = dir.join(format!("{name}.pdf"));
         save(&mut doc, &p).unwrap();
         p
@@ -553,7 +575,7 @@ mod tests {
         let d = tmp("pics");
         let a = picture(&d, "a.png", 400, 300, 10);
         let b = picture(&d, "b.jpg", 300, 600, 20);
-        let mut doc = pictures_to_pdf(&[a, b], true).unwrap();
+        let mut doc = pictures_to_pdf(&[a, b], true, false).unwrap();
         let out = d.join("out.pdf");
         save(&mut doc, &out).unwrap();
         let back = Document::load(&out).unwrap();
@@ -569,11 +591,39 @@ mod tests {
     fn jpeg_goes_in_unchanged() {
         let d = tmp("jpeg");
         let j = picture(&d, "x.jpg", 64, 48, 5);
-        let pic = load_picture(&j).unwrap();
+        let pic = load_picture(&j, false).unwrap();
         assert_eq!(pic.filter, "DCTDecode");
         assert_eq!(pic.data, std::fs::read(&j).unwrap());
         let p = picture(&d, "x.png", 64, 48, 5);
-        assert_eq!(load_picture(&p).unwrap().filter, "FlateDecode");
+        assert_eq!(load_picture(&p, false).unwrap().filter, "FlateDecode");
+        done(&d);
+    }
+
+    #[test]
+    fn small_makes_every_picture_a_smaller_jpeg() {
+        let d = tmp("small");
+        let big = picture(&d, "big.png", 3200, 1200, 9);
+        let pic = load_picture(&big, true).unwrap();
+        assert_eq!((pic.filter, pic.width, pic.height), ("DCTDecode", 1600, 600));
+        let little = picture(&d, "little.jpg", 400, 300, 9);
+        assert_eq!(load_picture(&little, true).unwrap().width, 400);
+        // a photo-like (noisy) picture gets much smaller
+        let noisy = d.join("noisy.png");
+        let mut seed = 0x2545_f491_u32;
+        image::RgbImage::from_fn(2400, 1800, |_, _| {
+            seed ^= seed << 13;
+            seed ^= seed >> 17;
+            seed ^= seed << 5;
+            let [a, b, c, _] = seed.to_le_bytes();
+            image::Rgb([a, b, c])
+        })
+        .save(&noisy)
+        .unwrap();
+        let (fa, fb) = (d.join("a.pdf"), d.join("b.pdf"));
+        save(&mut pictures_to_pdf(&[noisy.clone()], true, false).unwrap(), &fa).unwrap();
+        save(&mut pictures_to_pdf(&[noisy], true, true).unwrap(), &fb).unwrap();
+        let (a, b) = (std::fs::metadata(&fa).unwrap().len(), std::fs::metadata(&fb).unwrap().len());
+        assert!(b * 2 < a, "{a} {b}");
         done(&d);
     }
 

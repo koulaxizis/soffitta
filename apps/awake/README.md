@@ -44,6 +44,9 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- **Only while plugged in**: when the laptop goes on battery, the computer may sleep again; when it is plugged back in, it is kept awake again.
+
 ### 1.1.0 (2026-12-20)
 - Tray icon: one click turns it on or off (on Linux through its small menu), with Open and Quit.
 - The time left shows in the tray tooltip, and next to the icon on macOS and many Linux panels.

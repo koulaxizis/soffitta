@@ -31,6 +31,9 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- **Empty the Trash for good**: lists what is in the Trash (Recycle Bin) first; only the ticked items are overwritten and deleted, after the same confirmation. On a Mac this needs "Full Disk Access".
+
 ### 1.1.1 (2026-12-20)
 - Windows now checks the disk too (SSD, USB stick or card, or hard disk), so the warning there is as exact as on Linux and macOS.
 

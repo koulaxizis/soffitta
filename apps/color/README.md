@@ -31,6 +31,9 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- Five shades of the picked colour, two darker and two lighter; click one to copy its HEX.
+
 ### 1.1.0 (2026-12-20)
 - Arrow keys move the magnifier one pixel at a time (Shift: ten), Enter takes the colour.
 - Contrast of the colour as text on white and on black (WCAG ratio), with a small sample.

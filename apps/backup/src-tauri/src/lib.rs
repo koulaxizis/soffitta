@@ -29,6 +29,9 @@ struct Job {
     keep: u32,
     /// Local time from the window, e.g. 2026-12-19_1830, used in zip names.
     stamp: String,
+    /// Leave out caches and temporary files (see `is_temp`).
+    #[serde(default, rename = "skipTemp")]
+    skip_temp: bool,
 }
 
 #[derive(Clone, Serialize, Default)]
@@ -45,6 +48,10 @@ struct Report {
     bytes: u64,
     failed: u64,
     removed_zips: u64,
+    /// Files read back from the backup after writing and found the same.
+    checked: u64,
+    /// Files whose copy did not read back the same (the line in the window then says so).
+    bad: u64,
 }
 
 #[derive(Default)]
@@ -118,8 +125,60 @@ fn check(job: &Job) -> Result<(Vec<PathBuf>, PathBuf), String> {
     Ok((srcs, dest))
 }
 
+/// Folders and files that are only caches or half-written temporary files: left out when the
+/// window asks to skip them. Checked by name only; nothing is opened.
+fn is_temp(name: &str, is_dir: bool) -> bool {
+    const DIRS: [&str; 8] = ["node_modules", "__pycache__", ".cache", "Cache", "cache", "$RECYCLE.BIN", ".Trash", ".Trashes"];
+    const FILES: [&str; 3] = ["Thumbs.db", ".DS_Store", "desktop.ini"];
+    const EXTS: [&str; 6] = [".tmp", ".temp", ".part", ".crdownload", ".partial", ".soffitta-part"];
+    if is_dir {
+        return DIRS.contains(&name);
+    }
+    let lower = name.to_ascii_lowercase();
+    FILES.contains(&name) || name.starts_with("~$") || EXTS.iter().any(|e| lower.ends_with(e))
+}
+
+/// True when two files hold the same bytes (read in parts, so big files need little memory).
+fn same_content(a: &Path, b: &Path) -> bool {
+    let (Ok(mut fa), Ok(mut fb)) = (File::open(a), File::open(b)) else { return false };
+    let (mut ba, mut bb) = (vec![0u8; 256 * 1024], vec![0u8; 256 * 1024]);
+    loop {
+        let Ok(na) = read_full(&mut fa, &mut ba) else { return false };
+        let Ok(nb) = read_full(&mut fb, &mut bb) else { return false };
+        if na != nb || ba[..na] != bb[..nb] {
+            return false;
+        }
+        if na == 0 {
+            return true;
+        }
+    }
+}
+
+fn read_full(f: &mut File, buf: &mut [u8]) -> io::Result<usize> {
+    let mut n = 0;
+    while n < buf.len() {
+        let k = f.read(&mut buf[n..])?;
+        if k == 0 {
+            break;
+        }
+        n += k;
+    }
+    Ok(n)
+}
+
+/// Reads every entry of a finished zip to its end (which checks each entry's CRC) and returns
+/// how many entries it holds.
+fn verify_zip(path: &Path) -> io::Result<u64> {
+    let mut zip = zip::ZipArchive::new(File::open(path)?).map_err(io::Error::other)?;
+    for i in 0..zip.len() {
+        let mut e = zip.by_index(i).map_err(io::Error::other)?;
+        io::copy(&mut e, &mut io::sink())?;
+    }
+    Ok(zip.len() as u64)
+}
+
 /// All regular files under `dir` (no symlinks), as (absolute, relative) paths.
-fn files_under(dir: &Path) -> Vec<(PathBuf, PathBuf)> {
+fn files_under(dir: &Path, skip_temp: bool) -> Vec<(PathBuf, PathBuf)> {
     let mut out = Vec::new();
     let mut stack = vec![dir.to_path_buf()];
     while let Some(d) = stack.pop() {
@@ -128,6 +187,9 @@ fn files_under(dir: &Path) -> Vec<(PathBuf, PathBuf)> {
             let p = e.path();
             let Ok(m) = fs::symlink_metadata(&p) else { continue };
             if m.file_type().is_symlink() {
+                continue;
+            }
+            if skip_temp && is_temp(&e.file_name().to_string_lossy(), m.is_dir()) {
                 continue;
             }
             if m.is_dir() {
@@ -185,13 +247,13 @@ fn emit(app: Option<&AppHandle>, p: &Progress, last: &mut Instant) {
     }
 }
 
-fn run_copy(srcs: &[PathBuf], names: &[String], root: &Path, app: Option<&AppHandle>) -> Report {
+fn run_copy(srcs: &[PathBuf], names: &[String], root: &Path, skip_temp: bool, app: Option<&AppHandle>) -> Report {
     let mut r = Report::default();
     let mut p = Progress::default();
     let mut last = Instant::now();
     for (src, name) in srcs.iter().zip(names) {
         let target = root.join(name);
-        for (abs, rel) in files_under(src) {
+        for (abs, rel) in files_under(src, skip_temp) {
             let Ok(m) = fs::metadata(&abs) else {
                 r.failed += 1;
                 continue;
@@ -204,6 +266,11 @@ fn run_copy(srcs: &[PathBuf], names: &[String], root: &Path, app: Option<&AppHan
                         r.copied += 1;
                         r.bytes += n;
                         p.bytes += n;
+                        if same_content(&abs, &dst) {
+                            r.checked += 1;
+                        } else {
+                            r.bad += 1;
+                        }
                     }
                     Err(_) => r.failed += 1,
                 }
@@ -242,14 +309,14 @@ fn own_zips(root: &Path, name: &str) -> Vec<PathBuf> {
     v
 }
 
-fn write_zip(src: &Path, out: &Path, p: &mut Progress, r: &mut Report, app: Option<&AppHandle>, last: &mut Instant) -> io::Result<()> {
+fn write_zip(src: &Path, out: &Path, skip_temp: bool, p: &mut Progress, r: &mut Report, app: Option<&AppHandle>, last: &mut Instant) -> io::Result<()> {
     let tmp = out.with_extension("soffitta-part");
     let mut zip = zip::ZipWriter::new(File::create(&tmp)?);
     let opts = zip::write::SimpleFileOptions::default()
         .compression_method(zip::CompressionMethod::Deflated)
         .large_file(true);
     let mut buf = vec![0u8; 256 * 1024];
-    for (abs, rel) in files_under(src) {
+    for (abs, rel) in files_under(src, skip_temp) {
         let name = rel.components().map(|c| c.as_os_str().to_string_lossy().into_owned()).collect::<Vec<_>>().join("/");
         let Ok(mut f) = File::open(&abs) else {
             r.failed += 1;
@@ -274,17 +341,26 @@ fn write_zip(src: &Path, out: &Path, p: &mut Progress, r: &mut Report, app: Opti
     fs::rename(&tmp, out)
 }
 
-fn run_zip(srcs: &[PathBuf], names: &[String], root: &Path, stamp: &str, keep: u32, app: Option<&AppHandle>) -> Report {
+fn run_zip(srcs: &[PathBuf], names: &[String], root: &Path, stamp: &str, keep: u32, skip_temp: bool, app: Option<&AppHandle>) -> Report {
     let mut r = Report::default();
     let mut p = Progress::default();
     let mut last = Instant::now();
     let keep = keep.clamp(1, MAX_KEEP) as usize;
     for (src, name) in srcs.iter().zip(names) {
         let out = root.join(zip_name(name, stamp));
-        if write_zip(src, &out, &mut p, &mut r, app, &mut last).is_err() {
+        let before = r.copied;
+        if write_zip(src, &out, skip_temp, &mut p, &mut r, app, &mut last).is_err() {
             r.failed += 1;
             let _ = fs::remove_file(out.with_extension("soffitta-part"));
             continue;
+        }
+        // Read the new zip back: every entry must be there and whole before old zips go.
+        match verify_zip(&out) {
+            Ok(n) if n == r.copied - before => r.checked += n,
+            _ => {
+                r.bad += (r.copied - before).max(1);
+                continue;
+            }
         }
         let zips = own_zips(root, name);
         if zips.len() > keep {
@@ -304,9 +380,9 @@ fn do_backup(job: &Job, app: Option<&AppHandle>) -> Result<Report, String> {
     fs::create_dir_all(&root).map_err(|e| e.to_string())?;
     let names = names(&srcs);
     Ok(if job.mode == "zip" {
-        run_zip(&srcs, &names, &root, &job.stamp, job.keep, app)
+        run_zip(&srcs, &names, &root, &job.stamp, job.keep, job.skip_temp, app)
     } else {
-        run_copy(&srcs, &names, &root, app)
+        run_copy(&srcs, &names, &root, job.skip_temp, app)
     })
 }
 
@@ -496,7 +572,50 @@ mod tests {
     }
 
     fn job(src: &Path, dest: &Path, mode: &str, stamp: &str, keep: u32) -> Job {
-        Job { sources: vec![src.into()], dest: dest.into(), mode: mode.into(), keep, stamp: stamp.into() }
+        Job { sources: vec![src.into()], dest: dest.into(), mode: mode.into(), keep, stamp: stamp.into(), skip_temp: false }
+    }
+
+    #[test]
+    fn temporary_files_are_left_out_only_when_asked_and_copies_are_checked() {
+        for mode in ["copy", "zip"] {
+            let src = tmp(&format!("tsrc-{mode}"));
+            let dest = tmp(&format!("tdest-{mode}"));
+            fs::create_dir_all(src.join("node_modules/x")).unwrap();
+            fs::create_dir_all(src.join("work")).unwrap();
+            fs::write(src.join("node_modules/x/i.js"), b"lib").unwrap();
+            fs::write(src.join("work/report.docx"), b"real").unwrap();
+            fs::write(src.join("work/~$report.docx"), b"lock").unwrap();
+            fs::write(src.join("work/film.mp4.crdownload"), b"half").unwrap();
+            let mut j = job(&src, &dest, mode, "2026-12-21_1830", 5);
+            j.skip_temp = true;
+            let r = do_backup(&j, None).unwrap();
+            assert_eq!((r.copied, r.checked, r.bad, r.failed), (1, 1, 0, 0), "{mode}");
+            let mut j = job(&src, &dest, mode, "2026-12-21_1831", 5);
+            j.skip_temp = false;
+            let r = do_backup(&j, None).unwrap();
+            assert_eq!(r.bad, 0, "{mode}");
+            assert_eq!(r.checked, if mode == "zip" { 4 } else { 3 }, "{mode}");
+            fs::remove_dir_all(&src).unwrap();
+            fs::remove_dir_all(&dest).unwrap();
+        }
+    }
+
+    #[test]
+    fn the_window_sends_skip_temp() {
+        let j: Job = serde_json::from_str(r#"{"sources":[],"dest":"/x","mode":"copy","keep":5,"stamp":"2026-12-21_1830","skipTemp":true}"#).unwrap();
+        assert!(j.skip_temp);
+        let j: Job = serde_json::from_str(r#"{"sources":[],"dest":"/x","mode":"copy","keep":5,"stamp":"2026-12-21_1830"}"#).unwrap();
+        assert!(!j.skip_temp);
+    }
+
+    #[test]
+    fn temp_names() {
+        assert!(is_temp("node_modules", true));
+        assert!(!is_temp("node_modules", false));
+        assert!(is_temp("~$Βιβλίο.xlsx", false));
+        assert!(is_temp("a.TMP", false));
+        assert!(!is_temp("Temp notes.txt", false));
+        assert!(!is_temp("Documents", true));
     }
 
     #[test]

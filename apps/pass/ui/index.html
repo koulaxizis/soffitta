@@ -15,9 +15,10 @@
   </header>
 
   <section>
-    <div class="seg" role="radiogroup" id="modes">
+    <div class="seg three" role="radiogroup" id="modes">
       <button type="button" role="radio" data-mode="chars" aria-checked="true"></button>
       <button type="button" role="radio" data-mode="words" aria-checked="false"></button>
+      <button type="button" role="radio" data-mode="pin" aria-checked="false">PIN</button>
     </div>
     <div class="pw" id="pw" aria-live="polite"></div>
     <div class="meter"><i id="meter"></i></div>
@@ -30,6 +31,11 @@
     <div class="field" id="lenBox">
       <label class="label" for="len" id="lenLabel"></label>
       <div class="slide"><input id="len" type="range" min="8" max="64" step="1" value="16"><output id="lenOut">16</output></div>
+    </div>
+
+    <div class="field" id="pinBox" hidden>
+      <label class="label" for="pinLen" id="pinLabel"></label>
+      <div class="slide"><input id="pinLen" type="range" min="4" max="12" step="1" value="6"><output id="pinOut">6</output></div>
     </div>
 
     <div class="field" id="wordsBox" hidden>
@@ -45,6 +51,13 @@
       <label class="check"><input type="checkbox" id="symbols" checked><span class="box"></span><span id="symbolsT">!#$%</span></label>
       <label class="check"><input type="checkbox" id="plain"><span class="box"></span><span id="plainT"></span></label>
     </div>
+    <button id="mine" class="link left" type="button" aria-expanded="false"></button>
+    <div class="mine" id="mineBox" hidden>
+      <input id="mineIn" type="password" autocomplete="off" spellcheck="false" data-lpignore="true">
+      <label class="check"><input type="checkbox" id="mineShow"><span class="box"></span><span id="mineShowT"></span></label>
+      <div class="meter"><i id="mineMeter"></i></div>
+      <p class="muted" id="mineGrade" aria-live="polite"></p>
+    </div>
     <p class="muted" id="note"></p>
   </section>
   <p id="toast" class="toast" role="status" hidden></p>
@@ -52,6 +65,7 @@
 <script src="base.js"></script>
 <script src="vendor/pass-core.js"></script>
 <script src="words.js"></script>
+<script src="strength-core.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

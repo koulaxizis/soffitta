@@ -1,4 +1,4 @@
-// Soffitta Auto-clicker: UI logic. Clicking runs in Rust; F6 starts and stops it from anywhere.
+// Soffitta Auto-clicker: UI logic. Clicking runs in Rust; an F key (F6 unless changed) starts and stops it from anywhere.
 {
   const TEXT = {
     en: {
@@ -6,7 +6,7 @@
       double: 'Double click', reps: 'How many times', loop: 'Until I stop it', count: 'A set number',
       where: 'Where', pointer: 'Where the pointer is', point: 'A fixed point', pick: 'Pick a point',
       picking: (n) => 'Move the pointer there… ' + n, picked: (x, y) => 'Point ' + x + ', ' + y + ' (pick again)',
-      start: 'Start', hint: 'F6 starts and stops it from anywhere. Esc always stops it.', stop: 'Stop (F6 or Esc)',
+      start: 'Start', hint: 'Esc always stops it.', hotkeyLabel: 'Start and stop from anywhere:', stop: (k) => 'Stop (' + k + ' or Esc)', busy: (k) => k + ' is taken by another program; pick another key or use the buttons.', remain: (n) => n.toLocaleString('en-GB') + ' left',
       startsIn: 'Starts in', clicks: 'Clicks', failed: 'Could not click. On macOS allow it in Privacy & Security → Accessibility.'
     },
     el: {
@@ -14,7 +14,7 @@
       double: 'Διπλό κλικ', reps: 'Πόσες φορές', loop: 'Μέχρι να το σταματήσω', count: 'Συγκεκριμένες',
       where: 'Πού', pointer: 'Όπου είναι ο δείκτης', point: 'Σταθερό σημείο', pick: 'Διάλεξε σημείο',
       picking: (n) => 'Πήγαινε τον δείκτη εκεί… ' + n, picked: (x, y) => 'Σημείο ' + x + ', ' + y + ' (ξανά)',
-      start: 'Έναρξη', hint: 'F6: έναρξη και σταμάτημα από παντού. Το Esc το σταματά πάντα.', stop: 'Σταμάτημα (F6 ή Esc)',
+      start: 'Έναρξη', hint: 'Το Esc το σταματά πάντα.', hotkeyLabel: 'Έναρξη και σταμάτημα από παντού:', stop: (k) => 'Σταμάτημα (' + k + ' ή Esc)', busy: (k) => 'Το ' + k + ' το έχει άλλο πρόγραμμα· διάλεξε άλλο πλήκτρο ή χρησιμοποίησε τα κουμπιά.', remain: (n) => 'απομένουν ' + n.toLocaleString('el-GR'),
       startsIn: 'Ξεκινά σε', clicks: 'Κλικ', failed: 'Το κλικ δεν έγινε. Σε macOS δώσε άδεια στο Απόρρητο και ασφάλεια → Προσβασιμότητα.'
     }
   };
@@ -25,7 +25,8 @@
   const st = {
     lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en',
     seconds: 1, button: 'left', double: false, rep: 'loop', count: 100, where: 'pointer', point: null,
-    running: false, clicks: 0, countdown: 0, picking: 0, timer: null
+    running: false, clicks: 0, countdown: 0, picking: 0, timer: null,
+    hotkey: 'F6', hotkeyFree: true, since: 0, clock: null
   };
   const t = () => TEXT[st.lang];
   const num = (v, lo, hi, d) => { const n = Number(String(v).replace(',', '.')); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
@@ -37,7 +38,7 @@
   const push = () => call('set_config', { config: config() }).catch(() => {});
   const save = () => {
     push();
-    call('save_settings', { json: JSON.stringify({ lang: st.lang, seconds: st.seconds, button: st.button, double: st.double, rep: st.rep, count: st.count, where: st.where, point: st.point }) }).catch(() => {});
+    call('save_settings', { json: JSON.stringify({ lang: st.lang, seconds: st.seconds, button: st.button, double: st.double, rep: st.rep, count: st.count, where: st.where, point: st.point, hotkey: st.hotkey }) }).catch(() => {});
   };
   const load = () => call('load_settings').then((text) => {
     if (!text) return;
@@ -51,7 +52,12 @@
     if (s.where === 'pointer' || s.where === 'point') st.where = s.where;
     if (Array.isArray(s.point) && s.point.length === 2 && s.point.every(Number.isInteger)) st.point = s.point;
     if (!st.point) st.where = 'pointer';
+    if (FKEYS.includes(s.hotkey)) st.hotkey = s.hotkey;
   }).catch(() => {});
+  const FKEYS = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12'];
+  const useHotkey = () => call('set_hotkey', { key: st.hotkey }).then((ok) => { st.hotkeyFree = ok !== false; paint(); }).catch(() => {});
+  const pad = (n) => String(n).padStart(2, '0');
+  const clock = (ms) => { const s = Math.floor(ms / 1000); return (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + pad(Math.floor((s % 3600) / 60)) + ':' + pad(s % 60); };
 
   function paint() {
     const L = t();
@@ -67,7 +73,11 @@
     $('whereLabel').textContent = L.where;
     $('start').textContent = L.start;
     $('hint').textContent = L.hint;
-    $('stop').textContent = L.stop;
+    $('hotkeyLabel').textContent = L.hotkeyLabel;
+    $('hotkey').value = st.hotkey;
+    $('hotkeyBusy').hidden = st.hotkeyFree;
+    $('hotkeyBusy').textContent = L.busy(st.hotkey);
+    $('stop').textContent = L.stop(st.hotkey);
     if (document.activeElement !== $('seconds')) $('seconds').value = st.seconds;
     if (document.activeElement !== $('count')) $('count').value = st.count;
     $('double').checked = st.double;
@@ -85,6 +95,19 @@
     $('run').hidden = !run;
     $('status').textContent = st.countdown > 0 ? L.startsIn : L.clicks;
     $('big').textContent = st.countdown > 0 ? st.countdown : st.clicks.toLocaleString(st.lang === 'el' ? 'el-GR' : 'en-GB');
+    // While clicking: the time it has run, and how many are left when a number was set.
+    const live = st.running && st.countdown === 0 && st.since > 0;
+    $('elapsed').hidden = !live;
+    if (live) {
+      const left = st.rep === 'count' ? Math.max(0, Math.round(st.count) - st.clicks) : -1;
+      $('elapsed').textContent = clock(Date.now() - st.since) + (left >= 0 ? ' · ' + L.remain(left) : '');
+    }
+  }
+
+  // The running clock: starts with the first event of a run, stops when it ends.
+  function follow(running) {
+    if (running && !st.clock) { st.since = Date.now(); st.clock = setInterval(paint, 500); }
+    if (!running && st.clock) { clearInterval(st.clock); st.clock = null; st.since = 0; }
   }
 
   function countdown(seconds, onTick, onEnd) {
@@ -107,6 +130,7 @@
     st.countdown = 0;
     call('stop');
     st.running = false;
+    follow(false);
     paint();
     $('start').focus();
   }
@@ -124,6 +148,7 @@
     T.event.listen('clicker', (e) => {
       const s = e.payload;
       st.running = s.running;
+      follow(s.running);
       if (s.running || s.clicks) st.clicks = s.clicks;
       if (!s.running) { clearInterval(st.timer); st.countdown = 0; }
       if (s.error) { $('error').textContent = t().failed; $('error').hidden = false; }
@@ -131,6 +156,8 @@
     });
   }
 
+  for (const k of FKEYS) { const o = document.createElement('option'); o.value = k; o.textContent = k; $('hotkey').append(o); }
+  $('hotkey').addEventListener('change', () => { if (FKEYS.includes($('hotkey').value)) { st.hotkey = $('hotkey').value; save(); useHotkey(); paint(); } });
   $('seconds').addEventListener('change', () => { st.seconds = num($('seconds').value, 0.02, 3600, 1); save(); paint(); });
   $('count').addEventListener('change', () => { st.count = Math.round(num($('count').value, 1, 1000000, 100)); save(); paint(); });
   $('double').addEventListener('change', () => { st.double = $('double').checked; save(); });
@@ -145,5 +172,5 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (st.running || st.countdown)) stop(); });
 
   paint();
-  load().then(() => { push(); paint(); });
+  load().then(() => { push(); useHotkey(); paint(); });
 }

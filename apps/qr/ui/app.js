@@ -9,7 +9,9 @@
       hint: 'Point a phone camera at it.', wifiHint: 'Point a phone camera at it to join the network.',
       empty: 'Type something to make a code.', long: 'Too long for a QR code. Shorten the text.',
       card: 'Contact', cname: 'Name', cphone: 'Phone', cmail: 'Email', corg: 'Company (if any)',
-      cardHint: 'Point a phone camera at it to save the contact.'
+      cardHint: 'Point a phone camera at it to save the contact.',
+      print: '🖨 Print a Wi‑Fi card (A6)', read: 'Read a QR code from a picture…', readOk: 'Read from the picture', readNone: 'No QR code found in that picture.',
+      pcHint: 'Point your phone camera at the code to join.', pcNoPass: '(no password)'
     },
     el: {
       title: 'QR', other: 'EN', text: 'Κείμενο ή link', wifi: 'Wi‑Fi', textLabel: 'Κείμενο ή link',
@@ -18,7 +20,9 @@
       hint: 'Στόχευσε με την κάμερα του κινητού.', wifiHint: 'Στόχευσε με την κάμερα του κινητού για να συνδεθεί στο δίκτυο.',
       empty: 'Γράψε κάτι για να φτιαχτεί ο κωδικός.', long: 'Πολύ μεγάλο για QR. Κάνε το κείμενο πιο σύντομο.',
       card: 'Επαφή', cname: 'Όνομα', cphone: 'Τηλέφωνο', cmail: 'Email', corg: 'Εταιρεία (αν υπάρχει)',
-      cardHint: 'Στόχευσε με την κάμερα του κινητού για να αποθηκευτεί η επαφή.'
+      cardHint: 'Στόχευσε με την κάμερα του κινητού για να αποθηκευτεί η επαφή.',
+      print: '🖨 Εκτύπωση καρτέλας Wi‑Fi (A6)', read: 'Διάβασε QR από εικόνα…', readOk: 'Διαβάστηκε από την εικόνα', readNone: 'Δεν βρέθηκε κωδικός QR σε αυτή την εικόνα.',
+      pcHint: 'Στόχευσε τον κωδικό με την κάμερα του κινητού για να συνδεθείς.', pcNoPass: '(χωρίς κωδικό)'
     }
   };
   const ui = { lang: S.lang, mode: 'text', sec: 'WPA' };
@@ -104,7 +108,59 @@
     $('copy').textContent = L.copy;
     $('hint').textContent = state === 'ok' ? (ui.mode === 'wifi' ? L.wifiHint : ui.mode === 'card' ? L.cardHint : L.hint) : (state === 'long' ? L.long : L.empty);
     ['png', 'svg', 'copy'].forEach((id) => { $(id).disabled = state !== 'ok'; });
+    $('printBtn').hidden = ui.mode !== 'wifi';
+    $('printBtn').disabled = state !== 'ok';
+    $('printBtn').textContent = L.print;
+    $('readBtn').textContent = L.read;
     draw();
+  }
+
+  // A sharp copy of the code for paper.
+  function codeImage() {
+    if (!current) return '';
+    const n = current.width + 8, k = 12, cv = document.createElement('canvas');
+    cv.width = cv.height = n * k;
+    const g = cv.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = '#000';
+    for (let y = 0; y < current.width; y++) for (let x = 0; x < current.width; x++) {
+      if (current.modules[y * current.width + x] === '1') g.fillRect((x + 4) * k, (y + 4) * k, k, k);
+    }
+    return cv.toDataURL('image/png');
+  }
+  function printCard() {
+    const L = t();
+    $('pcCode').src = codeImage();
+    $('pcNetL').textContent = L.ssid; $('pcNet').textContent = $('ssid').value;
+    $('pcPassL').textContent = L.wpass;
+    $('pcPass').textContent = ui.sec === 'nopass' || !$('wpass').value ? L.pcNoPass : $('wpass').value;
+    $('pcHint').textContent = L.pcHint;
+    S.call('print_card').catch(() => window.print());
+  }
+
+  // What a code says goes back into the matching form: Wi‑Fi, contact or plain text.
+  const unesc = (v) => v.replace(/\\(.)/g, '$1');
+  function wifiField(text, key) {
+    const m = new RegExp('(?:^WIFI:|;)' + key + ':((?:\\\\.|[^;])*)').exec(text);
+    return m ? unesc(m[1]) : '';
+  }
+  function fill(text) {
+    if (/^WIFI:/i.test(text)) {
+      ui.mode = 'wifi';
+      $('ssid').value = wifiField(text, 'S');
+      $('wpass').value = wifiField(text, 'P');
+      const sec = wifiField(text, 'T').toUpperCase();
+      ui.sec = sec === 'WEP' ? 'WEP' : sec === 'NOPASS' || (!sec && !$('wpass').value) ? 'nopass' : 'WPA';
+      $('hidden').checked = /(^WIFI:|;)H:true/i.test(text);
+    } else if (/^BEGIN:VCARD/i.test(text)) {
+      ui.mode = 'card';
+      const get = (k) => { const m = new RegExp('^' + k + '[^:\\r\\n]*:(.*)$', 'im').exec(text); return m ? unesc(m[1].trim()) : ''; };
+      $('cname').value = get('FN') || get('N').replace(/;+/g, ' ').trim();
+      $('cphone').value = get('TEL'); $('cmail').value = get('EMAIL'); $('corg').value = get('ORG');
+    } else {
+      ui.mode = 'text';
+      $('text').value = text;
+    }
+    refresh();
   }
 
   function toast(text) {
@@ -130,6 +186,11 @@
     S.call('save', { text: payload(), kind, name: fileName() }).then((p) => { if (p) toast(t().saved); }).catch(() => {});
   }));
   $('copy').addEventListener('click', () => S.call('copy_image', { text: payload() }).then(() => toast(t().copied)).catch(() => {}));
+  $('printBtn').addEventListener('click', printCard);
+  $('readBtn').addEventListener('click', () => S.call('read_qr').then((text) => {
+    if (typeof text !== 'string') return;
+    fill(text); toast(t().readOk);
+  }).catch(() => toast(t().readNone)));
   $('lang').addEventListener('click', () => { ui.lang = ui.lang === 'el' ? 'en' : 'el'; S.save({ lang: ui.lang }); paint(); });
 
   S.load().then((s) => {

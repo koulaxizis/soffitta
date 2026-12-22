@@ -3,13 +3,13 @@
   const S = window.Soffitta, $ = S.$;
   const TEXT = {
     en: {
-      title: 'Colour picker', other: 'ΕΛ', pick: 'Take a colour from the screen', recent: 'Recent', copy: 'Copy', copied: (v) => 'Copied ' + v,
+      title: 'Colour picker', other: 'ΕΛ', pick: 'Take a colour from the screen', recent: 'Recent', shades: 'Darker · lighter (click to copy)', copy: 'Copy', copied: (v) => 'Copied ' + v,
       note: 'The screen is frozen while you choose: move over it with the magnifier and click (or use the arrow keys for one pixel at a time, then Enter). Esc cancels. On a Mac, allow “Screen Recording” once.',
       contrast: (w, b) => 'Contrast as text: on white ' + w + ', on black ' + b + '. 4.5:1 or more reads well.',
       none: 'No colour yet', fail: 'The screen could not be read. On a Mac, allow Soffitta Color in System Settings → Privacy & Security → Screen Recording, then try again.'
     },
     el: {
-      title: 'Χρώμα από την οθόνη', other: 'EN', pick: 'Πάρε χρώμα από την οθόνη', recent: 'Πρόσφατα', copy: 'Αντιγραφή', copied: (v) => 'Αντιγράφηκε ' + v,
+      title: 'Χρώμα από την οθόνη', other: 'EN', pick: 'Πάρε χρώμα από την οθόνη', recent: 'Πρόσφατα', shades: 'Πιο σκούρο · πιο ανοιχτό (κλικ για αντιγραφή)', copy: 'Αντιγραφή', copied: (v) => 'Αντιγράφηκε ' + v,
       note: 'Η οθόνη «παγώνει» όσο διαλέγεις: πέρνα από πάνω με τον μεγεθυντικό φακό και κάνε κλικ (ή μετακινήσου ένα pixel τη φορά με τα βελάκια και πάτα Enter). Το Esc ακυρώνει. Σε Mac, επίτρεψε μία φορά την «Εγγραφή οθόνης».',
       contrast: (w, b) => 'Αντίθεση ως κείμενο: σε λευκό ' + w + ', σε μαύρο ' + b + '. Από 4,5:1 και πάνω διαβάζεται καλά.',
       none: 'Κανένα χρώμα ακόμα', fail: 'Δεν διαβάστηκε η οθόνη. Σε Mac, επίτρεψε το Soffitta Color στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια → Εγγραφή οθόνης και ξαναδοκίμασε.'
@@ -40,6 +40,8 @@
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   }
   const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  // Five shades: two darker (mixed with black), the colour, two lighter (mixed with white).
+  const shades = (c) => [-0.4, -0.2, 0, 0.2, 0.4].map((k) => c.map((v) => Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k)));
   const fromHex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 
   function toast(text) {
@@ -69,6 +71,19 @@
       const b = document.createElement('button'); b.type = 'button'; b.className = 'link'; b.textContent = L.copy;
       b.addEventListener('click', () => copy(v));
       return [dt, dd, b];
+    }));
+    $('shadesBox').hidden = !cur;
+    $('shadesLabel').textContent = L.shades;
+    $('shades').replaceChildren(...(cur ? shades(cur) : []).map((c, i) => {
+      const h = hex(c);
+      const b = document.createElement('button'); b.type = 'button'; b.style.background = h; b.title = h;
+      b.setAttribute('aria-label', L.copy + ' ' + h);
+      if (i === 2) b.className = 'here';
+      const sp = document.createElement('span'); sp.textContent = h;
+      sp.style.color = lum(c) > 0.35 ? '#0b1a4a' : '#fff';
+      b.append(sp);
+      b.addEventListener('click', () => copy(h));
+      return b;
     }));
     $('contrast').hidden = !cur;
     if (cur) {

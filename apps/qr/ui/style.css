@@ -69,3 +69,18 @@ canvas{width:220px;height:220px;border-radius:10px;border:1px solid var(--line);
 .three-btn .primary{margin:0;height:52px;font-size:17px}
 .three-btn button{font-weight:700;height:52px}
 .three-btn button:disabled{opacity:.4;cursor:not-allowed}
+#printBtn{font-weight:700;border-width:2px}
+.link.left{align-self:flex-start}
+.printcard{display:none}
+@media print{
+  @page{size:A6 portrait;margin:8mm}
+  body>main,.toast{display:none!important}
+  html,body{background:#fff!important;height:auto}
+  .printcard{display:flex;flex-direction:column;align-items:center;gap:3mm;color:#0b1a4a;font-family:"IBM Plex Sans",system-ui,sans-serif;text-align:center}
+  .pc-title{font-size:22pt;font-weight:700}
+  .printcard img{width:62mm;height:62mm;image-rendering:pixelated}
+  .printcard dl{display:grid;grid-template-columns:auto 1fr;gap:1mm 3mm;text-align:left;font-size:11pt}
+  .printcard dt{color:#4a5578}
+  .printcard dd{font-weight:700;overflow-wrap:anywhere}
+  .pc-hint{font-size:9pt;color:#4a5578}
+}

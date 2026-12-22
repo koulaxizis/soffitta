@@ -9,6 +9,7 @@
       removed: (n) => n + ' old zips removed', open: 'Open the backup folder', restore: 'Restore', restoreBtn: 'Restore',
       restored: 'Restored into a new folder; it is now open.', progress: (n, s) => n + ' files · ' + s,
       last: (when, ok) => 'Last backup: ' + when + ', ' + (ok ? 'OK' : 'with problems'), never: 'No backup yet',
+      checked: ' · checked ✓', badCopies: (n) => n + ' did not read back the same', skipTemp: 'Skip temporary files (cache, .tmp)',
       today: 'today', yesterday: 'yesterday', plugged: 'The backup disk is connected.', pluggedGo: 'Back up now',
       errors: { overlap: 'The destination cannot be inside a folder you back up, or the other way round.', busy: 'A backup is already running.', other: 'The backup could not run. Check that the disk is connected.' }
     },
@@ -20,6 +21,7 @@
       removed: (n) => n + ' παλιά zip σβήστηκαν', open: 'Άνοιγμα φακέλου backup', restore: 'Επαναφορά', restoreBtn: 'Επαναφορά',
       restored: 'Η επαναφορά έγινε σε νέο φάκελο, που άνοιξε τώρα.', progress: (n, s) => n + ' αρχεία · ' + s,
       last: (when, ok) => 'Τελευταίο αντίγραφο: ' + when + ', ' + (ok ? 'ΟΚ' : 'με προβλήματα'), never: 'Δεν έχει γίνει ακόμα backup',
+      checked: ' · ελέγχθηκε ✓', badCopies: (n) => n + ' δεν διαβάστηκαν σωστά από το αντίγραφο', skipTemp: 'Παράλειψη προσωρινών αρχείων (cache, .tmp)',
       today: 'σήμερα', yesterday: 'χθες', plugged: 'Ο δίσκος του backup συνδέθηκε.', pluggedGo: 'Backup τώρα',
       errors: { overlap: 'Ο προορισμός δεν μπορεί να είναι μέσα σε φάκελο που κρατάς, ούτε το αντίθετο.', busy: 'Τρέχει ήδη backup.', other: 'Το backup δεν έγινε. Έλεγξε ότι ο δίσκος είναι συνδεδεμένος.' }
     }
@@ -31,14 +33,15 @@
   const call = (cmd, args) => {
     if (T) return T.core.invoke(cmd, args);
     if (cmd === 'pick_folder') return Promise.resolve(PREVIEW.pick[previewPick++ % 3]);
-    if (cmd === 'backup') return new Promise((r) => setTimeout(() => r({ copied: 412, unchanged: 3120, bytes: 1288490188, failed: 0, removed_zips: 0 }), 600));
+    if (cmd === 'backup') return new Promise((r) => setTimeout(() => r({ copied: 412, unchanged: 3120, bytes: 1288490188, failed: 0, removed_zips: 0, checked: 412, bad: 0 }), 600));
     if (cmd === 'list_zips') return Promise.resolve([{ file: 'Documents 2026-12-19_2000.zip', name: 'Documents', stamp: '2026-12-19_2000', bytes: 52428800 }, { file: 'Documents 2026-12-18_2000.zip', name: 'Documents', stamp: '2026-12-18_2000', bytes: 51380224 }]);
     return Promise.resolve(null);
   };
   const st = {
     lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en',
     sources: [], dest: '', mode: 'copy', keep: 5, daily: false, time: '20:00', lastDay: '',
-    lastAt: 0, lastOk: true, // the last finished backup, kept in the settings file
+    lastAt: 0, lastOk: true, lastChecked: false, // the last finished backup, kept in the settings file
+    skipTemp: true, // leave out caches and half-written files
     present: null, plugged: false, // is the destination there now; did it just appear
     busy: false, report: null, progress: null, snaps: [], note: ''
   };
@@ -54,7 +57,7 @@
   const stamp = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '_' + pad(d.getHours()) + pad(d.getMinutes());
   const today = () => stamp(new Date()).slice(0, 10);
 
-  const save = () => call('save_settings', { json: JSON.stringify({ lang: st.lang, sources: st.sources, dest: st.dest, mode: st.mode, keep: st.keep, daily: st.daily, time: st.time, lastDay: st.lastDay, lastAt: st.lastAt, lastOk: st.lastOk }) }).catch(() => {});
+  const save = () => call('save_settings', { json: JSON.stringify({ lang: st.lang, sources: st.sources, dest: st.dest, mode: st.mode, keep: st.keep, daily: st.daily, time: st.time, lastDay: st.lastDay, lastAt: st.lastAt, lastOk: st.lastOk, lastChecked: st.lastChecked, skipTemp: st.skipTemp }) }).catch(() => {});
   const load = () => call('load_settings').then((text) => {
     if (!text) return;
     const s = JSON.parse(text);
@@ -66,7 +69,8 @@
     st.daily = s.daily === true;
     if (typeof s.time === 'string' && /^\d\d:\d\d$/.test(s.time)) st.time = s.time;
     if (typeof s.lastDay === 'string') st.lastDay = s.lastDay;
-    if (Number.isFinite(s.lastAt) && s.lastAt > 0) { st.lastAt = s.lastAt; st.lastOk = s.lastOk !== false; }
+    if (Number.isFinite(s.lastAt) && s.lastAt > 0) { st.lastAt = s.lastAt; st.lastOk = s.lastOk !== false; st.lastChecked = s.lastChecked === true; }
+    if (typeof s.skipTemp === 'boolean') st.skipTemp = s.skipTemp;
   }).catch(() => {});
 
   function when(ms) {
@@ -122,7 +126,9 @@
     $('go').disabled = st.busy || !st.sources.length || !st.dest;
     $('go').textContent = st.busy ? L.working : L.go;
     $('lastline').hidden = !st.sources.length;
-    $('lastline').textContent = st.lastAt ? L.last(when(st.lastAt), st.lastOk) : L.never;
+    $('lastline').textContent = st.lastAt ? L.last(when(st.lastAt), st.lastOk) + (st.lastOk && st.lastChecked ? L.checked : '') : L.never;
+    $('skipTemp').checked = st.skipTemp;
+    $('skipTempLabel').textContent = L.skipTemp;
     $('lastline').classList.toggle('bad', !!st.lastAt && !st.lastOk);
     $('plugged').hidden = !st.plugged || st.busy;
     $('pluggedText').textContent = L.plugged;
@@ -137,6 +143,7 @@
       parts.push(L.copied(r.copied.toLocaleString(loc()), size(r.bytes)));
       if (r.unchanged) parts.push(L.unchanged(r.unchanged.toLocaleString(loc())));
       if (r.failed) parts.push(L.failed(r.failed));
+      if (r.bad) parts.push(L.badCopies(r.bad));
       if (r.removed_zips) parts.push(L.removed(r.removed_zips));
     }
     if (st.note) parts.push(st.note);
@@ -169,8 +176,8 @@
     $('error').hidden = true;
     st.busy = true; st.report = null; st.note = ''; st.progress = null; st.plugged = false;
     paint();
-    call('backup', { job: { sources: st.sources, dest: st.dest, mode: st.mode, keep: st.keep, stamp: stamp(new Date()) } })
-      .then((r) => { st.report = r; st.lastDay = today(); st.lastAt = Date.now(); st.lastOk = !r.failed; save(); })
+    call('backup', { job: { sources: st.sources, dest: st.dest, mode: st.mode, keep: st.keep, stamp: stamp(new Date()), skipTemp: st.skipTemp } })
+      .then((r) => { st.report = r; st.lastDay = today(); st.lastAt = Date.now(); st.lastOk = !r.failed && !r.bad; st.lastChecked = !r.bad; save(); })
       .catch((e) => { st.lastAt = Date.now(); st.lastOk = false; save(); showError(String(e).includes('overlap') ? 'overlap' : String(e).includes('busy') ? 'busy' : 'other'); })
       .finally(() => { st.busy = false; paint(); refreshSnaps(); });
   }
@@ -203,6 +210,7 @@
   $('pluggedGo').addEventListener('click', run);
   for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', () => { st.mode = b.dataset.mode; save(); paint(); refreshSnaps(); });
   $('keep').addEventListener('change', () => { const n = Math.round(Number($('keep').value)); st.keep = Number.isFinite(n) ? Math.min(100, Math.max(1, n)) : 5; save(); paint(); });
+  $('skipTemp').addEventListener('change', () => { st.skipTemp = $('skipTemp').checked; save(); paint(); });
   $('daily').addEventListener('change', () => { st.daily = $('daily').checked; save(); paint(); });
   $('time').addEventListener('change', () => { if (/^\d\d:\d\d$/.test($('time').value)) { st.time = $('time').value; save(); } });
   $('openDest').addEventListener('click', () => call('open_backup_folder', { dest: st.dest }));

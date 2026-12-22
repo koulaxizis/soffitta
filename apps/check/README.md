@@ -36,6 +36,10 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- **Check a whole folder**: every file in it against the folder's SHA256SUMS list, with ✓ or ✗ for each and a summary; files missing from the folder are shown too.
+- **Make SHA256SUMS**: writes the list for a folder that has none (never over an existing file).
+
 ### 1.1.0 (2026-12-20)
 - The answer is a big green ✓ or red ✗.
 - Paste a whole checksum list, or open a file like `SHA256SUMS.txt`: the line for your file is found by its name (handy for Soffitta's own downloads).

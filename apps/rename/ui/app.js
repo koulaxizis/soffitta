@@ -3,7 +3,8 @@
 {
   const TEXT = {
     en: {
-      title: 'Batch rename', other: 'ΕΛ', folder: 'Pick a folder', number: 'Numbers', date: 'Date', replace: 'Replace',
+      title: 'Batch rename', other: 'ΕΛ', folder: 'Pick a folder', number: 'Numbers', date: 'Date', replace: 'Replace', tidy: 'Tidy up',
+      cases: { keep: 'As they are', lower: 'lower case', title: 'Capital Each Word' }, dashes: 'spaces → -', noAcc: 'no accents', grk: 'greeklish',
       base: 'Name', start: 'Starting at', before: 'Before the name', instead: 'Instead of the name', datetime: 'Date and time', dateOnly: 'Date only',
       dateNote: 'From the photo (EXIF), the name, or the date it was changed.', find: 'Find', with: 'Replace with',
       undo: 'Undo', go: (n) => (n ? 'Rename ' + n + ' files' : 'Nothing to rename'), empty: 'No files in this folder.',
@@ -12,7 +13,8 @@
       all: 'All', none: 'None', undoN: (n) => 'Undo last rename (' + n + ')', pick: (n, m) => n + ' of ' + m + ' files ticked'
     },
     el: {
-      title: 'Μαζική μετονομασία', other: 'EN', folder: 'Διάλεξε φάκελο', number: 'Αρίθμηση', date: 'Ημερομηνία', replace: 'Αντικατάσταση',
+      title: 'Μαζική μετονομασία', other: 'EN', folder: 'Διάλεξε φάκελο', number: 'Αρίθμηση', date: 'Ημερομηνία', replace: 'Αντικατάσταση', tidy: 'Τακτοποίηση',
+      cases: { keep: 'Ως έχουν', lower: 'πεζά', title: 'Κεφαλαίο Σε Κάθε Λέξη' }, dashes: 'κενά → -', noAcc: 'χωρίς τόνους', grk: 'greeklish',
       base: 'Όνομα', start: 'Από τον αριθμό', before: 'Πριν από το όνομα', instead: 'Αντί για το όνομα', datetime: 'Ημερομηνία και ώρα', dateOnly: 'Μόνο ημερομηνία',
       dateNote: 'Από τη φωτογραφία (EXIF), το όνομα ή την ημερομηνία αλλαγής.', find: 'Βρες', with: 'Βάλε',
       undo: 'Αναίρεση', go: (n) => (n ? 'Μετονόμασε ' + n + ' αρχεία' : 'Τίποτα για αλλαγή'), empty: 'Δεν υπάρχουν αρχεία σε αυτόν τον φάκελο.',
@@ -38,7 +40,8 @@
   };
   const st = {
     lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en',
-    dir: '', files: [], skip: new Set(), mode: 'number', base: '', start: 1, where: 'before', fmt: 'datetime', find: '', with: '', undo: null, note: ''
+    dir: '', files: [], skip: new Set(), mode: 'number', base: '', start: 1, where: 'before', fmt: 'datetime', find: '', with: '', undo: null, note: '',
+    tidy: { caseMode: 'lower', dashes: true, noAccents: false, greeklish: false } // the Tidy up choices
   };
   const t = () => TEXT[st.lang];
   const pad = (n, w) => String(n).padStart(w || 2, '0');
@@ -84,6 +87,9 @@
         const stamp = dateStamp(pickDate(f), st.fmt);
         if (st.where === 'before') to = stamp + ' ' + stem + ext;
         else { const k = stamp + ext.toLowerCase(); seen[k] = (seen[k] || 0) + 1; to = stamp + (seen[k] > 1 ? '-' + seen[k] : '') + ext; }
+      } else if (st.mode === 'tidy') {
+        const stem2 = clean(window.SoffittaTidy.tidyName(stem, st.tidy));
+        to = (stem2 || stem) + (st.tidy.caseMode === 'lower' ? ext.toLowerCase() : ext);
       } else if (st.find) {
         to = clean(stem.split(st.find).join(st.with)).trim() + ext;
       }
@@ -111,6 +117,11 @@
     $('optNumber').hidden = st.mode !== 'number';
     $('optDate').hidden = st.mode !== 'date';
     $('optReplace').hidden = st.mode !== 'replace';
+    $('optTidy').hidden = st.mode !== 'tidy';
+    for (const x of document.querySelectorAll('[data-case]')) { x.textContent = L.cases[x.dataset.case]; x.setAttribute('aria-checked', String(x.dataset.case === st.tidy.caseMode)); }
+    $('dashes').checked = st.tidy.dashes; $('noAcc').checked = st.tidy.noAccents || st.tidy.greeklish; $('grk').checked = st.tidy.greeklish;
+    $('noAcc').disabled = st.tidy.greeklish;
+    $('dashesLabel').textContent = L.dashes; $('noAccLabel').textContent = L.noAcc; $('grkLabel').textContent = L.grk;
     $('baseLabel').textContent = L.base; $('startLabel').textContent = L.start;
     $('findLabel').textContent = L.find; $('withLabel').textContent = L.with;
     $('dateNote').textContent = L.dateNote;
@@ -145,12 +156,14 @@
   }
 
   // The last rename's Undo list is saved too, so Undo still works after the app is closed.
-  const save = () => call('save_settings', { json: JSON.stringify({ lang: st.lang, mode: st.mode, where: st.where, fmt: st.fmt, undo: st.undo }) }).catch(() => {});
+  const save = () => call('save_settings', { json: JSON.stringify({ lang: st.lang, mode: st.mode, where: st.where, fmt: st.fmt, tidy: st.tidy, undo: st.undo }) }).catch(() => {});
   const load = () => call('load_settings').then((text) => {
     if (!text) return;
     const s = JSON.parse(text);
     if (s.lang === 'el' || s.lang === 'en') st.lang = s.lang;
-    if (['number', 'date', 'replace'].includes(s.mode)) st.mode = s.mode;
+    if (['number', 'date', 'replace', 'tidy'].includes(s.mode)) st.mode = s.mode;
+    const td = s.tidy;
+    if (td && ['keep', 'lower', 'title'].includes(td.caseMode)) st.tidy = { caseMode: td.caseMode, dashes: td.dashes === true, noAccents: td.noAccents === true, greeklish: td.greeklish === true };
     if (s.where === 'before' || s.where === 'instead') st.where = s.where;
     if (s.fmt === 'date' || s.fmt === 'datetime') st.fmt = s.fmt;
     const u = s.undo;
@@ -176,6 +189,8 @@
   for (const x of document.querySelectorAll('[data-mode]')) x.addEventListener('click', () => { st.mode = x.dataset.mode; st.note = ''; save(); paint(); });
   for (const x of document.querySelectorAll('[data-where]')) x.addEventListener('click', () => { st.where = x.dataset.where; st.note = ''; save(); paint(); });
   for (const x of document.querySelectorAll('[data-fmt]')) x.addEventListener('click', () => { st.fmt = x.dataset.fmt; st.note = ''; save(); paint(); });
+  for (const x of document.querySelectorAll('[data-case]')) x.addEventListener('click', () => { st.tidy.caseMode = x.dataset.case; st.note = ''; save(); paint(); });
+  for (const [id, key] of [['dashes', 'dashes'], ['noAcc', 'noAccents'], ['grk', 'greeklish']]) $(id).addEventListener('change', () => { st.tidy[key] = $(id).checked; st.note = ''; save(); paint(); });
   $('base').addEventListener('input', () => { st.base = $('base').value; st.note = ''; paint(); });
   $('start').addEventListener('input', () => { const n = Math.round(Number($('start').value)); st.start = Number.isFinite(n) ? Math.min(999999, Math.max(0, n)) : 1; st.note = ''; paint(); });
   $('find').addEventListener('input', () => { st.find = $('find').value; st.note = ''; paint(); });

@@ -408,7 +408,7 @@ fn home_folder() -> Option<String> {
 
 /// Portable: settings live in a small JSON file next to the app.
 const SETTINGS_FILE: &str = "soffitta-space.json";
-const SETTINGS_MAX: usize = 8192;
+const SETTINGS_MAX: usize = 64 * 1024;
 
 fn portable_dir() -> Option<PathBuf> {
     if let Some(appimage) = std::env::var_os("APPIMAGE") {

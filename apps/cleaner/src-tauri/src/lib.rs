@@ -560,11 +560,19 @@ fn save_settings(json: String) -> Result<(), String> {
     std::fs::write(path, json).map_err(|e| e.to_string())
 }
 
+/// Free and total bytes of the disk that holds the user's home folder, for the bar in the window.
+#[tauri::command]
+fn disk_space() -> Option<(u64, u64)> {
+    // The user's own folder (USERPROFILE on Windows, HOME elsewhere).
+    let dir = std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" }).map(PathBuf::from)?;
+    Some((fs2::available_space(&dir).ok()?, fs2::total_space(&dir).ok()?))
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .manage(Plans::default())
-        .invoke_handler(tauri::generate_handler![scan, clean, platform, load_settings, save_settings])
+        .invoke_handler(tauri::generate_handler![scan, clean, platform, disk_space, load_settings, save_settings])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Junk cleaner");
 }
@@ -579,6 +587,12 @@ mod tests {
         let _ = fs::remove_dir_all(&d);
         fs::create_dir_all(&d).unwrap();
         d
+    }
+
+    #[test]
+    fn the_home_disk_has_a_size() {
+        let (free, total) = disk_space().expect("home disk");
+        assert!(total > 0 && free <= total);
     }
 
     #[test]

@@ -33,6 +33,9 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-21)
+- Two new marks: **Text** (click, type, Enter) and numbered **Steps** ① ② ③ that count up by themselves.
+
 ### 1.1.0 (2026-12-20)
 - **Copy it at once**: each new screenshot goes to the clipboard as soon as it is taken (on by default).
 - **Ctrl+Alt+S** (Ctrl+Option+S on a Mac) takes a new screenshot from any program; drag for an area or click for the whole screen.

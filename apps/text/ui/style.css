@@ -64,6 +64,14 @@ select option{background:var(--bg)}
 .two button{font-weight:700;height:50px}
 .two .primary{margin:0;height:50px;font-size:17px}
 #text{flex:1;min-height:200px;font-size:16px}
-.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tools button{font-size:14px;padding:4px 6px;line-height:1.2}
 .tools button:disabled,.link:disabled{opacity:.4;cursor:not-allowed}
+.find{display:grid;grid-template-columns:1fr auto 1fr auto;gap:8px;align-items:center}
+.find input{height:40px;min-width:0;border:2px solid var(--line);border-radius:10px;background:transparent;padding:0 10px;font:inherit;font-size:15px;color:var(--ink)}
+.find input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.find .arrow{color:var(--muted)}
+.find button{padding:0 12px;font-size:14px;font-weight:700;min-height:40px}
+.find button:disabled{opacity:.4;cursor:not-allowed}
+.find #found{grid-column:1/-1;font-size:13px}
+.row>span:last-child{white-space:nowrap;flex:none}

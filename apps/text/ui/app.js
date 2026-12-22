@@ -5,7 +5,7 @@
     en: {
       title: 'Clean text', other: 'ΕΛ', paste: 'Paste', copy: 'Copy', copied: 'Copied as plain text', undo: 'Undo', clear: 'Clear',
       ph: 'Paste or type text here. It loses its formatting; the buttons below tidy it up.',
-      ops: { greeklish: 'Greeklish', noEmoji: 'No emoji', spaces: 'Extra spaces', joinLines: 'Join lines', noEmptyLines: 'Empty lines', noAccents: 'No accents', upper: 'CAPITALS', lower: 'small', title: 'Every Word', sentence: 'Sentence' },
+      ops: { greeklish: 'Greeklish', noEmoji: 'No emoji', spaces: 'Extra spaces', joinLines: 'Join lines', noEmptyLines: 'Empty lines', noAccents: 'No accents', upper: 'CAPITALS', lower: 'small', title: 'Every Word', sentence: 'Sentence', sortLines: 'Sort A→Z', noRepeats: 'Repeated lines' },
       tips: {
         spaces: 'One space between words, no spaces at line ends, no piles of empty lines',
         joinLines: 'Joins lines broken in the middle of a sentence (text copied from a PDF or an email)',
@@ -13,14 +13,16 @@
         greeklish: 'Greek letters to Latin ones (Καλημέρα → Kalimera), as in ELOT 743',
         noEmptyLines: 'Removes empty lines', noAccents: 'Removes accents (ά → α, é → e)',
         upper: 'All capitals; Greek capitals without accents', lower: 'All small letters',
-        title: 'A capital at the start of every word', sentence: 'A capital at the start of every sentence'
+        title: 'A capital at the start of every word', sentence: 'A capital at the start of every sentence',
+        sortLines: 'Puts the lines in order, A to Z (2 before 10)', noRepeats: 'Keeps each line once, where it first appears'
       },
+      find: 'Find', findPh: 'Find…', byPh: 'Replace with…', replace: 'Replace all', found: (n) => (n ? n + ' found' : 'Not found'), replaced: (n) => n + ' replaced',
       counts: (c) => c.chars + ' characters · ' + c.words + ' words · ' + c.lines + ' lines' + (c.words ? ' · about ' + readMin(c.words) + ' min to read' : ''), empty: 'Nothing to copy yet'
     },
     el: {
       title: 'Καθαρό κείμενο', other: 'EN', paste: 'Επικόλληση', copy: 'Αντιγραφή', copied: 'Αντιγράφηκε ως απλό κείμενο', undo: 'Αναίρεση', clear: 'Καθαρισμός',
       ph: 'Επικόλλησε ή γράψε κείμενο εδώ. Χάνει τη μορφοποίησή του, και τα κουμπιά από κάτω το συμμαζεύουν.',
-      ops: { greeklish: 'Greeklish', noEmoji: 'No emoji', spaces: 'Περιττά κενά', joinLines: 'Ένωση γραμμών', noEmptyLines: 'Κενές γραμμές', noAccents: 'Χωρίς τόνους', upper: 'ΚΕΦΑΛΑΙΑ', lower: 'πεζά', title: 'Κάθε Λέξη', sentence: 'Πρόταση' },
+      ops: { greeklish: 'Greeklish', noEmoji: 'No emoji', spaces: 'Περιττά κενά', joinLines: 'Ένωση γραμμών', noEmptyLines: 'Κενές γραμμές', noAccents: 'Χωρίς τόνους', upper: 'ΚΕΦΑΛΑΙΑ', lower: 'πεζά', title: 'Κάθε Λέξη', sentence: 'Πρόταση', sortLines: 'Ταξινόμηση Α→Ω', noRepeats: 'Διπλές γραμμές' },
       tips: {
         spaces: 'Ένα κενό ανάμεσα στις λέξεις, χωρίς κενά στο τέλος των γραμμών και χωρίς σωρό από κενές γραμμές',
         joinLines: 'Ενώνει γραμμές που κόπηκαν στη μέση της πρότασης (κείμενο από PDF ή email)',
@@ -28,8 +30,10 @@
         greeklish: 'Ελληνικά γράμματα σε λατινικά (Καλημέρα → Kalimera), όπως στο ΕΛΟΤ 743',
         noEmptyLines: 'Σβήνει τις κενές γραμμές', noAccents: 'Βγάζει τους τόνους (ά → α, é → e)',
         upper: 'Όλα κεφαλαία· τα ελληνικά κεφαλαία χωρίς τόνους', lower: 'Όλα πεζά',
-        title: 'Κεφαλαίο στην αρχή κάθε λέξης', sentence: 'Κεφαλαίο στην αρχή κάθε πρότασης'
+        title: 'Κεφαλαίο στην αρχή κάθε λέξης', sentence: 'Κεφαλαίο στην αρχή κάθε πρότασης',
+        sortLines: 'Βάζει τις γραμμές σε σειρά, Α ως Ω (το 2 πριν από το 10)', noRepeats: 'Κρατά κάθε γραμμή μία φορά, εκεί που πρωτοεμφανίζεται'
       },
+      find: 'Εύρεση', findPh: 'Βρες…', byPh: 'Βάλε στη θέση του…', replace: 'Αλλαγή όλων', found: (n) => (n ? 'βρέθηκαν ' + n : 'δεν βρέθηκε'), replaced: (n) => 'Αντικαταστάθηκαν ' + n,
       counts: (c) => c.chars + ' χαρακτήρες · ' + c.words + ' λέξεις · ' + c.lines + ' γραμμές' + (c.words ? ' · ανάγνωση περίπου ' + readMin(c.words) + '′' : ''), empty: 'Δεν υπάρχει ακόμα κείμενο'
     }
   };
@@ -67,7 +71,9 @@
   }
   // Emoji and other picture characters go (with their joiners and skin tones; © ® ™ stay); spaces are tidied.
   const noEmoji = (s) => String(s == null ? '' : s).replace(/[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u20E3]/gu, (m) => ('©®™'.includes(m) ? m : '')).replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+$/gm, '');
-  const OPS = Object.assign({}, C, { greeklish, noEmoji });
+  const LC = window.LinesCore;
+  const OPS = Object.assign({}, C, { greeklish, noEmoji, sortLines: (v) => LC.sortLines(v, ui.lang === 'el' ? 'el' : 'en'), noRepeats: LC.noRepeats });
+  let findOpen = false;
   // About 200 words a minute, for reading time.
   const readMin = (w) => Math.max(1, Math.round(w / 200));
   const history = [];
@@ -91,6 +97,14 @@
       b.title = L.tips[b.dataset.op];
       b.disabled = !box.value;
     });
+    $('findBtn').textContent = L.find;
+    $('findBtn').setAttribute('aria-expanded', String(findOpen));
+    $('findBox').hidden = !findOpen;
+    $('find').placeholder = L.findPh; $('by').placeholder = L.byPh;
+    $('replace').textContent = L.replace;
+    const n = LC.count(box.value, $('find').value);
+    $('found').textContent = $('find').value ? L.found(n) : '';
+    $('replace').disabled = !n;
     $('undo').disabled = !history.length;
     $('clear').disabled = !box.value;
     $('counts').textContent = L.counts(C.counts(box.value));
@@ -126,6 +140,16 @@
   $('undo').addEventListener('click', () => { if (history.length) { box.value = history.pop(); paint(); } });
   $('clear').addEventListener('click', () => setText('', true));
   box.addEventListener('input', paint);
+  $('findBtn').addEventListener('click', () => { findOpen = !findOpen; paint(); if (findOpen) $('find').focus(); });
+  $('find').addEventListener('input', paint);
+  const doReplace = () => {
+    const r = LC.replaceAll(box.value, $('find').value, $('by').value);
+    if (!r.n) return;
+    setText(r.text, true);
+    toast(t().replaced(r.n));
+  };
+  $('replace').addEventListener('click', doReplace);
+  ['find', 'by'].forEach((id) => $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); doReplace(); } else if (e.key === 'Escape') { findOpen = false; paint(); box.focus(); } }));
   $('lang').addEventListener('click', () => { ui.lang = ui.lang === 'el' ? 'en' : 'el'; S.save({ lang: ui.lang }); paint(); });
 
   S.load().then((s) => {

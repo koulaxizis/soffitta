@@ -5,6 +5,9 @@
   const TEXT = {
     en: {
       title: 'Secure delete', other: 'ΕΛ', drop: 'Drop files or folders here', files: 'Choose files', folder: 'Choose a folder',
+      trash: '🗑 Empty the Trash for good…', trashEmpty: 'The Trash is empty.',
+      trashAccess: 'The system did not let the app look in the Trash. On a Mac, allow Soffitta Shred in System Settings → Privacy & Security → Full Disk Access.',
+      trashAdded: (n) => n + (n === 1 ? ' item' : ' items') + ' from the Trash are in the list. Untick what you want to keep.',
       clear: 'Clear list', sum: (n, s) => n + (n === 1 ? ' file' : ' files') + ' · ' + s, filesIn: (n) => n + (n === 1 ? ' file' : ' files'),
       del: (n) => 'Delete forever' + (n ? ' (' + n + ')' : ''), no: 'Cancel', yes: 'Yes, delete forever',
       confirm: (n, s) => n + (n === 1 ? ' file' : ' files') + ' (' + s + ') will be overwritten and deleted. They do not go to the trash and cannot be brought back.',
@@ -21,6 +24,9 @@
     },
     el: {
       title: 'Οριστική διαγραφή', other: 'EN', drop: 'Ρίξε εδώ αρχεία ή φακέλους', files: 'Διάλεξε αρχεία', folder: 'Διάλεξε φάκελο',
+      trash: '🗑 Άδειασε τον Κάδο οριστικά…', trashEmpty: 'Ο Κάδος είναι άδειος.',
+      trashAccess: 'Το σύστημα δεν άφησε την εφαρμογή να δει μέσα στον Κάδο. Σε Mac, επίτρεψε το Soffitta Shred στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια → Πλήρης πρόσβαση στον δίσκο.',
+      trashAdded: (n) => (n === 1 ? '1 στοιχείο' : n + ' στοιχεία') + ' από τον Κάδο είναι στη λίστα. Ξετσέκαρε ό,τι θέλεις να μείνει.',
       clear: 'Άδειασμα λίστας', sum: (n, s) => n + (n === 1 ? ' αρχείο' : ' αρχεία') + ' · ' + s, filesIn: (n) => n + (n === 1 ? ' αρχείο' : ' αρχεία'),
       del: (n) => 'Διαγραφή για πάντα' + (n ? ' (' + n + ')' : ''), no: 'Άκυρο', yes: 'Ναι, διαγραφή για πάντα',
       confirm: (n, s) => (n === 1 ? 'Το αρχείο' : 'Τα ' + n + ' αρχεία') + ' (' + s + ') θα γραφτούν από πάνω και θα σβηστούν. Δεν πάνε στον κάδο και δεν γυρίζουν πίσω.',
@@ -72,6 +78,8 @@
     $('pickFiles').textContent = L.files;
     $('pickFolder').textContent = L.folder;
     $('clear').textContent = L.clear;
+    $('trash').textContent = L.trash;
+    $('trash').disabled = phase === 'run';
     $('note').textContent = L.note;
     $('listBox').hidden = !items.length;
     $('sum').textContent = L.sum(count(), sz(bytes()));
@@ -131,8 +139,17 @@
 
   $('pickFiles').addEventListener('click', () => S.call('pick', { folder: false }).then(add).catch(() => {}));
   $('pickFolder').addEventListener('click', () => S.call('pick', { folder: true }).then(add).catch(() => {}));
+  // The Trash: listed first like any other choice; nothing goes until it is ticked and confirmed.
+  const trashMsg = (text) => { $('trashMsg').textContent = text; $('trashMsg').hidden = !text; };
+  $('trash').addEventListener('click', () => S.call('trash_items').then((list) => {
+    const usable = (list || []).filter((i) => !i.refused);
+    if (!usable.length) { trashMsg(t().trashEmpty); return; }
+    add(usable);
+    trashMsg(t().trashAdded(usable.length));
+  }, (e) => trashMsg(String(e).includes('access') ? t().trashAccess : t().trashEmpty)));
   $('clear').addEventListener('click', () => { items = []; phase = 'list'; result = null; disk = ''; paint(); });
-  $('del').addEventListener('click', () => { if (count()) { phase = 'confirm'; paint(); $('no').focus(); } });
+  $('del').addEventListener('click', () => {
+    trashMsg(''); if (count()) { phase = 'confirm'; paint(); $('no').focus(); } });
   $('no').addEventListener('click', () => { phase = 'list'; paint(); });
   $('yes').addEventListener('click', start);
   $('stop').addEventListener('click', () => S.call('stop').catch(() => {}));
