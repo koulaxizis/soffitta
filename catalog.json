@@ -1249,27 +1249,27 @@
     "el": "Κάνει φωτογραφίες και σαρώσεις ένα PDF, ενώνει πολλά PDF σε ένα και βγάζει τις σελίδες που χρειάζεσαι. Όλα γίνονται στον υπολογιστή σου· τα αρχεία δεν ανεβαίνουν πουθενά."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M220 230 H460 L560 330 V720 H220 Z\" fill=\"#c9d6fb\"/><path d=\"M400 300 H660 L780 420 V820 H400 Z\" fill=\"#fff\"/><path d=\"M660 300 V420 H780\" fill=\"#c9d6fb\"/><path d=\"M470 520 H700 M470 600 H700 M470 680 H620\" stroke=\"#1f4fd8\" stroke-width=\"36\" stroke-linecap=\"round\"/><circle cx=\"300\" cy=\"790\" r=\"110\" fill=\"#f2e94e\"/><path d=\"M250 790 H350 M310 750 L350 790 L310 830\" stroke=\"#0b1a4a\" stroke-width=\"30\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-   "version": "1.1.0",
-   "date": "2026-12-20",
-   "tag": "pdf-v1.1.0",
+   "version": "1.2.0",
+   "date": "2026-12-22",
+   "tag": "pdf-v1.2.0",
    "files": {
     "linux": {
-     "name": "Soffitta-PDF-1.1.0-linux-x86_64.AppImage",
-     "size": 81484280,
-     "sha256": "51c2224225f2a516d9b50962930e5d386e305c52cf9246ffd4dad44c35611a24",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.1.0/Soffitta-PDF-1.1.0-linux-x86_64.AppImage"
+     "name": "Soffitta-PDF-1.2.0-linux-x86_64.AppImage",
+     "size": 81496568,
+     "sha256": "7970eec3d5cccf5ede9f778eb26ef10d0a841289ed31f17dde477d253f8f9ee5",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-PDF-1.1.0-macos-universal.zip",
-     "size": 4772863,
-     "sha256": "e13fbb3af2b38c106906baa5813add3b1c3425c31cde5309b3a5a8023f48c1d2",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.1.0/Soffitta-PDF-1.1.0-macos-universal.zip"
+     "name": "Soffitta-PDF-1.2.0-macos-universal.zip",
+     "size": 4813780,
+     "sha256": "a19eefb786b70bd0d9e86ad9c2f97abc32aa6f940afcf86e3379b575b14572ce",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-PDF-1.1.0-windows-x64.exe",
-     "size": 5174272,
-     "sha256": "073d8d616c7fcf16591e7a7e349b7cf717e09e6b9e6d3da1528425b991baf108",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.1.0/Soffitta-PDF-1.1.0-windows-x64.exe"
+     "name": "Soffitta-PDF-1.2.0-windows-x64.exe",
+     "size": 5224448,
+     "sha256": "a4d2204b575d5c0a9f3af72af10996fe3eab84a35612b9c637d311de9261ca40",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1824,5 +1824,5 @@
    ]
   }
  },
- "generated": "2026-12-22T20:12:39Z"
+ "generated": "2026-12-22T20:33:02Z"
 }
