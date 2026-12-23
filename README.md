@@ -29,7 +29,7 @@ Home and downloads: **[soffitta.site](https://soffitta.site/)**
 | PDF tools | [apps/pdf](apps/pdf) | 1.2.0 |
 | Focus timer | [apps/focus](apps/focus) | 1.3.0 |
 | QR code | [apps/qr](apps/qr) | 1.1.0 |
-| Clean text | [apps/text](apps/text) | 1.1.0 |
+| Clean text | [apps/text](apps/text) | 1.3.0 |
 | Secure delete | [apps/shred](apps/shred) | 1.2.0 |
 | System info | [apps/sysinfo](apps/sysinfo) | 1.1.0 |
 

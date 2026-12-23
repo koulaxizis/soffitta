@@ -1907,27 +1907,27 @@
     "el": "Επικόλλησε κείμενο από PDF ή email και διόρθωσέ το με ένα κλικ: διπλά κενά, σπασμένες γραμμές, κενές γραμμές, ΚΕΦΑΛΑΙΑ / πεζά / Κεφαλαίο Πρώτο, χωρίς τόνους (σωστά ελληνικά κεφαλαία). Μετρά λέξεις και χαρακτήρες."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M230 290 H560 M230 410 H700 M230 530 H560 M230 650 H440\" stroke=\"#fff\" stroke-width=\"56\" stroke-linecap=\"round\"/><circle cx=\"700\" cy=\"690\" r=\"160\" fill=\"#f2e94e\"/><path d=\"M630 770 L700 600 L770 770 M655 712 H745\" stroke=\"#0b1a4a\" stroke-width=\"40\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-   "version": "1.1.0",
-   "date": "2026-12-20",
-   "tag": "text-v1.1.0",
+   "version": "1.3.0",
+   "date": "2026-12-23",
+   "tag": "text-v1.3.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Text-1.1.0-linux-x86_64.AppImage",
-     "size": 80267768,
-     "sha256": "23cfdbd7e53a92642181a4ca4164ae0726da75c00431d87cc86aa0bfd1b14cdb",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.1.0/Soffitta-Text-1.1.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Text-1.3.0-linux-x86_64.AppImage",
+     "size": 80304632,
+     "sha256": "b7b9604faa204154d9315a34ce025a8e0f4940b5c88570046ad4c2cc0f196d8d",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.0/Soffitta-Text-1.3.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Text-1.1.0-macos-universal.zip",
-     "size": 2964202,
-     "sha256": "7ba1c1426653ac38dd4e2c9fb13096795fe1b6026030d3a7ac8b87330f4c18f7",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.1.0/Soffitta-Text-1.1.0-macos-universal.zip"
+     "name": "Soffitta-Text-1.3.0-macos-universal.zip",
+     "size": 3038523,
+     "sha256": "8d2fab7362c796d44fc68e7737ca903eaf4fea9bb82f5d9f24208a3de3629d26",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.0/Soffitta-Text-1.3.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Text-1.1.0-windows-x64.exe",
-     "size": 3232768,
-     "sha256": "fadc686207cc894dba593dc0e53746a9a4b20d3e5cbd3e28763bc41c72672c53",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.1.0/Soffitta-Text-1.1.0-windows-x64.exe"
+     "name": "Soffitta-Text-1.3.0-windows-x64.exe",
+     "size": 3328512,
+     "sha256": "272c75f95dc15d325a75702898dc2c2057d81198122d65e643e0826100e80546",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.0/Soffitta-Text-1.3.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -2292,5 +2292,5 @@
    ]
   }
  },
- "generated": "2026-12-23T15:11:22Z"
+ "generated": "2026-12-23T15:40:16Z"
 }
