@@ -13,7 +13,7 @@ Home and downloads: **[soffitta.site](https://soffitta.site/)**
 |---|---|---|
 | Soffitta Hub | [apps/hub](apps/hub) | 1.0.0 |
 | Shutdown timer | [apps/shutdown](apps/shutdown) | 1.1.0 |
-| Junk cleaner | [apps/cleaner](apps/cleaner) | 1.1.0 |
+| Junk cleaner | [apps/cleaner](apps/cleaner) | 1.2.0 |
 | Auto-clicker | [apps/clicker](apps/clicker) | 1.1.0 |
 | Simple backup | [apps/backup](apps/backup) | 1.1.0 |
 | Keep awake | [apps/awake](apps/awake) | 1.1.0 |
@@ -30,7 +30,7 @@ Home and downloads: **[soffitta.site](https://soffitta.site/)**
 | Focus timer | [apps/focus](apps/focus) | 1.1.0 |
 | QR code | [apps/qr](apps/qr) | 1.1.0 |
 | Clean text | [apps/text](apps/text) | 1.1.0 |
-| Secure delete | [apps/shred](apps/shred) | 1.1.1 |
+| Secure delete | [apps/shred](apps/shred) | 1.2.0 |
 | System info | [apps/sysinfo](apps/sysinfo) | 1.1.0 |
 
 The site [soffitta.site](https://soffitta.site/) is this repository's root (GitHub Pages): `index.html`
