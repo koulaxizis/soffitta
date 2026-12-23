@@ -7,7 +7,7 @@
       acts: { shutdown: 'Shut down', restart: 'Restart', sleep: 'Sleep' },
       runIn: (a) => a + ' in', at: 'At', atBtn: 'At…', askAt: 'At what time?', hour: 'h', warn: (a, s) => a + ' in ' + s + ' seconds',
       failed: 'Your computer did not accept the command. Close open programs and press Start again; if it keeps happening, use the system menu instead.',
-      wakeLabel: 'Wake at', wakeChip: (h) => 'Wake at ' + h,
+      wakeLabel: 'Wake at', wakeChip: (d, h) => 'Wakes ' + d + ' at ' + h, wakePlan: (d, h) => 'It will wake ' + d + ' at ' + h + '.', today: 'today', tomorrow: 'tomorrow',
       wakeYes: 'Leave the app open. Wake timers must be allowed in Power Options.',
       wakeAdmin: 'At Start, the system asks for an admin password in its own window. The app never sees it.',
       wakeNo: 'This computer does not accept a wake time from apps.',
@@ -20,7 +20,7 @@
       acts: { shutdown: 'Κλείσιμο', restart: 'Επανεκκίνηση', sleep: 'Ύπνος' },
       runIn: (a) => a + ' σε', at: 'Στις', atBtn: 'Στις…', askAt: 'Τι ώρα;', hour: 'ώρ.', warn: (a, s) => a + ' σε ' + s + ' δευτερόλεπτα',
       failed: 'Ο υπολογιστής δεν δέχτηκε την εντολή. Κλείσε τα ανοιχτά προγράμματα και πάτα ξανά Έναρξη· αν επιμένει, κάν’ το από το μενού του συστήματος.',
-      wakeLabel: 'Ξύπνα στις', wakeChip: (h) => 'Ξύπνημα στις ' + h,
+      wakeLabel: 'Ξύπνα στις', wakeChip: (d, h) => 'Ξύπνημα ' + d + ' στις ' + h, wakePlan: (d, h) => 'Θα ξυπνήσει ' + d + ' στις ' + h + '.', today: 'σήμερα', tomorrow: 'αύριο',
       wakeYes: 'Άφησε την εφαρμογή ανοιχτή. Θέλει ενεργά τα «χρονόμετρα αφύπνισης» στις Επιλογές ενέργειας.',
       wakeAdmin: 'Στην Έναρξη το σύστημα ζητά κωδικό διαχειριστή, στο δικό του παράθυρο. Η εφαρμογή δεν τον βλέπει.',
       wakeNo: 'Αυτός ο υπολογιστής δεν δέχεται ώρα αφύπνισης από εφαρμογές.',
@@ -107,19 +107,28 @@
     $('wakeTime').disabled = no || !st.wake;
     $('wakeRow').classList.toggle('off', no);
     if ($('wakeTime').value !== st.wakeAt) $('wakeTime').value = st.wakeAt;
-    const hint = no ? T.wakeNo : !st.wake ? '' : st.support === 'yes' ? T.wakeYes : st.support === 'admin' ? T.wakeAdmin : '';
+    const how = st.support === 'yes' ? T.wakeYes : st.support === 'admin' ? T.wakeAdmin : '';
+    // Say when it will really wake, so a time too close to the sleep is not a silent "tomorrow".
+    const plan = st.wake && !no ? T.wakePlan(dayWord(wakeAfter(Date.now() + sleepIn())), st.wakeAt) + ' ' : '';
+    const hint = no ? T.wakeNo : !st.wake ? '' : plan + how;
     $('wakeHint').textContent = hint;
     $('wakeHint').hidden = st.act !== 'sleep' || !hint;
   }
 
+  const sleepIn = () => (st.mode === 'at' ? nextAt(st.at) - Date.now() : st.minutes * 60000);
+  function dayWord(ms) {
+    const a = new Date(); a.setHours(0, 0, 0, 0);
+    const b = new Date(ms); b.setHours(0, 0, 0, 0);
+    return Math.round((b - a) / 86400000) === 0 ? t().today : t().tomorrow;
+  }
   const clock = (ms) => { const d = new Date(ms); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
 
-  // The first time the clock shows the wake time, at least two minutes after the computer sleeps.
+  // The first time the clock shows the wake time, at least one minute after the computer sleeps.
   function wakeAfter(sleepAt) {
     const [h, m] = st.wakeAt.split(':').map(Number);
     const d = new Date(sleepAt);
     d.setHours(h, m, 0, 0);
-    while (d.getTime() - sleepAt < 120000) d.setDate(d.getDate() + 1);
+    while (d.getTime() - sleepAt < 60000) d.setDate(d.getDate() + 1);
     return d.getTime();
   }
 
@@ -134,7 +143,7 @@
     $('ends').textContent = T.at + ' ' + pad(end.getHours()) + ':' + pad(end.getMinutes());
     $('runline').textContent = T.runIn(T.acts[st.act]);
     $('wakeChip').hidden = !st.armed;
-    if (st.armed) $('wakeChip').textContent = T.wakeChip(clock(st.armed));
+    if (st.armed) $('wakeChip').textContent = T.wakeChip(dayWord(st.armed), clock(st.armed));
     if (st.warned) $('warntext').textContent = T.warn(T.acts[st.act], s);
     $('warncancel').textContent = T.cancel;
     $('arc').style.strokeDashoffset = String(Math.round(ARC * (1 - ms / st.total)));
@@ -156,7 +165,7 @@
   async function start() {
     if (st.busy) return;
     $('error').hidden = true;
-    const total = st.mode === 'at' ? nextAt(st.at) - Date.now() : st.minutes * 60000;
+    const total = sleepIn();
     if (st.armed) { call('wake_disarm').catch(() => {}); } // an earlier wake that is no longer wanted
     clearInterval(st.waiting);
     st.waiting = null;
@@ -266,7 +275,7 @@
   $('warncancel').addEventListener('click', cancel);
   $('add5').addEventListener('click', () => {
     // The sleep cannot move past the wake time.
-    if (st.armed && st.endsAt + 300000 > st.armed - 120000) return;
+    if (st.armed && st.endsAt + 300000 > st.armed - 60000) return;
     st.endsAt += 300000; st.total += 300000;
     if (st.endsAt - Date.now() > 60000) { st.warned = false; $('warn').hidden = true; call('release_front').catch(() => {}); }
     paintRun();
@@ -275,5 +284,6 @@
 
   paint();
   load().then(paint);
+  setInterval(() => { if (!$('setup').hidden) paintWake(); }, 15000); // keep "today/tomorrow" true
   call('wake_support').then((v) => { if (v === 'yes' || v === 'admin' || v === 'no') { st.support = v; paint(); } }).catch(() => {});
 }
