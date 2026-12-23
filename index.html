@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#1f4fd8">
 <link rel="canonical" href="https://soffitta.site/">
 <link rel="alternate" hreflang="en" href="https://soffitta.site/">
-<link rel="alternate" hreflang="el" href="https://soffitta.site/?lang=el">
+<link rel="alternate" hreflang="el" href="https://soffitta.site/el/">
 <link rel="alternate" hreflang="x-default" href="https://soffitta.site/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
@@ -389,7 +389,32 @@
   .top:hover{background:var(--ink);color:var(--bg)}
   @media (prefers-reduced-motion:reduce){.top{transition:none}}
 
+  .tool{grid-template-columns:64px 1fr 180px}
+  .shot{grid-column:3;grid-row:1;align-self:start;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);cursor:zoom-in}
+  .shot:hover{border-color:var(--acc)}
+  .shot img{display:block;width:100%;height:auto}
+  .dl a .beta{align-self:flex-start;margin-top:6px;font-size:12px;font-weight:700;color:#0b1a4a;background:var(--lemon);border-radius:999px;padding:1px 9px}
+  .dl a.mine .beta{color:#0b1a4a}
+  .news{list-style:none;border-top:1px solid var(--line)}
+  .news li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .news time{color:var(--muted);font-size:15px;padding-top:1px}
+  .news b{display:inline;color:var(--ink)}
+  .news span{color:var(--muted)}
+  .news-box{padding-bottom:40px}
+  .shot-view{margin:auto;border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(--ink);max-width:min(92vw,960px);max-height:92vh;box-shadow:0 20px 60px rgba(11,26,74,.35)}
+  .shot-view::backdrop{background:rgba(11,26,74,.55)}
+  .shot-view img{display:block;max-width:100%;max-height:calc(92vh - 96px);height:auto;margin:0 auto;border:1px solid var(--line);border-radius:10px}
+  .shot-view form{text-align:right;margin-top:12px}
+  .close{font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+  .thanks{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(640px,calc(100vw - 100px));display:flex;align-items:center;gap:12px;background:#0b1a4a;color:#fff;border-radius:14px;padding:10px 12px 10px 18px;font-size:15px;box-shadow:0 8px 24px rgba(11,26,74,.3);z-index:5}
+  .thanks a{color:var(--lemon);font-weight:700}
+  .thanks .close{margin-left:auto;border-color:rgba(255,255,255,.45);flex:none}
+  .thanks[hidden]{display:none}
+  @media (prefers-color-scheme:dark){.thanks{background:#111b42;border:1px solid var(--line)}}
+
   @media (max-width:640px){
+    .shot{grid-column:1;grid-row:auto;max-width:240px}
+    .thanks{left:12px;right:12px;width:auto;transform:none;bottom:12px;flex-wrap:wrap}
     .tool{grid-template-columns:1fr;padding:22px}
     .tool .icon{width:52px;height:52px}
     .dl{grid-template-columns:1fr}
@@ -437,7 +462,7 @@
       </p>
       <div class="dl" data-tool="hub">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.0/Soffitta-Hub-1.0.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.0/Soffitta-Hub-1.0.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.0/Soffitta-Hub-1.0.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
         <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.0/Soffitta-Hub-1.0.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
       </div>
       <details>
@@ -456,9 +481,23 @@
       <p class="meta">
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/hub-v1.0.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/hub"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        <span class="count" data-count="hub" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="hub" aria-label="Bigger picture" data-label-en="Bigger picture: Soffitta Hub" data-label-el="Μεγαλύτερη εικόνα: Soffitta Hub"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/hub-en-dark.png"><img src="/shots/hub-en-light.png" alt="The Soffitta Hub window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/hub-el-dark.png"><img src="/shots/hub-el-light.png" alt="Το παράθυρο: Soffitta Hub" loading="lazy" decoding="async"></picture></button>
   </article>
+</section>
+
+<section aria-labelledby="news" class="news-box">
+  <h2 id="news"><span lang="en">What's new</span><span lang="el">Τι νέο</span></h2>
+<!-- news:start (tools/build_news.py writes this part from catalog.json: only published versions) -->
+<ul class="news">
+  <li><time datetime="2026-12-22" lang="en">22 Dec</time><time datetime="2026-12-22" lang="el">22 Δεκ</time><p><span lang="en"><b>7 tools to 1.3.0</b> · a round of small improvements</span><span lang="el"><b>7 εργαλεία στην 1.3.0</b> · ένας γύρος μικρών βελτιώσεων</span></p></li>
+  <li><time datetime="2026-12-21" lang="en">21 Dec</time><time datetime="2026-12-21" lang="el">21 Δεκ</time><p><span lang="en"><b>10 tools to 1.2.0</b> · a round of small improvements</span><span lang="el"><b>10 εργαλεία στην 1.2.0</b> · ένας γύρος μικρών βελτιώσεων</span></p></li>
+  <li><time datetime="2026-12-21" lang="en">21 Dec</time><time datetime="2026-12-21" lang="el">21 Δεκ</time><p><span lang="en"><b>Soffitta Hub 1.0.0</b> · First version</span><span lang="el"><b>Soffitta Hub 1.0.0</b> · Πρώτη έκδοση</span></p></li>
+</ul>
+<p class="meta"><a href="https://github.com/koulaxizis/soffitta/releases"><span lang="en">All releases and changes</span><span lang="el">Όλες οι εκδόσεις και οι αλλαγές</span></a></p>
+<!-- news:end -->
 </section>
 
 <section aria-labelledby="tools">
@@ -474,8 +513,8 @@
       </p>
       <div class="dl" data-tool="shutdown">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -494,8 +533,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/shutdown-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/shutdown"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/download/"><span lang="en">Also inside orOS (Quick settings › Power)</span><span lang="el">Και μέσα στο orOS (Quick settings › Power)</span></a>
+        <span class="count" data-count="shutdown" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="shutdown" aria-label="Bigger picture" data-label-en="Bigger picture: Shutdown timer" data-label-el="Μεγαλύτερη εικόνα: Κλείσιμο υπολογιστή"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/shutdown-en-dark.png"><img src="/shots/shutdown-en-light.png" alt="The Shutdown timer window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/shutdown-el-dark.png"><img src="/shots/shutdown-el-light.png" alt="Το παράθυρο: Κλείσιμο υπολογιστή" loading="lazy" decoding="async"></picture></button>
   </article>
 
   <article class="tool" id="cleaner">
@@ -508,8 +549,8 @@
       </p>
       <div class="dl" data-tool="cleaner">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.2.0/Soffitta-Cleaner-1.2.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.2.0/Soffitta-Cleaner-1.2.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.2.0/Soffitta-Cleaner-1.2.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.2.0/Soffitta-Cleaner-1.2.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.2.0/Soffitta-Cleaner-1.2.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -528,8 +569,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/cleaner-v1.2.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/cleaner"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/?open=files"><span lang="en">Also inside orOS (Files › Space)</span><span lang="el">Και μέσα στο orOS (Files › Space)</span></a>
+        <span class="count" data-count="cleaner" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="cleaner" aria-label="Bigger picture" data-label-en="Bigger picture: Junk cleaner" data-label-el="Μεγαλύτερη εικόνα: Καθαρισμός άχρηστων"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/cleaner-en-dark.png"><img src="/shots/cleaner-en-light.png" alt="The Junk cleaner window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/cleaner-el-dark.png"><img src="/shots/cleaner-el-light.png" alt="Το παράθυρο: Καθαρισμός άχρηστων" loading="lazy" decoding="async"></picture></button>
   </article>
 
   <article class="tool" id="clicker">
@@ -542,8 +585,8 @@
       </p>
       <div class="dl" data-tool="clicker">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.3.0/Soffitta-Clicker-1.3.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.3.0/Soffitta-Clicker-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.3.0/Soffitta-Clicker-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.3.0/Soffitta-Clicker-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.3.0/Soffitta-Clicker-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -561,8 +604,10 @@
       <p class="meta">
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/clicker-v1.3.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/clicker"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        <span class="count" data-count="clicker" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="clicker" aria-label="Bigger picture" data-label-en="Bigger picture: Auto-clicker" data-label-el="Μεγαλύτερη εικόνα: Αυτόματο κλικ"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/clicker-en-dark.png"><img src="/shots/clicker-en-light.png" alt="The Auto-clicker window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/clicker-el-dark.png"><img src="/shots/clicker-el-light.png" alt="Το παράθυρο: Αυτόματο κλικ" loading="lazy" decoding="async"></picture></button>
   </article>
 
   <article class="tool" id="backup">
@@ -575,8 +620,8 @@
       </p>
       <div class="dl" data-tool="backup">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/backup-v1.3.0/Soffitta-Backup-1.3.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/backup-v1.3.0/Soffitta-Backup-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/backup-v1.3.0/Soffitta-Backup-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/backup-v1.3.0/Soffitta-Backup-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/backup-v1.3.0/Soffitta-Backup-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -595,8 +640,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/backup-v1.3.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/backup"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/download/#drive"><span lang="en">Also inside orOS (orOS Drive)</span><span lang="el">Και μέσα στο orOS (orOS Drive)</span></a>
+        <span class="count" data-count="backup" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="backup" aria-label="Bigger picture" data-label-en="Bigger picture: Simple backup" data-label-el="Μεγαλύτερη εικόνα: Απλό backup"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/backup-en-dark.png"><img src="/shots/backup-en-light.png" alt="The Simple backup window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/backup-el-dark.png"><img src="/shots/backup-el-light.png" alt="Το παράθυρο: Απλό backup" loading="lazy" decoding="async"></picture></button>
   </article>
 
   <article class="tool" id="awake">
@@ -609,8 +656,8 @@
       </p>
       <div class="dl" data-tool="awake">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/awake-v1.1.0/Soffitta-Awake-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/awake-v1.1.0/Soffitta-Awake-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/awake-v1.1.0/Soffitta-Awake-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/awake-v1.1.0/Soffitta-Awake-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/awake-v1.1.0/Soffitta-Awake-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -629,8 +676,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/awake-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/awake"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/"><span lang="en">Also inside orOS (Quick settings)</span><span lang="el">Και μέσα στο orOS (Quick settings)</span></a>
+        <span class="count" data-count="awake" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="awake" aria-label="Bigger picture" data-label-en="Bigger picture: Keep awake" data-label-el="Μεγαλύτερη εικόνα: Μείνε ξύπνιος"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/awake-en-dark.png"><img src="/shots/awake-en-light.png" alt="The Keep awake window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/awake-el-dark.png"><img src="/shots/awake-el-light.png" alt="Το παράθυρο: Μείνε ξύπνιος" loading="lazy" decoding="async"></picture></button>
   </article>
 
   <article class="tool" id="space">
@@ -647,8 +696,8 @@
       </p>
       <div class="dl" data-tool="space">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/space-v1.1.0/Soffitta-Space-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/space-v1.1.0/Soffitta-Space-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/space-v1.1.0/Soffitta-Space-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/space-v1.1.0/Soffitta-Space-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/space-v1.1.0/Soffitta-Space-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -667,8 +716,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/space-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/space"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/?open=files"><span lang="en">Also inside orOS (Files › Space)</span><span lang="el">Και μέσα στο orOS (Files › Space)</span></a>
+        <span class="count" data-count="space" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="space" aria-label="Bigger picture" data-label-en="Bigger picture: Disk space" data-label-el="Μεγαλύτερη εικόνα: Τι γεμίζει τον δίσκο"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/space-en-dark.png"><img src="/shots/space-en-light.png" alt="The Disk space window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/space-el-dark.png"><img src="/shots/space-el-light.png" alt="Το παράθυρο: Τι γεμίζει τον δίσκο" loading="lazy" decoding="async"></picture></button>
   </article>
 
   <article class="tool" id="rename">
@@ -682,8 +733,8 @@
       </p>
       <div class="dl" data-tool="rename">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/rename-v1.1.0/Soffitta-Rename-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/rename-v1.1.0/Soffitta-Rename-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/rename-v1.1.0/Soffitta-Rename-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/rename-v1.1.0/Soffitta-Rename-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/rename-v1.1.0/Soffitta-Rename-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -702,8 +753,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/rename-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/rename"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/?open=files"><span lang="en">Also inside orOS (Files)</span><span lang="el">Και μέσα στο orOS (Files)</span></a>
+        <span class="count" data-count="rename" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="rename" aria-label="Bigger picture" data-label-en="Bigger picture: Batch rename" data-label-el="Μεγαλύτερη εικόνα: Μαζική μετονομασία"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/rename-en-dark.png"><img src="/shots/rename-en-light.png" alt="The Batch rename window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/rename-el-dark.png"><img src="/shots/rename-el-light.png" alt="Το παράθυρο: Μαζική μετονομασία" loading="lazy" decoding="async"></picture></button>
   </article>
 
   <article class="tool" id="breaks">
@@ -721,8 +774,8 @@
       </p>
       <div class="dl" data-tool="breaks">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.3.0/Soffitta-Breaks-1.3.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.3.0/Soffitta-Breaks-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.3.0/Soffitta-Breaks-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.3.0/Soffitta-Breaks-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.3.0/Soffitta-Breaks-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -741,8 +794,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/breaks-v1.3.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/breaks"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/?open=settings"><span lang="en">Also inside orOS (Settings › Screen time)</span><span lang="el">Και μέσα στο orOS (Settings › Screen time)</span></a>
+        <span class="count" data-count="breaks" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="breaks" aria-label="Bigger picture" data-label-en="Bigger picture: Break reminder" data-label-el="Μεγαλύτερη εικόνα: Υπενθύμιση διαλείμματος"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/breaks-en-dark.png"><img src="/shots/breaks-en-light.png" alt="The Break reminder window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/breaks-el-dark.png"><img src="/shots/breaks-el-light.png" alt="Το παράθυρο: Υπενθύμιση διαλείμματος" loading="lazy" decoding="async"></picture></button>
   </article>
 
   <article class="tool" id="shrink">
@@ -756,8 +811,8 @@
       </p>
       <div class="dl" data-tool="shrink">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.0/Soffitta-Shrink-1.3.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.0/Soffitta-Shrink-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.0/Soffitta-Shrink-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.0/Soffitta-Shrink-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.0/Soffitta-Shrink-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -776,8 +831,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/shrink-v1.3.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/shrink"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/?open=files"><span lang="en">Also inside orOS (Files)</span><span lang="el">Και μέσα στο orOS (Files)</span></a>
+        <span class="count" data-count="shrink" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="shrink" aria-label="Bigger picture" data-label-en="Bigger picture: Image shrinker" data-label-el="Μεγαλύτερη εικόνα: Σμίκρυνση εικόνων"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/shrink-en-dark.png"><img src="/shots/shrink-en-light.png" alt="The Image shrinker window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/shrink-el-dark.png"><img src="/shots/shrink-el-light.png" alt="Το παράθυρο: Σμίκρυνση εικόνων" loading="lazy" decoding="async"></picture></button>
   </article>
 
   <article class="tool" id="check">
@@ -791,8 +848,8 @@
       </p>
       <div class="dl" data-tool="check">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/check-v1.1.0/Soffitta-Check-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/check-v1.1.0/Soffitta-Check-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/check-v1.1.0/Soffitta-Check-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/check-v1.1.0/Soffitta-Check-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/check-v1.1.0/Soffitta-Check-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -811,8 +868,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/check-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/check"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/?open=files"><span lang="en">Also inside orOS (Files)</span><span lang="el">Και μέσα στο orOS (Files)</span></a>
+        <span class="count" data-count="check" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="check" aria-label="Bigger picture" data-label-en="Bigger picture: File check" data-label-el="Μεγαλύτερη εικόνα: Έλεγχος αρχείου"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/check-en-dark.png"><img src="/shots/check-en-light.png" alt="The File check window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/check-el-dark.png"><img src="/shots/check-el-light.png" alt="Το παράθυρο: Έλεγχος αρχείου" loading="lazy" decoding="async"></picture></button>
   </article>
   <article class="tool" id="clips">
     <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><rect x="330" y="190" width="440" height="540" rx="40" fill="#c9d6fb"/><rect x="254" y="270" width="440" height="560" rx="40" fill="#fff"/><rect x="380" y="226" width="190" height="90" rx="30" fill="#0b1a4a"/><path d="M330 430 H610 M330 530 H560 M330 630 H600" stroke="#1f4fd8" stroke-width="40" stroke-linecap="round"/><circle cx="720" cy="740" r="110" fill="#f2e94e"/><path d="M720 690 V745 L760 770" stroke="#0b1a4a" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -824,8 +883,8 @@
       </p>
       <div class="dl" data-tool="clips">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/clips-v1.1.0/Soffitta-Clips-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/clips-v1.1.0/Soffitta-Clips-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/clips-v1.1.0/Soffitta-Clips-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/clips-v1.1.0/Soffitta-Clips-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/clips-v1.1.0/Soffitta-Clips-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -844,8 +903,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/clips-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/clips"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/?open=settings"><span lang="en">Also inside orOS (Settings › Clipboard history)</span><span lang="el">Και μέσα στο orOS (Settings › Clipboard history)</span></a>
+        <span class="count" data-count="clips" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="clips" aria-label="Bigger picture" data-label-en="Bigger picture: Clipboard history" data-label-el="Μεγαλύτερη εικόνα: Ιστορικό προχείρου"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/clips-en-dark.png"><img src="/shots/clips-en-light.png" alt="The Clipboard history window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/clips-el-dark.png"><img src="/shots/clips-el-light.png" alt="Το παράθυρο: Ιστορικό προχείρου" loading="lazy" decoding="async"></picture></button>
   </article>
   <article class="tool" id="color">
     <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M700 210 a80 80 0 0 1 113 113 l-80 80 l-113 -113 z" fill="#0b1a4a"/><path d="M590 300 l134 134 -40 40 -134 -134 z" fill="#fff"/><path d="M570 400 L330 640 Q300 670 300 710 L280 760 L330 740 Q370 740 400 710 L640 470 Z" fill="#fff"/><circle cx="300" cy="300" r="110" fill="#f2e94e"/><circle cx="300" cy="300" r="110" fill="none" stroke="#fff" stroke-width="16"/><rect x="560" y="640" width="220" height="150" rx="36" fill="#f2e94e"/></svg>
@@ -857,8 +918,8 @@
       </p>
       <div class="dl" data-tool="color">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/color-v1.1.0/Soffitta-Color-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/color-v1.1.0/Soffitta-Color-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/color-v1.1.0/Soffitta-Color-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/color-v1.1.0/Soffitta-Color-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/color-v1.1.0/Soffitta-Color-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -879,8 +940,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/color-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/color"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/"><span lang="en">Also inside orOS (Quick settings › Pick a colour)</span><span lang="el">Και μέσα στο orOS (Quick settings › Pick a colour)</span></a>
+        <span class="count" data-count="color" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="color" aria-label="Bigger picture" data-label-en="Bigger picture: Colour picker" data-label-el="Μεγαλύτερη εικόνα: Επιλογή χρώματος"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/color-en-dark.png"><img src="/shots/color-en-light.png" alt="The Colour picker window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/color-el-dark.png"><img src="/shots/color-el-light.png" alt="Το παράθυρο: Επιλογή χρώματος" loading="lazy" decoding="async"></picture></button>
   </article>
   <article class="tool" id="snap">
     <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M200 340 V220 H340 M684 220 H824 V340 M824 684 V804 H684 M340 804 H200 V684" stroke="#fff" stroke-width="56" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="330" y="350" width="364" height="324" rx="30" fill="#fff"/><path d="M420 600 L560 460" stroke="#1f4fd8" stroke-width="40" stroke-linecap="round"/><path d="M500 450 H570 V520" stroke="#1f4fd8" stroke-width="40" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="760" cy="760" r="100" fill="#f2e94e"/></svg>
@@ -892,8 +955,8 @@
       </p>
       <div class="dl" data-tool="snap">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/snap-v1.1.0/Soffitta-Snap-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/snap-v1.1.0/Soffitta-Snap-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/snap-v1.1.0/Soffitta-Snap-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/snap-v1.1.0/Soffitta-Snap-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/snap-v1.1.0/Soffitta-Snap-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -914,8 +977,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/snap-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/snap"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/?open=capture"><span lang="en">Also inside orOS (Screen Capture)</span><span lang="el">Και μέσα στο orOS (Screen Capture)</span></a>
+        <span class="count" data-count="snap" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="snap" aria-label="Bigger picture" data-label-en="Bigger picture: Screenshot" data-label-el="Μεγαλύτερη εικόνα: Στιγμιότυπο οθόνης"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/snap-en-dark.png"><img src="/shots/snap-en-light.png" alt="The Screenshot window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/snap-el-dark.png"><img src="/shots/snap-el-light.png" alt="Το παράθυρο: Στιγμιότυπο οθόνης" loading="lazy" decoding="async"></picture></button>
   </article>
   <article class="tool" id="pass">
     <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><rect x="170" y="392" width="684" height="240" rx="120" fill="#fff"/><g fill="#0b1a4a"><circle cx="320" cy="512" r="44"/><circle cx="460" cy="512" r="44"/><circle cx="600" cy="512" r="44"/></g><rect x="704" y="440" width="36" height="144" rx="18" fill="#1f4fd8"/><circle cx="760" cy="300" r="92" fill="#f2e94e"/><path d="M720 300 L750 330 L806 274" stroke="#0b1a4a" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -927,8 +992,8 @@
       </p>
       <div class="dl" data-tool="pass">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.0/Soffitta-Password-1.3.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.0/Soffitta-Password-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.0/Soffitta-Password-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.0/Soffitta-Password-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.0/Soffitta-Password-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -947,8 +1012,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/pass-v1.3.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/pass"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/"><span lang="en">Also inside orOS (Passwords)</span><span lang="el">Και μέσα στο orOS (Passwords)</span></a>
+        <span class="count" data-count="pass" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="pass" aria-label="Bigger picture" data-label-en="Bigger picture: Password generator" data-label-el="Μεγαλύτερη εικόνα: Δημιουργία κωδικών"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/pass-en-dark.png"><img src="/shots/pass-en-light.png" alt="The Password generator window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/pass-el-dark.png"><img src="/shots/pass-el-light.png" alt="Το παράθυρο: Δημιουργία κωδικών" loading="lazy" decoding="async"></picture></button>
   </article>
   <article class="tool" id="pdf">
     <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M220 230 H460 L560 330 V720 H220 Z" fill="#c9d6fb"/><path d="M400 300 H660 L780 420 V820 H400 Z" fill="#fff"/><path d="M660 300 V420 H780" fill="#c9d6fb"/><path d="M470 520 H700 M470 600 H700 M470 680 H620" stroke="#1f4fd8" stroke-width="36" stroke-linecap="round"/><circle cx="300" cy="790" r="110" fill="#f2e94e"/><path d="M250 790 H350 M310 750 L350 790 L310 830" stroke="#0b1a4a" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -960,8 +1027,8 @@
       </p>
       <div class="dl" data-tool="pdf">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -980,8 +1047,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/pdf-v1.2.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/pdf"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/?open=scanpdf"><span lang="en">Also inside orOS (Scanner &amp; PDF)</span><span lang="el">Και μέσα στο orOS (Scanner &amp; PDF)</span></a>
+        <span class="count" data-count="pdf" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="pdf" aria-label="Bigger picture" data-label-en="Bigger picture: PDF tools" data-label-el="Μεγαλύτερη εικόνα: Εργαλεία PDF"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/pdf-en-dark.png"><img src="/shots/pdf-en-light.png" alt="The PDF tools window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/pdf-el-dark.png"><img src="/shots/pdf-el-light.png" alt="Το παράθυρο: Εργαλεία PDF" loading="lazy" decoding="async"></picture></button>
   </article>
   <article class="tool" id="focus">
     <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><circle cx="512" cy="560" r="270" fill="#fff"/><path d="M512 560 L512 290 A270 270 0 0 1 778 520 Z" fill="#f2e94e"/><path d="M512 560 V380 M512 560 L620 610" stroke="#0b1a4a" stroke-width="40" stroke-linecap="round"/><rect x="452" y="200" width="120" height="70" rx="20" fill="#fff"/><circle cx="512" cy="560" r="30" fill="#0b1a4a"/></svg>
@@ -993,8 +1062,8 @@
       </p>
       <div class="dl" data-tool="focus">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.0/Soffitta-Focus-1.3.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.0/Soffitta-Focus-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.0/Soffitta-Focus-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.0/Soffitta-Focus-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.0/Soffitta-Focus-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -1013,8 +1082,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/focus-v1.3.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/focus"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/"><span lang="en">Also inside orOS (Time › Pomodoro)</span><span lang="el">Και μέσα στο orOS (Time › Pomodoro)</span></a>
+        <span class="count" data-count="focus" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="focus" aria-label="Bigger picture" data-label-en="Bigger picture: Focus timer" data-label-el="Μεγαλύτερη εικόνα: Χρονόμετρο συγκέντρωσης"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/focus-en-dark.png"><img src="/shots/focus-en-light.png" alt="The Focus timer window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/focus-el-dark.png"><img src="/shots/focus-el-light.png" alt="Το παράθυρο: Χρονόμετρο συγκέντρωσης" loading="lazy" decoding="async"></picture></button>
   </article>
   <article class="tool" id="qr">
     <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><g fill="#fff"><path fill-rule="evenodd" d="M200 200h260v260H200z M260 260v140h140V260z"/><path fill-rule="evenodd" d="M564 200h260v260H564z M624 260v140h140V260z"/><path fill-rule="evenodd" d="M200 564h260v260H200z M260 624v140h140V624z"/><rect x="300" y="300" width="60" height="60"/><rect x="664" y="300" width="60" height="60"/><rect x="300" y="664" width="60" height="60"/><rect x="564" y="564" width="80" height="80"/><rect x="744" y="564" width="80" height="80"/></g><rect x="644" y="644" width="180" height="180" rx="40" fill="#f2e94e"/></svg>
@@ -1026,8 +1097,8 @@
       </p>
       <div class="dl" data-tool="qr">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -1046,8 +1117,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/qr-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/qr"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/?open=qr"><span lang="en">Also inside orOS (QR)</span><span lang="el">Και μέσα στο orOS (QR)</span></a>
+        <span class="count" data-count="qr" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="qr" aria-label="Bigger picture" data-label-en="Bigger picture: QR code" data-label-el="Μεγαλύτερη εικόνα: Κωδικός QR"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/qr-en-dark.png"><img src="/shots/qr-en-light.png" alt="The QR code window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/qr-el-dark.png"><img src="/shots/qr-el-light.png" alt="Το παράθυρο: Κωδικός QR" loading="lazy" decoding="async"></picture></button>
   </article>
   <article class="tool" id="text">
     <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M230 290 H560 M230 410 H700 M230 530 H560 M230 650 H440" stroke="#fff" stroke-width="56" stroke-linecap="round"/><circle cx="700" cy="690" r="160" fill="#f2e94e"/><path d="M630 770 L700 600 L770 770 M655 712 H745" stroke="#0b1a4a" stroke-width="40" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1059,8 +1132,8 @@
       </p>
       <div class="dl" data-tool="text">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.0/Soffitta-Text-1.3.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.0/Soffitta-Text-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.0/Soffitta-Text-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.0/Soffitta-Text-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.0/Soffitta-Text-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -1079,8 +1152,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/text-v1.3.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/text"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/"><span lang="en">Also inside orOS (Text Tools)</span><span lang="el">Και μέσα στο orOS (Text Tools)</span></a>
+        <span class="count" data-count="text" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="text" aria-label="Bigger picture" data-label-en="Bigger picture: Clean text" data-label-el="Μεγαλύτερη εικόνα: Καθαρό κείμενο"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/text-en-dark.png"><img src="/shots/text-en-light.png" alt="The Clean text window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/text-el-dark.png"><img src="/shots/text-el-light.png" alt="Το παράθυρο: Καθαρό κείμενο" loading="lazy" decoding="async"></picture></button>
   </article>
   <article class="tool" id="shred">
     <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M300 180 H600 L724 304 V520 H300 Z" fill="#fff"/><path d="M600 180 V304 H724" fill="#c9d6fb"/><rect x="250" y="500" width="524" height="80" rx="20" fill="#0b1a4a"/><g stroke="#fff" stroke-width="34" stroke-linecap="round"><path d="M330 620 V820"/><path d="M420 620 V770"/><path d="M510 620 V840"/><path d="M600 620 V760"/><path d="M690 620 V810"/></g><circle cx="740" cy="300" r="96" fill="#f2e94e"/><path d="M700 260 L780 340 M780 260 L700 340" stroke="#0b1a4a" stroke-width="30" stroke-linecap="round"/></svg>
@@ -1096,8 +1171,8 @@
       </p>
       <div class="dl" data-tool="shred">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/shred-v1.2.0/Soffitta-Shred-1.2.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/shred-v1.2.0/Soffitta-Shred-1.2.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/shred-v1.2.0/Soffitta-Shred-1.2.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/shred-v1.2.0/Soffitta-Shred-1.2.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/shred-v1.2.0/Soffitta-Shred-1.2.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -1117,8 +1192,10 @@
       <p class="meta">
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/shred-v1.2.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/shred"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        <span class="count" data-count="shred" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="shred" aria-label="Bigger picture" data-label-en="Bigger picture: Secure delete" data-label-el="Μεγαλύτερη εικόνα: Ασφαλής διαγραφή"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/shred-en-dark.png"><img src="/shots/shred-en-light.png" alt="The Secure delete window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/shred-el-dark.png"><img src="/shots/shred-el-light.png" alt="Το παράθυρο: Ασφαλής διαγραφή" loading="lazy" decoding="async"></picture></button>
   </article>
   <article class="tool" id="sysinfo">
     <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><rect x="180" y="230" width="664" height="450" rx="48" fill="#fff"/><path d="M420 800 H604 M512 690 V800" stroke="#fff" stroke-width="56" stroke-linecap="round"/><path d="M290 360 H560 M290 450 H500 M290 540 H540" stroke="#1f4fd8" stroke-width="40" stroke-linecap="round"/><circle cx="700" cy="560" r="130" fill="#f2e94e"/><circle cx="700" cy="500" r="20" fill="#0b1a4a"/><path d="M700 550 V620" stroke="#0b1a4a" stroke-width="40" stroke-linecap="round"/></svg>
@@ -1130,8 +1207,8 @@
       </p>
       <div class="dl" data-tool="sysinfo">
         <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
-        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small></a>
-        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
       </div>
       <details>
         <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
@@ -1150,8 +1227,10 @@
         <a href="https://github.com/koulaxizis/soffitta/releases/tag/sysinfo-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
         · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/sysinfo"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
         · <a href="https://useoros.online/?open=settings"><span lang="en">Also inside orOS (Settings › Device)</span><span lang="el">Και μέσα στο orOS (Settings › Device)</span></a>
+        <span class="count" data-count="sysinfo" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
       </p>
     </div>
+    <button class="shot" type="button" data-shot="sysinfo" aria-label="Bigger picture" data-label-en="Bigger picture: System info" data-label-el="Μεγαλύτερη εικόνα: Πληροφορίες συστήματος"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/sysinfo-en-dark.png"><img src="/shots/sysinfo-en-light.png" alt="The System info window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/sysinfo-el-dark.png"><img src="/shots/sysinfo-el-light.png" alt="Το παράθυρο: Πληροφορίες συστήματος" loading="lazy" decoding="async"></picture></button>
   </article>
 </section>
 
@@ -1162,6 +1241,7 @@
     <li><b lang="en">Nothing leaves your computer</b><b lang="el">Τίποτα δεν φεύγει από τον υπολογιστή</b><span lang="en">No account, no internet needed, no tracking.</span><span lang="el">Χωρίς λογαριασμό, χωρίς ίντερνετ, χωρίς παρακολούθηση.</span></li>
     <li><b lang="en">Settings next to the app</b><b lang="el">Ρυθμίσεις δίπλα στην εφαρμογή</b><span lang="en">A small file beside the app. Delete both and nothing is left behind.</span><span lang="el">Ένα μικρό αρχείο δίπλα της. Τα σβήνεις και δεν μένει τίποτα.</span></li>
     <li><b lang="en">English and Greek</b><b lang="el">Ελληνικά και αγγλικά</b><span lang="en">Light and dark follow your system.</span><span lang="el">Φωτεινό και σκοτεινό θέμα ακολουθούν το σύστημα.</span></li>
+    <li><b lang="en">«Not tried yet»</b><b lang="el">«Δοκιμαστικό»</b><span lang="en">On a download button: that version builds and passes its checks, but nobody has opened it on a real computer of that system yet. It goes away once it has been tried.</span><span lang="el">Σε κουμπί λήψης: η έκδοση φτιάχνεται και περνά τους ελέγχους, αλλά δεν την έχει ανοίξει ακόμα κανείς σε πραγματικό υπολογιστή με αυτό το σύστημα. Φεύγει μόλις δοκιμαστεί.</span></li>
   </ul>
 </section>
 <section aria-labelledby="more">
@@ -1183,6 +1263,18 @@
 </footer>
 </div>
 
+<dialog class="shot-view" id="shot-view" aria-label="Picture">
+  <img alt="">
+  <form method="dialog"><button type="submit" class="close"><span lang="en">Close</span><span lang="el">Κλείσιμο</span></button></form>
+</dialog>
+
+<div class="thanks" id="thanks" role="status" hidden>
+  <span aria-hidden="true">⬇</span>
+  <span lang="en">Your download has started. If you find it useful, <a href="/support/">support Soffitta</a>.</span>
+  <span lang="el">Η λήψη ξεκίνησε. Αν σου φανεί χρήσιμο, <a href="/support/">στήριξε το Soffitta</a>.</span>
+  <button type="button" class="close" id="thanks-close"><span lang="en">Close</span><span lang="el">Κλείσιμο</span></button>
+</div>
+
 <button class="top" id="to-top" type="button" aria-label="Back to top" data-label-el="Επιστροφή στην κορυφή" data-label-en="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <script>
@@ -1200,6 +1292,9 @@
     btn.setAttribute('aria-label', lang === 'en' ? 'Ελληνικά' : 'English');
     var top = document.getElementById('to-top');
     top.setAttribute('aria-label', top.dataset['label' + (lang === 'el' ? 'El' : 'En')]);
+    document.querySelectorAll('[data-label-el]').forEach(function (b) {
+      if (b.id !== 'to-top') b.setAttribute('aria-label', b.dataset['label' + (lang === 'el' ? 'El' : 'En')]);
+    });
     document.querySelectorAll('a[data-href-el]').forEach(function (a) {
       if (!a.dataset.hrefEn) a.dataset.hrefEn = a.getAttribute('href');
       a.setAttribute('href', lang === 'el' ? a.dataset.hrefEl : a.dataset.hrefEn);
@@ -1209,11 +1304,17 @@
   try { stored = localStorage.getItem('lang'); } catch (e) {}
   var param = new URLSearchParams(location.search).get('lang');
   var browser = (navigator.language || '').toLowerCase().indexOf('el') === 0 ? 'el' : 'en';
-  apply(param === 'el' || param === 'en' ? param : (stored === 'el' || stored === 'en' ? stored : browser));
+  // The Greek page has its own address (/el/, written from this file by tools/build_el.py).
+  var greekPage = /^\/el(\/|$)/.test(location.pathname);
+  apply(param === 'el' || param === 'en' ? param : (greekPage ? 'el' : (stored === 'el' || stored === 'en' ? stored : browser)));
   btn.addEventListener('click', function () {
     var next = root.lang === 'en' ? 'el' : 'en';
-    apply(next);
     try { localStorage.setItem('lang', next); } catch (e) {}
+    if (location.protocol.indexOf('http') === 0 && (greekPage ? next === 'en' : next === 'el')) {
+      location.href = (next === 'el' ? '/el/' : '/') + location.hash;
+      return;
+    }
+    apply(next);
   });
 
   // Put the download for this computer's system first and make it the main button.
@@ -1244,7 +1345,43 @@
     var li = document.getElementById('dl-count');
     li.querySelectorAll('.n').forEach(function (b) { b.textContent = d.total.toLocaleString('el-GR'); });
     li.hidden = false;
+    // The same numbers on each tool's card.
+    document.querySelectorAll('[data-count]').forEach(function (c) {
+      var n = d.tools && d.tools[c.dataset.count];
+      if (!(n > 0)) return;
+      c.querySelectorAll('.n').forEach(function (b) { b.textContent = n.toLocaleString('el-GR'); });
+      c.hidden = false;
+    });
   }).catch(function () {});
+
+  // Bigger picture of a tool: the picture shown on its card (language and light/dark), in a dialog.
+  var view = document.getElementById('shot-view');
+  document.querySelectorAll('.shot').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var img = Array.prototype.filter.call(b.querySelectorAll('img'), function (i) { return i.offsetParent !== null; })[0];
+      if (!img || !view.showModal) return;
+      var big = view.querySelector('img');
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      view.showModal();
+    });
+  });
+  view.addEventListener('click', function (e) { if (e.target === view) view.close(); });
+
+  // After a download starts: a quiet note with a link to the support page, once per visit. It blocks nothing.
+  var thanks = document.getElementById('thanks');
+  var shown = false;
+  try { shown = sessionStorage.getItem('thanks') === '1'; } catch (e) {}
+  document.querySelectorAll('.dl a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (shown) return;
+      shown = true;
+      try { sessionStorage.setItem('thanks', '1'); } catch (e) {}
+      setTimeout(function () { thanks.hidden = false; }, 600);
+    });
+  });
+  document.getElementById('thanks-close').addEventListener('click', function () { thanks.hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !thanks.hidden && !view.open) thanks.hidden = true; });
 
   // Retire the service worker of the old site.
   if ('serviceWorker' in navigator) {
