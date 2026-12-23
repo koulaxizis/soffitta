@@ -6,7 +6,8 @@ name: Hub catalog
 # releases (tools/sync_site_versions.py): a tool's buttons only move once its new release
 # exists. Runs after every tool workflow on main (that is when a new release can appear), on
 # changes to its sources, every six hours, and by hand. A new tool's workflow name goes in the
-# list below.
+# list below. Then it writes the homepage's «What's new» from the published changelogs
+# (tools/build_news.py) and the Greek homepage el/index.html from index.html (tools/build_el.py).
 on:
   workflow_run:
     workflows:
@@ -35,7 +36,7 @@ on:
     branches: [main]
   push:
     branches: [main]
-    paths: ["index.html", "apps/*/README.md", "apps/*/CHANGELOG.el.md", "tools/build_catalog.py", ".github/workflows/catalog.yml"]
+    paths: ["index.html", "apps/*/README.md", "apps/*/CHANGELOG.el.md", "tools/build_catalog.py", "tools/build_news.py", "tools/build_el.py", ".github/workflows/catalog.yml"]
   schedule:
     - cron: "41 */6 * * *"
   workflow_dispatch:
@@ -61,12 +62,16 @@ jobs:
         run: python3 tools/build_catalog.py
       - name: Point the site at the published releases
         run: python3 tools/sync_site_versions.py
+      - name: What's new and the Greek homepage
+        run: |
+          python3 tools/build_news.py
+          python3 tools/build_el.py
       - name: Commit when changed
         run: |
-          if git diff --quiet -- catalog.json index.html llms.txt README.md; then echo "No change"; exit 0; fi
+          if git diff --quiet -- catalog.json index.html el/index.html llms.txt README.md && [ -z "$(git status --porcelain -- el)" ]; then echo "No change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add catalog.json index.html llms.txt README.md
+          git add catalog.json index.html el/index.html llms.txt README.md
           git commit -m "Update the Hub catalog and the site's download links"
           for i in 1 2 3 4; do
             git push && exit 0
