@@ -4,7 +4,7 @@ Made by code from the tools' real windows, as approved by Chris on 2026-12-23 (s
 Needs Node with Playwright (Chromium), Python 3 with NumPy, and FFmpeg. Everything is written to `tools/video/work/` (not kept in git).
 
 1. `node tools/video/prep.js`: the Shutdown timer and Junk cleaner screens before and after the clicks, the click targets (`targets.json`), and copies of the card pictures from `shots/`.
-2. `python3 tools/video/music.py`: the quiet 96 BPM loop (`music.wav`), synthesised here.
+2. Music: since 2026-12-23 the videos use the Audio Works piece written to these cuts (orOS disk Claude/Κοινό/shared/music-2026-12-23/soffitta-music.zip, `soffitta.wav`, -18 LUFS, 30.000 s). Licence CC BY-NC-SA 4.0 (`video/MUSIC-LICENCE.txt`), credit «Music made in orOS Studio with NULL JSFX», shown in the video dialog. Put it in `work/music.wav`. The first version's synthesised loop is still made by `python3 tools/video/music.py`.
 3. `node tools/video/rec.js el h`, `en h`, `el v`, `en v`: the four silent videos (16:9 and 9:16).
 4. Add the music and put the result on the site:
 
