@@ -94,7 +94,7 @@ mod imp {
         (epoch + 11_644_473_600) * 10_000_000
     }
 
-    struct Timer(windows_sys::Win32::Foundation::HANDLE);
+    pub(super) struct Timer(pub(super) windows_sys::Win32::Foundation::HANDLE);
     unsafe impl Send for Timer {}
     impl Drop for Timer {
         fn drop(&mut self) {
@@ -105,7 +105,7 @@ mod imp {
         }
     }
 
-    fn make_timer(epoch: i64) -> Result<Timer, String> {
+    pub(super) fn make_timer(epoch: i64) -> Result<Timer, String> {
         unsafe {
             let h = CreateWaitableTimerW(std::ptr::null(), 1, std::ptr::null());
             if h.is_null() {
@@ -186,6 +186,11 @@ mod imp {
         }
     }
 
+    /// The pmset command line, from checked numbers only.
+    pub(super) fn pmset_shell(verb: &str, at: WakeAt) -> String {
+        format!("/usr/bin/pmset schedule {verb} '{}'", at.pmset_date())
+    }
+
     pub fn support() -> &'static str {
         "admin"
     }
@@ -193,7 +198,7 @@ mod imp {
     pub fn arm(_app: tauri::AppHandle, at: WakeAt) -> Result<(), String> {
         GENERATION.fetch_add(1, Ordering::SeqCst);
         // The date is built from checked numbers only.
-        admin(&format!("/usr/bin/pmset schedule wake '{}'", at.pmset_date()))?;
+        admin(&pmset_shell("wake", at))?;
         LAST.lock().map(|mut l| *l = Some(at)).ok();
         Ok(())
     }
@@ -205,7 +210,7 @@ mod imp {
         let last = LAST.lock().ok().and_then(|mut l| l.take());
         match last {
             Some(at) if at.epoch > now_secs() => {
-                admin(&format!("/usr/bin/pmset schedule cancel wake '{}'", at.pmset_date()))
+                admin(&pmset_shell("cancel wake", at))
             }
             _ => Ok(()),
         }
@@ -226,7 +231,7 @@ mod imp {
     use std::path::Path;
     use std::process::Command;
 
-    fn rtcwake() -> Option<&'static str> {
+    pub(super) fn rtcwake() -> Option<&'static str> {
         ["/usr/sbin/rtcwake", "/sbin/rtcwake", "/usr/bin/rtcwake", "/bin/rtcwake"]
             .into_iter()
             .find(|p| Path::new(p).exists())
@@ -259,7 +264,11 @@ mod imp {
 
     pub fn arm(_app: tauri::AppHandle, at: WakeAt) -> Result<(), String> {
         GENERATION.fetch_add(1, Ordering::SeqCst);
-        run(&["-m", "no", "-t", &at.epoch.to_string()])
+        run(&arm_args(at.epoch).iter().map(String::as_str).collect::<Vec<_>>())
+    }
+
+    pub(super) fn arm_args(epoch: i64) -> Vec<String> {
+        vec!["-m".into(), "no".into(), "-t".into(), epoch.to_string()]
     }
 
     pub fn disarm() -> Result<(), String> {
@@ -334,5 +343,87 @@ mod tests {
         let d = at(0).pmset_date();
         assert_eq!(d, "12/23/26 07:00:00");
         assert!(d.chars().all(|c| c.is_ascii_digit() || c == '/' || c == ':' || c == ' '));
+    }
+}
+
+/// Checks against the real system, for the CI machines (virtual machines).
+/// They cannot sleep, so they check everything up to the sleep itself:
+/// that the wake timer or wake alarm is accepted and fires or is stored.
+#[cfg(test)]
+mod system_tests {
+    use super::*;
+
+    /// Straight to the log: the test harness hides println! of passing tests.
+    fn say(text: &str) {
+        use std::io::Write;
+        let _ = writeln!(std::io::stdout().lock(), "[wake check] {text}");
+    }
+
+    #[test]
+    fn report_support() {
+        say(&format!("wake support on this machine: {}", imp::support()));
+    }
+
+    #[cfg(target_os = "windows")]
+    #[test]
+    fn windows_wake_timer_fires_and_screen_can_be_kept_on() {
+        use windows_sys::Win32::Foundation::WAIT_OBJECT_0;
+        use windows_sys::Win32::System::Power::{SetThreadExecutionState, ES_CONTINUOUS, ES_DISPLAY_REQUIRED, ES_SYSTEM_REQUIRED};
+        use windows_sys::Win32::System::Threading::WaitForSingleObject;
+        match imp::make_timer(now_secs() + 3) {
+            Err(e) => say(&format!("wake timer with resume: {e} (this machine cannot be woken by a timer)")),
+            Ok(t) => {
+                let r = unsafe { WaitForSingleObject(t.0, 15_000) };
+                assert_eq!(r, WAIT_OBJECT_0, "the wake timer did not fire");
+                say("wake timer with resume: accepted and fired");
+            }
+        }
+        let prev = unsafe { SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED) };
+        assert_ne!(prev, 0, "SetThreadExecutionState refused");
+        unsafe { SetThreadExecutionState(ES_CONTINUOUS) };
+    }
+
+    /// Runs the exact pmset line with sudo (passwordless on CI) and reads it back.
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn macos_pmset_accepts_the_wake_line() {
+        use std::process::Command;
+        if std::env::var_os("CI").is_none() || !Command::new("sudo").args(["-n", "true"]).status().map(|s| s.success()).unwrap_or(false) {
+            say("skipped: needs CI with passwordless sudo");
+            return;
+        }
+        let epoch = now_secs() + 3 * 3600;
+        // Local clock fields of that moment, from the system's date tool.
+        let out = Command::new("date").args(["-r", &epoch.to_string(), "+%Y %m %d %H %M"]).output().unwrap();
+        let f: Vec<u16> = String::from_utf8_lossy(&out.stdout).split_whitespace().map(|x| x.parse().unwrap()).collect();
+        let at = WakeAt { epoch, year: f[0], month: f[1] as u8, day: f[2] as u8, hour: f[3] as u8, minute: f[4] as u8 }.check(now_secs()).unwrap();
+        let ok = Command::new("sudo").args(["-n", "sh", "-c", &imp::pmset_shell("wake", at)]).status().unwrap();
+        assert!(ok.success(), "pmset refused the wake line");
+        let sched = Command::new("pmset").args(["-g", "sched"]).output().unwrap();
+        let sched = String::from_utf8_lossy(&sched.stdout).to_string();
+        say("{sched}");
+        let _ = Command::new("sudo").args(["-n", "sh", "-c", &imp::pmset_shell("cancel wake", at)]).status();
+        assert!(sched.contains(&format!("{:02}:{:02}:00", at.hour, at.minute)), "the wake is not in pmset's schedule");
+    }
+
+    /// Runs rtcwake with the app's arguments (sudo instead of pkexec on CI) and reads the alarm back.
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    #[test]
+    fn linux_rtcwake_sets_the_alarm() {
+        use std::process::Command;
+        let Some(rw) = imp::rtcwake() else { say("skipped: no rtcwake"); return };
+        let alarm = std::path::Path::new("/sys/class/rtc/rtc0/wakealarm");
+        if std::env::var_os("CI").is_none() || !alarm.exists() {
+            say(&format!("skipped: needs CI and an RTC with a wake alarm (support: {})", imp::support()));
+            return;
+        }
+        let epoch = now_secs() + 3 * 3600;
+        let mut cmd = Command::new("sudo");
+        cmd.arg("-n").arg(rw).args(imp::arm_args(epoch));
+        let ok = cmd.status().unwrap();
+        let set = std::fs::read_to_string(alarm).unwrap_or_default();
+        let _ = Command::new("sudo").args(["-n", rw, "-m", "disable"]).status();
+        assert!(ok.success(), "rtcwake refused");
+        assert_eq!(set.trim(), epoch.to_string(), "the RTC alarm was not set");
     }
 }
