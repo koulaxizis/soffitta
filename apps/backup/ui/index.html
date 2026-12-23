@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost">
 <title>Simple backup</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="win.css">
 </head>
-<body>
+<body data-drop>
 <main>
   <header>
     <h1 id="title">Απλό backup</h1>
@@ -19,6 +20,7 @@
       <span id="whatLabel" class="label">Τι να κρατάω</span>
       <ul id="sources" class="paths"></ul>
       <button id="addSource" class="ghost add" type="button">+ Πρόσθεσε φάκελο</button>
+      <span id="dropHint" class="muted">ή σύρε φακέλους εδώ</span>
     </div>
 
     <div class="field">
@@ -66,11 +68,12 @@
       <ul id="snaps" class="snaps"></ul>
     </div>
 
-    <button id="go" class="primary" type="button">Backup τώρα</button>
+    <button id="go" data-main class="primary" type="button">Backup τώρα</button>
   </section>
 
   <p id="error" class="error" role="alert" hidden></p>
 </main>
 <script src="app.js"></script>
+<script src="win.js"></script>
 </body>
 </html>

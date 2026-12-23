@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost">
 <title>QR code</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="win.css">
 </head>
-<body>
+<body data-drop>
 <main>
   <header>
     <h1 id="title">QR</h1>
@@ -50,13 +51,14 @@
     <div class="code"><canvas id="canvas" width="264" height="264" aria-label="QR"></canvas><p class="muted center" id="hint"></p></div>
 
     <div class="three-btn">
-      <button id="png" type="button" class="primary">PNG</button>
+      <button id="png" data-main type="button" class="primary">PNG</button>
       <button id="svg" type="button">SVG</button>
       <button id="copy" type="button"></button>
     </div>
     <button id="printBtn" type="button" hidden></button>
     <button id="readBtn" class="link left" type="button"></button>
   </section>
+  <p id="error" class="error" role="alert" hidden></p>
   <p id="toast" class="toast" role="status" hidden></p>
 </main>
 <div class="printcard" id="printCard" aria-hidden="true">
@@ -70,5 +72,6 @@
 </div>
 <script src="base.js"></script>
 <script src="app.js"></script>
+<script src="win.js"></script>
 </body>
 </html>

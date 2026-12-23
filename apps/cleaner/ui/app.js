@@ -5,7 +5,7 @@
       title: 'Junk cleaner', other: 'ΕΛ', canFree: 'You can free up', scanning: 'Checking…',
       clean: (s) => 'Clean selected (' + s + ')', nothing: 'Nothing selected', sure: (s) => 'Delete ' + s + ' for good?',
       no: 'No', yes: 'Yes, delete', cleaning: 'Cleaning…', freed: (s) => 'Freed ' + s, again: 'Check again',
-      skipped: (n) => n + ' skipped (in use)', failed: 'Something went wrong. Nothing else was deleted.',
+      skipped: (n) => n + ' skipped (in use)', failed: 'The cleaning stopped part-way; nothing else was deleted. Close open programs and press Check again.',
       cats: {
         temp: ['Temporary files', 'Older than 1 day'],
         thumbs: ['Thumbnails', 'Made again when needed'],
@@ -34,7 +34,7 @@
       title: 'Καθαρισμός άχρηστων', other: 'EN', canFree: 'Μπορείς να ελευθερώσεις', scanning: 'Έλεγχος…',
       clean: (s) => 'Καθάρισε τα επιλεγμένα (' + s + ')', nothing: 'Δεν επέλεξες τίποτα', sure: (s) => 'Οριστική διαγραφή ' + s + ';',
       no: 'Όχι', yes: 'Ναι, διαγραφή', cleaning: 'Καθαρισμός…', freed: (s) => 'Ελευθερώθηκαν ' + s, again: 'Νέος έλεγχος',
-      skipped: (n) => n + ' παραλείφθηκαν (σε χρήση)', failed: 'Κάτι πήγε στραβά. Δεν διαγράφηκε τίποτα άλλο.',
+      skipped: (n) => n + ' παραλείφθηκαν (σε χρήση)', failed: 'Το καθάρισμα σταμάτησε στη μέση· δεν διαγράφηκε τίποτα άλλο. Κλείσε τα ανοιχτά προγράμματα και πάτα Νέος έλεγχος.',
       cats: {
         temp: ['Προσωρινά αρχεία', 'Παλιότερα από 1 μέρα'],
         thumbs: ['Μικρογραφίες', 'Ξαναφτιάχνονται όταν χρειαστούν'],
@@ -241,7 +241,7 @@
     st.busy = true; st.phase = 'pick'; $('error').hidden = true;
     paint();
     return Promise.all([call('scan', { ids: IDS }).then((found) => { st.found = found; }), readSpace()]).catch(showError)
-      .finally(() => { st.busy = false; paint(); $('cleanBtn').focus(); });
+      .finally(() => { st.busy = false; paint(); });
   }
 
   function clean() {

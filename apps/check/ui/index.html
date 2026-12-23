@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost">
 <title>File check</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="win.css">
 </head>
 <body>
 <main>
@@ -18,8 +19,8 @@
     <div class="drop" id="drop">
       <p class="muted" id="dropText"></p>
       <div class="file" id="file" hidden><b id="name"></b><span class="muted" id="size"></span></div>
-      <button id="pick" class="pick" type="button"></button>
-      <div class="prog" id="prog" hidden><div class="bar"><i id="barFill"></i></div><span id="pct">0%</span><button id="stop" type="button"></button></div>
+      <button id="pick" data-main class="pick" type="button"></button>
+      <div class="prog" id="prog" hidden><div class="bar"><i id="barFill"></i></div><span id="pct">0%</span><button id="stop" data-esc type="button"></button></div>
       <button id="pickFolder" class="link" type="button"></button>
     </div>
 
@@ -44,5 +45,6 @@
 </main>
 <script src="vendor/hash-core.js"></script>
 <script src="app.js"></script>
+<script src="win.js"></script>
 </body>
 </html>

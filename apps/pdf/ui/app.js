@@ -14,7 +14,7 @@
       rotNote: 'Drag ⠿ to change the order. ⟳ turns a page (pictures) or every page of a file by a quarter.',
       bad: { protected: 'Locked with a password', broken: 'Not a readable PDF', kind: 'Not supported' },
       done: (d) => d.files > 1 ? d.files + ' files saved' : 'Saved · ' + d.pages + (d.pages === 1 ? ' page' : ' pages'), show: 'Show in folder',
-      err: { same: 'Choose another name: that is one of the files you are using.', range: (r) => 'Check the pages: “' + r + '” is not in this PDF.', other: 'It could not be made. ' }
+      err: { same: 'Choose another name: that is one of the files you are using.', range: (r) => 'Check the pages: “' + r + '” is not in this PDF.', other: 'The PDF was not made. Check that the files open in another program and that the folder you save to is not read-only, then try again.' }
     },
     el: {
       title: 'PDF', other: 'EN', modes: { images: 'Εικόνες → PDF', merge: 'Ένωση PDF', split: 'Χωρισμός PDF' },
@@ -28,7 +28,7 @@
       rotNote: 'Σύρε το ⠿ για να αλλάξεις τη σειρά. Το ⟳ στρίβει μια σελίδα (εικόνες) ή όλες τις σελίδες ενός αρχείου κατά ένα τέταρτο.',
       bad: { protected: 'Κλειδωμένο με κωδικό', broken: 'Δεν διαβάζεται ως PDF', kind: 'Δεν υποστηρίζεται' },
       done: (d) => d.files > 1 ? 'Αποθηκεύτηκαν ' + d.files + ' αρχεία' : 'Αποθηκεύτηκε · ' + d.pages + (d.pages === 1 ? ' σελίδα' : ' σελίδες'), show: 'Εμφάνιση στον φάκελο',
-      err: { same: 'Διάλεξε άλλο όνομα: αυτό είναι ένα από τα αρχεία που χρησιμοποιείς.', range: (r) => 'Έλεγξε τις σελίδες: το «' + r + '» δεν υπάρχει σε αυτό το PDF.', other: 'Δεν έγινε. ' }
+      err: { same: 'Διάλεξε άλλο όνομα: αυτό είναι ένα από τα αρχεία που χρησιμοποιείς.', range: (r) => 'Έλεγξε τις σελίδες: το «' + r + '» δεν υπάρχει σε αυτό το PDF.', other: 'Το PDF δεν φτιάχτηκε. Δες ότι τα αρχεία ανοίγουν σε άλλο πρόγραμμα και ότι ο φάκελος αποθήκευσης δεν είναι μόνο για ανάγνωση, και ξαναδοκίμασε.' }
     }
   };
   const ui = { lang: S.lang, mode: 'images', a4: true, small: false };
@@ -136,7 +136,7 @@
     $('go').textContent = L.go[m];
     const need = m === 'merge' ? 2 : 1;
     $('go').disabled = busy || usable().length < need || (m === 'split' && $('some').checked && !$('ranges').value.trim());
-    $('error').hidden = !error; $('error').textContent = error;
+    $('error').hidden = !error; $('error').textContent = error; $('error').toggleAttribute('data-noreport', error !== L.err.other);
     $('done').hidden = !done;
     if (done) { $('doneText').textContent = L.done(done); $('show').textContent = L.show; }
   }
@@ -162,7 +162,7 @@
       const msg = String(e);
       if (msg === 'same') error = L.err.same;
       else if (msg.startsWith('range:')) error = L.err.range(msg.slice(6) || $('ranges').value);
-      else error = L.err.other + msg;
+      else error = L.err.other;
     }
     busy = false; paint();
   }

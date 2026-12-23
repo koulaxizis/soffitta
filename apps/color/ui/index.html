@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost">
 <title>Colour picker</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="win.css">
 </head>
 <body>
 <main>
@@ -26,7 +27,7 @@
       <span class="aa" id="onBlack">Aa</span>
       <span class="muted" id="contrastText"></span>
     </div>
-    <button id="pick" class="primary" type="button"></button>
+    <button id="pick" data-main class="primary" type="button"></button>
     <div class="field" id="recentBox">
       <span class="label" id="recentLabel"></span>
       <div class="recent" id="recent"></div>
@@ -38,5 +39,6 @@
 </main>
 <script src="base.js"></script>
 <script src="app.js"></script>
+<script src="win.js"></script>
 </body>
 </html>

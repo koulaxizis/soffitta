@@ -4,7 +4,7 @@
   const TEXT = {
     en: {
       title: 'Clean text', other: 'ΕΛ', paste: 'Paste', copy: 'Copy', copied: 'Copied as plain text', undo: 'Undo', clear: 'Clear',
-      ph: 'Paste or type text here. It loses its formatting; the buttons below tidy it up.',
+      ph: 'Paste or type text here, or drag in a .txt file. It loses its formatting; the buttons below tidy it up.',
       ops: { greeklish: 'Greeklish', noEmoji: 'No emoji', spaces: 'Extra spaces', joinLines: 'Join lines', noEmptyLines: 'Empty lines', noAccents: 'No accents', upper: 'CAPITALS', lower: 'small', title: 'Every Word', sentence: 'Sentence', sortLines: 'Sort A→Z', noRepeats: 'Repeated lines' },
       tips: {
         spaces: 'One space between words, no spaces at line ends, no piles of empty lines',
@@ -17,11 +17,11 @@
         sortLines: 'Puts the lines in order, A to Z (2 before 10)', noRepeats: 'Keeps each line once, where it first appears'
       },
       find: 'Find', findPh: 'Find…', byPh: 'Replace with…', replace: 'Replace all', found: (n) => (n ? n + ' found' : 'Not found'), replaced: (n) => n + ' replaced',
-      counts: (c) => c.chars + ' characters · ' + c.words + ' words · ' + c.lines + ' lines' + (c.words ? ' · about ' + readMin(c.words) + ' min to read' : ''), empty: 'Nothing to copy yet'
+      counts: (c) => c.chars + ' characters · ' + c.words + ' words · ' + c.lines + ' lines' + (c.words ? ' · about ' + readMin(c.words) + ' min to read' : ''), empty: 'Nothing to copy yet', tooBig: 'This text is too long (over 5 MB). Paste a smaller part.', noPaste: 'Nothing could be pasted. Copy the text again in the other program, then press Paste.', notText: 'Only plain-text files open here (.txt, .md, .csv). For Word or PDF, copy the text from there and press Paste.', noCopy: 'It was not copied. Select the text in the box and press Ctrl+C.'
     },
     el: {
       title: 'Καθαρό κείμενο', other: 'EN', paste: 'Επικόλληση', copy: 'Αντιγραφή', copied: 'Αντιγράφηκε ως απλό κείμενο', undo: 'Αναίρεση', clear: 'Καθαρισμός',
-      ph: 'Επικόλλησε ή γράψε κείμενο εδώ. Χάνει τη μορφοποίησή του, και τα κουμπιά από κάτω το συμμαζεύουν.',
+      ph: 'Επικόλλησε ή γράψε κείμενο εδώ, ή σύρε μέσα ένα αρχείο .txt. Χάνει τη μορφοποίησή του, και τα κουμπιά από κάτω το συμμαζεύουν.',
       ops: { greeklish: 'Greeklish', noEmoji: 'No emoji', spaces: 'Περιττά κενά', joinLines: 'Ένωση γραμμών', noEmptyLines: 'Κενές γραμμές', noAccents: 'Χωρίς τόνους', upper: 'ΚΕΦΑΛΑΙΑ', lower: 'πεζά', title: 'Κάθε Λέξη', sentence: 'Πρόταση', sortLines: 'Ταξινόμηση Α→Ω', noRepeats: 'Διπλές γραμμές' },
       tips: {
         spaces: 'Ένα κενό ανάμεσα στις λέξεις, χωρίς κενά στο τέλος των γραμμών και χωρίς σωρό από κενές γραμμές',
@@ -34,7 +34,7 @@
         sortLines: 'Βάζει τις γραμμές σε σειρά, Α ως Ω (το 2 πριν από το 10)', noRepeats: 'Κρατά κάθε γραμμή μία φορά, εκεί που πρωτοεμφανίζεται'
       },
       find: 'Εύρεση', findPh: 'Βρες…', byPh: 'Βάλε στη θέση του…', replace: 'Αλλαγή όλων', found: (n) => (n ? 'βρέθηκαν ' + n : 'δεν βρέθηκε'), replaced: (n) => 'Αντικαταστάθηκαν ' + n,
-      counts: (c) => c.chars + ' χαρακτήρες · ' + c.words + ' λέξεις · ' + c.lines + ' γραμμές' + (c.words ? ' · ανάγνωση περίπου ' + readMin(c.words) + '′' : ''), empty: 'Δεν υπάρχει ακόμα κείμενο'
+      counts: (c) => c.chars + ' χαρακτήρες · ' + c.words + ' λέξεις · ' + c.lines + ' γραμμές' + (c.words ? ' · ανάγνωση περίπου ' + readMin(c.words) + '′' : ''), empty: 'Δεν υπάρχει ακόμα κείμενο', tooBig: 'Το κείμενο είναι πολύ μεγάλο (πάνω από 5 MB). Επικόλλησε ένα μικρότερο κομμάτι.', noPaste: 'Δεν επικολλήθηκε τίποτα. Αντίγραψε ξανά το κείμενο στο άλλο πρόγραμμα και πάτα Επικόλληση.', notText: 'Εδώ ανοίγουν μόνο αρχεία απλού κειμένου (.txt, .md, .csv). Για Word ή PDF, αντίγραψε το κείμενο από εκεί και πάτα Επικόλληση.', noCopy: 'Δεν αντιγράφηκε. Διάλεξε το κείμενο στο κουτί και πάτα Ctrl+C.'
     }
   };
   const ui = { lang: S.lang };
@@ -129,14 +129,19 @@
     if (b && box.value && OPS[b.dataset.op]) setText(OPS[b.dataset.op](box.value), true);
   });
   $('paste').addEventListener('click', () => {
-    const put = (v) => { if (typeof v === 'string') setText(v, true); box.focus(); };
-    S.call('paste').then(put, () => (navigator.clipboard ? navigator.clipboard.readText().then(put, () => {}) : null));
+    const put = (v) => { $('error').hidden = true; if (typeof v === 'string') setText(v, true); box.focus(); };
+    const no = (key) => { $('error').textContent = t()[key]; $('error').toggleAttribute('data-noreport', key !== 'noPaste'); $('error').hidden = false; };
+    S.call('paste').then(put, (e) => (String(e) === 'too big' ? no('tooBig') : navigator.clipboard ? navigator.clipboard.readText().then(put, () => no('noPaste')) : no('noPaste')));
   });
   $('copy').addEventListener('click', () => {
     if (!box.value) { toast(t().empty); return; }
-    const done = () => toast(t().copied);
-    S.call('copy', { text: box.value }).then(done, () => S.copy(box.value).then(done));
+    const done = () => { $('error').hidden = true; toast(t().copied); };
+    S.call('copy', { text: box.value }).then(done, () => S.copy(box.value).then(done, () => { $('error').textContent = t().noCopy; $('error').removeAttribute('data-noreport'); $('error').hidden = false; }));
   });
+  S.T && S.T.event.listen('tauri://drag-drop', (e) => S.call('open_text', { paths: (e.payload && e.payload.paths) || [] }).then((v) => { $('error').hidden = true; setText(v, true); box.focus(); }, (err) => {
+    $('error').textContent = String(err) === 'too big' ? t().tooBig : t().notText;
+    $('error').setAttribute('data-noreport', ''); $('error').hidden = false;
+  }));
   $('undo').addEventListener('click', () => { if (history.length) { box.value = history.pop(); paint(); } });
   $('clear').addEventListener('click', () => setText('', true));
   box.addEventListener('input', paint);

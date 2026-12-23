@@ -323,9 +323,10 @@ fn valid_kind(kind: &str) -> bool {
     kind == "eyes" || kind == "stand"
 }
 
-/// Shows the small card. It takes no focus and blocks nothing.
+/// Shows the small card. It takes no focus and blocks nothing. Async: on Windows a window made
+/// from a synchronous command waits on the thread that has to draw it, and everything stops.
 #[tauri::command]
-fn show_card(app: tauri::AppHandle, kind: String, lang: String, every: u32) -> Result<(), String> {
+async fn show_card(app: tauri::AppHandle, kind: String, lang: String, every: u32) -> Result<(), String> {
     if !valid_kind(&kind) || ![30, 45, 60].contains(&every) {
         return Err("bad reminder".into());
     }
@@ -430,6 +431,11 @@ fn portable_dir() -> Option<PathBuf> {
     Some(dir)
 }
 
+/// The settings file, for the window's size, place and text size.
+fn settings_path() -> Option<std::path::PathBuf> {
+    portable_dir().map(|d| d.join(SETTINGS_FILE))
+}
+
 #[tauri::command]
 fn load_settings() -> Option<String> {
     let text = std::fs::read_to_string(portable_dir()?.join(SETTINGS_FILE)).ok()?;
@@ -447,8 +453,10 @@ fn save_settings(json: String) -> Result<(), String> {
     }
     serde_json::from_str::<serde_json::Value>(&json).map_err(|e| e.to_string())?;
     let path = portable_dir().ok_or("no folder")?.join(SETTINGS_FILE);
-    std::fs::write(path, json).map_err(|e| e.to_string())
+    std::fs::write(&path, crate::window::carry(&path, &json)).map_err(|e| e.to_string())
 }
+
+mod window;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -458,6 +466,7 @@ pub fn run() {
     tauri::Builder::default()
         .manage(store)
         .setup(|app| {
+            window::setup(app.handle(), settings_path());
             let pause = MenuItem::with_id(app, "pause", "Pause for 1 hour", true, None::<&str>)?;
             let open = MenuItem::with_id(app, "open", "Open", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
@@ -501,6 +510,9 @@ pub fn run() {
             }
         })
         .invoke_handler(tauri::generate_handler![
+            window::win_ready,
+            window::win_zoom,
+            window::report_problem,
             samples,
             show_card,
             hide_card,

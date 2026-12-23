@@ -97,6 +97,8 @@ fn hotkey() -> tauri_plugin_global_shortcut::Shortcut {
     Shortcut::new(Some(Modifiers::CONTROL | Modifiers::ALT), Code::KeyS)
 }
 
+mod window;
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
@@ -113,6 +115,7 @@ pub fn run() {
                 .build(),
         )
         .setup(|app| {
+            window::setup(app.handle(), settings::settings_path());
             // Another program may own the key; the button in the window still works then.
             let _ = app.global_shortcut().register(hotkey());
             Ok(())
@@ -121,6 +124,9 @@ pub fn run() {
         .manage(Last::default())
         .manage(Clip::default())
         .invoke_handler(tauri::generate_handler![
+            window::win_ready,
+            window::win_zoom,
+            window::report_problem,
             grab::grab_start,
             grab::grab_frame,
             grab::grab_cancel,

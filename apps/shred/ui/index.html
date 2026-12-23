@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost">
 <title>Secure delete</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="win.css">
 </head>
 <body>
 <main>
@@ -31,7 +32,7 @@
     <p class="muted" id="note"></p>
 
     <div id="go" class="actions">
-      <button id="del" class="danger" type="button"></button>
+      <button id="del" data-main class="danger" type="button"></button>
     </div>
     <div id="confirm" class="confirm" hidden>
       <p id="confirmText"></p>
@@ -40,12 +41,13 @@
     </div>
     <div id="run" class="running" hidden>
       <div class="bar"><i id="barFill"></i></div>
-      <div class="row"><span class="muted" id="runText"></span><button id="stop" type="button"></button></div>
+      <div class="row"><span class="muted" id="runText"></span><button id="stop" data-esc type="button"></button></div>
     </div>
     <p class="done" id="done" role="status" hidden></p>
   </section>
 </main>
 <script src="base.js"></script>
 <script src="app.js"></script>
+<script src="win.js"></script>
 </body>
 </html>

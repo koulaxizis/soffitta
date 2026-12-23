@@ -15,11 +15,20 @@ fn color_picked(app: AppHandle, r: u8, g: u8, b: u8, grab: tauri::State<'_, grab
     let _ = app.emit_to("main", "picked", serde_json::json!({ "r": r, "g": g, "b": b }));
 }
 
+mod window;
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .manage(grab::Grab::default())
+        .setup(|app| {
+            window::setup(app.handle(), settings::settings_path());
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
+            window::win_ready,
+            window::win_zoom,
+            window::report_problem,
             grab::grab_start,
             grab::grab_frame,
             grab::grab_cancel,

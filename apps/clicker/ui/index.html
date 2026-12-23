@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost">
 <title>Auto-clicker</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="win.css">
 </head>
 <body>
 <main>
@@ -56,7 +57,7 @@
       <button id="pick" class="ghost" type="button" hidden>Διάλεξε σημείο</button>
     </div>
 
-    <button id="start" class="primary" type="button">Έναρξη</button>
+    <button id="start" data-main class="primary" type="button">Έναρξη</button>
     <p class="muted center hotkey">
       <label for="hotkey" id="hotkeyLabel">Έναρξη και σταμάτημα από παντού:</label>
       <select id="hotkey"></select>
@@ -75,5 +76,6 @@
   <p id="error" class="error" role="alert" hidden></p>
 </main>
 <script src="app.js"></script>
+<script src="win.js"></script>
 </body>
 </html>

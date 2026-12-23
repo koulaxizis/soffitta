@@ -71,11 +71,17 @@ fn copy_secret(text: String, clip: tauri::State<'_, Clip>) -> Result<(), String>
     Ok(())
 }
 
+mod window;
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .manage(Clip::default())
-        .invoke_handler(tauri::generate_handler![copy_secret, settings::load_settings, settings::save_settings])
+        .setup(|app| {
+            window::setup(app.handle(), settings::settings_path());
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::report_problem, copy_secret, settings::load_settings, settings::save_settings])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Password generator");
 }

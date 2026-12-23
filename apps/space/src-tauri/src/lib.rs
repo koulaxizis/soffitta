@@ -300,7 +300,7 @@ async fn scan(root: PathBuf, app: AppHandle) -> Result<Summary, String> {
     }
     let app2 = app.clone();
     let res = tauri::async_runtime::spawn_blocking(move || {
-        let root = fs::canonicalize(&root).map_err(|e| e.to_string())?;
+        let root = canon(&root).map_err(|e| e.to_string())?;
         if !root.is_dir() {
             return Err("not a folder".to_string());
         }
@@ -354,11 +354,30 @@ async fn find_duplicates(app: AppHandle) -> Result<Vec<Group>, String> {
     res
 }
 
+/// The full, real path, written the way people know it: on Windows without the `\\?\`
+/// prefix that canonicalize() adds (it showed up in the list).
+fn canon(p: &Path) -> std::io::Result<PathBuf> {
+    Ok(plain(fs::canonicalize(p)?))
+}
+
+fn plain(p: PathBuf) -> PathBuf {
+    let s = p.to_string_lossy();
+    if let Some(rest) = s.strip_prefix("\\\\?\\UNC\\") {
+        return PathBuf::from(format!("\\\\{rest}"));
+    }
+    if let Some(rest) = s.strip_prefix("\\\\?\\") {
+        if rest.as_bytes().get(1) == Some(&b':') {
+            return PathBuf::from(rest);
+        }
+    }
+    p
+}
+
 /// Opens the file manager at a file or folder from the last scan.
 #[tauri::command]
 fn show(path: PathBuf, app: AppHandle) -> Result<(), String> {
     // Canonical, so "folder/../.." cannot step outside the scanned folder.
-    let path = fs::canonicalize(&path).map_err(|e| e.to_string())?;
+    let path = canon(&path).map_err(|e| e.to_string())?;
     {
         let st = app.state::<State>();
         let g = st.index.lock().map_err(|_| "busy")?;
@@ -422,6 +441,11 @@ fn portable_dir() -> Option<PathBuf> {
     Some(dir)
 }
 
+/// The settings file, for the window's size, place and text size.
+fn settings_path() -> Option<std::path::PathBuf> {
+    portable_dir().map(|d| d.join(SETTINGS_FILE))
+}
+
 #[tauri::command]
 fn load_settings() -> Option<String> {
     let text = fs::read_to_string(portable_dir()?.join(SETTINGS_FILE)).ok()?;
@@ -439,8 +463,18 @@ fn save_settings(json: String) -> Result<(), String> {
     }
     serde_json::from_str::<serde_json::Value>(&json).map_err(|e| e.to_string())?;
     let path = portable_dir().ok_or("no folder")?.join(SETTINGS_FILE);
-    fs::write(path, json).map_err(|e| e.to_string())
+    fs::write(&path, crate::window::carry(&path, &json)).map_err(|e| e.to_string())
 }
+
+/// The folder dropped on the window; for a dropped file, the folder it is in.
+#[tauri::command]
+fn dropped_folder(paths: Vec<String>) -> Option<String> {
+    let p = std::path::PathBuf::from(paths.first()?);
+    let dir = if p.is_dir() { p } else { p.parent()?.to_path_buf() };
+    dir.is_dir().then(|| dir.to_string_lossy().into_owned())
+}
+
+mod window;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -448,7 +482,15 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .manage(State::default())
+        .setup(|app| {
+            window::setup(app.handle(), settings_path());
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
+            window::win_ready,
+            window::win_zoom,
+            window::report_problem,
+            dropped_folder,
             scan,
             list,
             largest,
@@ -467,6 +509,13 @@ pub fn run() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn paths_lose_the_long_path_prefix() {
+        assert_eq!(plain(PathBuf::from(r"\\?\C:\Users\x")), PathBuf::from(r"C:\Users\x"));
+        assert_eq!(plain(PathBuf::from(r"\\?\UNC\server\share")), PathBuf::from(r"\\server\share"));
+        assert_eq!(plain(PathBuf::from("/home/x")), PathBuf::from("/home/x"));
+    }
 
     fn tmp(name: &str) -> PathBuf {
         let d = std::env::temp_dir().join(format!("soffitta-space-test-{name}-{}", std::process::id()));

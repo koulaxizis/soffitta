@@ -7,7 +7,7 @@
       where: 'Where', pointer: 'Where the pointer is', point: 'A fixed point', pick: 'Pick a point',
       picking: (n) => 'Move the pointer there… ' + n, picked: (x, y) => 'Point ' + x + ', ' + y + ' (pick again)',
       start: 'Start', hint: 'Esc always stops it.', hotkeyLabel: 'Start and stop from anywhere:', stop: (k) => 'Stop (' + k + ' or Esc)', busy: (k) => k + ' is taken by another program; pick another key or use the buttons.', remain: (n) => n.toLocaleString('en-GB') + ' left',
-      startsIn: 'Starts in', clicks: 'Clicks', failed: 'Could not click. On macOS allow it in Privacy & Security → Accessibility.'
+      startsIn: 'Starts in', clicks: 'Clicks', failed: 'The click did not happen. On a Mac, allow Soffitta Auto-clicker in System Settings → Privacy & Security → Accessibility, then press Start again.'
     },
     el: {
       title: 'Αυτόματο κλικ', other: 'EN', every: 'Κάθε', sec: 'δευτερόλεπτα', button: 'Κουμπί', left: 'Αριστερό', right: 'Δεξί',
@@ -15,7 +15,7 @@
       where: 'Πού', pointer: 'Όπου είναι ο δείκτης', point: 'Σταθερό σημείο', pick: 'Διάλεξε σημείο',
       picking: (n) => 'Πήγαινε τον δείκτη εκεί… ' + n, picked: (x, y) => 'Σημείο ' + x + ', ' + y + ' (ξανά)',
       start: 'Έναρξη', hint: 'Το Esc το σταματά πάντα.', hotkeyLabel: 'Έναρξη και σταμάτημα από παντού:', stop: (k) => 'Σταμάτημα (' + k + ' ή Esc)', busy: (k) => 'Το ' + k + ' το έχει άλλο πρόγραμμα· διάλεξε άλλο πλήκτρο ή χρησιμοποίησε τα κουμπιά.', remain: (n) => 'απομένουν ' + n.toLocaleString('el-GR'),
-      startsIn: 'Ξεκινά σε', clicks: 'Κλικ', failed: 'Το κλικ δεν έγινε. Σε macOS δώσε άδεια στο Απόρρητο και ασφάλεια → Προσβασιμότητα.'
+      startsIn: 'Ξεκινά σε', clicks: 'Κλικ', failed: 'Το κλικ δεν έγινε. Σε Mac, επίτρεψε το Soffitta Auto-clicker στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια → Προσβασιμότητα και πάτα ξανά Έναρξη.'
     }
   };
   const DELAY = 3000;

@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost">
 <title>Keep awake</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="win.css">
 </head>
 <body>
 <main>
@@ -34,7 +35,7 @@
     </div>
     <label class="check"><input id="onlyAC" type="checkbox"><span class="box"></span><span id="onlyACLabel">Μόνο όσο είναι στην πρίζα</span></label>
 
-    <button id="start" class="primary" type="button">Έναρξη</button>
+    <button id="start" data-main class="primary" type="button">Έναρξη</button>
   </section>
 
   <section id="run" hidden>
@@ -42,11 +43,12 @@
     <p id="runText">Ο υπολογιστής μένει ξύπνιος</p>
     <span id="left" role="timer"></span>
     <p id="note" class="note" hidden></p>
-    <button id="stop" class="danger" type="button">Διακοπή</button>
+    <button id="stop" data-esc class="danger" type="button">Διακοπή</button>
   </section>
 
   <p id="error" class="error" role="alert" hidden></p>
 </main>
 <script src="app.js"></script>
+<script src="win.js"></script>
 </body>
 </html>

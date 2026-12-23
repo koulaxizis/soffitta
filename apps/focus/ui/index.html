@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost">
 <title>Focus timer</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="win.css">
 </head>
 <body>
 <main>
@@ -17,7 +18,7 @@
   <section>
     <div class="clock" id="clock">
       <p class="phase" id="phase"></p>
-      <input id="task" class="task" type="text" maxlength="80" autocomplete="off" spellcheck="false">
+      <input id="task" data-noenter class="task" type="text" maxlength="80" autocomplete="off" spellcheck="false">
       <p class="big" id="big">25:00</p>
       <div class="dots" id="dots" aria-hidden="true"></div>
       <p class="muted" id="hint"></p>
@@ -27,7 +28,7 @@
 
     <div class="ctrl">
       <button id="skip" type="button"></button>
-      <button id="go" class="primary" type="button"></button>
+      <button id="go" data-main class="primary" type="button"></button>
       <button id="reset" type="button"></button>
     </div>
 
@@ -53,5 +54,6 @@
 <script src="base.js"></script>
 <script src="vendor/focus-core.js"></script>
 <script src="app.js"></script>
+<script src="win.js"></script>
 </body>
 </html>

@@ -5,23 +5,23 @@
     en: {
       title: 'QR code', other: 'ΕΛ', text: 'Text or link', wifi: 'Wi‑Fi', textLabel: 'Text or link',
       ph: 'https://… or any text', ssid: 'Network name', wpass: 'Password', sec: 'Security', open: 'None',
-      hidden: 'Hidden network', copy: 'Copy', copied: 'Copied as a picture', saved: 'Saved',
+      hidden: 'Hidden network', copy: 'Copy', copied: 'Copied as a picture', saved: 'Saved', saveFail: 'The picture was not saved. Choose another folder, one that is not read-only, and try again.', copyFail: 'The picture was not copied. Try again, or use PNG to save it instead.',
       hint: 'Point a phone camera at it.', wifiHint: 'Point a phone camera at it to join the network.',
       empty: 'Type something to make a code.', long: 'Too long for a QR code. Shorten the text.',
       card: 'Contact', cname: 'Name', cphone: 'Phone', cmail: 'Email', corg: 'Company (if any)',
       cardHint: 'Point a phone camera at it to save the contact.',
-      print: '🖨 Print a Wi‑Fi card (A6)', read: 'Read a QR code from a picture…', readOk: 'Read from the picture', readNone: 'No QR code found in that picture.',
+      print: '🖨 Print a Wi‑Fi card (A6)', read: 'Read a QR code from a picture… (or drag it here)', readOk: 'Read from the picture', readNone: 'No QR code found in that picture. Try a sharper one, where the code is larger and straight.',
       pcHint: 'Point your phone camera at the code to join.', pcNoPass: '(no password)'
     },
     el: {
       title: 'QR', other: 'EN', text: 'Κείμενο ή link', wifi: 'Wi‑Fi', textLabel: 'Κείμενο ή link',
       ph: 'https://… ή οποιοδήποτε κείμενο', ssid: 'Όνομα δικτύου', wpass: 'Κωδικός', sec: 'Ασφάλεια', open: 'Καμία',
-      hidden: 'Κρυφό δίκτυο', copy: 'Αντιγραφή', copied: 'Αντιγράφηκε ως εικόνα', saved: 'Αποθηκεύτηκε',
+      hidden: 'Κρυφό δίκτυο', copy: 'Αντιγραφή', copied: 'Αντιγράφηκε ως εικόνα', saved: 'Αποθηκεύτηκε', saveFail: 'Η εικόνα δεν αποθηκεύτηκε. Διάλεξε άλλον φάκελο, που να μην είναι μόνο για ανάγνωση, και ξαναδοκίμασε.', copyFail: 'Η εικόνα δεν αντιγράφηκε. Ξαναδοκίμασε, ή πάτα PNG για να την αποθηκεύσεις.',
       hint: 'Στόχευσε με την κάμερα του κινητού.', wifiHint: 'Στόχευσε με την κάμερα του κινητού για να συνδεθεί στο δίκτυο.',
       empty: 'Γράψε κάτι για να φτιαχτεί ο κωδικός.', long: 'Πολύ μεγάλο για QR. Κάνε το κείμενο πιο σύντομο.',
       card: 'Επαφή', cname: 'Όνομα', cphone: 'Τηλέφωνο', cmail: 'Email', corg: 'Εταιρεία (αν υπάρχει)',
       cardHint: 'Στόχευσε με την κάμερα του κινητού για να αποθηκευτεί η επαφή.',
-      print: '🖨 Εκτύπωση καρτέλας Wi‑Fi (A6)', read: 'Διάβασε QR από εικόνα…', readOk: 'Διαβάστηκε από την εικόνα', readNone: 'Δεν βρέθηκε κωδικός QR σε αυτή την εικόνα.',
+      print: '🖨 Εκτύπωση καρτέλας Wi‑Fi (A6)', read: 'Διάβασε QR από εικόνα… (ή σύρε την εδώ)', readOk: 'Διαβάστηκε από την εικόνα', readNone: 'Δεν βρέθηκε κωδικός QR σε αυτή την εικόνα. Δοκίμασε μια πιο καθαρή, με τον κωδικό μεγαλύτερο και ίσιο.',
       pcHint: 'Στόχευσε τον κωδικό με την κάμερα του κινητού για να συνδεθείς.', pcNoPass: '(χωρίς κωδικό)'
     }
   };
@@ -163,6 +163,8 @@
     refresh();
   }
 
+  function fail(text) { $('error').textContent = text; $('error').hidden = false; }
+
   function toast(text) {
     const el = $('toast');
     el.textContent = text; el.hidden = false;
@@ -183,14 +185,16 @@
   ['text', 'ssid', 'wpass', 'cname', 'cphone', 'cmail', 'corg'].forEach((id) => $(id).addEventListener('input', refresh));
   $('hidden').addEventListener('change', refresh);
   ['png', 'svg'].forEach((kind) => $(kind).addEventListener('click', () => {
-    S.call('save', { text: payload(), kind, name: fileName() }).then((p) => { if (p) toast(t().saved); }).catch(() => {});
+    $('error').hidden = true;
+    S.call('save', { text: payload(), kind, name: fileName() }).then((p) => { if (p) toast(t().saved); }).catch(() => fail(t().saveFail));
   }));
-  $('copy').addEventListener('click', () => S.call('copy_image', { text: payload() }).then(() => toast(t().copied)).catch(() => {}));
+  $('copy').addEventListener('click', () => S.call('copy_image', { text: payload() }).then(() => { $('error').hidden = true; toast(t().copied); }).catch(() => fail(t().copyFail)));
   $('printBtn').addEventListener('click', printCard);
   $('readBtn').addEventListener('click', () => S.call('read_qr').then((text) => {
     if (typeof text !== 'string') return;
     fill(text); toast(t().readOk);
   }).catch(() => toast(t().readNone)));
+  S.T && S.T.event.listen('tauri://drag-drop', (e) => S.call('read_dropped', { paths: (e.payload && e.payload.paths) || [] }).then((text) => { fill(text); toast(t().readOk); }).catch(() => toast(t().readNone)));
   $('lang').addEventListener('click', () => { ui.lang = ui.lang === 'el' ? 'en' : 'el'; S.save({ lang: ui.lang }); paint(); });
 
   S.load().then((s) => {

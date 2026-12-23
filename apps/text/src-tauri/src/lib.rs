@@ -45,11 +45,53 @@ fn copy(text: String, clip: tauri::State<'_, Clip>) -> Result<(), String> {
     clip.with(|cb| cb.set_text(text))
 }
 
+/// The text of a plain-text file dropped on the window (.txt, .md, .csv and the like).
+#[tauri::command]
+async fn open_text(paths: Vec<String>) -> Result<String, String> {
+    let first = paths.first().ok_or("no file")?;
+    let path = std::path::Path::new(first);
+    let meta = std::fs::metadata(path).map_err(|_| "unreadable".to_string())?;
+    if !meta.is_file() {
+        return Err("not text".into());
+    }
+    if meta.len() as usize > MAX_TEXT {
+        return Err("too big".into());
+    }
+    let bytes = std::fs::read(path).map_err(|_| "unreadable".to_string())?;
+    plain(bytes)
+}
+
+/// Only text: UTF-8 (with or without a BOM) or UTF-16 with a BOM; anything else is refused.
+fn plain(bytes: Vec<u8>) -> Result<String, String> {
+    let text = if let Some(rest) = bytes.strip_prefix(&[0xEF, 0xBB, 0xBF]) {
+        String::from_utf8(rest.to_vec()).map_err(|_| "not text".to_string())?
+    } else if bytes.starts_with(&[0xFF, 0xFE]) || bytes.starts_with(&[0xFE, 0xFF]) {
+        let le = bytes[0] == 0xFF;
+        let units: Vec<u16> = bytes[2..]
+            .chunks_exact(2)
+            .map(|c| if le { u16::from_le_bytes([c[0], c[1]]) } else { u16::from_be_bytes([c[0], c[1]]) })
+            .collect();
+        String::from_utf16(&units).map_err(|_| "not text".to_string())?
+    } else {
+        String::from_utf8(bytes).map_err(|_| "not text".to_string())?
+    };
+    if text.contains('\0') {
+        return Err("not text".into());
+    }
+    Ok(text)
+}
+
+mod window;
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .manage(Clip::default())
-        .invoke_handler(tauri::generate_handler![paste, copy, settings::load_settings, settings::save_settings])
+        .setup(|app| {
+            window::setup(app.handle(), settings::settings_path());
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::report_problem, open_text, paste, copy, settings::load_settings, settings::save_settings])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Clean text");
 }
@@ -57,6 +99,15 @@ pub fn run() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_text_files_open() {
+        assert_eq!(plain("Καλημέρα\n".as_bytes().to_vec()).unwrap(), "Καλημέρα\n");
+        assert_eq!(plain(vec![0xEF, 0xBB, 0xBF, b'a']).unwrap(), "a");
+        assert_eq!(plain(vec![0xFF, 0xFE, b'h', 0, b'i', 0]).unwrap(), "hi");
+        assert!(plain(vec![0x89, b'P', b'N', b'G', 0, 0xFF]).is_err());
+        assert!(plain(vec![b'a', 0, b'b']).is_err());
+    }
 
     #[test]
     fn size_limit() {
