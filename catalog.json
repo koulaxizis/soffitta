@@ -1045,27 +1045,27 @@
     "el": "Είναι ακέραιο και σωστό το αρχείο που κατέβασες; Ρίξ’ το μέσα, επικόλλησε το checksum της σελίδας λήψης και παίρνεις ένα καθαρό ναι ή όχι. SHA-256, και MD5, SHA-1 ή SHA-512 όταν είναι αυτό που επικολλάς."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M300 200 H600 L740 340 V824 H300 Z\" fill=\"#fff\"/><path d=\"M600 200 V340 H740\" fill=\"#c9d6fb\"/><circle cx=\"640\" cy=\"700\" r=\"170\" fill=\"#f2e94e\"/><path d=\"M565 700 L620 755 L720 650\" stroke=\"#0b1a4a\" stroke-width=\"50\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M370 420 H560 M370 510 H500\" stroke=\"#1f4fd8\" stroke-width=\"40\" stroke-linecap=\"round\"/>\n</svg>",
-   "version": "1.1.0",
-   "date": "2026-12-20",
-   "tag": "check-v1.1.0",
+   "version": "1.3.0",
+   "date": "2026-12-23",
+   "tag": "check-v1.3.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Check-1.1.0-linux-x86_64.AppImage",
-     "size": 80316920,
-     "sha256": "4111b01ddeb50f16c43a1b60626bd5da6877717720f777fc81cba6b0aea6a826",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/check-v1.1.0/Soffitta-Check-1.1.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Check-1.3.0-linux-x86_64.AppImage",
+     "size": 80370168,
+     "sha256": "7d8f607980252ef3be35f41ace647950d35837df1fbc11465b7888401c787dc2",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/check-v1.3.0/Soffitta-Check-1.3.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Check-1.1.0-macos-universal.zip",
-     "size": 3250652,
-     "sha256": "3209aa0d721f3788ee6acd4d51736ec81e9b22100598e87623c4ba0fd0ade1c5",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/check-v1.1.0/Soffitta-Check-1.1.0-macos-universal.zip"
+     "name": "Soffitta-Check-1.3.0-macos-universal.zip",
+     "size": 3353565,
+     "sha256": "b90b7a18779506de03731bd38e0c9d77d44039609f3ad4c25905b206df6780ca",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/check-v1.3.0/Soffitta-Check-1.3.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Check-1.1.0-windows-x64.exe",
-     "size": 3464192,
-     "sha256": "5a113d195abfa9afd3f52776718e93f3284026fb5ac459531902b3506b5c6fa1",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/check-v1.1.0/Soffitta-Check-1.1.0-windows-x64.exe"
+     "name": "Soffitta-Check-1.3.0-windows-x64.exe",
+     "size": 3589632,
+     "sha256": "5e0e7e2ae191a6d2a6e2ac9cd78179114a871409d999ca9f377a149269390b7d",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/check-v1.3.0/Soffitta-Check-1.3.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -2320,5 +2320,5 @@
    ]
   }
  },
- "generated": "2026-12-23T18:17:41Z"
+ "generated": "2026-12-23T18:26:04Z"
 }
