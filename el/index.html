@@ -412,6 +412,12 @@
   .thanks[hidden]{display:none}
   @media (prefers-color-scheme:dark){.thanks{background:#111b42;border:1px solid var(--line)}}
 
+  .watch{margin-top:22px}
+  .play{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--lemon);border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+  .play svg{width:18px;height:18px}
+  .play:hover{background:var(--ink);color:var(--bg)}
+  .video-view video{display:block;width:min(calc(92vw - 32px),928px);height:auto;max-height:calc(92vh - 96px);border-radius:10px;background:#0b1a4a}
+
   @media (max-width:640px){
     .shot{grid-column:1;grid-row:auto;max-width:240px}
     .thanks{left:12px;right:12px;width:auto;transform:none;bottom:12px;flex-wrap:wrap}
@@ -448,6 +454,7 @@
     <li><span lang="en">Open source (MIT)</span><span lang="el">Ανοιχτός κώδικας (MIT)</span></li>
     <li id="dl-count" hidden><span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></li>
   </ul>
+  <p class="watch"><button type="button" class="play" id="play-video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span lang="en">Watch it in 30″</span><span lang="el">Δες το σε 30″</span></button></p>
 </div>
 
 <section aria-labelledby="hub-title">
@@ -1269,6 +1276,11 @@
   <form method="dialog"><button type="submit" class="close"><span lang="en">Close</span><span lang="el">Κλείσιμο</span></button></form>
 </dialog>
 
+<dialog class="shot-view video-view" id="video-view" aria-label="Video">
+  <video controls playsinline preload="none" width="1280" height="720"></video>
+  <form method="dialog"><button type="submit" class="close"><span lang="en">Close</span><span lang="el">Κλείσιμο</span></button></form>
+</dialog>
+
 <div class="thanks" id="thanks" role="status" hidden>
   <span aria-hidden="true">⬇</span>
   <span lang="en">Your download has started. If you find it useful, <a href="/support/">support Soffitta</a>.</span>
@@ -1368,6 +1380,19 @@
     });
   });
   view.addEventListener('click', function (e) { if (e.target === view) view.close(); });
+
+  // The 30-second video, in the page's language, only when asked for; it stops when the dialog closes.
+  var vview = document.getElementById('video-view');
+  var video = vview.querySelector('video');
+  document.getElementById('play-video').addEventListener('click', function () {
+    var l = root.lang === 'el' ? 'el' : 'en';
+    var src = '/video/soffitta-16x9-' + l + '.mp4';
+    if (video.getAttribute('src') !== src) { video.setAttribute('src', src); video.setAttribute('poster', '/video/soffitta-16x9-' + l + '.jpg'); }
+    if (vview.showModal) vview.showModal(); else window.open(src);
+    var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+  });
+  vview.addEventListener('close', function () { video.pause(); });
+  vview.addEventListener('click', function (e) { if (e.target === vview) vview.close(); });
 
   // After a download starts: a quiet note with a link to the support page, once per visit. It blocks nothing.
   var thanks = document.getElementById('thanks');
