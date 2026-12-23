@@ -39,6 +39,13 @@
    "changelog": {
     "en": [
      {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "**At…**: pick a clock time (for example 23:30) instead of a number of minutes; a time already past means tomorrow."
+      ]
+     },
+     {
       "version": "1.1.0",
       "date": "2026-12-20",
       "items": [
@@ -124,6 +131,14 @@
    "changelog": {
     "en": [
      {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "An ⓘ next to each kind of file explains in one line what it is and why it is safe to clean.",
+       "A bar shows the free space on the disk, and how much it grows once the selection is cleaned."
+      ]
+     },
+     {
       "version": "1.1.0",
       "date": "2026-12-20",
       "items": [
@@ -206,6 +221,14 @@
    "changelog": {
     "en": [
      {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "While it clicks, the window shows the clicks so far and the time; in count mode also how many are left.",
+       "The start/stop key can be any of F1–F12 (F6 by default). Esc still always stops it."
+      ]
+     },
+     {
       "version": "1.1.0",
       "date": "2026-12-20",
       "items": [
@@ -283,6 +306,14 @@
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "**Skip temporary files** (on by default): caches, node_modules, Thumbs.db, .DS_Store, half-downloaded files and the like are left out.",
+       "Every copy is checked after it is made (each file read back and compared; a ZIP fully read); the last line says «checked ✓». Old ZIPs are only removed after the new one checks out."
+      ]
+     },
      {
       "version": "1.1.0",
       "date": "2026-12-20",
@@ -363,6 +394,13 @@
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "**Only while plugged in**: when the laptop goes on battery, the computer may sleep again; when it is plugged back in, it is kept awake again."
+      ]
+     },
      {
       "version": "1.1.0",
       "date": "2026-12-20",
@@ -445,6 +483,13 @@
    "changelog": {
     "en": [
      {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "**Since last time**: for a folder scanned before, it says how much it grew or shrank, and which folders grew the most (▲/▼ next to them). Kept for up to 5 places in the settings file."
+      ]
+     },
+     {
       "version": "1.1.0",
       "date": "2026-12-20",
       "items": [
@@ -524,6 +569,13 @@
    "changelog": {
     "en": [
      {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "A fourth way, **Tidy up**: lower case or Every Word, spaces to dashes, no accents, Greek to Latin letters (greeklish). Preview first, as always."
+      ]
+     },
+     {
       "version": "1.1.0",
       "date": "2026-12-20",
       "items": [
@@ -577,31 +629,38 @@
     "el": "Σου θυμίζει να ξεκουράσεις τα μάτια (20-20-20) και να σηκωθείς, μετρώντας μόνο τον χρόνο που χρησιμοποιείς τον υπολογιστή. Μια μικρή κάρτα στη γωνία που δεν σου κλέβει την εστίαση· περιμένει σε παιχνίδια, βίντεο και παρουσιάσεις."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M180 512 Q512 190 844 512 Q512 834 180 512 Z\" fill=\"#fff\"/><circle cx=\"512\" cy=\"512\" r=\"118\" fill=\"#f2e94e\"/><circle cx=\"512\" cy=\"512\" r=\"52\" fill=\"#0b1a4a\"/>\n</svg>",
-   "version": "1.1.1",
-   "date": "2026-12-20",
-   "tag": "breaks-v1.1.1",
+   "version": "1.2.0",
+   "date": "2026-12-22",
+   "tag": "breaks-v1.2.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Breaks-1.1.1-linux-x86_64.AppImage",
-     "size": 80837112,
-     "sha256": "cdbfbd0bdb8dd62f35717795de31c476bd5fc0b5313082132e543988ec877e1e",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.1.1/Soffitta-Breaks-1.1.1-linux-x86_64.AppImage"
+     "name": "Soffitta-Breaks-1.2.0-linux-x86_64.AppImage",
+     "size": 80841208,
+     "sha256": "aa0e385aa9db996b0963782d4d5668429ff2285073b71e66a89622ed0d961d4c",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.2.0/Soffitta-Breaks-1.2.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Breaks-1.1.1-macos-universal.zip",
-     "size": 3131894,
-     "sha256": "e7f6b6ef2467245d572af03c11b9c982f409049cedcb96a17da4f5c910d74123",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.1.1/Soffitta-Breaks-1.1.1-macos-universal.zip"
+     "name": "Soffitta-Breaks-1.2.0-macos-universal.zip",
+     "size": 3133650,
+     "sha256": "bc0b91b09ea9418efa534b930c53b4f54a91f90c84bf1fcb8d2d94fa82390694",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.2.0/Soffitta-Breaks-1.2.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Breaks-1.1.1-windows-x64.exe",
-     "size": 3371008,
-     "sha256": "61c41f6b54d48e1d9f1a5e8c4e2e2b8642f2e5df259ef1063e474a77da82a946",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.1.1/Soffitta-Breaks-1.1.1-windows-x64.exe"
+     "name": "Soffitta-Breaks-1.2.0-windows-x64.exe",
+     "size": 3372032,
+     "sha256": "c09dd1ad89e48c2537d6b27b3d8ba0eb0cbbeffdfbb6228789d84a9ee6a05843",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.2.0/Soffitta-Breaks-1.2.0-windows-x64.exe"
     }
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "**Only** between two times and, if you like, **Mon–Fri**: outside working hours there are no reminders and the time does not count (overnight spans such as 22:00–06:00 work too)."
+      ]
+     },
      {
       "version": "1.1.1",
       "date": "2026-12-20",
@@ -698,6 +757,13 @@
    "changelog": {
     "en": [
      {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "**In a new folder \"Small\"**: the smaller copies go into a \"Small\" folder next to the originals instead of beside them."
+      ]
+     },
+     {
       "version": "1.1.0",
       "date": "2026-12-20",
       "items": [
@@ -776,6 +842,14 @@
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "**Check a whole folder**: every file in it against the folder's SHA256SUMS list, with ✓ or ✗ for each and a summary; files missing from the folder are shown too.",
+       "**Make SHA256SUMS**: writes the list for a folder that has none (never over an existing file)."
+      ]
+     },
      {
       "version": "1.1.0",
       "date": "2026-12-20",
@@ -857,6 +931,13 @@
    "changelog": {
     "en": [
      {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "After Ctrl+Alt+V, the keys **1–9** paste-pick a text at once (Alt+1–9 while you search). Each of the first nine shows its number."
+      ]
+     },
+     {
       "version": "1.1.0",
       "date": "2026-12-20",
       "items": [
@@ -935,6 +1016,13 @@
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "Five shades of the picked colour, two darker and two lighter; click one to copy its HEX."
+      ]
+     },
      {
       "version": "1.1.0",
       "date": "2026-12-20",
@@ -1015,6 +1103,13 @@
    "changelog": {
     "en": [
      {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "Two new marks: **Text** (click, type, Enter) and numbered **Steps** ① ② ③ that count up by themselves."
+      ]
+     },
+     {
       "version": "1.1.0",
       "date": "2026-12-20",
       "items": [
@@ -1094,6 +1189,14 @@
    "changelog": {
     "en": [
      {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "**PIN** mode: 4–12 digits, never an easy one (1234, 1111, 1212, a year).",
+       "**How strong is mine?**: a local check of a password you already have, with tips. It is not sent, saved or copied, and is cleared when the check closes."
+      ]
+     },
+     {
       "version": "1.1.0",
       "date": "2026-12-20",
       "items": [
@@ -1146,31 +1249,38 @@
     "el": "Κάνει φωτογραφίες και σαρώσεις ένα PDF, ενώνει πολλά PDF σε ένα και βγάζει τις σελίδες που χρειάζεσαι. Όλα γίνονται στον υπολογιστή σου· τα αρχεία δεν ανεβαίνουν πουθενά."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M220 230 H460 L560 330 V720 H220 Z\" fill=\"#c9d6fb\"/><path d=\"M400 300 H660 L780 420 V820 H400 Z\" fill=\"#fff\"/><path d=\"M660 300 V420 H780\" fill=\"#c9d6fb\"/><path d=\"M470 520 H700 M470 600 H700 M470 680 H620\" stroke=\"#1f4fd8\" stroke-width=\"36\" stroke-linecap=\"round\"/><circle cx=\"300\" cy=\"790\" r=\"110\" fill=\"#f2e94e\"/><path d=\"M250 790 H350 M310 750 L350 790 L310 830\" stroke=\"#0b1a4a\" stroke-width=\"30\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-   "version": "1.1.0",
-   "date": "2026-12-20",
-   "tag": "pdf-v1.1.0",
+   "version": "1.2.0",
+   "date": "2026-12-22",
+   "tag": "pdf-v1.2.0",
    "files": {
     "linux": {
-     "name": "Soffitta-PDF-1.1.0-linux-x86_64.AppImage",
-     "size": 81484280,
-     "sha256": "51c2224225f2a516d9b50962930e5d386e305c52cf9246ffd4dad44c35611a24",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.1.0/Soffitta-PDF-1.1.0-linux-x86_64.AppImage"
+     "name": "Soffitta-PDF-1.2.0-linux-x86_64.AppImage",
+     "size": 81496568,
+     "sha256": "7970eec3d5cccf5ede9f778eb26ef10d0a841289ed31f17dde477d253f8f9ee5",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-PDF-1.1.0-macos-universal.zip",
-     "size": 4772863,
-     "sha256": "e13fbb3af2b38c106906baa5813add3b1c3425c31cde5309b3a5a8023f48c1d2",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.1.0/Soffitta-PDF-1.1.0-macos-universal.zip"
+     "name": "Soffitta-PDF-1.2.0-macos-universal.zip",
+     "size": 4813780,
+     "sha256": "a19eefb786b70bd0d9e86ad9c2f97abc32aa6f940afcf86e3379b575b14572ce",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-PDF-1.1.0-windows-x64.exe",
-     "size": 5174272,
-     "sha256": "073d8d616c7fcf16591e7a7e349b7cf717e09e6b9e6d3da1528425b991baf108",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.1.0/Soffitta-PDF-1.1.0-windows-x64.exe"
+     "name": "Soffitta-PDF-1.2.0-windows-x64.exe",
+     "size": 5224448,
+     "sha256": "a4d2204b575d5c0a9f3af72af10996fe3eab84a35612b9c637d311de9261ca40",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-windows-x64.exe"
     }
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "Pictures → PDF: **Smaller, for email** makes every picture at most 1600 px and stores it as JPEG, for a much smaller file."
+      ]
+     },
      {
       "version": "1.1.0",
       "date": "2026-12-20",
@@ -1250,6 +1360,14 @@
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "**What am I working on?**: one line under the clock, shown in the tray while you focus.",
+       "Seven small bars show the minutes of focus for each of the last seven days."
+      ]
+     },
      {
       "version": "1.1.0",
       "date": "2026-12-20",
@@ -1331,6 +1449,14 @@
    "changelog": {
     "en": [
      {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "**Print a Wi‑Fi card** (A6): network name, password and the code on one card for the fridge or the front desk.",
+       "**Read a QR code from a picture**: a photo or a screenshot; Wi‑Fi and contact codes fill their own form. Reading uses rqrr (MIT/Apache-2.0)."
+      ]
+     },
+     {
       "version": "1.1.0",
       "date": "2026-12-20",
       "items": [
@@ -1408,6 +1534,14 @@
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "**Find**: find and replace all (any case), with how many were found.",
+       "**Sort A→Z** (Greek order, 2 before 10) and **Repeated lines** (each line once)."
+      ]
+     },
      {
       "version": "1.1.0",
       "date": "2026-12-20",
@@ -1490,6 +1624,13 @@
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "**Empty the Trash for good**: lists what is in the Trash (Recycle Bin) first; only the ticked items are overwritten and deleted, after the same confirmation. On a Mac this needs \"Full Disk Access\"."
+      ]
+     },
      {
       "version": "1.1.1",
       "date": "2026-12-20",
@@ -1581,6 +1722,13 @@
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "items": [
+       "On laptops, a **Battery** section: charge now, health (how much it holds compared with when it was new) and charge cycles, where the system tells them."
+      ]
+     },
      {
       "version": "1.1.0",
       "date": "2026-12-20",
@@ -1676,5 +1824,5 @@
    ]
   }
  },
- "generated": "2026-12-22T11:49:32Z"
+ "generated": "2026-12-22T20:33:02Z"
 }
