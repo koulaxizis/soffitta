@@ -821,6 +821,13 @@
    "changelog": {
     "en": [
      {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "items": [
+       "«Show one now» keeps the card up until you answer it (it used to close by itself after a few seconds)."
+      ]
+     },
+     {
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
@@ -864,6 +871,13 @@
      }
     ],
     "el": [
+     {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "items": [
+       "Το «Δείξε μία τώρα» κρατά την κάρτα ανοιχτή μέχρι να απαντήσεις (έκλεινε μόνη της μετά από λίγα δευτερόλεπτα)."
+      ]
+     },
      {
       "version": "1.3.0",
       "date": "2026-12-22",
@@ -1933,6 +1947,13 @@
    "changelog": {
     "en": [
      {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "items": [
+       "The reading time shows only from about a minute of text (200 words) up."
+      ]
+     },
+     {
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
@@ -1970,6 +1991,13 @@
      }
     ],
     "el": [
+     {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "items": [
+       "Ο χρόνος ανάγνωσης φαίνεται μόνο από περίπου ένα λεπτό κείμενο (200 λέξεις) και πάνω."
+      ]
+     },
      {
       "version": "1.3.0",
       "date": "2026-12-22",
@@ -2292,5 +2320,5 @@
    ]
   }
  },
- "generated": "2026-12-23T16:29:55Z"
+ "generated": "2026-12-23T17:44:12Z"
 }
