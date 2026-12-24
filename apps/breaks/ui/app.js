@@ -63,6 +63,7 @@
   const pad = (n) => String(n).padStart(2, '0');
   let st = B.clean({});
   let shown = '';          // the kind on the card now, '' = none
+  let trial = false;       // the card came from "Show one now": it stays until answered
   let savedAt = 0;
   const t = () => TEXT[ui.lang];
 
@@ -142,11 +143,11 @@
   function show(kind) {
     if (shown) return;
     shown = kind;
-    call('show_card', { kind, lang: ui.lang, every: st.every }).catch(() => { shown = ''; });
+    call('show_card', { kind, lang: ui.lang, every: st.every }).catch(() => { shown = ''; trial = false; });
   }
   function hide() {
     if (!shown) return;
-    shown = '';
+    shown = ''; trial = false;
     call('hide_card').catch(() => {});
   }
 
@@ -156,7 +157,8 @@
       // outside working hours nothing counts, like time away
       for (const [now, active] of r.samples) st = B.step(st, now, active && inHours(now));
       const kind = B.due(st);
-      if (r.quiet || paused() || !inHours(Date.now()) || !kind) hide();
+      if (trial) { if (r.quiet) hide(); }
+      else if (r.quiet || paused() || !inHours(Date.now()) || !kind) hide();
       else show(kind);
       if (Date.now() - savedAt > 5 * 60000) save();
       paint();
@@ -182,7 +184,7 @@
     save();
     paint();
   });
-  $('test').addEventListener('click', () => show(st.stand && !st.eyes ? 'stand' : 'eyes'));
+  $('test').addEventListener('click', () => { if (shown) return; trial = true; show(st.stand && !st.eyes ? 'stand' : 'eyes'); });
   $('pause').addEventListener('click', togglePause);
   const setHours = (patch) => { ui.hours = cleanHours({ ...ui.hours, ...patch }); if (!inHours(Date.now())) hide(); save(); paint(); };
   $('hoursOn').addEventListener('change', (e) => setHours({ on: e.target.checked }));
@@ -195,11 +197,11 @@
     T.event.listen('answer', (e) => {
       const { kind, what } = e.payload || {};
       st = B.answer(st, kind, what);
-      shown = '';
+      shown = ''; trial = false;
       save();
       paint();
     });
-    T.event.listen('card-closed', () => { shown = ''; });
+    T.event.listen('card-closed', () => { shown = ''; trial = false; });
     T.event.listen('tray-pause', togglePause);
   }
 

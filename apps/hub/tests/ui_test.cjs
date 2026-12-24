@@ -69,7 +69,13 @@ window.__calls = [];
   const rows = await page.$$eval('.row', (r) => r.length);
   ok(rows === 20, 'expected 20 rows, got ' + rows);
   const note = await page.textContent('.note');
-  ok(/2 ενημερώσεις/.test(note), 'update count note: ' + note);
+  // The stand-in has shutdown 1.0.0, cleaner 1.1.0 and awake of unknown version: count from the real catalog.
+  const cat = JSON.parse(CATALOG).tools;
+  const vk = (v) => v.split('.').map(Number);
+  const gt = (a, b) => { const x = vk(a), y = vk(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+  const ver = (id) => cat.find((x) => x.id === id).version;
+  const nUp = 1 + (gt(ver('shutdown'), '1.0.0') ? 1 : 0) + (gt(ver('cleaner'), '1.1.0') ? 1 : 0);
+  ok(new RegExp(nUp + ' ενημερώσεις').test(note), 'update count note: ' + note);
   if (shots) await page.screenshot({ path: path.join(shots, 'hub-list.png'), fullPage: true });
 
   // Filters and search.
@@ -85,7 +91,8 @@ window.__calls = [];
   await page.waitForSelector('.cl');
   const cl = await page.textContent('.cl');
   ok(cl.includes('Τι άλλαξε') && cl.includes('Ακύρωση'), 'Greek changelog');
-  ok((await page.$$eval('.cl .up', (x) => x.length)) === 1, 'one version marked new');
+  const newShutdown = cat.find((x) => x.id === 'shutdown').changelog.en.filter((e) => gt(e.version, '1.0.0')).length;
+  ok((await page.$$eval('.cl .up', (x) => x.length)) === newShutdown, 'versions after 1.0.0 marked new');
   ok(!(await page.$('.cl script')), 'no markup from data');
   if (shots) await page.screenshot({ path: path.join(shots, 'hub-tool.png'), fullPage: true });
 

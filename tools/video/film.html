@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:400;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2)}@font-face{font-family:P;font-weight:700;src:url(fonts/ibm-plex-sans-latin-700-normal.woff2)}
+@font-face{font-family:P;font-weight:400;src:url(fonts/ibm-plex-sans-greek-400-normal.woff2);unicode-range:U+0370-03FF}@font-face{font-family:P;font-weight:700;src:url(fonts/ibm-plex-sans-greek-700-normal.woff2);unicode-range:U+0370-03FF}
+*{box-sizing:border-box;margin:0}html,body{width:100%;height:100%;overflow:hidden;font-family:P;color:#0b1a4a}
+#stage{position:absolute;inset:0;background:#fff}
+.scene{position:absolute;inset:0;display:grid;align-items:center;opacity:0}
+.h{grid-template-columns:1fr 1fr;padding:0 7%;gap:6%}
+.v{grid-template-rows:55% 45%;padding:8% 9% 10%;gap:3%}
+.blue{background:linear-gradient(135deg,#1f4fd8,#0b1a4a);color:#fff}
+.center{grid-template-columns:1fr!important;grid-template-rows:1fr!important;text-align:center;justify-items:center}
+.win{position:relative;justify-self:center;height:86%;aspect-ratio:var(--ar);border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(11,26,74,.28);border:1px solid #c9cfe3;background:#fff}
+.v .win{height:100%}
+.win.wide{height:auto;width:100%}.v .win.wide{width:100%;height:auto}
+.win img{position:absolute;inset:0;width:100%;height:100%}
+.cur{position:absolute;width:26px;height:26px;margin:-4px 0 0 -4px;z-index:3}
+.ring{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #f2e94e;opacity:0}
+h2{font-size:52px;line-height:1.1;letter-spacing:-.01em}
+.v h2{font-size:58px}
+h2 mark{background:linear-gradient(transparent 62%,#f2e94e 62%);background-size:var(--hl,0%) 100%;background-repeat:no-repeat;color:inherit;padding:0 .04em}
+.blue h2 mark{background:none;color:#f2e94e}
+p.s{font-size:24px;color:#4a5578;margin-top:16px;line-height:1.4}
+.v p.s{font-size:28px}
+.blue p.s{color:rgba(255,255,255,.82)}
+.line{display:block}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;height:80%;width:100%}
+.v .mosaic{height:100%}
+.mosaic div{border-radius:10px;overflow:hidden;border:1px solid #c9cfe3;box-shadow:0 8px 20px rgba(11,26,74,.15);background:#fff}
+.mosaic img{width:100%;display:block}
+.logo{width:96px;height:96px;margin:0 auto 26px}
+.url{font-size:64px;font-weight:700;color:#1f4fd8}
+</style></head><body><div id="stage"></div>
+<script>
+const Q=new URLSearchParams(location.search);const L=Q.get('lang')||'el';const O=Q.get('o')||'h';
+const TG=JSON.parse(Q.get('tg'));
+const T={el:{
+ s1:['Μικρά εργαλεία.','<mark>Ένα πράγμα</mark> το καθένα.'],s1b:'Soffitta · δωρεάν για Windows, Linux, macOS',
+ s2:'Κλείσιμο σε 40 λεπτά.',s2b:'Πατάς + και Έναρξη. Τόσο απλά.',
+ s3:'Σβήνεις μόνο <mark>ό,τι τσεκάρεις</mark>.',s3b:'Πρώτα βλέπεις τι βρέθηκε.',
+ s4:'20 εργαλεία.',s4b:'Backup, PDF, QR, στιγμιότυπα, κωδικοί, συγκέντρωση…',
+ s5:['Φορητά.','Χωρίς εγκατάσταση.','<mark>Τίποτα δεν στέλνεται.</mark>'],s5b:'Ένα αρχείο, ακόμα και σε USB',
+ s6b:'Ή όλα μαζί με το Soffitta Hub. Δωρεάν.'},
+en:{
+ s1:['Small tools.','<mark>One thing</mark> each.'],s1b:'Soffitta · free for Windows, Linux, macOS',
+ s2:'Shut down in 40 minutes.',s2b:'Press + and Start. That simple.',
+ s3:'Delete only <mark>what you tick</mark>.',s3b:'First you see what was found.',
+ s4:'20 tools.',s4b:'Backup, PDF, QR, screenshots, passwords, focus…',
+ s5:['Portable.','Nothing to install.','<mark>Nothing is sent.</mark>'],s5b:'One file, even on a USB stick',
+ s6b:'Or all of them with Soffitta Hub. Free.'}}[L];
+const logo='<svg class="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#fff"/><path d="M14 34L32 17L50 34" fill="none" stroke="#1f4fd8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="38" width="16" height="12" rx="3" fill="#f2e94e"/></svg>';
+const cursor='<svg class="cur" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1 4 8-3 1-4-8-5 5z" fill="#0b1a4a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><div class="ring"></div>';
+const st=document.getElementById('stage');
+const S=[];function sc(cls,html){const d=document.createElement('div');d.className='scene '+O+' '+cls;d.innerHTML=html;st.appendChild(d);S.push(d);return d;}
+const txt=(h,s,extra='')=>`<div class="t">${extra}<h2>${h}</h2><p class="s">${s}</p></div>`;
+sc('blue center',`<div>${logo}<h2>${T.s1.map(x=>'<span class="line">'+x+'</span>').join('')}</h2><p class="s">${T.s1b}</p></div>`);
+sc('',`<div class="win" style="--ar:440/640"><img src="shutdown-${L}-0.png"><img src="shutdown-${L}-1.png" style="opacity:0"><img src="shutdown-${L}-2.png" style="opacity:0">${cursor}</div>`+txt(T.s2,T.s2b));
+sc('',`<div class="win" style="--ar:440/720"><img src="cleaner-${L}-0.png"><img src="cleaner-${L}-1.png" style="opacity:0">${cursor}</div>`+txt(T.s3,T.s3b));
+sc('',`<div class="mosaic">${['backup','pdf','qr','snap','pass','focus'].map(x=>`<div><img src="${x}-${L}-light.png"></div>`).join('')}</div>`+txt(T.s4,T.s4b));
+sc('blue center',`<div><h2>${T.s5.map(x=>'<span class="line">'+x+'</span>').join('')}</h2><p class="s">${T.s5b}</p></div>`);
+sc('',`<div class="win wide" style="--ar:880/700"><img src="hub-${L}-light.png"></div><div class="t"><div class="url">soffitta.site</div><p class="s">${T.s6b}</p></div>`);
+const D=5;const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);const seg=(t,a,b)=>ease((t-a)/(b-a));
+function render(t){
+ S.forEach((d,i)=>{const a=i*D,b=a+D;let o=0;
+   if(t>=a-0.4&&t<b+0.0){o=i===0?1:seg(t,a-0.4,a);if(i<S.length-1)o=Math.min(o,1-seg(t,b-0.4,b));}
+   if(i===S.length-1&&t>29.2)o=1-seg(t,29.2,30);
+   d.style.opacity=o;d.style.zIndex=o>0?1:0;
+   const lt=t-a;
+   // texts: in after 0.5 s, out 0.35 s before the scene ends (before the dissolve)
+   const tin=(k)=>seg(lt,0.5+k,0.9+k), tout=1-seg(lt,D-0.75,D-0.4);
+   d.querySelectorAll('.t h2,.t .url').forEach(e=>{const v=Math.min(tin(0),i<S.length-1?tout:1);e.style.opacity=v;e.style.transform=`translateY(${(1-v)*14}px)`});
+   d.querySelectorAll('.t p.s').forEach(e=>{const v=Math.min(tin(0.3),i<S.length-1?tout:1);e.style.opacity=v});
+   if(d.classList.contains('center')){
+     const lines=d.querySelectorAll('.line');lines.forEach((e,k)=>{const v=Math.min(tin(k*0.55),i<S.length-1?tout:1);e.style.opacity=v;e.style.transform=`translateY(${(1-v)*14}px)`});
+     const p=d.querySelector('p.s');p.style.opacity=Math.min(tin(lines.length*0.55),i<S.length-1?tout:1);
+     const lg=d.querySelector('.logo');if(lg){const v=seg(lt,0.1,0.6);lg.style.opacity=v;lg.style.transform=`scale(${0.85+0.15*v})`;}
+   }
+   d.querySelectorAll('mark').forEach(m=>m.style.setProperty('--hl',(seg(lt,1.2,1.9)*100)+'%'));
+   const win=d.querySelector('.win');
+   if(win&&i===1){const imgs=win.querySelectorAll('img');const [px,py]=TG['shutdown-'+L].plus,[sx,sy]=TG['shutdown-'+L].start;
+     const c1=1.4,c2=2.1,c3=3.2;imgs[1].style.opacity=lt>=c1?1:0;imgs[2].style.opacity=lt>=c2?1:0;
+     let x,y;const sX=380,sY=520;
+     if(lt<c1){const k=seg(lt,0.3,c1-0.1);x=sX+(px-sX)*k;y=sY+(py-sY)*k}else if(lt<c2+0.3){x=px;y=py}else{const k=seg(lt,c2+0.3,c3-0.1);x=px+(sx-px)*k;y=py+(sy-py)*k}
+     place(win,x/440,y/640,[c1,c2,c3].map(c=>lt-c));}
+   if(win&&i===2){const imgs=win.querySelectorAll('img');const [bx,by]=TG['cleaner-'+L].box;const c1=2.0;imgs[1].style.opacity=lt>=c1?1:0;
+     const k=seg(lt,0.4,c1-0.1);const x=300+(bx-300)*k,y=620+(by-620)*k;place(win,x/440,y/720,[lt-c1]);}
+   if(i===3){d.querySelectorAll('.mosaic div').forEach((e,k)=>{const v=seg(lt,0.2+k*0.42,0.6+k*0.42);e.style.opacity=v;e.style.transform=`translateY(${(1-v)*18}px) scale(${0.96+0.04*v})`});}
+   if(i===5){const w=d.querySelector('.win');const v=seg(lt,0,1);w.style.transform=`scale(${0.94+0.06*v})`;}
+ });
+}
+function place(win,fx,fy,clicks){const c=win.querySelector('.cur'),r=win.querySelector('.ring');c.style.left=(fx*100)+'%';c.style.top=(fy*100)+'%';r.style.left=c.style.left;r.style.top=c.style.top;
+ let ro=0,rs=1;clicks.forEach(dt=>{if(dt>=0&&dt<0.45){ro=1-dt/0.45;rs=0.6+dt*2}});r.style.opacity=ro;r.style.transform=`scale(${rs})`;
+ c.style.transform=clicks.some(dt=>dt>=0&&dt<0.12)?'scale(.88)':'none';}
+window.render=render;render(0);
+</script></body></html>

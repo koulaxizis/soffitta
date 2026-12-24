@@ -71,7 +71,7 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
-### 1.1.0 (2026-12-22)
+### 1.1.0 (2026-12-24)
 - **Chains** (new tab): steps that run one after the other, for example Junk cleaner → Auto-clicker for 10 minutes → Sleep in 60 minutes. Steps: Junk cleaner, Simple backup, Auto-clicker, Keep awake, Wait, and Shut down / Restart / Sleep as the last step. No "if", no branches.
 - **Start** runs a chain while the Hub stays open; a big **Stop** is always there. If a step fails or is cancelled, the chain stops there and says why.
 - The Junk cleaner always stops in its own window and waits for your OK before deleting anything.

@@ -31,8 +31,11 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
-### 1.3.0 (2026-12-22)
+### 1.3.1 (2026-12-23)
 - The dark look is now a softer grey-blue ("steel") instead of deep navy, easier on the eyes.
+- The reading time shows only from about a minute of text (200 words) up.
+
+### 1.3.0 (2026-12-22)
 - Drag a plain-text file (.txt, .md, .csv) onto the window to open it. Text too long to paste now says so.
 - The window opens without a white flash, in the light or dark look of your system.
 - It comes back at the size and place you left it, and stays on screen if that screen is gone.
