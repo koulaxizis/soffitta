@@ -41,6 +41,7 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 ## Changelog
 
 ### 1.3.1 (2026-12-23)
+- The dark look is now a softer grey-blue ("steel") instead of deep navy, easier on the eyes.
 - «Show one now» keeps the card up until you answer it (it used to close by itself after a few seconds).
 
 ### 1.3.0 (2026-12-22)

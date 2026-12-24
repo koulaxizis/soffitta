@@ -30,6 +30,7 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). QR reading:
 ## Changelog
 
 ### 1.3.0 (2026-12-22)
+- The dark look is now a softer grey-blue ("steel") instead of deep navy, easier on the eyes.
 - Drag a picture onto the window to read the QR code in it. A picture that could not be saved or copied now says so.
 - The window opens without a white flash, in the light or dark look of your system.
 - It comes back at the size and place you left it, and stays on screen if that screen is gone.
