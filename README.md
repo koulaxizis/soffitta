@@ -22,10 +22,10 @@ Home and downloads: **[soffitta.site](https://soffitta.site/)**
 | Break reminder | [apps/breaks](apps/breaks) | 1.3.1 |
 | Image shrinker | [apps/shrink](apps/shrink) | 1.3.0 |
 | File check | [apps/check](apps/check) | 1.3.0 |
-| Clipboard history | [apps/clips](apps/clips) | 1.1.0 |
+| Clipboard history | [apps/clips](apps/clips) | 1.3.0 |
 | Colour picker | [apps/color](apps/color) | 1.3.0 |
 | Screenshot | [apps/snap](apps/snap) | 1.1.0 |
-| Password generator | [apps/pass](apps/pass) | 1.3.0 |
+| Password generator | [apps/pass](apps/pass) | 1.3.1 |
 | PDF tools | [apps/pdf](apps/pdf) | 1.2.0 |
 | Focus timer | [apps/focus](apps/focus) | 1.3.1 |
 | QR code | [apps/qr](apps/qr) | 1.1.0 |
