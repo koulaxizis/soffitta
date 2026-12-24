@@ -241,7 +241,7 @@
     st.busy = true; st.phase = 'pick'; $('error').hidden = true;
     paint();
     return Promise.all([call('scan', { ids: IDS }).then((found) => { st.found = found; }), readSpace()]).catch(showError)
-      .finally(() => { st.busy = false; paint(); $('cleanBtn').focus(); });
+      .finally(() => { st.busy = false; paint(); });
   }
 
   function clean() {

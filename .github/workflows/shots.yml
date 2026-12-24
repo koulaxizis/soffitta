@@ -1,0 +1,48 @@
+name: Tool pictures
+
+# Makes the pictures on the homepage cards (shots/<tool>-<en|el>-<light|dark>.png) from each
+# tool's own window code (apps/<tool>/ui), with tools/make_shots.js, so they never fall behind
+# the tools. Runs when a tool's window code changes on main, and by hand.
+on:
+  push:
+    branches: [main]
+    paths: ["apps/*/ui/**", "apps/*/src-tauri/tauri.conf.json", "tools/make_shots.js", ".github/workflows/shots.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shots
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Make the pictures
+        run: node tools/make_shots.js
+      - name: Commit when changed
+        run: |
+          if [ -z "$(git status --porcelain -- shots)" ]; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add shots
+          git commit -m "Update the tool pictures on the homepage"
+          for i in 1 2 3 4; do
+            git push && exit 0
+            git pull --rebase origin main || exit 1
+            sleep $((i * 5))
+          done
+          exit 1

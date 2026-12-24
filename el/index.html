@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soffitta · μικρά δωρεάν εργαλεία για Windows, Linux και macOS</title>
+<meta name="description" content="Μικρά δωρεάν εργαλεία για τον υπολογιστή: κλείσιμο σε χρόνο, καθαρισμός, backup, ιστορικό προχείρου, στιγμιότυπα, PDF, QR και άλλα. Φορητά, χωρίς εγκατάσταση, λογαριασμό ή παρακολούθηση. Windows, Linux, macOS.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Christos Koulaxizis">
+<meta name="theme-color" content="#1f4fd8">
+<link rel="canonical" href="https://soffitta.site/el/">
+<link rel="alternate" hreflang="en" href="https://soffitta.site/">
+<link rel="alternate" hreflang="el" href="https://soffitta.site/el/">
+<link rel="alternate" hreflang="x-default" href="https://soffitta.site/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Soffitta">
+<meta property="og:title" content="Soffitta · μικρά δωρεάν εργαλεία">
+<meta property="og:description" content="Εργαλεία για τον υπολογιστή που κάνουν ένα πράγμα καλά. Φορητά, χωρίς εγκατάσταση, λογαριασμό ή παρακολούθηση. Windows, Linux, macOS.">
+<meta property="og:url" content="https://soffitta.site/el/">
+<meta property="og:image" content="https://soffitta.site/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Soffitta: μικρά δωρεάν εργαλεία για Windows, Linux και macOS">
+<meta property="og:locale" content="el_GR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Soffitta · μικρά δωρεάν εργαλεία">
+<meta name="twitter:description" content="Εργαλεία για τον υπολογιστή που κάνουν ένα πράγμα καλά. Φορητά, χωρίς εγκατάσταση, λογαριασμό ή παρακολούθηση. Windows, Linux, macOS.">
+<meta name="twitter:image" content="https://soffitta.site/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://soffitta.site/#site",
+      "url": "https://soffitta.site/",
+      "name": "Soffitta",
+      "description": "Small, free desktop tools for Windows, Linux and macOS.",
+      "inLanguage": ["en", "el"],
+      "publisher": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#shutdown",
+      "name": "Soffitta Shutdown timer",
+      "description": "Shut down, restart or put the computer to sleep after a set number of minutes. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/shutdown-v1.1.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#cleaner",
+      "name": "Soffitta Junk cleaner",
+      "description": "Frees up space by deleting temporary files, thumbnails, crash reports, caches and the trash, after showing what it found. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.2.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/cleaner-v1.2.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#clicker",
+      "name": "Soffitta Auto-clicker",
+      "description": "Clicks at a set pace where the pointer is or at a fixed point; F6 starts and stops it. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.3.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/clicker-v1.3.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#backup",
+      "name": "Soffitta Simple backup",
+      "description": "Copies folders to a USB stick or second disk, as a copy of changes only or dated zips with restore. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.3.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/backup-v1.3.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#awake",
+      "name": "Soffitta Keep awake",
+      "description": "Keeps the computer, and optionally the screen, awake for a set time or until stopped, without changing power settings. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.3.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/awake-v1.3.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#space",
+      "name": "Soffitta Disk space",
+      "description": "Shows the biggest folders and files and duplicate files in a folder or disk, by file type; sends to the Trash only what you confirm. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/space-v1.1.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#rename",
+      "name": "Soffitta Batch rename",
+      "description": "Renames the files of a folder with numbers, photo dates (EXIF) or find and replace, with a preview and undo. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/rename-v1.1.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#breaks",
+      "name": "Soffitta Break reminder",
+      "description": "Reminds you to rest your eyes (20-20-20) and stand up, counting only time in use; lives in the tray. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.3.1",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/breaks-v1.3.1",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#shrink",
+      "name": "Soffitta Image shrinker",
+      "description": "Makes smaller copies of photos (size, JPG/WebP/PNG, under N MB) and removes location and camera details; originals untouched. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.3.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/shrink-v1.3.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#check",
+      "name": "Soffitta File check",
+      "description": "Checks a downloaded file against a pasted checksum (SHA-256, MD5, SHA-1, SHA-512) with a clear yes or no. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.3.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/check-v1.3.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#clips",
+      "name": "Soffitta Clipboard history",
+      "description": "Keeps the last texts you copied; Ctrl+Alt+V brings them back. Kept in memory only, never written to disk. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/clips-v1.1.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#color",
+      "name": "Soffitta Colour picker",
+      "description": "Picks any colour on the screen with a magnifier and copies it as HEX, RGB or HSL. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/color-v1.1.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#snap",
+      "name": "Soffitta Screenshot",
+      "description": "Captures a part of the screen, adds arrows, boxes and blur, then saves a PNG or copies it. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/snap-v1.1.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#pass",
+      "name": "Soffitta Password generator",
+      "description": "Makes strong random passwords (8 to 64 characters, with or without symbols and look-alike characters); copy clears the clipboard after 30 seconds. Nothing is stored. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.3.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/pass-v1.3.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#pdf",
+      "name": "Soffitta PDF tools",
+      "description": "Turns pictures into a PDF, joins PDFs into one and takes out pages, all on your computer. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.2.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/pdf-v1.2.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#focus",
+      "name": "Soffitta Focus timer",
+      "description": "Work and break rounds (Pomodoro) with a soft sound; lives in the tray. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.3.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/focus-v1.3.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#qr",
+      "name": "Soffitta QR code",
+      "description": "Makes a QR code for a link, text or Wi-Fi network; save as PNG or SVG, or copy. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/qr-v1.1.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#text",
+      "name": "Soffitta Clean text",
+      "description": "Cleans pasted text: extra spaces, broken lines, capitals, Greek accents; counts words and characters. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.3.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/text-v1.3.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#shred",
+      "name": "Soffitta Secure delete",
+      "description": "Overwrites files before deleting them, so they cannot be recovered; shows the list first and acts only on what you tick. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.2.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/shred-v1.2.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://soffitta.site/#sysinfo",
+      "name": "Soffitta System info",
+      "description": "Shows the computer's model, system, processor, memory, disks and network on one page; copy or save as text. Portable, one file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 11+",
+      "softwareVersion": "1.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/koulaxizis/soffitta/releases/tag/sysinfo-v1.1.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@id": "https://soffitta.site/#author" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://soffitta.site/#author",
+      "name": "Christos Koulaxizis",
+      "url": "https://koulaxizis.gr/",
+      "sameAs": ["https://github.com/koulaxizis"]
+    }
+  ]
+}
+</script>
+
+<style>
+  @font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+  @font-face{font-family:"IBM Plex Sans";font-weight:700;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+  @font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-greek-400-normal.woff2) format("woff2");unicode-range:U+0370-03FF}
+  @font-face{font-family:"IBM Plex Sans";font-weight:700;font-display:swap;src:url(/fonts/ibm-plex-sans-greek-700-normal.woff2) format("woff2");unicode-range:U+0370-03FF}
+
+  :root{color-scheme:light dark;--bg:#fff;--soft:#f3f5fc;--ink:#0b1a4a;--muted:#4a5578;--line:#c9cfe3;--acc:#1f4fd8;--acc-ink:#fff;--lemon:#f2e94e}
+  @media (prefers-color-scheme:dark){:root{--bg:#0a1230;--soft:#111b42;--ink:#eef1fb;--muted:#a8b1d1;--line:#2a3561;--acc:#4a76ff;--acc-ink:#fff}}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html[lang="en"] [lang="el"]:not(html), html[lang="el"] [lang="en"]:not(html){display:none}
+  body{background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--acc)}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+  .brand svg{width:32px;height:32px}
+  .lang{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:44px}
+  .lang:hover{border-color:var(--acc)}
+
+  .hero{padding:48px 0 56px}
+  h1{font-size:clamp(36px,6.4vw,60px);line-height:1.05;letter-spacing:-.02em;max-width:15ch}
+  h1 mark{background:linear-gradient(transparent 62%,var(--lemon) 62%);color:inherit;padding:0 .05em}
+  @media (prefers-color-scheme:dark){h1 mark{background:none;color:var(--lemon)}}
+  .lead{margin-top:20px;font-size:20px;color:var(--muted);max-width:42ch}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;list-style:none}
+  .facts li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+
+  h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:16px}
+  section{padding:8px 0 48px}
+
+  .tool+.tool{margin-top:16px}
+  .tool{background:var(--soft);border-radius:18px;padding:28px;display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:start}
+  .tool .icon{width:64px;height:64px}
+  .tool h3{font-size:26px;line-height:1.15}
+  .tool .ver{font-size:14px;color:var(--muted);font-weight:400;margin-left:8px}
+  .tool p{margin-top:6px;color:var(--muted)}
+  .tool.hub{border:2px solid var(--acc)}
+  .tool p.note{margin-top:10px;color:var(--ink);font-size:15px;border-left:4px solid var(--lemon);padding:2px 0 2px 10px}
+  .dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+  .dl a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 16px;border:2px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:700;line-height:1.2}
+  .dl a small{font-weight:400;font-size:13px;color:var(--muted);margin-top:3px}
+  .dl a:hover{border-color:var(--acc)}
+  .dl a.mine{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+  .dl a.mine small{color:var(--acc-ink);opacity:.85}
+  details{margin-top:16px;font-size:15px}
+  summary{cursor:pointer;color:var(--acc);min-height:32px}
+  details ul{margin:8px 0 0 20px;color:var(--muted)}
+  details li{margin-top:6px}
+  .meta{margin-top:14px;font-size:14px;color:var(--muted)}
+
+
+  .why{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px 28px}
+  .why b{display:block}
+  .why span{color:var(--muted);font-size:16px}
+
+  .more{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+  .more a{display:block;height:100%;border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none}
+  .more a:hover{border-color:var(--acc)}
+  .more b{display:block;font-size:17px}
+  .more span{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+
+  footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:15px;color:var(--muted)}
+  footer p+p{margin-top:6px}
+
+  .top{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(11,26,74,.25);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+  .top.show{opacity:1;visibility:visible;transform:none}
+  .top svg{width:22px;height:22px}
+  .top:hover{background:var(--ink);color:var(--bg)}
+  @media (prefers-reduced-motion:reduce){.top{transition:none}}
+
+  .tool{grid-template-columns:64px 1fr 180px}
+  .shot{grid-column:3;grid-row:1;align-self:start;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);cursor:zoom-in}
+  .shot:hover{border-color:var(--acc)}
+  .shot img{display:block;width:100%;height:auto}
+  .dl a .beta{align-self:flex-start;margin-top:6px;font-size:12px;font-weight:700;color:#0b1a4a;background:var(--lemon);border-radius:999px;padding:1px 9px}
+  .dl a.mine .beta{color:#0b1a4a}
+  .news{list-style:none;border-top:1px solid var(--line)}
+  .news li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .news time{color:var(--muted);font-size:15px;padding-top:1px}
+  .news b{display:inline;color:var(--ink)}
+  .news span{color:var(--muted)}
+  .news-box{padding-bottom:40px}
+  .shot-view{margin:auto;border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(--ink);max-width:min(92vw,960px);max-height:92vh;box-shadow:0 20px 60px rgba(11,26,74,.35)}
+  .shot-view::backdrop{background:rgba(11,26,74,.55)}
+  .shot-view img{display:block;max-width:100%;max-height:calc(92vh - 96px);height:auto;margin:0 auto;border:1px solid var(--line);border-radius:10px}
+  .shot-view form{text-align:right;margin-top:12px}
+  .video-view form{display:flex;align-items:center;gap:12px}
+  .credit{margin-right:auto;text-align:left;font-size:13px;color:var(--muted)}
+  .close{font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+  .thanks{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(640px,calc(100vw - 100px));display:flex;align-items:center;gap:12px;background:#0b1a4a;color:#fff;border-radius:14px;padding:10px 12px 10px 18px;font-size:15px;box-shadow:0 8px 24px rgba(11,26,74,.3);z-index:5}
+  .thanks a{color:var(--lemon);font-weight:700}
+  .thanks .close{margin-left:auto;border-color:rgba(255,255,255,.45);flex:none}
+  .thanks[hidden]{display:none}
+  @media (prefers-color-scheme:dark){.thanks{background:#111b42;border:1px solid var(--line)}}
+
+  .watch{margin-top:22px}
+  .play{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:16px;font-weight:700;color:#0b1a4a;background:var(--lemon);border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+  .play svg{width:18px;height:18px}
+  .play:hover{background:#e3d83a;color:#0b1a4a}
+  .play:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+  .video-view video{display:block;width:min(calc(92vw - 32px),928px);height:auto;max-height:calc(92vh - 96px);border-radius:10px;background:#0b1a4a}
+
+  @media (max-width:640px){
+    .shot{grid-column:1;grid-row:auto;max-width:240px}
+    .thanks{left:12px;right:12px;width:auto;transform:none;bottom:12px;flex-wrap:wrap}
+    .tool{grid-template-columns:1fr;padding:22px}
+    .tool .icon{width:52px;height:52px}
+    .dl{grid-template-columns:1fr}
+    .hero{padding:28px 0 40px}
+    .lead{font-size:18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="/">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f4fd8"/><path d="M14 34L32 17L50 34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="38" width="16" height="12" rx="3" fill="#f2e94e"/></svg>
+    Soffitta
+  </a>
+  <button class="lang" id="lang-toggle" type="button" aria-label="Ελληνικά">
+    <span lang="en">Ελληνικά</span><span lang="el">English</span>
+  </button>
+</header>
+
+<main>
+<div class="hero">
+  <h1><span lang="en">Small tools that do <mark>one thing</mark> well.</span><span lang="el">Μικρά εργαλεία που κάνουν <mark>ένα πράγμα</mark> καλά.</span></h1>
+  <p class="lead">
+    <span lang="en">Free everyday tools for your computer. Download one file and run it: nothing to install, no account, no ads, no tracking.</span>
+    <span lang="el">Δωρεάν εργαλεία για την καθημερινή χρήση του υπολογιστή. Κατεβάζεις ένα αρχείο και το ανοίγεις: χωρίς εγκατάσταση, χωρίς λογαριασμό, χωρίς διαφημίσεις, χωρίς παρακολούθηση.</span>
+  </p>
+  <ul class="facts">
+    <li>Windows</li><li>Linux</li><li>macOS</li>
+    <li><span lang="en">Portable</span><span lang="el">Φορητά</span></li>
+    <li><span lang="en">Open source (MIT)</span><span lang="el">Ανοιχτός κώδικας (MIT)</span></li>
+    <li id="dl-count" hidden><span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></li>
+  </ul>
+  <p class="watch"><button type="button" class="play" id="play-video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span lang="en">Watch it in 30″</span><span lang="el">Δες το σε 30″</span></button></p>
+</div>
+
+<section aria-labelledby="hub-title">
+  <h2 id="hub-title"><span lang="en">All tools in one place</span><span lang="el">Όλα τα εργαλεία σε ένα σημείο</span></h2>
+  <article class="tool hub" id="hub">
+    <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f4fd8"/><rect x="14" y="14" width="15" height="15" rx="3" fill="#fff"/><rect x="35" y="14" width="15" height="15" rx="3" fill="#fff"/><rect x="14" y="35" width="15" height="15" rx="3" fill="#fff"/><rect x="35" y="35" width="15" height="15" rx="3" fill="#f2e94e"/></svg>
+    <div>
+      <h3>Soffitta Hub<span class="ver">1.0.0</span></h3>
+      <p>
+        <span lang="en">One small app for all the Soffitta tools: download, update and open any of them with one click, and read what each one does and what changed. Every file is checked with SHA-256 before it is kept. Portable too: the tools go in a folder next to the Hub.</span>
+        <span lang="el">Μία μικρή εφαρμογή για όλα τα εργαλεία του Soffitta: κατεβάζεις, ενημερώνεις και ανοίγεις όποιο θέλεις με ένα κλικ, και διαβάζεις τι κάνει και τι άλλαξε. Κάθε αρχείο ελέγχεται με SHA-256 πριν μπει. Φορητό κι αυτό: τα εργαλεία μπαίνουν σε έναν φάκελο δίπλα στο Hub.</span>
+      </p>
+      <div class="dl" data-tool="hub">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.0/Soffitta-Hub-1.0.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.0/Soffitta-Hub-1.0.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.0/Soffitta-Hub-1.0.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The Hub is not signed with a paid certificate. Tools you get through the Hub normally open without this warning.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>. Tools you get through the Hub normally open straight away.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it. The Hub makes the tools executable for you.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Το Hub δεν έχει πληρωμένη ψηφιακή υπογραφή. Τα εργαλεία που παίρνεις από το Hub κανονικά ανοίγουν χωρίς αυτή την προειδοποίηση.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>. Τα εργαλεία που παίρνεις από το Hub κανονικά ανοίγουν αμέσως.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το. Το Hub κάνει μόνο του εκτελέσιμα τα εργαλεία.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/hub-v1.0.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/hub"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        <span class="count" data-count="hub" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="hub" aria-label="Bigger picture" data-label-en="Bigger picture: Soffitta Hub" data-label-el="Μεγαλύτερη εικόνα: Soffitta Hub"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/hub-en-dark.png"><img src="/shots/hub-en-light.png" alt="The Soffitta Hub window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/hub-el-dark.png"><img src="/shots/hub-el-light.png" alt="Το παράθυρο: Soffitta Hub" loading="lazy" decoding="async"></picture></button>
+  </article>
+</section>
+
+<section aria-labelledby="news" class="news-box">
+  <h2 id="news"><span lang="en">What's new</span><span lang="el">Τι νέο</span></h2>
+<!-- el/index.html is written by tools/build_el.py from index.html: change index.html, not this file. -->
+<!-- news:start (tools/build_news.py writes this part from catalog.json: only published versions) -->
+<ul class="news">
+  <li><time datetime="2026-12-23" lang="en">23 Dec</time><time datetime="2026-12-23" lang="el">23 Δεκ</time><p><span lang="en"><b>Break reminder 1.3.1</b> · «Show one now» keeps the card up until you answer it (it used to close by itself after a few seconds)</span><span lang="el"><b>Υπενθύμιση διαλείμματος 1.3.1</b> · Το «Δείξε μία τώρα» κρατά την κάρτα ανοιχτή μέχρι να απαντήσεις (έκλεινε μόνη της μετά από λίγα δευτερόλεπτα)</span></p></li>
+  <li><time datetime="2026-12-22" lang="en">22 Dec</time><time datetime="2026-12-22" lang="el">22 Δεκ</time><p><span lang="en"><b>9 tools to 1.3.0</b> · The window opens without a white flash, in the light or dark look of your system</span><span lang="el"><b>9 εργαλεία στην 1.3.0</b> · Το παράθυρο ανοίγει χωρίς λευκή λάμψη, στο ανοιχτό ή σκούρο θέμα του συστήματος</span></p></li>
+  <li><time datetime="2026-12-21" lang="en">21 Dec</time><time datetime="2026-12-21" lang="el">21 Δεκ</time><p><span lang="en"><b>12 tools to 1.2.0</b> · a round of small improvements</span><span lang="el"><b>12 εργαλεία στην 1.2.0</b> · ένας γύρος μικρών βελτιώσεων</span></p></li>
+</ul>
+<p class="meta"><a href="https://github.com/koulaxizis/soffitta/releases"><span lang="en">All releases and changes</span><span lang="el">Όλες οι εκδόσεις και οι αλλαγές</span></a></p>
+<!-- news:end -->
+</section>
+
+<section aria-labelledby="tools">
+  <h2 id="tools"><span lang="en">Ready to download</span><span lang="el">Έτοιμα για λήψη</span></h2>
+
+  <article class="tool" id="shutdown">
+    <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f4fd8"/><path d="M22 22a14 14 0 1 0 20 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M32 14v17" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+    <div>
+      <h3><span lang="en">Shutdown timer</span><span lang="el">Κλείσιμο υπολογιστή</span><span class="ver">1.1.0</span></h3>
+      <p>
+        <span lang="en">Shut down, restart or put the computer to sleep in a few minutes. Pick the minutes, press Start. One minute before, the window comes up so you can cancel.</span>
+        <span lang="el">Κλείνει, επανεκκινεί ή βάζει τον υπολογιστή σε ύπνο σε όσα λεπτά θέλεις. Διαλέγεις λεπτά, πατάς Έναρξη. Ένα λεπτό πριν, το παράθυρο εμφανίζεται για να το ακυρώσεις αν θέλεις.</span>
+      </p>
+      <div class="dl" data-tool="shutdown">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>. For shut down and restart it asks once to control “System Events”.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>. Για κλείσιμο και επανεκκίνηση ζητά μία φορά άδεια για τα «System Events».</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/shutdown-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/shutdown"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/download/"><span lang="en">Also inside orOS (Quick settings › Power)</span><span lang="el">Και μέσα στο orOS (Quick settings › Power)</span></a>
+        <span class="count" data-count="shutdown" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="shutdown" aria-label="Bigger picture" data-label-en="Bigger picture: Shutdown timer" data-label-el="Μεγαλύτερη εικόνα: Κλείσιμο υπολογιστή"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/shutdown-en-dark.png"><img src="/shots/shutdown-en-light.png" alt="The Shutdown timer window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/shutdown-el-dark.png"><img src="/shots/shutdown-el-light.png" alt="Το παράθυρο: Κλείσιμο υπολογιστή" loading="lazy" decoding="async"></picture></button>
+  </article>
+
+  <article class="tool" id="cleaner">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M610 214 L470 520" stroke="#fff" stroke-width="64" stroke-linecap="round"/><path d="M352 500 L600 600 L540 800 Q420 790 300 730 Q250 700 262 650 Z" fill="#fff"/><path d="M380 700 L345 760 M450 725 L425 790" stroke="#1f4fd8" stroke-width="28" stroke-linecap="round"/><path d="M760 610 l22 54 54 22 -54 22 -22 54 -22 -54 -54 -22 54 -22z" fill="#f2e94e"/><path d="M300 280 l14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z" fill="#f2e94e"/></svg>
+    <div>
+      <h3><span lang="en">Junk cleaner</span><span lang="el">Καθαρισμός άχρηστων</span><span class="ver">1.2.0</span></h3>
+      <p>
+        <span lang="en">Frees up space: temporary files, thumbnails, crash reports, caches and the trash. It shows what it found and how big it is, and deletes only what you tick, after you confirm. Never your own files.</span>
+        <span lang="el">Ελευθερώνει χώρο: προσωρινά αρχεία, μικρογραφίες, αναφορές σφαλμάτων, cache και κάδο. Σου δείχνει τι βρήκε και πόσο πιάνει, και σβήνει μόνο ό,τι τσεκάρεις, αφού το επιβεβαιώσεις. Ποτέ τα δικά σου αρχεία.</span>
+      </p>
+      <div class="dl" data-tool="cleaner">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.2.0/Soffitta-Cleaner-1.2.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.2.0/Soffitta-Cleaner-1.2.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.2.0/Soffitta-Cleaner-1.2.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>. To empty the Trash, allow Full Disk Access in System Settings → Privacy &amp; Security.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>. Για να αδειάσει τον Κάδο, δώσε «Πλήρη πρόσβαση δίσκου» στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/cleaner-v1.2.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/cleaner"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/?open=files"><span lang="en">Also inside orOS (Files › Space)</span><span lang="el">Και μέσα στο orOS (Files › Space)</span></a>
+        <span class="count" data-count="cleaner" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="cleaner" aria-label="Bigger picture" data-label-en="Bigger picture: Junk cleaner" data-label-el="Μεγαλύτερη εικόνα: Καθαρισμός άχρηστων"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/cleaner-en-dark.png"><img src="/shots/cleaner-en-light.png" alt="The Junk cleaner window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/cleaner-el-dark.png"><img src="/shots/cleaner-el-light.png" alt="Το παράθυρο: Καθαρισμός άχρηστων" loading="lazy" decoding="async"></picture></button>
+  </article>
+
+  <article class="tool" id="clicker">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M380 250 L380 760 L500 640 L590 820 L670 780 L580 610 L740 610 Z" fill="#fff" stroke="#fff" stroke-width="30" stroke-linejoin="round"/><path d="M250 260 l-70 -50 M300 190 l-30 -80 M230 350 l-85 0" stroke="#f2e94e" stroke-width="44" stroke-linecap="round"/></svg>
+    <div>
+      <h3><span lang="en">Auto-clicker</span><span lang="el">Αυτόματο κλικ</span><span class="ver">1.3.0</span></h3>
+      <p>
+        <span lang="en">Clicks for you at a set pace: left or right, single or double, until you stop it or a set number of times, where the pointer is or at a fixed point. F6 starts and stops it from anywhere.</span>
+        <span lang="el">Κάνει κλικ για σένα με σταθερό ρυθμό: αριστερό ή δεξί, απλό ή διπλό, μέχρι να το σταματήσεις ή για όσες φορές θέλεις, όπου είναι ο δείκτης ή σε σταθερό σημείο. Το F6 το ξεκινά και το σταματά από παντού.</span>
+      </p>
+      <div class="dl" data-tool="clicker">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.3.0/Soffitta-Clicker-1.3.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.3.0/Soffitta-Clicker-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.3.0/Soffitta-Clicker-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>. To click for you it needs permission once in System Settings → Privacy &amp; Security → Accessibility.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>. Για να κάνει κλικ θέλει μία φορά άδεια στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια → Προσβασιμότητα.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/clicker-v1.3.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/clicker"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        <span class="count" data-count="clicker" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="clicker" aria-label="Bigger picture" data-label-en="Bigger picture: Auto-clicker" data-label-el="Μεγαλύτερη εικόνα: Αυτόματο κλικ"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/clicker-en-dark.png"><img src="/shots/clicker-en-light.png" alt="The Auto-clicker window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/clicker-el-dark.png"><img src="/shots/clicker-el-light.png" alt="Το παράθυρο: Αυτόματο κλικ" loading="lazy" decoding="async"></picture></button>
+  </article>
+
+  <article class="tool" id="backup">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><rect x="250" y="300" width="524" height="440" rx="60" fill="none" stroke="#fff" stroke-width="56"/><path d="M250 420 H774" stroke="#fff" stroke-width="56"/><path d="M512 500 V660 M440 590 L512 662 L584 590" fill="none" stroke="#f2e94e" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <h3><span lang="en">Simple backup</span><span lang="el">Απλό backup</span><span class="ver">1.3.0</span></h3>
+      <p>
+        <span lang="en">Copies your folders to a USB stick or second disk: either a normal copy that only adds what changed, or a dated zip each time that keeps the last few. Restore with one click into a new folder. Can run every day at a set time.</span>
+        <span lang="el">Αντιγράφει τους φακέλους σου σε USB ή δεύτερο δίσκο: είτε ως κανονικό αντίγραφο που προσθέτει μόνο ό,τι άλλαξε, είτε ως zip με ημερομηνία που κρατά τα τελευταία. Επαναφορά με ένα κλικ σε νέο φάκελο. Μπορεί να τρέχει κάθε μέρα σε συγκεκριμένη ώρα.</span>
+      </p>
+      <div class="dl" data-tool="backup">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/backup-v1.3.0/Soffitta-Backup-1.3.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/backup-v1.3.0/Soffitta-Backup-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/backup-v1.3.0/Soffitta-Backup-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/backup-v1.3.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/backup"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/download/#drive"><span lang="en">Also inside orOS (orOS Drive)</span><span lang="el">Και μέσα στο orOS (orOS Drive)</span></a>
+        <span class="count" data-count="backup" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="backup" aria-label="Bigger picture" data-label-en="Bigger picture: Simple backup" data-label-el="Μεγαλύτερη εικόνα: Απλό backup"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/backup-en-dark.png"><img src="/shots/backup-en-light.png" alt="The Simple backup window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/backup-el-dark.png"><img src="/shots/backup-el-light.png" alt="Το παράθυρο: Απλό backup" loading="lazy" decoding="async"></picture></button>
+  </article>
+
+  <article class="tool" id="awake">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M290 430 H690 V600 A200 200 0 0 1 290 600 Z" fill="#fff"/><path d="M690 470 h40 a70 70 0 0 1 0 140 h-50" fill="none" stroke="#fff" stroke-width="44"/><path d="M400 250 q-40 50 0 100 M500 230 q-40 60 0 120 M600 250 q-40 50 0 100" fill="none" stroke="#f2e94e" stroke-width="36" stroke-linecap="round"/><rect x="260" y="790" width="460" height="40" rx="20" fill="#fff"/></svg>
+    <div>
+      <h3><span lang="en">Keep awake</span><span lang="el">Μείνε ξύπνιος</span><span class="ver">1.3.0</span></h3>
+      <p>
+        <span lang="en">Stops the computer from sleeping, and the screen from turning off if you want, for 30 minutes to 4 hours or until you stop it. Handy for downloads, presentations and long copies. Your power settings are never changed.</span>
+        <span lang="el">Δεν αφήνει τον υπολογιστή να κοιμηθεί, και αν θέλεις ούτε την οθόνη να σβήσει, από 30 λεπτά ως 4 ώρες ή μέχρι να το σταματήσεις. Χρήσιμο για λήψεις, παρουσιάσεις και μεγάλες αντιγραφές. Οι ρυθμίσεις ενέργειας δεν αλλάζουν ποτέ.</span>
+      </p>
+      <div class="dl" data-tool="awake">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/awake-v1.3.0/Soffitta-Awake-1.3.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/awake-v1.3.0/Soffitta-Awake-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/awake-v1.3.0/Soffitta-Awake-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/awake-v1.3.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/awake"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/"><span lang="en">Also inside orOS (Quick settings)</span><span lang="el">Και μέσα στο orOS (Quick settings)</span></a>
+        <span class="count" data-count="awake" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="awake" aria-label="Bigger picture" data-label-en="Bigger picture: Keep awake" data-label-el="Μεγαλύτερη εικόνα: Μείνε ξύπνιος"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/awake-en-dark.png"><img src="/shots/awake-en-light.png" alt="The Keep awake window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/awake-el-dark.png"><img src="/shots/awake-el-light.png" alt="Το παράθυρο: Μείνε ξύπνιος" loading="lazy" decoding="async"></picture></button>
+  </article>
+
+  <article class="tool" id="space">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><circle cx="512" cy="512" r="270" fill="none" stroke="#fff" stroke-width="70"/><path d="M512 242 A270 270 0 0 1 760 620 L512 512 Z" fill="#f2e94e"/></svg>
+    <div>
+      <h3><span lang="en">Disk space</span><span lang="el">Τι γεμίζει τον δίσκο</span><span class="ver">1.1.0</span></h3>
+      <p>
+        <span lang="en">Shows what fills a folder or disk: the biggest folders, the biggest files and duplicate files. A coloured bar shows the file types. One click opens the place, or sends it to the Trash after you confirm.</span>
+        <span lang="el">Σου δείχνει τι γεμίζει έναν φάκελο ή δίσκο: τους μεγαλύτερους φακέλους, τα μεγαλύτερα αρχεία και τα διπλότυπα. Μια χρωματιστή μπάρα δείχνει τα είδη αρχείων. Με ένα κλικ ανοίγει η θέση τους ή πάνε στον Κάδο, αφού επιβεβαιώσεις.</span>
+      </p>
+      <p class="note">
+        <span lang="en">Note: <b>To the Trash</b> always asks first, and anything sent there can be put back from the Trash.</span>
+        <span lang="el">Επισήμανση: το <b>Στον Κάδο</b> ρωτά πάντα πρώτα, και ό,τι πάει εκεί επαναφέρεται από τον Κάδο.</span>
+      </p>
+      <div class="dl" data-tool="space">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/space-v1.1.0/Soffitta-Space-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/space-v1.1.0/Soffitta-Space-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/space-v1.1.0/Soffitta-Space-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/space-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/space"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/?open=files"><span lang="en">Also inside orOS (Files › Space)</span><span lang="el">Και μέσα στο orOS (Files › Space)</span></a>
+        <span class="count" data-count="space" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="space" aria-label="Bigger picture" data-label-en="Bigger picture: Disk space" data-label-el="Μεγαλύτερη εικόνα: Τι γεμίζει τον δίσκο"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/space-en-dark.png"><img src="/shots/space-en-light.png" alt="The Disk space window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/space-el-dark.png"><img src="/shots/space-el-light.png" alt="Το παράθυρο: Τι γεμίζει τον δίσκο" loading="lazy" decoding="async"></picture></button>
+  </article>
+
+  <article class="tool" id="rename">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><rect x="200" y="380" width="624" height="260" rx="40" fill="none" stroke="#fff" stroke-width="56"/><path d="M300 510 H520" stroke="#fff" stroke-width="56" stroke-linecap="round"/><path d="M640 300 V720 M580 300 H700 M580 720 H700" stroke="#f2e94e" stroke-width="48" stroke-linecap="round"/>
+</svg>
+    <div>
+      <h3><span lang="en">Batch rename</span><span lang="el">Μαζική μετονομασία</span><span class="ver">1.1.0</span></h3>
+      <p>
+        <span lang="en">Renames all the files of a folder at once: with numbers, with the date the photo was taken, or by replacing a word. You see the new names before anything changes, and Undo puts them back.</span>
+        <span lang="el">Μετονομάζει όλα τα αρχεία ενός φακέλου μαζί: με αρίθμηση, με την ημερομηνία λήψης της φωτογραφίας ή αντικαθιστώντας μια λέξη. Βλέπεις τα νέα ονόματα πριν αλλάξει οτιδήποτε, και η Αναίρεση τα επαναφέρει.</span>
+      </p>
+      <div class="dl" data-tool="rename">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/rename-v1.1.0/Soffitta-Rename-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/rename-v1.1.0/Soffitta-Rename-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/rename-v1.1.0/Soffitta-Rename-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/rename-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/rename"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/?open=files"><span lang="en">Also inside orOS (Files)</span><span lang="el">Και μέσα στο orOS (Files)</span></a>
+        <span class="count" data-count="rename" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="rename" aria-label="Bigger picture" data-label-en="Bigger picture: Batch rename" data-label-el="Μεγαλύτερη εικόνα: Μαζική μετονομασία"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/rename-en-dark.png"><img src="/shots/rename-en-light.png" alt="The Batch rename window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/rename-el-dark.png"><img src="/shots/rename-el-light.png" alt="Το παράθυρο: Μαζική μετονομασία" loading="lazy" decoding="async"></picture></button>
+  </article>
+
+  <article class="tool" id="breaks">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M180 512 Q512 190 844 512 Q512 834 180 512 Z" fill="#fff"/><circle cx="512" cy="512" r="118" fill="#f2e94e"/><circle cx="512" cy="512" r="52" fill="#0b1a4a"/>
+</svg>
+    <div>
+      <h3><span lang="en">Break reminder</span><span lang="el">Υπενθύμιση διαλείμματος</span><span class="ver">1.3.1</span></h3>
+      <p>
+        <span lang="en">Reminds you to rest your eyes (20-20-20) and to stand up, counting only the time you use the computer. A small card in the corner that takes no focus; it waits during games, videos and presentations.</span>
+        <span lang="el">Σου θυμίζει να ξεκουράσεις τα μάτια (20-20-20) και να σηκωθείς, μετρώντας μόνο τον χρόνο που χρησιμοποιείς τον υπολογιστή. Μια μικρή κάρτα στη γωνία που δεν σου κλέβει την εστίαση· περιμένει σε παιχνίδια, βίντεο και παρουσιάσεις.</span>
+      </p>
+      <p class="note">
+        <span lang="en">Note: it waits by itself during full screen on Windows, macOS and Linux (X11). On Linux with Wayland a full-screen Wayland app is not seen; use <b>Pause for 1 hour</b> there.</span>
+        <span lang="el">Επισήμανση: περιμένει μόνο του σε πλήρη οθόνη σε Windows, macOS και Linux (X11). Σε Linux με Wayland δεν φαίνεται η πλήρης οθόνη εφαρμογών Wayland· εκεί χρησιμοποίησε την <b>Παύση για 1 ώρα</b>.</span>
+      </p>
+      <div class="dl" data-tool="breaks">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.3.1/Soffitta-Breaks-1.3.1-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.3.1/Soffitta-Breaks-1.3.1-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.3.1/Soffitta-Breaks-1.3.1-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/breaks-v1.3.1"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/breaks"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/?open=settings"><span lang="en">Also inside orOS (Settings › Screen time)</span><span lang="el">Και μέσα στο orOS (Settings › Screen time)</span></a>
+        <span class="count" data-count="breaks" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="breaks" aria-label="Bigger picture" data-label-en="Bigger picture: Break reminder" data-label-el="Μεγαλύτερη εικόνα: Υπενθύμιση διαλείμματος"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/breaks-en-dark.png"><img src="/shots/breaks-en-light.png" alt="The Break reminder window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/breaks-el-dark.png"><img src="/shots/breaks-el-light.png" alt="Το παράθυρο: Υπενθύμιση διαλείμματος" loading="lazy" decoding="async"></picture></button>
+  </article>
+
+  <article class="tool" id="shrink">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><rect x="220" y="220" width="584" height="584" rx="56" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="40" stroke-dasharray="80 60"/><rect x="300" y="444" width="280" height="280" rx="36" fill="#fff"/><path d="M350 670 L430 560 L480 620 L510 585 L540 670 Z" fill="#1f4fd8"/><path d="M720 304 L600 424 M600 424 H692 M600 424 V332" stroke="#f2e94e" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
+    <div>
+      <h3><span lang="en">Image shrinker</span><span lang="el">Σμίκρυνση εικόνων</span><span class="ver">1.3.0</span></h3>
+      <p>
+        <span lang="en">Makes smaller copies of your photos for e-mail or the web: a smaller size, JPG, WebP or PNG, even under a set number of MB. It removes the location and camera details, and the originals never change.</span>
+        <span lang="el">Φτιάχνει μικρότερα αντίγραφα των φωτογραφιών σου για e-mail ή το web: μικρότερο μέγεθος, JPG, WebP ή PNG, ακόμη και κάτω από όσα MB θέλεις. Αφαιρεί τοποθεσία και στοιχεία κάμερας, και τα πρωτότυπα δεν αλλάζουν ποτέ.</span>
+      </p>
+      <div class="dl" data-tool="shrink">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.0/Soffitta-Shrink-1.3.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.0/Soffitta-Shrink-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.0/Soffitta-Shrink-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/shrink-v1.3.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/shrink"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/?open=files"><span lang="en">Also inside orOS (Files)</span><span lang="el">Και μέσα στο orOS (Files)</span></a>
+        <span class="count" data-count="shrink" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="shrink" aria-label="Bigger picture" data-label-en="Bigger picture: Image shrinker" data-label-el="Μεγαλύτερη εικόνα: Σμίκρυνση εικόνων"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/shrink-en-dark.png"><img src="/shots/shrink-en-light.png" alt="The Image shrinker window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/shrink-el-dark.png"><img src="/shots/shrink-el-light.png" alt="Το παράθυρο: Σμίκρυνση εικόνων" loading="lazy" decoding="async"></picture></button>
+  </article>
+
+  <article class="tool" id="check">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M300 200 H600 L740 340 V824 H300 Z" fill="#fff"/><path d="M600 200 V340 H740" fill="#c9d6fb"/><circle cx="640" cy="700" r="170" fill="#f2e94e"/><path d="M565 700 L620 755 L720 650" stroke="#0b1a4a" stroke-width="50" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M370 420 H560 M370 510 H500" stroke="#1f4fd8" stroke-width="40" stroke-linecap="round"/>
+</svg>
+    <div>
+      <h3><span lang="en">File check</span><span lang="el">Έλεγχος αρχείου</span><span class="ver">1.3.0</span></h3>
+      <p>
+        <span lang="en">Is the file you downloaded whole, and the right one? Drop it in, paste the checksum from the download page, and you get a clear yes or no. SHA-256, and MD5, SHA-1 or SHA-512 when that is what you paste.</span>
+        <span lang="el">Είναι ακέραιο και σωστό το αρχείο που κατέβασες; Ρίξ’ το μέσα, επικόλλησε το checksum της σελίδας λήψης και παίρνεις ένα καθαρό ναι ή όχι. SHA-256, και MD5, SHA-1 ή SHA-512 όταν είναι αυτό που επικολλάς.</span>
+      </p>
+      <div class="dl" data-tool="check">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/check-v1.3.0/Soffitta-Check-1.3.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/check-v1.3.0/Soffitta-Check-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/check-v1.3.0/Soffitta-Check-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/check-v1.3.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/check"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/?open=files"><span lang="en">Also inside orOS (Files)</span><span lang="el">Και μέσα στο orOS (Files)</span></a>
+        <span class="count" data-count="check" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="check" aria-label="Bigger picture" data-label-en="Bigger picture: File check" data-label-el="Μεγαλύτερη εικόνα: Έλεγχος αρχείου"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/check-en-dark.png"><img src="/shots/check-en-light.png" alt="The File check window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/check-el-dark.png"><img src="/shots/check-el-light.png" alt="Το παράθυρο: Έλεγχος αρχείου" loading="lazy" decoding="async"></picture></button>
+  </article>
+  <article class="tool" id="clips">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><rect x="330" y="190" width="440" height="540" rx="40" fill="#c9d6fb"/><rect x="254" y="270" width="440" height="560" rx="40" fill="#fff"/><rect x="380" y="226" width="190" height="90" rx="30" fill="#0b1a4a"/><path d="M330 430 H610 M330 530 H560 M330 630 H600" stroke="#1f4fd8" stroke-width="40" stroke-linecap="round"/><circle cx="720" cy="740" r="110" fill="#f2e94e"/><path d="M720 690 V745 L760 770" stroke="#0b1a4a" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <h3><span lang="en">Clipboard history</span><span lang="el">Ιστορικό προχείρου</span><span class="ver">1.1.0</span></h3>
+      <p>
+        <span lang="en">Keeps the last texts you copied, so you can paste an earlier one again. Press Ctrl+Alt+V, pick it, done. Kept in memory only and gone when you quit; pause it before copying anything private.</span>
+        <span lang="el">Κρατά τα τελευταία κείμενα που αντέγραψες, για να επικολλήσεις ξανά ένα παλιότερο. Πατάς Ctrl+Alt+V, το διαλέγεις, τέλος. Μένουν μόνο στη μνήμη και χάνονται όταν το κλείσεις· βάλε παύση πριν αντιγράψεις κάτι ιδιωτικό.</span>
+      </p>
+      <div class="dl" data-tool="clips">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/clips-v1.1.0/Soffitta-Clips-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/clips-v1.1.0/Soffitta-Clips-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/clips-v1.1.0/Soffitta-Clips-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/clips-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/clips"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/?open=settings"><span lang="en">Also inside orOS (Settings › Clipboard history)</span><span lang="el">Και μέσα στο orOS (Settings › Clipboard history)</span></a>
+        <span class="count" data-count="clips" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="clips" aria-label="Bigger picture" data-label-en="Bigger picture: Clipboard history" data-label-el="Μεγαλύτερη εικόνα: Ιστορικό προχείρου"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/clips-en-dark.png"><img src="/shots/clips-en-light.png" alt="The Clipboard history window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/clips-el-dark.png"><img src="/shots/clips-el-light.png" alt="Το παράθυρο: Ιστορικό προχείρου" loading="lazy" decoding="async"></picture></button>
+  </article>
+  <article class="tool" id="color">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M700 210 a80 80 0 0 1 113 113 l-80 80 l-113 -113 z" fill="#0b1a4a"/><path d="M590 300 l134 134 -40 40 -134 -134 z" fill="#fff"/><path d="M570 400 L330 640 Q300 670 300 710 L280 760 L330 740 Q370 740 400 710 L640 470 Z" fill="#fff"/><circle cx="300" cy="300" r="110" fill="#f2e94e"/><circle cx="300" cy="300" r="110" fill="none" stroke="#fff" stroke-width="16"/><rect x="560" y="640" width="220" height="150" rx="36" fill="#f2e94e"/></svg>
+    <div>
+      <h3><span lang="en">Colour picker</span><span lang="el">Επιλογή χρώματος</span><span class="ver">1.1.0</span></h3>
+      <p>
+        <span lang="en">Picks any colour on the screen with a magnifier and copies it as HEX, RGB or HSL. Keeps your last 12 colours.</span>
+        <span lang="el">Παίρνει οποιοδήποτε χρώμα από την οθόνη με μεγεθυντικό φακό και το αντιγράφει ως HEX, RGB ή HSL. Κρατά τα 12 τελευταία χρώματα.</span>
+      </p>
+      <div class="dl" data-tool="color">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/color-v1.1.0/Soffitta-Color-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/color-v1.1.0/Soffitta-Color-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/color-v1.1.0/Soffitta-Color-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+          <li><b>macOS:</b> the first time, allow <b>Screen Recording</b> for the app in System Settings → Privacy &amp; Security, then open it again.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+          <li><b>macOS:</b> την πρώτη φορά, επίτρεψε την <b>Εγγραφή οθόνης</b> για την εφαρμογή στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια, και άνοιξέ τη ξανά.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/color-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/color"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/"><span lang="en">Also inside orOS (Quick settings › Pick a colour)</span><span lang="el">Και μέσα στο orOS (Quick settings › Pick a colour)</span></a>
+        <span class="count" data-count="color" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="color" aria-label="Bigger picture" data-label-en="Bigger picture: Colour picker" data-label-el="Μεγαλύτερη εικόνα: Επιλογή χρώματος"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/color-en-dark.png"><img src="/shots/color-en-light.png" alt="The Colour picker window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/color-el-dark.png"><img src="/shots/color-el-light.png" alt="Το παράθυρο: Επιλογή χρώματος" loading="lazy" decoding="async"></picture></button>
+  </article>
+  <article class="tool" id="snap">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M200 340 V220 H340 M684 220 H824 V340 M824 684 V804 H684 M340 804 H200 V684" stroke="#fff" stroke-width="56" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="330" y="350" width="364" height="324" rx="30" fill="#fff"/><path d="M420 600 L560 460" stroke="#1f4fd8" stroke-width="40" stroke-linecap="round"/><path d="M500 450 H570 V520" stroke="#1f4fd8" stroke-width="40" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="760" cy="760" r="100" fill="#f2e94e"/></svg>
+    <div>
+      <h3><span lang="en">Screenshot</span><span lang="el">Στιγμιότυπο οθόνης</span><span class="ver">1.1.0</span></h3>
+      <p>
+        <span lang="en">Captures a part of the screen or all of it, then lets you add arrows and boxes and blur what should stay hidden. Save as PNG or copy, ready to paste.</span>
+        <span lang="el">Τραβά ένα κομμάτι της οθόνης ή όλη, και μετά βάζεις βέλη, πλαίσια και θόλωμα σε ό,τι πρέπει να μη φαίνεται. Αποθήκευση PNG ή αντιγραφή, έτοιμο για επικόλληση.</span>
+      </p>
+      <div class="dl" data-tool="snap">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/snap-v1.1.0/Soffitta-Snap-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/snap-v1.1.0/Soffitta-Snap-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/snap-v1.1.0/Soffitta-Snap-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+          <li><b>macOS:</b> the first time, allow <b>Screen Recording</b> for the app in System Settings → Privacy &amp; Security, then open it again.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+          <li><b>macOS:</b> την πρώτη φορά, επίτρεψε την <b>Εγγραφή οθόνης</b> για την εφαρμογή στις Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια, και άνοιξέ τη ξανά.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/snap-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/snap"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/?open=capture"><span lang="en">Also inside orOS (Screen Capture)</span><span lang="el">Και μέσα στο orOS (Screen Capture)</span></a>
+        <span class="count" data-count="snap" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="snap" aria-label="Bigger picture" data-label-en="Bigger picture: Screenshot" data-label-el="Μεγαλύτερη εικόνα: Στιγμιότυπο οθόνης"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/snap-en-dark.png"><img src="/shots/snap-en-light.png" alt="The Screenshot window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/snap-el-dark.png"><img src="/shots/snap-el-light.png" alt="Το παράθυρο: Στιγμιότυπο οθόνης" loading="lazy" decoding="async"></picture></button>
+  </article>
+  <article class="tool" id="pass">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><rect x="170" y="392" width="684" height="240" rx="120" fill="#fff"/><g fill="#0b1a4a"><circle cx="320" cy="512" r="44"/><circle cx="460" cy="512" r="44"/><circle cx="600" cy="512" r="44"/></g><rect x="704" y="440" width="36" height="144" rx="18" fill="#1f4fd8"/><circle cx="760" cy="300" r="92" fill="#f2e94e"/><path d="M720 300 L750 330 L806 274" stroke="#0b1a4a" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <h3><span lang="en">Password generator</span><span lang="el">Δημιουργία κωδικών</span><span class="ver">1.3.0</span></h3>
+      <p>
+        <span lang="en">Makes strong random passwords: pick the length and whether you want symbols, or no look-alike characters (I l 1 O 0) for passwords you will type by hand. Copy clears the clipboard after 30 seconds. Nothing is stored or sent anywhere.</span>
+        <span lang="el">Φτιάχνει δυνατούς τυχαίους κωδικούς: διαλέγεις μήκος, αν θέλεις σύμβολα ή χωρίς όμοιους χαρακτήρες (I l 1 O 0) για κωδικούς που θα πληκτρολογήσεις. Η Αντιγραφή καθαρίζει το πρόχειρο μετά από 30 δευτερόλεπτα. Τίποτα δεν αποθηκεύεται ούτε στέλνεται πουθενά.</span>
+      </p>
+      <div class="dl" data-tool="pass">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.0/Soffitta-Password-1.3.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.0/Soffitta-Password-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.0/Soffitta-Password-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/pass-v1.3.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/pass"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/"><span lang="en">Also inside orOS (Passwords)</span><span lang="el">Και μέσα στο orOS (Passwords)</span></a>
+        <span class="count" data-count="pass" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="pass" aria-label="Bigger picture" data-label-en="Bigger picture: Password generator" data-label-el="Μεγαλύτερη εικόνα: Δημιουργία κωδικών"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/pass-en-dark.png"><img src="/shots/pass-en-light.png" alt="The Password generator window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/pass-el-dark.png"><img src="/shots/pass-el-light.png" alt="Το παράθυρο: Δημιουργία κωδικών" loading="lazy" decoding="async"></picture></button>
+  </article>
+  <article class="tool" id="pdf">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M220 230 H460 L560 330 V720 H220 Z" fill="#c9d6fb"/><path d="M400 300 H660 L780 420 V820 H400 Z" fill="#fff"/><path d="M660 300 V420 H780" fill="#c9d6fb"/><path d="M470 520 H700 M470 600 H700 M470 680 H620" stroke="#1f4fd8" stroke-width="36" stroke-linecap="round"/><circle cx="300" cy="790" r="110" fill="#f2e94e"/><path d="M250 790 H350 M310 750 L350 790 L310 830" stroke="#0b1a4a" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <h3><span lang="en">PDF tools</span><span lang="el">Εργαλεία PDF</span><span class="ver">1.2.0</span></h3>
+      <p>
+        <span lang="en">Turns photos and scans into one PDF, joins several PDFs into one, and takes out the pages you need. Everything happens on your computer; your files are never uploaded.</span>
+        <span lang="el">Κάνει φωτογραφίες και σαρώσεις ένα PDF, ενώνει πολλά PDF σε ένα και βγάζει τις σελίδες που χρειάζεσαι. Όλα γίνονται στον υπολογιστή σου· τα αρχεία δεν ανεβαίνουν πουθενά.</span>
+      </p>
+      <div class="dl" data-tool="pdf">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/pdf-v1.2.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/pdf"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/?open=scanpdf"><span lang="en">Also inside orOS (Scanner &amp; PDF)</span><span lang="el">Και μέσα στο orOS (Scanner &amp; PDF)</span></a>
+        <span class="count" data-count="pdf" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="pdf" aria-label="Bigger picture" data-label-en="Bigger picture: PDF tools" data-label-el="Μεγαλύτερη εικόνα: Εργαλεία PDF"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/pdf-en-dark.png"><img src="/shots/pdf-en-light.png" alt="The PDF tools window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/pdf-el-dark.png"><img src="/shots/pdf-el-light.png" alt="Το παράθυρο: Εργαλεία PDF" loading="lazy" decoding="async"></picture></button>
+  </article>
+  <article class="tool" id="focus">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><circle cx="512" cy="560" r="270" fill="#fff"/><path d="M512 560 L512 290 A270 270 0 0 1 778 520 Z" fill="#f2e94e"/><path d="M512 560 V380 M512 560 L620 610" stroke="#0b1a4a" stroke-width="40" stroke-linecap="round"/><rect x="452" y="200" width="120" height="70" rx="20" fill="#fff"/><circle cx="512" cy="560" r="30" fill="#0b1a4a"/></svg>
+    <div>
+      <h3><span lang="en">Focus timer</span><span lang="el">Χρονόμετρο συγκέντρωσης</span><span class="ver">1.3.0</span></h3>
+      <p>
+        <span lang="en">Work for 25 minutes, rest for 5, again (Pomodoro), or pick your own lengths. A soft sound tells you when; it keeps running in the tray.</span>
+        <span lang="el">Δουλεύεις 25 λεπτά, ξεκουράζεσαι 5, ξανά (Pomodoro), ή διαλέγεις δικές σου διάρκειες. Ένας απαλός ήχος σε ειδοποιεί· συνεχίζει στη γωνία της γραμμής εργασιών.</span>
+      </p>
+      <div class="dl" data-tool="focus">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.0/Soffitta-Focus-1.3.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.0/Soffitta-Focus-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.0/Soffitta-Focus-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/focus-v1.3.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/focus"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/"><span lang="en">Also inside orOS (Time › Pomodoro)</span><span lang="el">Και μέσα στο orOS (Time › Pomodoro)</span></a>
+        <span class="count" data-count="focus" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="focus" aria-label="Bigger picture" data-label-en="Bigger picture: Focus timer" data-label-el="Μεγαλύτερη εικόνα: Χρονόμετρο συγκέντρωσης"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/focus-en-dark.png"><img src="/shots/focus-en-light.png" alt="The Focus timer window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/focus-el-dark.png"><img src="/shots/focus-el-light.png" alt="Το παράθυρο: Χρονόμετρο συγκέντρωσης" loading="lazy" decoding="async"></picture></button>
+  </article>
+  <article class="tool" id="qr">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><g fill="#fff"><path fill-rule="evenodd" d="M200 200h260v260H200z M260 260v140h140V260z"/><path fill-rule="evenodd" d="M564 200h260v260H564z M624 260v140h140V260z"/><path fill-rule="evenodd" d="M200 564h260v260H200z M260 624v140h140V624z"/><rect x="300" y="300" width="60" height="60"/><rect x="664" y="300" width="60" height="60"/><rect x="300" y="664" width="60" height="60"/><rect x="564" y="564" width="80" height="80"/><rect x="744" y="564" width="80" height="80"/></g><rect x="644" y="644" width="180" height="180" rx="40" fill="#f2e94e"/></svg>
+    <div>
+      <h3><span lang="en">QR code</span><span lang="el">Κωδικός QR</span><span class="ver">1.1.0</span></h3>
+      <p>
+        <span lang="en">Makes a QR code for a link, any text or your Wi-Fi, so guests join with their phone camera. Save as PNG or SVG for print, or copy.</span>
+        <span lang="el">Φτιάχνει κωδικό QR για σύνδεσμο, κείμενο ή το Wi‑Fi σου, για να συνδέονται οι επισκέπτες με την κάμερα του κινητού. Αποθήκευση PNG ή SVG για εκτύπωση, ή αντιγραφή.</span>
+      </p>
+      <div class="dl" data-tool="qr">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/qr-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/qr"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/?open=qr"><span lang="en">Also inside orOS (QR)</span><span lang="el">Και μέσα στο orOS (QR)</span></a>
+        <span class="count" data-count="qr" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="qr" aria-label="Bigger picture" data-label-en="Bigger picture: QR code" data-label-el="Μεγαλύτερη εικόνα: Κωδικός QR"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/qr-en-dark.png"><img src="/shots/qr-en-light.png" alt="The QR code window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/qr-el-dark.png"><img src="/shots/qr-el-light.png" alt="Το παράθυρο: Κωδικός QR" loading="lazy" decoding="async"></picture></button>
+  </article>
+  <article class="tool" id="text">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M230 290 H560 M230 410 H700 M230 530 H560 M230 650 H440" stroke="#fff" stroke-width="56" stroke-linecap="round"/><circle cx="700" cy="690" r="160" fill="#f2e94e"/><path d="M630 770 L700 600 L770 770 M655 712 H745" stroke="#0b1a4a" stroke-width="40" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <h3><span lang="en">Clean text</span><span lang="el">Καθαρό κείμενο</span><span class="ver">1.3.0</span></h3>
+      <p>
+        <span lang="en">Paste text from a PDF or an email and fix it with one click: extra spaces, broken lines, empty lines, UPPER / lower / Title case, accents off (Greek capitals done right). Counts words and characters.</span>
+        <span lang="el">Επικόλλησε κείμενο από PDF ή email και διόρθωσέ το με ένα κλικ: διπλά κενά, σπασμένες γραμμές, κενές γραμμές, ΚΕΦΑΛΑΙΑ / πεζά / Κεφαλαίο Πρώτο, χωρίς τόνους (σωστά ελληνικά κεφαλαία). Μετρά λέξεις και χαρακτήρες.</span>
+      </p>
+      <div class="dl" data-tool="text">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.0/Soffitta-Text-1.3.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.0/Soffitta-Text-1.3.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.0/Soffitta-Text-1.3.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/text-v1.3.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/text"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/"><span lang="en">Also inside orOS (Text Tools)</span><span lang="el">Και μέσα στο orOS (Text Tools)</span></a>
+        <span class="count" data-count="text" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="text" aria-label="Bigger picture" data-label-en="Bigger picture: Clean text" data-label-el="Μεγαλύτερη εικόνα: Καθαρό κείμενο"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/text-en-dark.png"><img src="/shots/text-en-light.png" alt="The Clean text window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/text-el-dark.png"><img src="/shots/text-el-light.png" alt="Το παράθυρο: Καθαρό κείμενο" loading="lazy" decoding="async"></picture></button>
+  </article>
+  <article class="tool" id="shred">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><path d="M300 180 H600 L724 304 V520 H300 Z" fill="#fff"/><path d="M600 180 V304 H724" fill="#c9d6fb"/><rect x="250" y="500" width="524" height="80" rx="20" fill="#0b1a4a"/><g stroke="#fff" stroke-width="34" stroke-linecap="round"><path d="M330 620 V820"/><path d="M420 620 V770"/><path d="M510 620 V840"/><path d="M600 620 V760"/><path d="M690 620 V810"/></g><circle cx="740" cy="300" r="96" fill="#f2e94e"/><path d="M700 260 L780 340 M780 260 L700 340" stroke="#0b1a4a" stroke-width="30" stroke-linecap="round"/></svg>
+    <div>
+      <h3><span lang="en">Secure delete</span><span lang="el">Ασφαλής διαγραφή</span><span class="ver">1.2.0</span></h3>
+      <p>
+        <span lang="en">Deletes files and folders for good: overwrites them first, so recovery tools find nothing. Shows the list first and deletes only what you tick; refuses system folders and whole disks.</span>
+        <span lang="el">Σβήνει αρχεία και φακέλους οριστικά: πρώτα τα γράφει από πάνω, ώστε να μην τα βρίσκουν προγράμματα ανάκτησης. Δείχνει πρώτα τη λίστα και σβήνει μόνο ό,τι τσεκάρεις· αρνείται φακέλους συστήματος και ολόκληρους δίσκους.</span>
+      </p>
+      <p class="note">
+        <span lang="en">Note: on an SSD, a USB stick or a memory card no app can promise 100%, because the disk keeps copies of its own. The app checks the disk on Windows, macOS and Linux and tells you; for a whole disk, disk encryption is the safe way.</span>
+        <span lang="el">Επισήμανση: σε SSD, USB stick ή κάρτα μνήμης καμία εφαρμογή δεν μπορεί να εγγυηθεί 100%, γιατί ο δίσκος κρατά δικά του αντίγραφα. Η εφαρμογή ελέγχει τον δίσκο σε Windows, macOS και Linux και σου το λέει· για ολόκληρο δίσκο, ο ασφαλής τρόπος είναι η κρυπτογράφηση δίσκου.</span>
+      </p>
+      <div class="dl" data-tool="shred">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/shred-v1.2.0/Soffitta-Shred-1.2.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/shred-v1.2.0/Soffitta-Shred-1.2.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/shred-v1.2.0/Soffitta-Shred-1.2.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+          <li><b>SSD and USB sticks:</b> they move data around on their own, so no app can promise that every old copy is gone. For a whole disk, use full-disk encryption.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+          <li><b>SSD και USB stick:</b> μετακινούν μόνα τους τα δεδομένα, οπότε καμία εφαρμογή δεν εγγυάται ότι χάθηκε κάθε παλιό αντίγραφο. Για ολόκληρο δίσκο, χρησιμοποίησε κρυπτογράφηση δίσκου.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/shred-v1.2.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/shred"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        <span class="count" data-count="shred" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="shred" aria-label="Bigger picture" data-label-en="Bigger picture: Secure delete" data-label-el="Μεγαλύτερη εικόνα: Ασφαλής διαγραφή"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/shred-en-dark.png"><img src="/shots/shred-en-light.png" alt="The Secure delete window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/shred-el-dark.png"><img src="/shots/shred-el-light.png" alt="Το παράθυρο: Ασφαλής διαγραφή" loading="lazy" decoding="async"></picture></button>
+  </article>
+  <article class="tool" id="sysinfo">
+    <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1f4fd8"/><rect x="180" y="230" width="664" height="450" rx="48" fill="#fff"/><path d="M420 800 H604 M512 690 V800" stroke="#fff" stroke-width="56" stroke-linecap="round"/><path d="M290 360 H560 M290 450 H500 M290 540 H540" stroke="#1f4fd8" stroke-width="40" stroke-linecap="round"/><circle cx="700" cy="560" r="130" fill="#f2e94e"/><circle cx="700" cy="500" r="20" fill="#0b1a4a"/><path d="M700 550 V620" stroke="#0b1a4a" stroke-width="40" stroke-linecap="round"/></svg>
+    <div>
+      <h3><span lang="en">System info</span><span lang="el">Πληροφορίες συστήματος</span><span class="ver">1.1.0</span></h3>
+      <p>
+        <span lang="en">What computer is this? Model, system version, processor, memory, disks, screens and network address on one page. Copy or save as text, handy when you ask for help.</span>
+        <span lang="el">Τι υπολογιστής είναι αυτός; Μοντέλο, έκδοση συστήματος, επεξεργαστής, μνήμη, δίσκοι, οθόνες και διεύθυνση δικτύου σε μία σελίδα. Αντιγραφή ή αποθήκευση ως κείμενο, χρήσιμο όταν ζητάς βοήθεια.</span>
+      </p>
+      <div class="dl" data-tool="sysinfo">
+        <a data-os="windows" href="https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-windows-x64.exe">Windows<small>10 / 11 · .exe</small></a>
+        <a data-os="mac" href="https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-macos-universal.zip">macOS<small>11+ · Intel &amp; Apple · .zip</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+        <a data-os="linux" href="https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-linux-x86_64.AppImage">Linux<small>x86_64 · .AppImage</small><span class="beta"><span lang="en">Not tried yet</span><span lang="el">Δοκιμαστικό</span></span></a>
+      </div>
+      <details>
+        <summary><span lang="en">First time opening it?</span><span lang="el">Πρώτη φορά που το ανοίγεις;</span></summary>
+        <ul lang="en">
+          <li><b>Windows:</b> if SmartScreen warns, click <b>More info → Run anyway</b>. The app is not signed with a paid certificate.</li>
+          <li><b>macOS:</b> unzip, then right-click the app → <b>Open</b>.</li>
+          <li><b>Linux:</b> make the file executable (right-click → Properties → Allow executing, or <code>chmod +x</code>), then open it.</li>
+        </ul>
+        <ul lang="el">
+          <li><b>Windows:</b> αν εμφανιστεί προειδοποίηση SmartScreen, πάτα <b>Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε</b>. Η εφαρμογή δεν έχει πληρωμένη ψηφιακή υπογραφή.</li>
+          <li><b>macOS:</b> αποσυμπίεσε, μετά δεξί κλικ στην εφαρμογή → <b>Άνοιγμα</b>.</li>
+          <li><b>Linux:</b> κάνε το αρχείο εκτελέσιμο (δεξί κλικ → Ιδιότητες → Να επιτρέπεται η εκτέλεση, ή <code>chmod +x</code>) και άνοιξέ το.</li>
+        </ul>
+      </details>
+      <p class="meta">
+        <a href="https://github.com/koulaxizis/soffitta/releases/tag/sysinfo-v1.1.0"><span lang="en">All files and SHA-256 checksums</span><span lang="el">Όλα τα αρχεία και τα SHA-256</span></a>
+        · <a href="https://github.com/koulaxizis/soffitta/tree/main/apps/sysinfo"><span lang="en">Source code</span><span lang="el">Κώδικας</span></a>
+        · <a href="https://useoros.online/?open=settings"><span lang="en">Also inside orOS (Settings › Device)</span><span lang="el">Και μέσα στο orOS (Settings › Device)</span></a>
+        <span class="count" data-count="sysinfo" hidden>· <span lang="en"><b class="n"></b> downloads</span><span lang="el"><b class="n"></b> λήψεις</span></span>
+      </p>
+    </div>
+    <button class="shot" type="button" data-shot="sysinfo" aria-label="Bigger picture" data-label-en="Bigger picture: System info" data-label-el="Μεγαλύτερη εικόνα: Πληροφορίες συστήματος"><picture lang="en"><source media="(prefers-color-scheme: dark)" srcset="/shots/sysinfo-en-dark.png"><img src="/shots/sysinfo-en-light.png" alt="The System info window" loading="lazy" decoding="async"></picture><picture lang="el"><source media="(prefers-color-scheme: dark)" srcset="/shots/sysinfo-el-dark.png"><img src="/shots/sysinfo-el-light.png" alt="Το παράθυρο: Πληροφορίες συστήματος" loading="lazy" decoding="async"></picture></button>
+  </article>
+</section>
+
+<section aria-labelledby="why">
+  <h2 id="why"><span lang="en">How they work</span><span lang="el">Πώς δουλεύουν</span></h2>
+  <ul class="why">
+    <li><b lang="en">One file</b><b lang="el">Ένα αρχείο</b><span lang="en">Carry it on a USB stick and use it at work or on a shared computer.</span><span lang="el">Το έχεις σε ένα USB και το χρησιμοποιείς στη δουλειά ή σε κοινόχρηστο υπολογιστή.</span></li>
+    <li><b lang="en">Nothing leaves your computer</b><b lang="el">Τίποτα δεν φεύγει από τον υπολογιστή</b><span lang="en">No account, no internet needed, no tracking.</span><span lang="el">Χωρίς λογαριασμό, χωρίς ίντερνετ, χωρίς παρακολούθηση.</span></li>
+    <li><b lang="en">Settings next to the app</b><b lang="el">Ρυθμίσεις δίπλα στην εφαρμογή</b><span lang="en">A small file beside the app. Delete both and nothing is left behind.</span><span lang="el">Ένα μικρό αρχείο δίπλα της. Τα σβήνεις και δεν μένει τίποτα.</span></li>
+    <li><b lang="en">English and Greek</b><b lang="el">Ελληνικά και αγγλικά</b><span lang="en">Light and dark follow your system.</span><span lang="el">Φωτεινό και σκοτεινό θέμα ακολουθούν το σύστημα.</span></li>
+    <li><b lang="en">«Not tried yet»</b><b lang="el">«Δοκιμαστικό»</b><span lang="en">On a download button: that version builds and passes its checks, but nobody has opened it on a real computer of that system yet. It goes away once it has been tried.</span><span lang="el">Σε κουμπί λήψης: η έκδοση φτιάχνεται και περνά τους ελέγχους, αλλά δεν την έχει ανοίξει ακόμα κανείς σε πραγματικό υπολογιστή με αυτό το σύστημα. Φεύγει μόλις δοκιμαστεί.</span></li>
+  </ul>
+</section>
+<section aria-labelledby="more">
+  <h2 id="more"><span lang="en">More free projects by the same maker</span><span lang="el">Άλλα δωρεάν projects του ίδιου δημιουργού</span></h2>
+  <ul class="more">
+    <li><a href="https://useoros.online/"><b>orOS</b><span lang="en">A private, encrypted workspace in your browser. Some Soffitta tools live inside it too.</span><span lang="el">Ιδιωτικός, κρυπτογραφημένος χώρος εργασίας στον browser. Μερικά εργαλεία του Soffitta ζουν και μέσα του.</span></a></li>
+    <li><a href="https://nulljsfx.tech/"><b>NULL JSFX</b><span lang="en">Free audio plugins for REAPER and other music software.</span><span lang="el">Δωρεάν audio plugins για το REAPER και άλλα μουσικά προγράμματα.</span></a></li>
+    <li><a href="https://waymarked.site/"><b>Waymark</b><span lang="en">Free tools for sound engineering, AV and conferences.</span><span lang="el">Δωρεάν εργαλεία για ηχοληψία, οπτικοακουστικά και συνέδρια.</span></a></li>
+    <li><a href="https://noxpress.tech/"><b>Noxpress</b><span lang="en">Plugins for WordPress and WooCommerce.</span><span lang="el">Πρόσθετα για WordPress και WooCommerce.</span></a></li>
+  </ul>
+  <p class="meta"><a href="https://koulaxizis.gr/#open-source"><span lang="en">All free projects</span><span lang="el">Όλα τα δωρεάν projects</span></a></p>
+</section>
+</main>
+
+<footer>
+  <p><a href="/support/"><span lang="en">Support Soffitta</span><span lang="el">Στήριξε το Soffitta</span></a> · <span lang="en">Ideas or problems?</span><span lang="el">Ιδέες ή προβλήματα;</span> <a href="https://github.com/koulaxizis/soffitta/issues">GitHub Issues</a></p>
+  <p><span lang="en">Designed and maintained by</span><span lang="el">Σχεδιασμός και συντήρηση:</span> <a href="https://koulaxizis.gr/" rel="author"><span lang="en">Christos Koulaxizis</span><span lang="el">Χρήστος Κουλαξίζης</span></a> · <a href="https://koulaxizis.gr/#open-source"><span lang="en">All free projects</span><span lang="el">Όλα τα δωρεάν projects</span></a> · <a href="https://koulaxizis.gr/#updates"><span lang="en">Updates on koulaxizis.gr</span><span lang="el">Ενημερώσεις στο koulaxizis.gr</span></a></p>
+  <p><span lang="en">No cookies · No tracking · Open source (MIT)</span><span lang="el">Χωρίς cookies · Χωρίς tracking · Ανοιχτού κώδικα (MIT)</span> · <a href="/privacy/"><span lang="en">Privacy</span><span lang="el">Απόρρητο</span></a> · <a href="https://github.com/koulaxizis/soffitta/blob/main/SECURITY.md"><span lang="en">Security</span><span lang="el">Ασφάλεια</span></a> · <a href="/media-kit/">Media kit</a> · <a href="https://github.com/koulaxizis/soffitta">GitHub</a></p>
+</footer>
+</div>
+
+<dialog class="shot-view" id="shot-view" aria-label="Picture">
+  <img alt="">
+  <form method="dialog"><button type="submit" class="close"><span lang="en">Close</span><span lang="el">Κλείσιμο</span></button></form>
+</dialog>
+
+<dialog class="shot-view video-view" id="video-view" aria-label="Video">
+  <video controls playsinline preload="none" width="1280" height="720"></video>
+  <form method="dialog"><span class="credit">Music made in orOS Studio with NULL JSFX · <a href="/video/MUSIC-LICENCE.txt">CC BY-NC-SA 4.0</a></span><button type="submit" class="close"><span lang="en">Close</span><span lang="el">Κλείσιμο</span></button></form>
+</dialog>
+
+<div class="thanks" id="thanks" role="status" hidden>
+  <span aria-hidden="true">⬇</span>
+  <span lang="en">Your download has started. If you find it useful, <a href="/support/">support Soffitta</a>.</span>
+  <span lang="el">Η λήψη ξεκίνησε. Αν σου φανεί χρήσιμο, <a href="/support/">στήριξε το Soffitta</a>.</span>
+  <button type="button" class="close" id="thanks-close"><span lang="en">Close</span><span lang="el">Κλείσιμο</span></button>
+</div>
+
+<button class="top" id="to-top" type="button" aria-label="Back to top" data-label-el="Επιστροφή στην κορυφή" data-label-en="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('lang-toggle');
+  var meta = {
+    en: { title: 'Soffitta · small free tools for Windows, Linux and macOS', desc: document.querySelector('meta[name="description"]').getAttribute('content') },
+    el: { title: 'Soffitta · μικρά δωρεάν εργαλεία για Windows, Linux και macOS', desc: 'Μικρά δωρεάν εργαλεία για τον υπολογιστή: κλείσιμο σε χρόνο, καθαρισμός, backup και άλλα. Φορητά, χωρίς εγκατάσταση, λογαριασμό ή παρακολούθηση.' }
+  };
+  function apply(lang) {
+    root.lang = lang;
+    document.title = meta[lang].title;
+    document.querySelector('meta[name="description"]').setAttribute('content', meta[lang].desc);
+    btn.setAttribute('aria-label', lang === 'en' ? 'Ελληνικά' : 'English');
+    var top = document.getElementById('to-top');
+    top.setAttribute('aria-label', top.dataset['label' + (lang === 'el' ? 'El' : 'En')]);
+    document.querySelectorAll('[data-label-el]').forEach(function (b) {
+      if (b.id !== 'to-top') b.setAttribute('aria-label', b.dataset['label' + (lang === 'el' ? 'El' : 'En')]);
+    });
+    document.querySelectorAll('a[data-href-el]').forEach(function (a) {
+      if (!a.dataset.hrefEn) a.dataset.hrefEn = a.getAttribute('href');
+      a.setAttribute('href', lang === 'el' ? a.dataset.hrefEl : a.dataset.hrefEn);
+    });
+  }
+  var stored = null;
+  try { stored = localStorage.getItem('lang'); } catch (e) {}
+  var param = new URLSearchParams(location.search).get('lang');
+  var browser = (navigator.language || '').toLowerCase().indexOf('el') === 0 ? 'el' : 'en';
+  // The Greek page has its own address (/el/, written from this file by tools/build_el.py).
+  var greekPage = /^\/el(\/|$)/.test(location.pathname);
+  apply(param === 'el' || param === 'en' ? param : (greekPage ? 'el' : (stored === 'el' || stored === 'en' ? stored : browser)));
+  btn.addEventListener('click', function () {
+    var next = root.lang === 'en' ? 'el' : 'en';
+    try { localStorage.setItem('lang', next); } catch (e) {}
+    if (location.protocol.indexOf('http') === 0 && (greekPage ? next === 'en' : next === 'el')) {
+      location.href = (next === 'el' ? '/el/' : '/') + location.hash;
+      return;
+    }
+    apply(next);
+  });
+
+  // Put the download for this computer's system first and make it the main button.
+  var p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '').toLowerCase();
+  var os = p.indexOf('win') > -1 ? 'windows' : (p.indexOf('mac') > -1 ? 'mac' : (p.indexOf('linux') > -1 && p.indexOf('android') < 0 ? 'linux' : ''));
+  if (os) {
+    document.querySelectorAll('.dl').forEach(function (box) {
+      var a = box.querySelector('[data-os="' + os + '"]');
+      if (a) { a.classList.add('mine'); box.insertBefore(a, box.firstChild); }
+    });
+  }
+
+  // Back-to-top button: shows after about one screen of scrolling.
+  var top = document.getElementById('to-top');
+  function onScroll() { top.classList.toggle('show', window.scrollY > window.innerHeight); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  top.addEventListener('click', function () {
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    var brand = document.querySelector('.brand');
+    if (brand) brand.focus({ preventScroll: true });
+  });
+
+  // Download total from this site's own downloads.json (GitHub release counts, updated daily; no analytics).
+  fetch('/downloads.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !(d.total > 10)) return;
+    var li = document.getElementById('dl-count');
+    li.querySelectorAll('.n').forEach(function (b) { b.textContent = d.total.toLocaleString('el-GR'); });
+    li.hidden = false;
+    // The same numbers on each tool's card.
+    document.querySelectorAll('[data-count]').forEach(function (c) {
+      var n = d.tools && d.tools[c.dataset.count];
+      if (!(n > 0)) return;
+      c.querySelectorAll('.n').forEach(function (b) { b.textContent = n.toLocaleString('el-GR'); });
+      c.hidden = false;
+    });
+  }).catch(function () {});
+
+  // Bigger picture of a tool: the picture shown on its card (language and light/dark), in a dialog.
+  var view = document.getElementById('shot-view');
+  document.querySelectorAll('.shot').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var img = Array.prototype.filter.call(b.querySelectorAll('img'), function (i) { return i.offsetParent !== null; })[0];
+      if (!img || !view.showModal) return;
+      var big = view.querySelector('img');
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      view.showModal();
+    });
+  });
+  view.addEventListener('click', function (e) { if (e.target === view) view.close(); });
+
+  // The 30-second video, in the page's language, only when asked for; it stops when the dialog closes.
+  var vview = document.getElementById('video-view');
+  var video = vview.querySelector('video');
+  document.getElementById('play-video').addEventListener('click', function () {
+    var l = root.lang === 'el' ? 'el' : 'en';
+    var src = '/video/soffitta-16x9-' + l + '.mp4';
+    if (video.getAttribute('src') !== src) { video.setAttribute('src', src); video.setAttribute('poster', '/video/soffitta-16x9-' + l + '.jpg'); }
+    if (vview.showModal) vview.showModal(); else window.open(src);
+    var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+  });
+  vview.addEventListener('close', function () { video.pause(); });
+  vview.addEventListener('click', function (e) { if (e.target === vview) vview.close(); });
+
+  // After a download starts: a quiet note with a link to the support page, once per visit. It blocks nothing.
+  var thanks = document.getElementById('thanks');
+  var shown = false;
+  try { shown = sessionStorage.getItem('thanks') === '1'; } catch (e) {}
+  document.querySelectorAll('.dl a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (shown) return;
+      shown = true;
+      try { sessionStorage.setItem('thanks', '1'); } catch (e) {}
+      setTimeout(function () { thanks.hidden = false; }, 600);
+    });
+  });
+  document.getElementById('thanks-close').addEventListener('click', function () { thanks.hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !thanks.hidden && !view.open) thanks.hidden = true; });
+
+  // Retire the service worker of the old site.
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>

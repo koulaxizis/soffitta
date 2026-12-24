@@ -17,7 +17,7 @@
         sortLines: 'Puts the lines in order, A to Z (2 before 10)', noRepeats: 'Keeps each line once, where it first appears'
       },
       find: 'Find', findPh: 'Find…', byPh: 'Replace with…', replace: 'Replace all', found: (n) => (n ? n + ' found' : 'Not found'), replaced: (n) => n + ' replaced',
-      counts: (c) => c.chars + ' characters · ' + c.words + ' words · ' + c.lines + ' lines' + (c.words ? ' · about ' + readMin(c.words) + ' min to read' : ''), empty: 'Nothing to copy yet', tooBig: 'This text is too long (over 5 MB). Paste a smaller part.', noPaste: 'Nothing could be pasted. Copy the text again in the other program, then press Paste.', notText: 'Only plain-text files open here (.txt, .md, .csv). For Word or PDF, copy the text from there and press Paste.', noCopy: 'It was not copied. Select the text in the box and press Ctrl+C.'
+      counts: (c) => c.chars + ' characters · ' + c.words + ' words · ' + c.lines + ' lines' + (c.words >= 200 ? ' · about ' + readMin(c.words) + ' min to read' : ''), empty: 'Nothing to copy yet', tooBig: 'This text is too long (over 5 MB). Paste a smaller part.', noPaste: 'Nothing could be pasted. Copy the text again in the other program, then press Paste.', notText: 'Only plain-text files open here (.txt, .md, .csv). For Word or PDF, copy the text from there and press Paste.', noCopy: 'It was not copied. Select the text in the box and press Ctrl+C.'
     },
     el: {
       title: 'Καθαρό κείμενο', other: 'EN', paste: 'Επικόλληση', copy: 'Αντιγραφή', copied: 'Αντιγράφηκε ως απλό κείμενο', undo: 'Αναίρεση', clear: 'Καθαρισμός',
@@ -34,7 +34,7 @@
         sortLines: 'Βάζει τις γραμμές σε σειρά, Α ως Ω (το 2 πριν από το 10)', noRepeats: 'Κρατά κάθε γραμμή μία φορά, εκεί που πρωτοεμφανίζεται'
       },
       find: 'Εύρεση', findPh: 'Βρες…', byPh: 'Βάλε στη θέση του…', replace: 'Αλλαγή όλων', found: (n) => (n ? 'βρέθηκαν ' + n : 'δεν βρέθηκε'), replaced: (n) => 'Αντικαταστάθηκαν ' + n,
-      counts: (c) => c.chars + ' χαρακτήρες · ' + c.words + ' λέξεις · ' + c.lines + ' γραμμές' + (c.words ? ' · ανάγνωση περίπου ' + readMin(c.words) + '′' : ''), empty: 'Δεν υπάρχει ακόμα κείμενο', tooBig: 'Το κείμενο είναι πολύ μεγάλο (πάνω από 5 MB). Επικόλλησε ένα μικρότερο κομμάτι.', noPaste: 'Δεν επικολλήθηκε τίποτα. Αντίγραψε ξανά το κείμενο στο άλλο πρόγραμμα και πάτα Επικόλληση.', notText: 'Εδώ ανοίγουν μόνο αρχεία απλού κειμένου (.txt, .md, .csv). Για Word ή PDF, αντίγραψε το κείμενο από εκεί και πάτα Επικόλληση.', noCopy: 'Δεν αντιγράφηκε. Διάλεξε το κείμενο στο κουτί και πάτα Ctrl+C.'
+      counts: (c) => c.chars + ' χαρακτήρες · ' + c.words + ' λέξεις · ' + c.lines + ' γραμμές' + (c.words >= 200 ? ' · ανάγνωση περίπου ' + readMin(c.words) + '′' : ''), empty: 'Δεν υπάρχει ακόμα κείμενο', tooBig: 'Το κείμενο είναι πολύ μεγάλο (πάνω από 5 MB). Επικόλλησε ένα μικρότερο κομμάτι.', noPaste: 'Δεν επικολλήθηκε τίποτα. Αντίγραψε ξανά το κείμενο στο άλλο πρόγραμμα και πάτα Επικόλληση.', notText: 'Εδώ ανοίγουν μόνο αρχεία απλού κειμένου (.txt, .md, .csv). Για Word ή PDF, αντίγραψε το κείμενο από εκεί και πάτα Επικόλληση.', noCopy: 'Δεν αντιγράφηκε. Διάλεξε το κείμενο στο κουτί και πάτα Ctrl+C.'
     }
   };
   const ui = { lang: S.lang };
