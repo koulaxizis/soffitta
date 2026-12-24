@@ -42,6 +42,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes.",
        "The window opens without a white flash, in the light or dark look of your system.",
        "It comes back at the size and place you left it, and stays on screen if that screen is gone.",
        "**Ctrl +** / **Ctrl −** make the text bigger or smaller (80–150 %), **Ctrl 0** resets it; the size is kept.",
@@ -80,6 +81,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια.",
        "Το παράθυρο ανοίγει χωρίς λευκή λάμψη, στο ανοιχτό ή σκούρο θέμα του συστήματος.",
        "Ξανανοίγει στο μέγεθος και στη θέση που το άφησες· αν εκείνη η οθόνη λείπει, στο κέντρο.",
        "**Ctrl +** / **Ctrl −** μεγαλώνουν ή μικραίνουν τα γράμματα (80–150 %), **Ctrl 0** επαναφορά· το μέγεθος θυμάται.",
@@ -127,27 +129,21 @@
     "el": "Ελευθερώνει χώρο: προσωρινά αρχεία, μικρογραφίες, αναφορές σφαλμάτων, cache και κάδο. Σου δείχνει τι βρήκε και πόσο πιάνει, και σβήνει μόνο ό,τι τσεκάρεις, αφού το επιβεβαιώσεις. Ποτέ τα δικά σου αρχεία."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M610 214 L470 520\" stroke=\"#fff\" stroke-width=\"64\" stroke-linecap=\"round\"/><path d=\"M352 500 L600 600 L540 800 Q420 790 300 730 Q250 700 262 650 Z\" fill=\"#fff\"/><path d=\"M380 700 L345 760 M450 725 L425 790\" stroke=\"#1f4fd8\" stroke-width=\"28\" stroke-linecap=\"round\"/><path d=\"M760 610 l22 54 54 22 -54 22 -22 54 -22 -54 -54 -22 54 -22z\" fill=\"#f2e94e\"/><path d=\"M300 280 l14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z\" fill=\"#f2e94e\"/></svg>",
-   "version": "1.2.0",
-   "date": "2026-12-22",
-   "tag": "cleaner-v1.2.0",
+   "version": "1.3.0",
+   "date": "2026-12-24",
+   "tag": "cleaner-v1.3.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Cleaner-1.2.0-linux-x86_64.AppImage",
+     "name": "Soffitta-Cleaner-1.3.0-linux-x86_64.AppImage",
      "size": 80259576,
-     "sha256": "0f4ab799b66aca3081d63ce1dc10b87611a0fac79f7c5b8be95aed8a89376f7b",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.2.0/Soffitta-Cleaner-1.2.0-linux-x86_64.AppImage"
-    },
-    "macos": {
-     "name": "Soffitta-Cleaner-1.2.0-macos-universal.zip",
-     "size": 3084299,
-     "sha256": "0df9c9260d635b44c30719ddafad19d37da3b56330d7303c344a41091f838553",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.2.0/Soffitta-Cleaner-1.2.0-macos-universal.zip"
+     "sha256": "4edc0a907f12ef7d80d3882e24b87abe7299be91378740c8a8d55ec8e9ff8acb",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.3.0/Soffitta-Cleaner-1.3.0-linux-x86_64.AppImage"
     },
     "windows": {
-     "name": "Soffitta-Cleaner-1.2.0-windows-x64.exe",
-     "size": 3343360,
-     "sha256": "3bdd589351886b8cdee11248f56e8c70eb70d030e33b7562060eba5c82b01ab5",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.2.0/Soffitta-Cleaner-1.2.0-windows-x64.exe"
+     "name": "Soffitta-Cleaner-1.3.0-windows-x64.exe",
+     "size": 3350016,
+     "sha256": "3ed26717aec5b373302396dabcc353519da36d7e94d4f1b646abdc2a7b79f6ba",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.3.0/Soffitta-Cleaner-1.3.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -156,6 +152,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes.",
        "After the check, «Clean selected» is no longer focused, so a stray Enter does nothing.",
        "The window opens without a white flash, in the light or dark look of your system.",
        "It comes back at the size and place you left it, and stays on screen if that screen is gone.",
@@ -194,6 +191,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια.",
        "Μετά τον έλεγχο το «Καθάρισε τα επιλεγμένα» δεν είναι πια έτοιμο με το Enter.",
        "Το παράθυρο ανοίγει χωρίς λευκή λάμψη, στο ανοιχτό ή σκούρο θέμα του συστήματος.",
        "Ξανανοίγει στο μέγεθος και στη θέση που το άφησες· αν εκείνη η οθόνη λείπει, στο κέντρο.",
@@ -228,7 +226,17 @@
      }
     ]
    },
-   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/cleaner"
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/cleaner",
+   "earlier": {
+    "macos": {
+     "version": "1.2.0",
+     "tag": "cleaner-v1.2.0",
+     "name": "Soffitta-Cleaner-1.2.0-macos-universal.zip",
+     "size": 3084299,
+     "sha256": "0df9c9260d635b44c30719ddafad19d37da3b56330d7303c344a41091f838553",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.2.0/Soffitta-Cleaner-1.2.0-macos-universal.zip"
+    }
+   }
   },
   {
    "id": "clicker",
@@ -241,31 +249,38 @@
     "el": "Κάνει κλικ για σένα με σταθερό ρυθμό: αριστερό ή δεξί, απλό ή διπλό, μέχρι να το σταματήσεις ή για όσες φορές θέλεις, όπου είναι ο δείκτης ή σε σταθερό σημείο. Το F6 το ξεκινά και το σταματά από παντού."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M380 250 L380 760 L500 640 L590 820 L670 780 L580 610 L740 610 Z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"30\" stroke-linejoin=\"round\"/><path d=\"M250 260 l-70 -50 M300 190 l-30 -80 M230 350 l-85 0\" stroke=\"#f2e94e\" stroke-width=\"44\" stroke-linecap=\"round\"/></svg>",
-   "version": "1.3.0",
-   "date": "2026-12-23",
-   "tag": "clicker-v1.3.0",
+   "version": "1.3.1",
+   "date": "2026-12-24",
+   "tag": "clicker-v1.3.1",
    "files": {
     "linux": {
-     "name": "Soffitta-Clicker-1.3.0-linux-x86_64.AppImage",
+     "name": "Soffitta-Clicker-1.3.1-linux-x86_64.AppImage",
      "size": 80394744,
-     "sha256": "0d817398b55b69db9c2d64e1be770ead460fc66afcd05a02f616ff5d654f6388",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.3.0/Soffitta-Clicker-1.3.0-linux-x86_64.AppImage"
+     "sha256": "a1c3c98c761e27c1f254f0ecb7ff1b73c56f0ef2bfb65c7f3582beaf596ba2c2",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.3.1/Soffitta-Clicker-1.3.1-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Clicker-1.3.0-macos-universal.zip",
-     "size": 3152237,
-     "sha256": "85cb38e9f9a8bead0a1972e1eed3cc39ce5af6849e36c13969e70b63ac97d960",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.3.0/Soffitta-Clicker-1.3.0-macos-universal.zip"
+     "name": "Soffitta-Clicker-1.3.1-macos-universal.zip",
+     "size": 3152245,
+     "sha256": "12e58458bab3dfccdfcc36bf622bd2782917572d7d9069b3a563ae2cdf46f389",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.3.1/Soffitta-Clicker-1.3.1-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Clicker-1.3.0-windows-x64.exe",
+     "name": "Soffitta-Clicker-1.3.1-windows-x64.exe",
      "size": 3418624,
-     "sha256": "8464969d7828694159267a1d0f17beb1d658aa2717a0868567d5ddaa8294c078",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.3.0/Soffitta-Clicker-1.3.0-windows-x64.exe"
+     "sha256": "ff0cc279e1084cd7e0543a5f7b5429e668f945be02fdda257fbf30bbb62e0db5",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.3.1/Soffitta-Clicker-1.3.1-windows-x64.exe"
     }
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes."
+      ]
+     },
      {
       "version": "1.3.0",
       "date": "2026-12-22",
@@ -301,6 +316,13 @@
      }
     ],
     "el": [
+     {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια."
+      ]
+     },
      {
       "version": "1.3.0",
       "date": "2026-12-22",
@@ -349,31 +371,38 @@
     "el": "Αντιγράφει τους φακέλους σου σε USB ή δεύτερο δίσκο: είτε ως κανονικό αντίγραφο που προσθέτει μόνο ό,τι άλλαξε, είτε ως zip με ημερομηνία που κρατά τα τελευταία. Επαναφορά με ένα κλικ σε νέο φάκελο. Μπορεί να τρέχει κάθε μέρα σε συγκεκριμένη ώρα."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"250\" y=\"300\" width=\"524\" height=\"440\" rx=\"60\" fill=\"none\" stroke=\"#fff\" stroke-width=\"56\"/><path d=\"M250 420 H774\" stroke=\"#fff\" stroke-width=\"56\"/><path d=\"M512 500 V660 M440 590 L512 662 L584 590\" fill=\"none\" stroke=\"#f2e94e\" stroke-width=\"56\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-   "version": "1.3.0",
-   "date": "2026-12-23",
-   "tag": "backup-v1.3.0",
+   "version": "1.3.1",
+   "date": "2026-12-24",
+   "tag": "backup-v1.3.1",
    "files": {
     "linux": {
-     "name": "Soffitta-Backup-1.3.0-linux-x86_64.AppImage",
+     "name": "Soffitta-Backup-1.3.1-linux-x86_64.AppImage",
      "size": 80882168,
-     "sha256": "64b3156191ead11c263301ba5ee9c1989e1b5eb4c9dba296c3181934660e7bc1",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/backup-v1.3.0/Soffitta-Backup-1.3.0-linux-x86_64.AppImage"
+     "sha256": "7feec3da9370df940c10d28c1ce034e5ab9f20c72e23e00f8ac8d50e2b48f09b",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/backup-v1.3.1/Soffitta-Backup-1.3.1-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Backup-1.3.0-macos-universal.zip",
-     "size": 3608880,
-     "sha256": "fe1121de00bc9f54f28d537e308a84c26d44596ca4a9aa0319e7980f2e63967b",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/backup-v1.3.0/Soffitta-Backup-1.3.0-macos-universal.zip"
+     "name": "Soffitta-Backup-1.3.1-macos-universal.zip",
+     "size": 3608469,
+     "sha256": "a9bfd51f0ef76a68c262f0e6de8162f1a2d4dbcedd1e029b15e9b7b38ff94c8b",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/backup-v1.3.1/Soffitta-Backup-1.3.1-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Backup-1.3.0-windows-x64.exe",
+     "name": "Soffitta-Backup-1.3.1-windows-x64.exe",
      "size": 3877888,
-     "sha256": "76598551fec26b7cf237f6006145d03a17ffb451f05b8aaeef97ffd50c74471e",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/backup-v1.3.0/Soffitta-Backup-1.3.0-windows-x64.exe"
+     "sha256": "8d0c3547c05ab08e8883f36440ecf43314535d3469ac95da0bdb4f9912e9ab60",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/backup-v1.3.1/Soffitta-Backup-1.3.1-windows-x64.exe"
     }
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes."
+      ]
+     },
      {
       "version": "1.3.0",
       "date": "2026-12-22",
@@ -412,6 +441,13 @@
      }
     ],
     "el": [
+     {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια."
+      ]
+     },
      {
       "version": "1.3.0",
       "date": "2026-12-22",
@@ -463,31 +499,32 @@
     "el": "Δεν αφήνει τον υπολογιστή να κοιμηθεί, και αν θέλεις ούτε την οθόνη να σβήσει, από 30 λεπτά ως 4 ώρες ή μέχρι να το σταματήσεις. Χρήσιμο για λήψεις, παρουσιάσεις και μεγάλες αντιγραφές. Οι ρυθμίσεις ενέργειας δεν αλλάζουν ποτέ."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M290 430 H690 V600 A200 200 0 0 1 290 600 Z\" fill=\"#fff\"/><path d=\"M690 470 h40 a70 70 0 0 1 0 140 h-50\" fill=\"none\" stroke=\"#fff\" stroke-width=\"44\"/><path d=\"M400 250 q-40 50 0 100 M500 230 q-40 60 0 120 M600 250 q-40 50 0 100\" fill=\"none\" stroke=\"#f2e94e\" stroke-width=\"36\" stroke-linecap=\"round\"/><rect x=\"260\" y=\"790\" width=\"460\" height=\"40\" rx=\"20\" fill=\"#fff\"/></svg>",
-   "version": "1.3.0",
-   "date": "2026-12-23",
-   "tag": "awake-v1.3.0",
+   "version": "1.3.1",
+   "date": "2026-12-24",
+   "tag": "awake-v1.3.1",
    "files": {
     "linux": {
-     "name": "Soffitta-Awake-1.3.0-linux-x86_64.AppImage",
-     "size": 80824824,
-     "sha256": "0c2c08aa22fc9c03a85cf6bbfd9214ba8f31bf4680e8f48a88ba67b694ce5da3",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.3.0/Soffitta-Awake-1.3.0-linux-x86_64.AppImage"
-    },
-    "macos": {
-     "name": "Soffitta-Awake-1.3.0-macos-universal.zip",
-     "size": 3180516,
-     "sha256": "9d8b9d47c748732c9d5213f94e3c41d3365a6603caae0cf3cc28582c571cd69a",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.3.0/Soffitta-Awake-1.3.0-macos-universal.zip"
+     "name": "Soffitta-Awake-1.3.1-linux-x86_64.AppImage",
+     "size": 80804344,
+     "sha256": "bc985f2b388a6c4ac74eeb0338ede62d6a91c397a85e3e0673f3555c1d20b6fd",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.3.1/Soffitta-Awake-1.3.1-linux-x86_64.AppImage"
     },
     "windows": {
-     "name": "Soffitta-Awake-1.3.0-windows-x64.exe",
-     "size": 3424256,
-     "sha256": "c05366e18c8418d621899520d6befab8a8151e10c28afd28965c2b9a011f2755",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.3.0/Soffitta-Awake-1.3.0-windows-x64.exe"
+     "name": "Soffitta-Awake-1.3.1-windows-x64.exe",
+     "size": 3403776,
+     "sha256": "969d287fc1c3c32648bbab59b00aec1c58edef0cc71e2874f5e5165a155e0f5a",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.3.1/Soffitta-Awake-1.3.1-windows-x64.exe"
     }
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes."
+      ]
+     },
      {
       "version": "1.3.0",
       "date": "2026-12-22",
@@ -525,6 +562,13 @@
     ],
     "el": [
      {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια."
+      ]
+     },
+     {
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
@@ -560,7 +604,17 @@
      }
     ]
    },
-   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/awake"
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/awake",
+   "earlier": {
+    "macos": {
+     "version": "1.3.0",
+     "tag": "awake-v1.3.0",
+     "name": "Soffitta-Awake-1.3.0-macos-universal.zip",
+     "size": 3180516,
+     "sha256": "9d8b9d47c748732c9d5213f94e3c41d3365a6603caae0cf3cc28582c571cd69a",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.3.0/Soffitta-Awake-1.3.0-macos-universal.zip"
+    }
+   }
   },
   {
    "id": "space",
@@ -602,6 +656,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes.",
        "Fixed on Windows: paths no longer show `\\\\?\\`.",
        "Drag a folder onto the window to check it.",
        "The window opens without a white flash, in the light or dark look of your system.",
@@ -639,6 +694,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια.",
        "Διόρθωση στα Windows: οι διαδρομές δεν δείχνουν πια `\\\\?\\`.",
        "Σύρε έναν φάκελο πάνω στο παράθυρο για να ελεγχθεί.",
        "Το παράθυρο ανοίγει χωρίς λευκή λάμψη, στο ανοιχτό ή σκούρο θέμα του συστήματος.",
@@ -685,27 +741,27 @@
     "el": "Μετονομάζει όλα τα αρχεία ενός φακέλου μαζί: με αρίθμηση, με την ημερομηνία λήψης της φωτογραφίας ή αντικαθιστώντας μια λέξη. Βλέπεις τα νέα ονόματα πριν αλλάξει οτιδήποτε, και η Αναίρεση τα επαναφέρει."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"200\" y=\"380\" width=\"624\" height=\"260\" rx=\"40\" fill=\"none\" stroke=\"#fff\" stroke-width=\"56\"/><path d=\"M300 510 H520\" stroke=\"#fff\" stroke-width=\"56\" stroke-linecap=\"round\"/><path d=\"M640 300 V720 M580 300 H700 M580 720 H700\" stroke=\"#f2e94e\" stroke-width=\"48\" stroke-linecap=\"round\"/>\n</svg>",
-   "version": "1.1.0",
-   "date": "2026-12-20",
-   "tag": "rename-v1.1.0",
+   "version": "1.3.0",
+   "date": "2026-12-24",
+   "tag": "rename-v1.3.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Rename-1.1.0-linux-x86_64.AppImage",
-     "size": 80292344,
-     "sha256": "3185d921955206ef7012e0c536d218ee9ca9d697c0e9466fd5e3b01569ccd980",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/rename-v1.1.0/Soffitta-Rename-1.1.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Rename-1.3.0-linux-x86_64.AppImage",
+     "size": 80325112,
+     "sha256": "ca3a11ac06404022ed47dc088e13968c877c83a24101221967f9b313b10e059a",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/rename-v1.3.0/Soffitta-Rename-1.3.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Rename-1.1.0-macos-universal.zip",
-     "size": 3188034,
-     "sha256": "f6f54a152cda7dbb47c1e6ae9d762da77c34371f45b7d7396741e02c42806ef3",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/rename-v1.1.0/Soffitta-Rename-1.1.0-macos-universal.zip"
+     "name": "Soffitta-Rename-1.3.0-macos-universal.zip",
+     "size": 3256399,
+     "sha256": "0a3f44735ae543ab2f183ee0b91ae02004f58fe4d598ccae2e833c7fe7eba5bf",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/rename-v1.3.0/Soffitta-Rename-1.3.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Rename-1.1.0-windows-x64.exe",
-     "size": 3427328,
-     "sha256": "60bc61a47109cfa83a29466786a348ddd8944e45cf485cd2c685fbc6e3e53ae8",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/rename-v1.1.0/Soffitta-Rename-1.1.0-windows-x64.exe"
+     "name": "Soffitta-Rename-1.3.0-windows-x64.exe",
+     "size": 3493376,
+     "sha256": "a4fd0626a0bdea35bc61ec3992c6518cd8879ca58776ed0a0a987088db2b52fc",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/rename-v1.3.0/Soffitta-Rename-1.3.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -714,6 +770,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes.",
        "Drag a folder onto the window to open it (a dropped file opens its folder).",
        "The window opens without a white flash, in the light or dark look of your system.",
        "It comes back at the size and place you left it, and stays on screen if that screen is gone.",
@@ -750,6 +807,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια.",
        "Σύρε έναν φάκελο πάνω στο παράθυρο για να ανοίξει (ένα αρχείο ανοίγει τον φάκελό του).",
        "Το παράθυρο ανοίγει χωρίς λευκή λάμψη, στο ανοιχτό ή σκούρο θέμα του συστήματος.",
        "Ξανανοίγει στο μέγεθος και στη θέση που το άφησες· αν εκείνη η οθόνη λείπει, στο κέντρο.",
@@ -824,6 +882,7 @@
       "version": "1.3.1",
       "date": "2026-12-23",
       "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes.",
        "«Show one now» keeps the card up until you answer it (it used to close by itself after a few seconds)."
       ]
      },
@@ -875,6 +934,7 @@
       "version": "1.3.1",
       "date": "2026-12-23",
       "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια.",
        "Το «Δείξε μία τώρα» κρατά την κάρτα ανοιχτή μέχρι να απαντήσεις (έκλεινε μόνη της μετά από λίγα δευτερόλεπτα)."
       ]
      },
@@ -935,31 +995,38 @@
     "el": "Φτιάχνει μικρότερα αντίγραφα των φωτογραφιών σου για e-mail ή το web: μικρότερο μέγεθος, JPG, WebP ή PNG, ακόμη και κάτω από όσα MB θέλεις. Αφαιρεί τοποθεσία και στοιχεία κάμερας, και τα πρωτότυπα δεν αλλάζουν ποτέ."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"220\" y=\"220\" width=\"584\" height=\"584\" rx=\"56\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"40\" stroke-dasharray=\"80 60\"/><rect x=\"300\" y=\"444\" width=\"280\" height=\"280\" rx=\"36\" fill=\"#fff\"/><path d=\"M350 670 L430 560 L480 620 L510 585 L540 670 Z\" fill=\"#1f4fd8\"/><path d=\"M720 304 L600 424 M600 424 H692 M600 424 V332\" stroke=\"#f2e94e\" stroke-width=\"52\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>\n</svg>",
-   "version": "1.3.0",
-   "date": "2026-12-23",
-   "tag": "shrink-v1.3.0",
+   "version": "1.3.1",
+   "date": "2026-12-24",
+   "tag": "shrink-v1.3.1",
    "files": {
     "linux": {
-     "name": "Soffitta-Shrink-1.3.0-linux-x86_64.AppImage",
+     "name": "Soffitta-Shrink-1.3.1-linux-x86_64.AppImage",
      "size": 80734712,
-     "sha256": "895ead32405230f272e3a233da1ddd170f55e4199d09aefc9767dcfd06dd67b7",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.0/Soffitta-Shrink-1.3.0-linux-x86_64.AppImage"
+     "sha256": "3eb1bb3c3636d7bb32cc271120eecd62545191997a1ae2a6d2274498739b9e61",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.1/Soffitta-Shrink-1.3.1-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Shrink-1.3.0-macos-universal.zip",
-     "size": 3331326,
-     "sha256": "296cbef2a975f5820b2924f94ef5161a6353d17d4338b7e5e9e81b1a62ad04be",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.0/Soffitta-Shrink-1.3.0-macos-universal.zip"
+     "name": "Soffitta-Shrink-1.3.1-macos-universal.zip",
+     "size": 3331561,
+     "sha256": "446e7a74b3f2d1a827082cfa55a428b692f3a7f4d1a0735621202d57f26f99a3",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.1/Soffitta-Shrink-1.3.1-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Shrink-1.3.0-windows-x64.exe",
+     "name": "Soffitta-Shrink-1.3.1-windows-x64.exe",
      "size": 3601408,
-     "sha256": "5b5a2bf1b033d7090c1e53f773fc2f2c878eb4619be09d0ed11935dea189b7ae",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.0/Soffitta-Shrink-1.3.0-windows-x64.exe"
+     "sha256": "91620e33c6a2145bfb60f191ef25091828398df16e1951bd14e04db89ab0dc74",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.1/Soffitta-Shrink-1.3.1-windows-x64.exe"
     }
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes."
+      ]
+     },
      {
       "version": "1.3.0",
       "date": "2026-12-22",
@@ -996,6 +1063,13 @@
      }
     ],
     "el": [
+     {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια."
+      ]
+     },
      {
       "version": "1.3.0",
       "date": "2026-12-22",
@@ -1074,6 +1148,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes.",
        "The window opens without a white flash, in the light or dark look of your system.",
        "It comes back at the size and place you left it, and stays on screen if that screen is gone.",
        "**Ctrl +** / **Ctrl −** make the text bigger or smaller (80–150 %), **Ctrl 0** resets it; the size is kept.",
@@ -1110,6 +1185,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια.",
        "Το παράθυρο ανοίγει χωρίς λευκή λάμψη, στο ανοιχτό ή σκούρο θέμα του συστήματος.",
        "Ξανανοίγει στο μέγεθος και στη θέση που το άφησες· αν εκείνη η οθόνη λείπει, στο κέντρο.",
        "**Ctrl +** / **Ctrl −** μεγαλώνουν ή μικραίνουν τα γράμματα (80–150 %), **Ctrl 0** επαναφορά· το μέγεθος θυμάται.",
@@ -1155,27 +1231,27 @@
     "el": "Κρατά τα τελευταία κείμενα που αντέγραψες, για να επικολλήσεις ξανά ένα παλιότερο. Πατάς Ctrl+Alt+V, το διαλέγεις, τέλος. Μένουν μόνο στη μνήμη και χάνονται όταν το κλείσεις· βάλε παύση πριν αντιγράψεις κάτι ιδιωτικό."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"330\" y=\"190\" width=\"440\" height=\"540\" rx=\"40\" fill=\"#c9d6fb\"/><rect x=\"254\" y=\"270\" width=\"440\" height=\"560\" rx=\"40\" fill=\"#fff\"/><rect x=\"380\" y=\"226\" width=\"190\" height=\"90\" rx=\"30\" fill=\"#0b1a4a\"/><path d=\"M330 430 H610 M330 530 H560 M330 630 H600\" stroke=\"#1f4fd8\" stroke-width=\"40\" stroke-linecap=\"round\"/><circle cx=\"720\" cy=\"740\" r=\"110\" fill=\"#f2e94e\"/><path d=\"M720 690 V745 L760 770\" stroke=\"#0b1a4a\" stroke-width=\"30\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-   "version": "1.1.0",
-   "date": "2026-12-20",
-   "tag": "clips-v1.1.0",
+   "version": "1.3.0",
+   "date": "2026-12-24",
+   "tag": "clips-v1.3.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Clips-1.1.0-linux-x86_64.AppImage",
-     "size": 80599544,
-     "sha256": "8682092b739ff44e9382ab7c71e73912769d95abfe0e0e880f3cf4adf464c92a",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.1.0/Soffitta-Clips-1.1.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Clips-1.3.0-linux-x86_64.AppImage",
+     "size": 80628216,
+     "sha256": "fb11caa90a86e66fff3d38ab49b70e3020097a3d239d79871172de05912baf71",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.3.0/Soffitta-Clips-1.3.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Clips-1.1.0-macos-universal.zip",
-     "size": 3168346,
-     "sha256": "fee9584a2da78e068abac2e3cb9c53c025a315666c5d7ff93e5a39ff54ce6bcb",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.1.0/Soffitta-Clips-1.1.0-macos-universal.zip"
+     "name": "Soffitta-Clips-1.3.0-macos-universal.zip",
+     "size": 3230890,
+     "sha256": "a2ffee862cfd4b96eea6f47cb134bf4b155855a8cf5d38ddd121d9fb87fae2c9",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.3.0/Soffitta-Clips-1.3.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Clips-1.1.0-windows-x64.exe",
-     "size": 3415040,
-     "sha256": "648f1a1322af1bf12310c3eb748345b72ac1d38672c4abca5a151e39a0e49fee",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.1.0/Soffitta-Clips-1.1.0-windows-x64.exe"
+     "name": "Soffitta-Clips-1.3.0-windows-x64.exe",
+     "size": 3500544,
+     "sha256": "a01853936bfb46dfdc0d6cfe3788dccb06ccf8558249d09eefb0e29612017732",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.3.0/Soffitta-Clips-1.3.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1184,6 +1260,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes.",
        "Fixed on Windows: passwords copied from Soffitta Password generator (and others marked to stay out of history) are no longer kept.",
        "The window opens without a white flash, in the light or dark look of your system.",
        "It comes back at the size and place you left it, and stays on screen if that screen is gone.",
@@ -1220,6 +1297,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια.",
        "Διόρθωση στα Windows: οι κωδικοί από τη Γεννήτρια κωδικών του Soffitta (και ό,τι άλλο σημαδεύεται να μένει εκτός ιστορικού) δεν κρατιούνται πια.",
        "Το παράθυρο ανοίγει χωρίς λευκή λάμψη, στο ανοιχτό ή σκούρο θέμα του συστήματος.",
        "Ξανανοίγει στο μέγεθος και στη θέση που το άφησες· αν εκείνη η οθόνη λείπει, στο κέντρο.",
@@ -1265,27 +1343,27 @@
     "el": "Παίρνει οποιοδήποτε χρώμα από την οθόνη με μεγεθυντικό φακό και το αντιγράφει ως HEX, RGB ή HSL. Κρατά τα 12 τελευταία χρώματα."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M700 210 a80 80 0 0 1 113 113 l-80 80 l-113 -113 z\" fill=\"#0b1a4a\"/><path d=\"M590 300 l134 134 -40 40 -134 -134 z\" fill=\"#fff\"/><path d=\"M570 400 L330 640 Q300 670 300 710 L280 760 L330 740 Q370 740 400 710 L640 470 Z\" fill=\"#fff\"/><circle cx=\"300\" cy=\"300\" r=\"110\" fill=\"#f2e94e\"/><circle cx=\"300\" cy=\"300\" r=\"110\" fill=\"none\" stroke=\"#fff\" stroke-width=\"16\"/><rect x=\"560\" y=\"640\" width=\"220\" height=\"150\" rx=\"36\" fill=\"#f2e94e\"/></svg>",
-   "version": "1.1.0",
-   "date": "2026-12-20",
-   "tag": "color-v1.1.0",
+   "version": "1.3.0",
+   "date": "2026-12-24",
+   "tag": "color-v1.3.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Color-1.1.0-linux-x86_64.AppImage",
-     "size": 80656888,
-     "sha256": "01abe9204abc489b1952f47c56948296ba8e465236f35ccaf08335c78b795239",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/color-v1.1.0/Soffitta-Color-1.1.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Color-1.3.0-linux-x86_64.AppImage",
+     "size": 80673272,
+     "sha256": "b6f18eaa1579dec180f296cbc1e42549e6f76c4196955dff103995b4dfb068bf",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/color-v1.3.0/Soffitta-Color-1.3.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Color-1.1.0-macos-universal.zip",
-     "size": 3130184,
-     "sha256": "572ac1a99eda0e4e4bf92d9ed3ed432703e74fdf5e0e84f371b4c461d36471c9",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/color-v1.1.0/Soffitta-Color-1.1.0-macos-universal.zip"
+     "name": "Soffitta-Color-1.3.0-macos-universal.zip",
+     "size": 3164920,
+     "sha256": "d9537c49d469ef02fac0cf77ac1c8f991438b4ee4dc02dd3cb8871ac0e8d7ffd",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/color-v1.3.0/Soffitta-Color-1.3.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Color-1.1.0-windows-x64.exe",
-     "size": 3277824,
-     "sha256": "fa7d31a4a2dfb3dfd9a9c31fd4747e7c8352e1f63bc4c0f1b3edf413b151ef1b",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/color-v1.1.0/Soffitta-Color-1.1.0-windows-x64.exe"
+     "name": "Soffitta-Color-1.3.0-windows-x64.exe",
+     "size": 3363328,
+     "sha256": "e31e72dd11f5b3661a32561e9460aea32d6db6d08fa51d8d24fd8e4f3804d4fa",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/color-v1.3.0/Soffitta-Color-1.3.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1294,6 +1372,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes.",
        "Fixed on Windows: the frozen screen came up black and closed by itself, so no colour could be picked.",
        "The window opens without a white flash, in the light or dark look of your system.",
        "It comes back at the size and place you left it, and stays on screen if that screen is gone.",
@@ -1330,6 +1409,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια.",
        "Διόρθωση στα Windows: η παγωμένη οθόνη έβγαινε μαύρη και έκλεινε μόνη της, χωρίς να πάρει χρώμα.",
        "Το παράθυρο ανοίγει χωρίς λευκή λάμψη, στο ανοιχτό ή σκούρο θέμα του συστήματος.",
        "Ξανανοίγει στο μέγεθος και στη θέση που το άφησες· αν εκείνη η οθόνη λείπει, στο κέντρο.",
@@ -1375,27 +1455,27 @@
     "el": "Τραβά ένα κομμάτι της οθόνης ή όλη, και μετά βάζεις βέλη, πλαίσια και θόλωμα σε ό,τι πρέπει να μη φαίνεται. Αποθήκευση PNG ή αντιγραφή, έτοιμο για επικόλληση."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M200 340 V220 H340 M684 220 H824 V340 M824 684 V804 H684 M340 804 H200 V684\" stroke=\"#fff\" stroke-width=\"56\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"330\" y=\"350\" width=\"364\" height=\"324\" rx=\"30\" fill=\"#fff\"/><path d=\"M420 600 L560 460\" stroke=\"#1f4fd8\" stroke-width=\"40\" stroke-linecap=\"round\"/><path d=\"M500 450 H570 V520\" stroke=\"#1f4fd8\" stroke-width=\"40\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"760\" cy=\"760\" r=\"100\" fill=\"#f2e94e\"/></svg>",
-   "version": "1.1.0",
-   "date": "2026-12-20",
-   "tag": "snap-v1.1.0",
+   "version": "1.3.0",
+   "date": "2026-12-24",
+   "tag": "snap-v1.3.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Snap-1.1.0-linux-x86_64.AppImage",
-     "size": 80833016,
-     "sha256": "b083e8805dda32e46951b65ffc35a6cce016665d93bb283b9f77ffe360eec64d",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/snap-v1.1.0/Soffitta-Snap-1.1.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Snap-1.3.0-linux-x86_64.AppImage",
+     "size": 80841208,
+     "sha256": "a117a2b535195046fefd3cc68f5f8465f7ba8f4e8fbae0b73c39bed0f94f16d2",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/snap-v1.3.0/Soffitta-Snap-1.3.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Snap-1.1.0-macos-universal.zip",
-     "size": 3802754,
-     "sha256": "4872098aeb893fe3004f8e4fc5299a01b410c8b9223afcfed079153d079824d3",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/snap-v1.1.0/Soffitta-Snap-1.1.0-macos-universal.zip"
+     "name": "Soffitta-Snap-1.3.0-macos-universal.zip",
+     "size": 3841994,
+     "sha256": "146ed9569b5bc22e6d59261d665604f011e4f12e36c61bd8cdd930a004e76a81",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/snap-v1.3.0/Soffitta-Snap-1.3.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Snap-1.1.0-windows-x64.exe",
-     "size": 3692032,
-     "sha256": "9014e55818ca9916162e2c2c32e7a95375e0a0906a0d5c67d8efe22158c56950",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/snap-v1.1.0/Soffitta-Snap-1.1.0-windows-x64.exe"
+     "name": "Soffitta-Snap-1.3.0-windows-x64.exe",
+     "size": 3777024,
+     "sha256": "ab902bf8c598ea72821fe13c8265b6aba2e7f5a61bba6d80f5b4c00b44292b7e",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/snap-v1.3.0/Soffitta-Snap-1.3.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1404,6 +1484,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes.",
        "Fixed on Windows: the frozen screen came up black and closed by itself, so nothing was captured.",
        "The window opens without a white flash, in the light or dark look of your system.",
        "It comes back at the size and place you left it, and stays on screen if that screen is gone.",
@@ -1440,6 +1521,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια.",
        "Διόρθωση στα Windows: η παγωμένη οθόνη έβγαινε μαύρη και έκλεινε μόνη της, χωρίς στιγμιότυπο.",
        "Το παράθυρο ανοίγει χωρίς λευκή λάμψη, στο ανοιχτό ή σκούρο θέμα του συστήματος.",
        "Ξανανοίγει στο μέγεθος και στη θέση που το άφησες· αν εκείνη η οθόνη λείπει, στο κέντρο.",
@@ -1485,31 +1567,38 @@
     "el": "Φτιάχνει δυνατούς τυχαίους κωδικούς: διαλέγεις μήκος, αν θέλεις σύμβολα ή χωρίς όμοιους χαρακτήρες (I l 1 O 0) για κωδικούς που θα πληκτρολογήσεις. Η Αντιγραφή καθαρίζει το πρόχειρο μετά από 30 δευτερόλεπτα. Τίποτα δεν αποθηκεύεται ούτε στέλνεται πουθενά."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"170\" y=\"392\" width=\"684\" height=\"240\" rx=\"120\" fill=\"#fff\"/><g fill=\"#0b1a4a\"><circle cx=\"320\" cy=\"512\" r=\"44\"/><circle cx=\"460\" cy=\"512\" r=\"44\"/><circle cx=\"600\" cy=\"512\" r=\"44\"/></g><rect x=\"704\" y=\"440\" width=\"36\" height=\"144\" rx=\"18\" fill=\"#1f4fd8\"/><circle cx=\"760\" cy=\"300\" r=\"92\" fill=\"#f2e94e\"/><path d=\"M720 300 L750 330 L806 274\" stroke=\"#0b1a4a\" stroke-width=\"30\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-   "version": "1.3.0",
-   "date": "2026-12-23",
-   "tag": "pass-v1.3.0",
+   "version": "1.3.1",
+   "date": "2026-12-24",
+   "tag": "pass-v1.3.1",
    "files": {
     "linux": {
-     "name": "Soffitta-Password-1.3.0-linux-x86_64.AppImage",
+     "name": "Soffitta-Password-1.3.1-linux-x86_64.AppImage",
      "size": 80329208,
-     "sha256": "9e6e676c41351b6768cd98fa7c73d57e6ee85ba27a8504e631094f859308d55c",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.0/Soffitta-Password-1.3.0-linux-x86_64.AppImage"
+     "sha256": "ae8425a7e999ede3940acd97ea59d482048cef3cb11a63aba28f38cf35b9c97d",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.1/Soffitta-Password-1.3.1-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Password-1.3.0-macos-universal.zip",
-     "size": 3087773,
-     "sha256": "eff5578ad47c3deb6365741d797b0f42f86f9ac07b3c7ccf825577896d5d51f0",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.0/Soffitta-Password-1.3.0-macos-universal.zip"
+     "name": "Soffitta-Password-1.3.1-macos-universal.zip",
+     "size": 3087899,
+     "sha256": "57150fd3827f0d117b8f1f1436bee8f9143895e2eb2208bd18756101eb4a5058",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.1/Soffitta-Password-1.3.1-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Password-1.3.0-windows-x64.exe",
+     "name": "Soffitta-Password-1.3.1-windows-x64.exe",
      "size": 3349504,
-     "sha256": "bfe931e05a44ab0b4f5df5bae037f4d8812564a0ede193cdccb75c543a7014cc",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.0/Soffitta-Password-1.3.0-windows-x64.exe"
+     "sha256": "0a6b96815f8c5a40c23912053b6490a18ef8f8f678e8e57b486fc2386e84be49",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.1/Soffitta-Password-1.3.1-windows-x64.exe"
     }
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes."
+      ]
+     },
      {
       "version": "1.3.0",
       "date": "2026-12-22",
@@ -1545,6 +1634,13 @@
      }
     ],
     "el": [
+     {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια."
+      ]
+     },
      {
       "version": "1.3.0",
       "date": "2026-12-22",
@@ -1593,27 +1689,21 @@
     "el": "Κάνει φωτογραφίες και σαρώσεις ένα PDF, ενώνει πολλά PDF σε ένα και βγάζει τις σελίδες που χρειάζεσαι. Όλα γίνονται στον υπολογιστή σου· τα αρχεία δεν ανεβαίνουν πουθενά."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M220 230 H460 L560 330 V720 H220 Z\" fill=\"#c9d6fb\"/><path d=\"M400 300 H660 L780 420 V820 H400 Z\" fill=\"#fff\"/><path d=\"M660 300 V420 H780\" fill=\"#c9d6fb\"/><path d=\"M470 520 H700 M470 600 H700 M470 680 H620\" stroke=\"#1f4fd8\" stroke-width=\"36\" stroke-linecap=\"round\"/><circle cx=\"300\" cy=\"790\" r=\"110\" fill=\"#f2e94e\"/><path d=\"M250 790 H350 M310 750 L350 790 L310 830\" stroke=\"#0b1a4a\" stroke-width=\"30\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-   "version": "1.2.0",
-   "date": "2026-12-22",
-   "tag": "pdf-v1.2.0",
+   "version": "1.3.0",
+   "date": "2026-12-24",
+   "tag": "pdf-v1.3.0",
    "files": {
     "linux": {
-     "name": "Soffitta-PDF-1.2.0-linux-x86_64.AppImage",
-     "size": 81496568,
-     "sha256": "7970eec3d5cccf5ede9f778eb26ef10d0a841289ed31f17dde477d253f8f9ee5",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-linux-x86_64.AppImage"
-    },
-    "macos": {
-     "name": "Soffitta-PDF-1.2.0-macos-universal.zip",
-     "size": 4813780,
-     "sha256": "a19eefb786b70bd0d9e86ad9c2f97abc32aa6f940afcf86e3379b575b14572ce",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-macos-universal.zip"
+     "name": "Soffitta-PDF-1.3.0-linux-x86_64.AppImage",
+     "size": 81508856,
+     "sha256": "0e9af473bc2463f469bd72bca28c7cf61b996a4e7631b3e2cb1dd417ad045913",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.3.0/Soffitta-PDF-1.3.0-linux-x86_64.AppImage"
     },
     "windows": {
-     "name": "Soffitta-PDF-1.2.0-windows-x64.exe",
-     "size": 5224448,
-     "sha256": "a4d2204b575d5c0a9f3af72af10996fe3eab84a35612b9c637d311de9261ca40",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-windows-x64.exe"
+     "name": "Soffitta-PDF-1.3.0-windows-x64.exe",
+     "size": 5305344,
+     "sha256": "b7b623b616a1a3886a2bbbafe93c8eacafbf7c4b568a5e3cec14bae312184c8d",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.3.0/Soffitta-PDF-1.3.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1622,6 +1712,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes.",
        "The window opens without a white flash, in the light or dark look of your system.",
        "It comes back at the size and place you left it, and stays on screen if that screen is gone.",
        "**Ctrl +** / **Ctrl −** make the text bigger or smaller (80–150 %), **Ctrl 0** resets it; the size is kept.",
@@ -1657,6 +1748,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια.",
        "Το παράθυρο ανοίγει χωρίς λευκή λάμψη, στο ανοιχτό ή σκούρο θέμα του συστήματος.",
        "Ξανανοίγει στο μέγεθος και στη θέση που το άφησες· αν εκείνη η οθόνη λείπει, στο κέντρο.",
        "**Ctrl +** / **Ctrl −** μεγαλώνουν ή μικραίνουν τα γράμματα (80–150 %), **Ctrl 0** επαναφορά· το μέγεθος θυμάται.",
@@ -1688,7 +1780,17 @@
      }
     ]
    },
-   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/pdf"
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/pdf",
+   "earlier": {
+    "macos": {
+     "version": "1.2.0",
+     "tag": "pdf-v1.2.0",
+     "name": "Soffitta-PDF-1.2.0-macos-universal.zip",
+     "size": 4813780,
+     "sha256": "a19eefb786b70bd0d9e86ad9c2f97abc32aa6f940afcf86e3379b575b14572ce",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.2.0/Soffitta-PDF-1.2.0-macos-universal.zip"
+    }
+   }
   },
   {
    "id": "focus",
@@ -1701,31 +1803,38 @@
     "el": "Δουλεύεις 25 λεπτά, ξεκουράζεσαι 5, ξανά (Pomodoro), ή διαλέγεις δικές σου διάρκειες. Ένας απαλός ήχος σε ειδοποιεί· συνεχίζει στη γωνία της γραμμής εργασιών."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><circle cx=\"512\" cy=\"560\" r=\"270\" fill=\"#fff\"/><path d=\"M512 560 L512 290 A270 270 0 0 1 778 520 Z\" fill=\"#f2e94e\"/><path d=\"M512 560 V380 M512 560 L620 610\" stroke=\"#0b1a4a\" stroke-width=\"40\" stroke-linecap=\"round\"/><rect x=\"452\" y=\"200\" width=\"120\" height=\"70\" rx=\"20\" fill=\"#fff\"/><circle cx=\"512\" cy=\"560\" r=\"30\" fill=\"#0b1a4a\"/></svg>",
-   "version": "1.3.0",
-   "date": "2026-12-23",
-   "tag": "focus-v1.3.0",
+   "version": "1.3.1",
+   "date": "2026-12-24",
+   "tag": "focus-v1.3.1",
    "files": {
     "linux": {
-     "name": "Soffitta-Focus-1.3.0-linux-x86_64.AppImage",
-     "size": 80513528,
-     "sha256": "658ca96629c119a1ab67efba350f6dffa309e600e5777583df2ac0306dc471e8",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.0/Soffitta-Focus-1.3.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Focus-1.3.1-linux-x86_64.AppImage",
+     "size": 80517624,
+     "sha256": "4740f2b62ba230d1f4c18b3850beced1c3e08e1bc38e6514c1787312172ed03c",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.1/Soffitta-Focus-1.3.1-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Focus-1.3.0-macos-universal.zip",
-     "size": 3137849,
-     "sha256": "13ad9278a8746332388f3fe4051688f4c76e951b29233de20860816d508c3084",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.0/Soffitta-Focus-1.3.0-macos-universal.zip"
+     "name": "Soffitta-Focus-1.3.1-macos-universal.zip",
+     "size": 3137909,
+     "sha256": "cea5f46a6b9d0ab50b8d053d3434da0a477c0bc43a7ef663131e4fa4b451e6d2",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.1/Soffitta-Focus-1.3.1-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Focus-1.3.0-windows-x64.exe",
+     "name": "Soffitta-Focus-1.3.1-windows-x64.exe",
      "size": 3421184,
-     "sha256": "2aaf7b16ce17134ef95771ab6fef88626cbc80d0dd128cafb91a8f89990ab597",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.0/Soffitta-Focus-1.3.0-windows-x64.exe"
+     "sha256": "d23f161632dd5d3c398379c30ea9c3604e2b3626e22a27973e77b97837e43b3c",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.1/Soffitta-Focus-1.3.1-windows-x64.exe"
     }
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes."
+      ]
+     },
      {
       "version": "1.3.0",
       "date": "2026-12-22",
@@ -1762,6 +1871,13 @@
      }
     ],
     "el": [
+     {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια."
+      ]
+     },
      {
       "version": "1.3.0",
       "date": "2026-12-22",
@@ -1811,27 +1927,27 @@
     "el": "Φτιάχνει κωδικό QR για σύνδεσμο, κείμενο ή το Wi‑Fi σου, για να συνδέονται οι επισκέπτες με την κάμερα του κινητού. Αποθήκευση PNG ή SVG για εκτύπωση, ή αντιγραφή."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><g fill=\"#fff\"><path fill-rule=\"evenodd\" d=\"M200 200h260v260H200z M260 260v140h140V260z\"/><path fill-rule=\"evenodd\" d=\"M564 200h260v260H564z M624 260v140h140V260z\"/><path fill-rule=\"evenodd\" d=\"M200 564h260v260H200z M260 624v140h140V624z\"/><rect x=\"300\" y=\"300\" width=\"60\" height=\"60\"/><rect x=\"664\" y=\"300\" width=\"60\" height=\"60\"/><rect x=\"300\" y=\"664\" width=\"60\" height=\"60\"/><rect x=\"564\" y=\"564\" width=\"80\" height=\"80\"/><rect x=\"744\" y=\"564\" width=\"80\" height=\"80\"/></g><rect x=\"644\" y=\"644\" width=\"180\" height=\"180\" rx=\"40\" fill=\"#f2e94e\"/></svg>",
-   "version": "1.1.0",
-   "date": "2026-12-20",
-   "tag": "qr-v1.1.0",
+   "version": "1.3.0",
+   "date": "2026-12-24",
+   "tag": "qr-v1.3.0",
    "files": {
     "linux": {
-     "name": "Soffitta-QR-1.1.0-linux-x86_64.AppImage",
-     "size": 80402936,
-     "sha256": "1e7bcedfdcfb996afbc5f021584d87dcdbd30b5c7772f1b7b0620044067cf9a9",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-linux-x86_64.AppImage"
+     "name": "Soffitta-QR-1.3.0-linux-x86_64.AppImage",
+     "size": 80841208,
+     "sha256": "3e5fe2169057039fae5db57fcc957887e48c3f81fb56e2edac0ba01a33a8adc1",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.3.0/Soffitta-QR-1.3.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-QR-1.1.0-macos-universal.zip",
-     "size": 3123250,
-     "sha256": "5e24c6ebd9f37ad0a91f8fb0873ef413a54e82908dc6a7c4820214fc47297609",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-macos-universal.zip"
+     "name": "Soffitta-QR-1.3.0-macos-universal.zip",
+     "size": 4381844,
+     "sha256": "7fba424f1527d8d1d38a17e5c90d2c8650498ba87864fc862a6b06e5b359ea35",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.3.0/Soffitta-QR-1.3.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-QR-1.1.0-windows-x64.exe",
-     "size": 3530752,
-     "sha256": "c29b9ee0a2f53c79bda0b8afc661399356af3063db37139b0cf8ef216e8e8129",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-windows-x64.exe"
+     "name": "Soffitta-QR-1.3.0-windows-x64.exe",
+     "size": 4477440,
+     "sha256": "f11a948ad21c501c30ce96dce7ba628a9df216e29b54b7711cc9c70418b029ee",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.3.0/Soffitta-QR-1.3.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1840,6 +1956,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes.",
        "Drag a picture onto the window to read the QR code in it. A picture that could not be saved or copied now says so.",
        "The window opens without a white flash, in the light or dark look of your system.",
        "It comes back at the size and place you left it, and stays on screen if that screen is gone.",
@@ -1876,6 +1993,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια.",
        "Σύρε μια εικόνα πάνω στο παράθυρο για να διαβαστεί ο κωδικός QR της. Αν μια εικόνα δεν αποθηκευτεί ή δεν αντιγραφεί, πλέον το λέει.",
        "Το παράθυρο ανοίγει χωρίς λευκή λάμψη, στο ανοιχτό ή σκούρο θέμα του συστήματος.",
        "Ξανανοίγει στο μέγεθος και στη θέση που το άφησες· αν εκείνη η οθόνη λείπει, στο κέντρο.",
@@ -1921,27 +2039,27 @@
     "el": "Επικόλλησε κείμενο από PDF ή email και διόρθωσέ το με ένα κλικ: διπλά κενά, σπασμένες γραμμές, κενές γραμμές, ΚΕΦΑΛΑΙΑ / πεζά / Κεφαλαίο Πρώτο, χωρίς τόνους (σωστά ελληνικά κεφαλαία). Μετρά λέξεις και χαρακτήρες."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M230 290 H560 M230 410 H700 M230 530 H560 M230 650 H440\" stroke=\"#fff\" stroke-width=\"56\" stroke-linecap=\"round\"/><circle cx=\"700\" cy=\"690\" r=\"160\" fill=\"#f2e94e\"/><path d=\"M630 770 L700 600 L770 770 M655 712 H745\" stroke=\"#0b1a4a\" stroke-width=\"40\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-   "version": "1.3.0",
-   "date": "2026-12-23",
-   "tag": "text-v1.3.0",
+   "version": "1.3.1",
+   "date": "2026-12-24",
+   "tag": "text-v1.3.1",
    "files": {
     "linux": {
-     "name": "Soffitta-Text-1.3.0-linux-x86_64.AppImage",
+     "name": "Soffitta-Text-1.3.1-linux-x86_64.AppImage",
      "size": 80304632,
-     "sha256": "b7b9604faa204154d9315a34ce025a8e0f4940b5c88570046ad4c2cc0f196d8d",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.0/Soffitta-Text-1.3.0-linux-x86_64.AppImage"
+     "sha256": "1c2ce83e951bd086ff56fd2d53fbe47b3958737d702c55b7b1a3d57852601b9f",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.1/Soffitta-Text-1.3.1-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Text-1.3.0-macos-universal.zip",
-     "size": 3038523,
-     "sha256": "8d2fab7362c796d44fc68e7737ca903eaf4fea9bb82f5d9f24208a3de3629d26",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.0/Soffitta-Text-1.3.0-macos-universal.zip"
+     "name": "Soffitta-Text-1.3.1-macos-universal.zip",
+     "size": 3038606,
+     "sha256": "9cd8af517e186fc0bbe1719e7d90b1831c0d96ee9b824e70d6faf11372fb3578",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.1/Soffitta-Text-1.3.1-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Text-1.3.0-windows-x64.exe",
+     "name": "Soffitta-Text-1.3.1-windows-x64.exe",
      "size": 3328512,
-     "sha256": "272c75f95dc15d325a75702898dc2c2057d81198122d65e643e0826100e80546",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.0/Soffitta-Text-1.3.0-windows-x64.exe"
+     "sha256": "aa2c48b15d370a43ae20f1839d82eab29690b30052af73d8ced51641f777e0f7",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.1/Soffitta-Text-1.3.1-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1950,6 +2068,7 @@
       "version": "1.3.1",
       "date": "2026-12-23",
       "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes.",
        "The reading time shows only from about a minute of text (200 words) up."
       ]
      },
@@ -1995,6 +2114,7 @@
       "version": "1.3.1",
       "date": "2026-12-23",
       "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια.",
        "Ο χρόνος ανάγνωσης φαίνεται μόνο από περίπου ένα λεπτό κείμενο (200 λέξεις) και πάνω."
       ]
      },
@@ -2049,27 +2169,21 @@
     "el": "Σβήνει αρχεία και φακέλους οριστικά: πρώτα τα γράφει από πάνω, ώστε να μην τα βρίσκουν προγράμματα ανάκτησης. Δείχνει πρώτα τη λίστα και σβήνει μόνο ό,τι τσεκάρεις· αρνείται φακέλους συστήματος και ολόκληρους δίσκους."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M300 180 H600 L724 304 V520 H300 Z\" fill=\"#fff\"/><path d=\"M600 180 V304 H724\" fill=\"#c9d6fb\"/><rect x=\"250\" y=\"500\" width=\"524\" height=\"80\" rx=\"20\" fill=\"#0b1a4a\"/><g stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"><path d=\"M330 620 V820\"/><path d=\"M420 620 V770\"/><path d=\"M510 620 V840\"/><path d=\"M600 620 V760\"/><path d=\"M690 620 V810\"/></g><circle cx=\"740\" cy=\"300\" r=\"96\" fill=\"#f2e94e\"/><path d=\"M700 260 L780 340 M780 260 L700 340\" stroke=\"#0b1a4a\" stroke-width=\"30\" stroke-linecap=\"round\"/></svg>",
-   "version": "1.2.0",
-   "date": "2026-12-22",
-   "tag": "shred-v1.2.0",
+   "version": "1.3.0",
+   "date": "2026-12-24",
+   "tag": "shred-v1.3.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Shred-1.2.0-linux-x86_64.AppImage",
-     "size": 80300536,
-     "sha256": "73cdb8f3201359cb2b8d527ff6c6bacdd558dd316beb338590378323f8d69ae4",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.2.0/Soffitta-Shred-1.2.0-linux-x86_64.AppImage"
-    },
-    "macos": {
-     "name": "Soffitta-Shred-1.2.0-macos-universal.zip",
-     "size": 3213859,
-     "sha256": "e41db81d68a8d4c47e55c84dac2cbe73d07837704fc1150f43af633929013bf5",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.2.0/Soffitta-Shred-1.2.0-macos-universal.zip"
+     "name": "Soffitta-Shred-1.3.0-linux-x86_64.AppImage",
+     "size": 80333304,
+     "sha256": "6e337ff07919baaf8f31b6d20cebc476cb23eb33a7aee7971c789ff096ae54c9",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.3.0/Soffitta-Shred-1.3.0-linux-x86_64.AppImage"
     },
     "windows": {
-     "name": "Soffitta-Shred-1.2.0-windows-x64.exe",
-     "size": 3520000,
-     "sha256": "e83d7f0b7eccdcc725eea4e1813f86e88b4d9d620eeaf4d3319512962683563c",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.2.0/Soffitta-Shred-1.2.0-windows-x64.exe"
+     "name": "Soffitta-Shred-1.3.0-windows-x64.exe",
+     "size": 3521536,
+     "sha256": "47cd1541bb27cd560e562b0c079ba700226b69826a8c86710bfb9ac1baa1e168",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.3.0/Soffitta-Shred-1.3.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -2078,6 +2192,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes.",
        "The window opens without a white flash, in the light or dark look of your system.",
        "It comes back at the size and place you left it, and stays on screen if that screen is gone.",
        "**Ctrl +** / **Ctrl −** make the text bigger or smaller (80–150 %), **Ctrl 0** resets it; the size is kept.",
@@ -2119,6 +2234,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια.",
        "Το παράθυρο ανοίγει χωρίς λευκή λάμψη, στο ανοιχτό ή σκούρο θέμα του συστήματος.",
        "Ξανανοίγει στο μέγεθος και στη θέση που το άφησες· αν εκείνη η οθόνη λείπει, στο κέντρο.",
        "**Ctrl +** / **Ctrl −** μεγαλώνουν ή μικραίνουν τα γράμματα (80–150 %), **Ctrl 0** επαναφορά· το μέγεθος θυμάται.",
@@ -2156,7 +2272,17 @@
      }
     ]
    },
-   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/shred"
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/shred",
+   "earlier": {
+    "macos": {
+     "version": "1.2.0",
+     "tag": "shred-v1.2.0",
+     "name": "Soffitta-Shred-1.2.0-macos-universal.zip",
+     "size": 3213859,
+     "sha256": "e41db81d68a8d4c47e55c84dac2cbe73d07837704fc1150f43af633929013bf5",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.2.0/Soffitta-Shred-1.2.0-macos-universal.zip"
+    }
+   }
   },
   {
    "id": "sysinfo",
@@ -2169,27 +2295,27 @@
     "el": "Τι υπολογιστής είναι αυτός; Μοντέλο, έκδοση συστήματος, επεξεργαστής, μνήμη, δίσκοι, οθόνες και διεύθυνση δικτύου σε μία σελίδα. Αντιγραφή ή αποθήκευση ως κείμενο, χρήσιμο όταν ζητάς βοήθεια."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"180\" y=\"230\" width=\"664\" height=\"450\" rx=\"48\" fill=\"#fff\"/><path d=\"M420 800 H604 M512 690 V800\" stroke=\"#fff\" stroke-width=\"56\" stroke-linecap=\"round\"/><path d=\"M290 360 H560 M290 450 H500 M290 540 H540\" stroke=\"#1f4fd8\" stroke-width=\"40\" stroke-linecap=\"round\"/><circle cx=\"700\" cy=\"560\" r=\"130\" fill=\"#f2e94e\"/><circle cx=\"700\" cy=\"500\" r=\"20\" fill=\"#0b1a4a\"/><path d=\"M700 550 V620\" stroke=\"#0b1a4a\" stroke-width=\"40\" stroke-linecap=\"round\"/></svg>",
-   "version": "1.1.0",
-   "date": "2026-12-20",
-   "tag": "sysinfo-v1.1.0",
+   "version": "1.3.0",
+   "date": "2026-12-24",
+   "tag": "sysinfo-v1.3.0",
    "files": {
     "linux": {
-     "name": "Soffitta-SysInfo-1.1.0-linux-x86_64.AppImage",
-     "size": 80329208,
-     "sha256": "ab8087f388125ecb9e332c9c92b3980207b4efd78e01b3b86c63d176a2eecfec",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-linux-x86_64.AppImage"
+     "name": "Soffitta-SysInfo-1.3.0-linux-x86_64.AppImage",
+     "size": 80370168,
+     "sha256": "a0a5a5a9819bce38fea249f339dad3728fdae21a1d4bfe613f6e42fe1a03e3a8",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.3.0/Soffitta-SysInfo-1.3.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-SysInfo-1.1.0-macos-universal.zip",
-     "size": 3197460,
-     "sha256": "6d56c35bbd621100f31f2c19702c7c2e9ca0918d0de882d54f2054499ce358cd",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-macos-universal.zip"
+     "name": "Soffitta-SysInfo-1.3.0-macos-universal.zip",
+     "size": 3272724,
+     "sha256": "8bbe03338907b0fa6a41d3fbc602b3cff017cfd0cd8e278350a8caf24f6bdfca",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.3.0/Soffitta-SysInfo-1.3.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-SysInfo-1.1.0-windows-x64.exe",
-     "size": 3454976,
-     "sha256": "9dc4994772cf8e4841af55efbc669b24bb5f6328fafcecfe869173cded835d73",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-windows-x64.exe"
+     "name": "Soffitta-SysInfo-1.3.0-windows-x64.exe",
+     "size": 3576320,
+     "sha256": "6b4475ff0c60a38cf918642c2171ec55444be6c20639f8cb21bd9a595d576ff2",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.3.0/Soffitta-SysInfo-1.3.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -2198,6 +2324,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "The dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes.",
        "A .txt that could not be saved now says so.",
        "The window opens without a white flash, in the light or dark look of your system.",
        "It comes back at the size and place you left it, and stays on screen if that screen is gone.",
@@ -2234,6 +2361,7 @@
       "version": "1.3.0",
       "date": "2026-12-22",
       "items": [
+       "Το σκούρο θέμα είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια.",
        "Αν το .txt δεν αποθηκευτεί, πλέον το λέει.",
        "Το παράθυρο ανοίγει χωρίς λευκή λάμψη, στο ανοιχτό ή σκούρο θέμα του συστήματος.",
        "Ξανανοίγει στο μέγεθος και στη θέση που το άφησες· αν εκείνη η οθόνη λείπει, στο κέντρο.",
@@ -2270,31 +2398,38 @@
   }
  ],
  "hub": {
-  "version": "1.0.0",
-  "date": "2026-12-22",
-  "tag": "hub-v1.0.0",
+  "version": "1.0.1",
+  "date": "2026-12-24",
+  "tag": "hub-v1.0.1",
   "files": {
    "linux": {
-    "name": "Soffitta-Hub-1.0.0-linux-x86_64.AppImage",
+    "name": "Soffitta-Hub-1.0.1-linux-x86_64.AppImage",
     "size": 80923128,
-    "sha256": "d6a3d7d8abb39c051eae40a898019c3612e10c4b59ce42bca3dd368fc5f0e6cf",
-    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.0/Soffitta-Hub-1.0.0-linux-x86_64.AppImage"
+    "sha256": "3873a938bbf065a5cc2017a2d136b09602694165e71d14256eb1c6c17d5d9496",
+    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.1/Soffitta-Hub-1.0.1-linux-x86_64.AppImage"
    },
    "macos": {
-    "name": "Soffitta-Hub-1.0.0-macos-universal.zip",
-    "size": 4388103,
-    "sha256": "04ec9c5a52c84bf0c79c3b263f70c111dcfe7f815765d33eee0defc605d21b7f",
-    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.0/Soffitta-Hub-1.0.0-macos-universal.zip"
+    "name": "Soffitta-Hub-1.0.1-macos-universal.zip",
+    "size": 4387828,
+    "sha256": "a7ea8d1ac1c30123b6e1887e34b7f6310aefccf7967b413a3a4830d312d4b062",
+    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.1/Soffitta-Hub-1.0.1-macos-universal.zip"
    },
    "windows": {
-    "name": "Soffitta-Hub-1.0.0-windows-x64.exe",
+    "name": "Soffitta-Hub-1.0.1-windows-x64.exe",
     "size": 4609024,
-    "sha256": "86ac4f82c30f5b6e1b065bb72b362595b040782aae142e8581c3c5a76bb48acd",
-    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.0/Soffitta-Hub-1.0.0-windows-x64.exe"
+    "sha256": "af9baf576f3125b72d05a64991d51e8bc851a484b7308d545cfd7a6e7f32b242",
+    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.1/Soffitta-Hub-1.0.1-windows-x64.exe"
    }
   },
   "changelog": {
    "en": [
+    {
+     "version": "1.0.1",
+     "date": "2026-12-22",
+     "items": [
+      "The Hub's dark look is now a softer grey-blue (\"steel\") instead of deep navy, easier on the eyes."
+     ]
+    },
     {
      "version": "1.0.0",
      "date": "2026-12-21",
@@ -2308,6 +2443,13 @@
    ],
    "el": [
     {
+     "version": "1.0.1",
+     "date": "2026-12-22",
+     "items": [
+      "Το σκούρο θέμα του Hub είναι τώρα πιο ήπιο γκριζομπλέ («Ατσάλι») αντί για βαθύ μπλε, πιο ξεκούραστο για τα μάτια."
+     ]
+    },
+    {
      "version": "1.0.0",
      "date": "2026-12-21",
      "items": [
@@ -2320,5 +2462,5 @@
    ]
   }
  },
- "generated": "2026-12-23T18:26:04Z"
+ "generated": "2026-12-24T17:55:07Z"
 }
