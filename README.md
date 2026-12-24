@@ -31,7 +31,7 @@ Home and downloads: **[soffitta.site](https://soffitta.site/)**
 | QR code | [apps/qr](apps/qr) | 1.1.0 |
 | Clean text | [apps/text](apps/text) | 1.3.0 |
 | Secure delete | [apps/shred](apps/shred) | 1.2.0 |
-| System info | [apps/sysinfo](apps/sysinfo) | 1.1.0 |
+| System info | [apps/sysinfo](apps/sysinfo) | 1.3.0 |
 
 The site [soffitta.site](https://soffitta.site/) is this repository's root (GitHub Pages): `index.html`
 lists the tools with their download links, `support/` and `privacy/` are its other pages. The versions and download links there, in `llms.txt` and in the table above are set by the "Hub catalog" workflow (`tools/sync_site_versions.py`) from the published releases, so they change only once a new release exists; a version bump needs no edit here.

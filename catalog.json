@@ -2279,27 +2279,27 @@
     "el": "Τι υπολογιστής είναι αυτός; Μοντέλο, έκδοση συστήματος, επεξεργαστής, μνήμη, δίσκοι, οθόνες και διεύθυνση δικτύου σε μία σελίδα. Αντιγραφή ή αποθήκευση ως κείμενο, χρήσιμο όταν ζητάς βοήθεια."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"180\" y=\"230\" width=\"664\" height=\"450\" rx=\"48\" fill=\"#fff\"/><path d=\"M420 800 H604 M512 690 V800\" stroke=\"#fff\" stroke-width=\"56\" stroke-linecap=\"round\"/><path d=\"M290 360 H560 M290 450 H500 M290 540 H540\" stroke=\"#1f4fd8\" stroke-width=\"40\" stroke-linecap=\"round\"/><circle cx=\"700\" cy=\"560\" r=\"130\" fill=\"#f2e94e\"/><circle cx=\"700\" cy=\"500\" r=\"20\" fill=\"#0b1a4a\"/><path d=\"M700 550 V620\" stroke=\"#0b1a4a\" stroke-width=\"40\" stroke-linecap=\"round\"/></svg>",
-   "version": "1.1.0",
-   "date": "2026-12-20",
-   "tag": "sysinfo-v1.1.0",
+   "version": "1.3.0",
+   "date": "2026-12-24",
+   "tag": "sysinfo-v1.3.0",
    "files": {
     "linux": {
-     "name": "Soffitta-SysInfo-1.1.0-linux-x86_64.AppImage",
-     "size": 80329208,
-     "sha256": "ab8087f388125ecb9e332c9c92b3980207b4efd78e01b3b86c63d176a2eecfec",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-linux-x86_64.AppImage"
+     "name": "Soffitta-SysInfo-1.3.0-linux-x86_64.AppImage",
+     "size": 80370168,
+     "sha256": "a0a5a5a9819bce38fea249f339dad3728fdae21a1d4bfe613f6e42fe1a03e3a8",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.3.0/Soffitta-SysInfo-1.3.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-SysInfo-1.1.0-macos-universal.zip",
-     "size": 3197460,
-     "sha256": "6d56c35bbd621100f31f2c19702c7c2e9ca0918d0de882d54f2054499ce358cd",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-macos-universal.zip"
+     "name": "Soffitta-SysInfo-1.3.0-macos-universal.zip",
+     "size": 3272724,
+     "sha256": "8bbe03338907b0fa6a41d3fbc602b3cff017cfd0cd8e278350a8caf24f6bdfca",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.3.0/Soffitta-SysInfo-1.3.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-SysInfo-1.1.0-windows-x64.exe",
-     "size": 3454976,
-     "sha256": "9dc4994772cf8e4841af55efbc669b24bb5f6328fafcecfe869173cded835d73",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.1.0/Soffitta-SysInfo-1.1.0-windows-x64.exe"
+     "name": "Soffitta-SysInfo-1.3.0-windows-x64.exe",
+     "size": 3576320,
+     "sha256": "6b4475ff0c60a38cf918642c2171ec55444be6c20639f8cb21bd9a595d576ff2",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.3.0/Soffitta-SysInfo-1.3.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -2446,5 +2446,5 @@
    ]
   }
  },
- "generated": "2026-12-24T10:48:18Z"
+ "generated": "2026-12-24T10:49:13Z"
 }
