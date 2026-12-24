@@ -17,6 +17,7 @@ jobs:
     uses: ./.github/workflows/app.yml
     permissions:
       contents: write
+      actions: read
     with:
       app: shred
       file: Shred
