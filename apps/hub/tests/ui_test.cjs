@@ -8,6 +8,7 @@ const ROOT = path.join(__dirname, '..');
 const CATALOG = fs.readFileSync(path.join(ROOT, '..', '..', 'catalog.json'), 'utf8');
 const shots = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : null;
 
+// hubVersion 9.9.9: newer than any release, so the Hub's own update note stays out of these checks.
 const STUB = `
 window.__calls = [];
 (() => {
@@ -25,7 +26,7 @@ window.__calls = [];
       case 'save_settings': settings = Object.assign({}, settings, args); return null;
       case 'cached_catalog': return null;
       case 'fetch_catalog': return ${JSON.stringify(CATALOG)};
-      case 'state': return { os: 'windows', hubVersion: '1.0.0', canSelfUpdate: true, toolsDir: 'C:\\\\Users\\\\me\\\\Soffitta tools', installed: JSON.parse(JSON.stringify(installed)) };
+      case 'state': return { os: 'windows', hubVersion: '9.9.9', canSelfUpdate: true, toolsDir: 'C:\\\\Users\\\\me\\\\Soffitta tools', installed: JSON.parse(JSON.stringify(installed)) };
       case 'install': {
         const total = args.file.size;
         for (let i = 1; i <= 4; i++) { await new Promise((r) => setTimeout(r, 40)); emit('hub-progress', { id: args.id, done: Math.floor(total * i / 4), total }); }
@@ -116,8 +117,8 @@ window.__calls = [];
   ok((await page.textContent('.row[data-id="qr"] .err')).includes('SHA-256'), 'sha error text');
 
   // Update all.
-  await page.click('.note .ink');
-  await page.waitForFunction(() => !document.querySelector('.note .ink') || !/Ενημέρωση όλων/.test(document.body.textContent));
+  await page.click('.note .ink >> text=Ενημέρωση όλων');
+  await page.waitForFunction(() => !/Ενημέρωση όλων/.test(document.body.textContent));
 
   // Chains: make one, it cannot start until its tools are new enough, then run it and stop it.
   await page.click('.tab >> nth=3');
