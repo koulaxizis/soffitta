@@ -6,6 +6,9 @@ name: App build (shared)
 # When GitHub has no macOS runner, the release goes out with Windows and Linux and the Mac file is
 # added later (see the release job).
 # Conventions: Cargo package "soffitta-<app>", productName "Soffitta <file>".
+# After each build the downloadable file is opened once on that system (tools/startup_check.py):
+# it must start, show its page and keep running. Nothing is clicked, so nothing shuts down,
+# sleeps or is deleted.
 on:
   workflow_call:
     inputs:
@@ -65,7 +68,7 @@ jobs:
         if: matrix.name == 'linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev xvfb
 
       - run: npm ci
 
@@ -98,6 +101,19 @@ jobs:
           mkdir -p ../../dist
           cd src-tauri/target/universal-apple-darwin/release/bundle/macos
           ditto -c -k --keepParent "Soffitta ${FILE}.app" "$GITHUB_WORKSPACE/dist/Soffitta-${FILE}-${VERSION}-macos-universal.zip"
+
+      - name: Start-up check (Linux)
+        if: matrix.name == 'linux'
+        run: xvfb-run -a dbus-run-session -- python3 ../../tools/startup_check.py ../../dist/*.AppImage
+
+      - name: Start-up check (Windows)
+        if: matrix.name == 'windows'
+        shell: bash
+        run: python ../../tools/startup_check.py ../../dist/*.exe
+
+      - name: Start-up check (macOS)
+        if: matrix.name == 'macos'
+        run: python3 ../../tools/startup_check.py ../../dist/*.zip
 
       - uses: actions/upload-artifact@v4
         with:
