@@ -26,7 +26,7 @@ Home and downloads: **[soffitta.site](https://soffitta.site/)**
 | Colour picker | [apps/color](apps/color) | 1.3.0 |
 | Screenshot | [apps/snap](apps/snap) | 1.3.0 |
 | Password generator | [apps/pass](apps/pass) | 1.3.1 |
-| PDF tools | [apps/pdf](apps/pdf) | 1.2.0 |
+| PDF tools | [apps/pdf](apps/pdf) | 1.3.0 |
 | Focus timer | [apps/focus](apps/focus) | 1.3.1 |
 | QR code | [apps/qr](apps/qr) | 1.3.0 |
 | Clean text | [apps/text](apps/text) | 1.3.1 |
