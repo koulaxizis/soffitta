@@ -6,7 +6,9 @@ GitHub releases) and, for every tool and the Hub, sets the version and the
 download links in index.html, llms.txt and README.md to the newest *published*
 release. So a tool's download buttons stay on its last release until the new
 one exists, and move on by themselves once it is out: a pull request that
-raises a tool's version does not need to touch these files.
+raises a tool's version does not need to touch these files. A system whose file
+the newest release lacks (the Mac file can follow later) keeps its button on
+the older release that has it ("earlier" in catalog.json).
 
 Standard library only. Changes nothing when catalog.json is missing or a tool
 has no release yet.
@@ -20,16 +22,34 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = r"\d+\.\d+\.\d+"
 
 
+OS_END = {"windows": "windows-x64.exe", "macos": "macos-universal.zip", "linux": "linux-x86_64.AppImage"}
+
+
+class Pub(str):
+    """A tool's newest published version; .per_os gives the version each system's file comes
+    from (a system the newest release lacks stays on the older release that has it)."""
+    per_os = {}
+
+
 def published(catalog):
     out = {}
     for t in catalog.get("tools", []) + [dict(catalog.get("hub") or {}, id="hub")]:
         if t.get("id") and re.fullmatch(V, str(t.get("version", ""))):
-            out[t["id"]] = t["version"]
+            v = Pub(t["version"])
+            v.per_os = {o: e["version"] for o, e in (t.get("earlier") or {}).items()
+                        if o in OS_END and re.fullmatch(V, str(e.get("version", "")))}
+            out[t["id"]] = v
     return out
 
 
 def links(text, app, v):
-    text = re.sub(rf"(releases/download/{app}-v){V}(/Soffitta-[A-Za-z]+-){V}(-)", rf"\g<1>{v}\g<2>{v}\g<3>", text)
+    per_os = getattr(v, "per_os", {})
+
+    def one(m):
+        w = next((per_os.get(o, v) for o, end in OS_END.items() if m.group(4) == end), v)
+        return f"{m.group(1)}{w}{m.group(2)}{w}{m.group(3)}{m.group(4)}"
+
+    text = re.sub(rf"(releases/download/{app}-v){V}(/Soffitta-[A-Za-z]+-){V}(-)([A-Za-z0-9_.-]+)", one, text)
     return re.sub(rf"(releases/tag/{app}-v){V}\b", rf"\g<1>{v}", text)
 
 
