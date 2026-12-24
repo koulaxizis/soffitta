@@ -16,7 +16,7 @@ Home and downloads: **[soffitta.site](https://soffitta.site/)**
 | Junk cleaner | [apps/cleaner](apps/cleaner) | 1.2.0 |
 | Auto-clicker | [apps/clicker](apps/clicker) | 1.3.1 |
 | Simple backup | [apps/backup](apps/backup) | 1.3.1 |
-| Keep awake | [apps/awake](apps/awake) | 1.3.0 |
+| Keep awake | [apps/awake](apps/awake) | 1.3.1 |
 | Disk space | [apps/space](apps/space) | 1.1.0 |
 | Batch rename | [apps/rename](apps/rename) | 1.3.0 |
 | Break reminder | [apps/breaks](apps/breaks) | 1.3.1 |
@@ -30,7 +30,7 @@ Home and downloads: **[soffitta.site](https://soffitta.site/)**
 | Focus timer | [apps/focus](apps/focus) | 1.3.1 |
 | QR code | [apps/qr](apps/qr) | 1.3.0 |
 | Clean text | [apps/text](apps/text) | 1.3.1 |
-| Secure delete | [apps/shred](apps/shred) | 1.2.0 |
+| Secure delete | [apps/shred](apps/shred) | 1.3.0 |
 | System info | [apps/sysinfo](apps/sysinfo) | 1.3.0 |
 
 The site [soffitta.site](https://soffitta.site/) is this repository's root (GitHub Pages): `index.html`
