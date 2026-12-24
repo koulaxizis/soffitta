@@ -91,6 +91,13 @@ pub fn hold(screen: bool) -> Result<Hold, String> {
         None
     };
     if fd.is_none() && screen_conn.is_none() {
+        if why_not.contains("InteractiveAuthorizationRequired") || why_not.contains("AccessDenied") {
+            // No login session (a cron job, a service): only the administrator may.
+            return Err(format!(
+                "{} sudo ({why_not})",
+                crate::text::tr("this needs admin rights here. Try again with", "εδώ χρειάζονται δικαιώματα διαχειριστή. Δοκίμασε ξανά με")
+            ));
+        }
         return Err(format!("systemd-logind did not allow it ({why_not})"));
     }
     Ok(Hold { screen_held: !screen || screen_conn.is_some(), _fd: fd, _screen: screen_conn })

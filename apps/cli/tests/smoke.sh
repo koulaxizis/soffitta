@@ -31,15 +31,27 @@ run "$B" shutdown in 2s --restart --quiet;   check restart-dry-quiet 0 "$code" "
 run "$B" --lang el shutdown in 2s --sleep;   check sleep-dry-greek 0 "$code" "$out" "Ύπνος"
 unset SOFFITTA_DRY_RUN
 
-run "$B" awake for 3s;                       check awake-for 0 "$code" "$out" "Sleep allowed again"
-run "$B" awake --screen for 2s;              check awake-screen 0 "$code" "$out" "Sleep allowed again"
+# Linux without a login session (as on GitHub's machines, or a cron job): logind lets only the
+# administrator hold sleep, and soffitta says so. Then the rest runs with sudo there.
+AS=""
+if [ "$(uname -s)" = "Linux" ] && [ "$(id -u)" != 0 ]; then
+  run "$B" awake for 1s
+  if [ "$code" = 1 ] && printf '%s' "$out" | grep -q "sudo"; then
+    echo "ok   awake-without-session-says-sudo"
+    AS="sudo -n"
+  else
+    check awake-for-1s 0 "$code" "$out" "Sleep allowed again"
+  fi
+fi
+run $AS "$B" awake for 3s;                   check awake-for 0 "$code" "$out" "Sleep allowed again"
+run $AS "$B" awake --screen for 2s;          check awake-screen 0 "$code" "$out" "Sleep allowed again"
 if [ "$(uname -s | cut -c1-5)" = "MINGW" ] || [ "${OS:-}" = "Windows_NT" ]; then
   run "$B" awake -- cmd //c "exit 3"
 else
-  run "$B" awake -- sh -c "exit 3"
+  run $AS "$B" awake -- sh -c "exit 3"
 fi
 check awake-command-exit-code 3 "$code" "$out" "exit code 3"
-run "$B" awake -- no-such-program-xyz;       check awake-missing-command 1 "$code" "$out"
+run $AS "$B" awake -- no-such-program-xyz;   check awake-missing-command 1 "$code" "$out"
 
 # Long-running ones: they must keep running until stopped (no crash).
 for cmd in "focus" "breaks"; do
@@ -57,8 +69,13 @@ if [ "${OS:-}" != "Windows_NT" ]; then
   "$B" shutdown in 5m >out-int.txt 2>&1 </dev/null &
   pid=$!; sleep 1; kill -INT "$pid"; wait "$pid"; code=$?
   check shutdown-ctrl-c 130 "$code" "$(cat out-int.txt)" "Cancelled"
-  "$B" awake >out-int.txt 2>&1 </dev/null &
-  pid=$!; sleep 1; kill -INT "$pid"; wait "$pid"; code=$?
+  if [ -n "$AS" ]; then
+    $AS "$B" awake >out-int.txt 2>&1 </dev/null &
+    sleep 1; $AS pkill -INT -x soffitta; wait $!; code=$?
+  else
+    "$B" awake >out-int.txt 2>&1 </dev/null &
+    pid=$!; sleep 1; kill -INT "$pid"; wait "$pid"; code=$?
+  fi
   check awake-ctrl-c 130 "$code" "$(cat out-int.txt)" "Stopped"
   rm -f out-int.txt
   unset SOFFITTA_DRY_RUN

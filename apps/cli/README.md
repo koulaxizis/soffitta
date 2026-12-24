@@ -12,7 +12,7 @@ soffitta breaks    [--eyes 20m | --eyes off] [--stand 60m | --stand off]
 Times: `45m`, `2h`, `1h30m`, `90s`, or a plain number of minutes. `--quiet` prints nothing but errors; `--lang el` shows the messages in Greek (also the default when the system is in Greek). `soffitta <command> --help` says more.
 
 - **shutdown** counts down while it runs, warns 1 minute before, then shuts down (or restarts, or sleeps). Ctrl+C or closing the terminal cancels: nothing is scheduled in the system. Without a desktop (e.g. over SSH) Linux and macOS may need `sudo`.
-- **awake** keeps the computer (and with `--screen` the screen) awake for a time, until a clock time, while a command runs (`soffitta awake -- rsync -a /data /mnt/usb`, ending with that command's exit code), or until Ctrl+C. The power settings are not changed; when it ends, sleep is allowed again, even after a crash.
+- **awake** keeps the computer (and with `--screen` the screen) awake for a time, until a clock time, while a command runs (`soffitta awake -- rsync -a /data /mnt/usb`, ending with that command's exit code), or until Ctrl+C. The power settings are not changed; when it ends, sleep is allowed again, even after a crash. On Linux, a script with no login session (cron, a service) needs `sudo` for this.
 - **focus** runs focus parts and breaks one after the other. Enter pauses and goes on, `s` skips, `q` stops and shows how much you focused. The bell rings at each end.
 - **breaks** reminds you to look away (20-20-20) and to stand up, with a line and the bell. Where the system can tell (a desktop), only time at the computer counts; without one, all the time counts.
 
