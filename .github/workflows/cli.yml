@@ -1,0 +1,146 @@
+name: Command line
+
+# Builds apps/cli (the `soffitta` command-line program) for Windows x64, Linux x86_64 and arm64
+# (static, musl) and macOS (universal). On a push to main it publishes the GitHub Release
+# "cli-v<version>" with SHA256SUMS.txt, once per version ("version" in apps/cli/Cargo.toml).
+on:
+  push:
+    branches: [main]
+    paths: ["apps/cli/**", ".github/workflows/cli.yml"]
+  pull_request:
+    paths: ["apps/cli/**", ".github/workflows/cli.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: cli-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: linux-x86_64
+            target: x86_64-unknown-linux-musl
+          - os: ubuntu-24.04-arm
+            name: linux-arm64
+            target: aarch64-unknown-linux-musl
+          - os: windows-latest
+            name: windows-x64
+            target: x86_64-pc-windows-msvc
+          - os: macos-latest
+            name: macos-universal
+            target: aarch64-apple-darwin,x86_64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: apps/cli
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/cli
+          key: ${{ matrix.name }}
+
+      - name: Linux packages
+        if: startsWith(matrix.name, 'linux')
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+
+      - name: Version
+        run: echo "VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)" >> "$GITHUB_ENV"
+
+      - name: Tests
+        run: cargo test --locked
+
+      - name: Build (Linux, static)
+        if: startsWith(matrix.name, 'linux')
+        run: |
+          cargo build --locked --release --target ${{ matrix.target }}
+          mkdir -p pack ../../dist
+          cp target/${{ matrix.target }}/release/soffitta pack/
+          ./pack/soffitta --version
+          tar -czf "../../dist/Soffitta-CLI-${VERSION}-${{ matrix.name }}.tar.gz" -C pack soffitta
+
+      - name: Build (Windows)
+        if: matrix.name == 'windows-x64'
+        env:
+          # No Visual C++ runtime needed on the other computer.
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: |
+          cargo build --locked --release --target ${{ matrix.target }}
+          mkdir -p pack ../../dist
+          cp target/${{ matrix.target }}/release/soffitta.exe pack/
+          ./pack/soffitta.exe --version
+          cd pack && 7z a -tzip "../../../dist/Soffitta-CLI-${VERSION}-windows-x64.zip" soffitta.exe
+
+      - name: Build (macOS universal)
+        if: matrix.name == 'macos-universal'
+        run: |
+          cargo build --locked --release --target aarch64-apple-darwin
+          cargo build --locked --release --target x86_64-apple-darwin
+          mkdir -p pack ../../dist
+          lipo -create -output pack/soffitta target/aarch64-apple-darwin/release/soffitta target/x86_64-apple-darwin/release/soffitta
+          ./pack/soffitta --version
+          cd pack && zip -X "../../../dist/Soffitta-CLI-${VERSION}-macos-universal.zip" soffitta
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cli-${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: apps/cli/Cargo.toml
+      - name: Version
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="cli-v$(sed -n 's/^version = "\(.*\)"/\1/p' apps/cli/Cargo.toml | head -1)"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "$TAG is already released; nothing to do."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.v.outputs.new == 'true'
+        with:
+          pattern: cli-*
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        if: steps.v.outputs.new == 'true'
+        working-directory: dist
+        run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Release
+        if: steps.v.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
+        run: |
+          gh release create "$TAG" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Command line ${TAG##*-v}" \
+            --notes "The soffitta command-line program (shutdown, awake, focus, breaks) for scripts and computers without a desktop. Windows x64 (.zip), Linux x86_64 and arm64 (.tar.gz, static), macOS universal (.zip). No installer, no account, no tracking. Check files with SHA256SUMS.txt."

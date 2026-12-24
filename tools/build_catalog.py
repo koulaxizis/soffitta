@@ -7,7 +7,8 @@ from GitHub's public release data the newest released version (tag
 <app>-vX.Y.Z) with its files and their SHA-256 from SHA256SUMS.txt. Only
 released versions are listed, so the Hub never offers a file that is not there
 yet. The changelog comes from the app's README.md (## Changelog) in English
-and CHANGELOG.el.md in Greek. The Hub itself is listed under "hub".
+and CHANGELOG.el.md in Greek. The Hub itself is listed under "hub", and the
+command-line program (apps/cli, not a Hub tool) under "cli".
 
 Standard library only. If GitHub cannot be read, catalog.json is left as it is
 (exit 0). --offline builds from a saved releases file (tests).
@@ -27,6 +28,11 @@ TAG = re.compile(r"^([a-z0-9]+)-v(\d+)\.(\d+)\.(\d+)$")
 OS_OF = (("windows", re.compile(r"-windows-x64\.exe$")),
          ("macos", re.compile(r"-macos-universal\.zip$")),
          ("linux", re.compile(r"-linux-x86_64\.AppImage$")))
+# The command-line program (apps/cli, tag cli-vX.Y.Z): archives, and Linux on arm64 too.
+CLI_OS_OF = (("windows", re.compile(r"-windows-x64\.zip$")),
+             ("macos", re.compile(r"-macos-universal\.zip$")),
+             ("linux", re.compile(r"-linux-x86_64\.tar\.gz$")),
+             ("linux-arm64", re.compile(r"-linux-arm64\.tar\.gz$")))
 
 
 def get(url, accept="application/vnd.github+json"):
@@ -124,10 +130,10 @@ def newest(rels):
     return {app: r for app, (_, r) in best.items()}
 
 
-def files(rel, sha_of):
+def files(rel, sha_of, os_of=OS_OF):
     out = {}
     for a in rel["assets"]:
-        for os_name, pat in OS_OF:
+        for os_name, pat in os_of:
             if pat.search(a["name"]) and a["name"] in sha_of:
                 out[os_name] = {"name": a["name"], "size": a["size"], "sha256": sha_of[a["name"]],
                                 "url": a["browser_download_url"]}
@@ -170,6 +176,18 @@ def build(rels, sums_of=sums):
             "changelog": {
                 "en": changelog(os.path.join(ROOT, "apps", "hub", "README.md")),
                 "el": changelog(os.path.join(ROOT, "apps", "hub", "CHANGELOG.el.md")),
+            },
+        }
+    cli = latest.get("cli")
+    if cli:
+        cat["cli"] = {
+            "version": cli["tag_name"].split("-v", 1)[1],
+            "date": (cli.get("published_at") or "")[:10],
+            "tag": cli["tag_name"],
+            "files": files(cli, sums_of(cli), CLI_OS_OF),
+            "changelog": {
+                "en": changelog(os.path.join(ROOT, "apps", "cli", "README.md")),
+                "el": changelog(os.path.join(ROOT, "apps", "cli", "CHANGELOG.el.md")),
             },
         }
     return cat

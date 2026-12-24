@@ -32,6 +32,7 @@ on:
       - "System info"
       - "Clean text"
       - "Soffitta Hub"
+      - "Command line"
     types: [completed]
     branches: [main]
   push:
