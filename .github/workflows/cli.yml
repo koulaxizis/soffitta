@@ -60,6 +60,8 @@ jobs:
       - name: Version
         run: echo "VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)" >> "$GITHUB_ENV"
 
+      # Then the real program is tried on each system (tests/smoke.sh): shutdown, restart and
+      # sleep only as a dry run, so the runner is never shut down; Keep awake really holds.
       - name: Tests
         run: cargo test --locked
 
@@ -69,7 +71,7 @@ jobs:
           cargo build --locked --release --target ${{ matrix.target }}
           mkdir -p pack ../../dist
           cp target/${{ matrix.target }}/release/soffitta pack/
-          ./pack/soffitta --version
+          tests/smoke.sh ./pack/soffitta
           tar -czf "../../dist/Soffitta-CLI-${VERSION}-${{ matrix.name }}.tar.gz" -C pack soffitta
 
       - name: Build (Windows)
@@ -81,7 +83,7 @@ jobs:
           cargo build --locked --release --target ${{ matrix.target }}
           mkdir -p pack ../../dist
           cp target/${{ matrix.target }}/release/soffitta.exe pack/
-          ./pack/soffitta.exe --version
+          tests/smoke.sh ./pack/soffitta.exe
           cd pack && 7z a -tzip "../../../dist/Soffitta-CLI-${VERSION}-windows-x64.zip" soffitta.exe
 
       - name: Build (macOS universal)
@@ -91,7 +93,7 @@ jobs:
           cargo build --locked --release --target x86_64-apple-darwin
           mkdir -p pack ../../dist
           lipo -create -output pack/soffitta target/aarch64-apple-darwin/release/soffitta target/x86_64-apple-darwin/release/soffitta
-          ./pack/soffitta --version
+          tests/smoke.sh ./pack/soffitta
           cd pack && zip -X "../../../dist/Soffitta-CLI-${VERSION}-macos-universal.zip" soffitta
 
       - uses: actions/upload-artifact@v4

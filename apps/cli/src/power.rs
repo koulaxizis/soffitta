@@ -63,6 +63,11 @@ pub fn run(action: Action) -> Result<(), String> {
     #[cfg(not(unix))]
     let root = false;
     let (program, args) = command_for(action, root);
+    // For the release checks only (CI): say the command instead of running it.
+    if std::env::var_os("SOFFITTA_DRY_RUN").is_some() {
+        println!("dry run: {program} {}", args.join(" "));
+        return Ok(());
+    }
     let status = Command::new(program).args(&args).status().map_err(|e| format!("{program}: {e}"))?;
     if status.success() {
         Ok(())
