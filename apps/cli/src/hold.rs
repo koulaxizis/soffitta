@@ -54,19 +54,23 @@ pub fn hold(screen: bool) -> Result<Hold, String> {
 pub fn hold(screen: bool) -> Result<Hold, String> {
     // logind (works without a desktop too): released when this file descriptor closes.
     let what = if screen { "idle:sleep" } else { "sleep" };
-    let fd = zbus::blocking::Connection::system().ok().and_then(|sys| {
-        sys.call_method(
-            Some("org.freedesktop.login1"),
-            "/org/freedesktop/login1",
-            Some("org.freedesktop.login1.Manager"),
-            "Inhibit",
-            &(what, WHO, WHY, "block"),
-        )
-        .ok()?
-        .body()
-        .deserialize::<zbus::zvariant::OwnedFd>()
-        .ok()
-    });
+    let logind = (|| -> Result<zbus::zvariant::OwnedFd, String> {
+        let sys = zbus::blocking::Connection::system().map_err(|e| format!("system bus: {e}"))?;
+        let reply = sys
+            .call_method(
+                Some("org.freedesktop.login1"),
+                "/org/freedesktop/login1",
+                Some("org.freedesktop.login1.Manager"),
+                "Inhibit",
+                &(what, WHO, WHY, "block"),
+            )
+            .map_err(|e| format!("logind: {e}"))?;
+        reply.body().deserialize::<zbus::zvariant::OwnedFd>().map_err(|e| format!("logind: {e}"))
+    })();
+    let (fd, why_not) = match logind {
+        Ok(fd) => (Some(fd), String::new()),
+        Err(e) => (None, e),
+    };
     // The desktop's screen saver: released when this connection closes.
     let screen_conn = if screen {
         zbus::blocking::Connection::session().ok().and_then(|conn| {
@@ -87,7 +91,7 @@ pub fn hold(screen: bool) -> Result<Hold, String> {
         None
     };
     if fd.is_none() && screen_conn.is_none() {
-        return Err("no inhibitor service (systemd-logind) was found".into());
+        return Err(format!("systemd-logind did not allow it ({why_not})"));
     }
     Ok(Hold { screen_held: !screen || screen_conn.is_some(), _fd: fd, _screen: screen_conn })
 }
