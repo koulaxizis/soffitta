@@ -102,7 +102,7 @@ jobs:
 
       - name: Start-up check (Linux)
         if: matrix.name == 'linux'
-        run: dbus-run-session -- xvfb-run -a python3 ../../tools/startup_check.py ../../dist/*.AppImage
+        run: xvfb-run -a dbus-run-session -- python3 ../../tools/startup_check.py ../../dist/*.AppImage
 
       - name: Start-up check (Windows)
         if: matrix.name == 'windows'
