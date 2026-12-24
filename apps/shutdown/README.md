@@ -46,6 +46,7 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 - **Ctrl +** / **Ctrl −** make the text bigger or smaller (80–150 %), **Ctrl 0** resets it; the size is kept.
 - Works fully from the keyboard: Tab reaches every button and shows where you are; Enter runs the main button, Esc cancels.
 - Error messages say in plain words what to do next, with a **Report a problem** link that opens a new GitHub issue with the tool, its version and the system (no file paths, nothing sent until you send it).
+- A theme button next to the language button: **Automatic** (like the system), **Light** or **Dark**, one click each, kept for next time. It helps when the system's dark theme is not detected (for example with some Linux desktop themes).
 
 ### 1.2.0 (2026-12-21)
 - **At…**: pick a clock time (for example 23:30) instead of a number of minutes; a time already past means tomorrow.

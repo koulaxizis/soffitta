@@ -1,6 +1,8 @@
 // Soffitta window: the same file in every tool (keep the copies identical).
 // - Shows the window once the page has drawn itself (no white flash).
 // - Ctrl + / Ctrl − / Ctrl 0: text size 80–150 %, kept for next time.
+// - The theme button next to the language button: Automatic (the system's) → Light → Dark,
+//   kept for next time.
 // - Enter runs the visible [data-main] button, Esc the visible [data-esc] one,
 //   unless the page already handled the key.
 // - Under every visible error message: "Report a problem", which opens a new
@@ -13,10 +15,70 @@
 
   function apply() { document.documentElement.style.zoom = zoom === 1 ? '' : String(zoom); }
 
+  // Theme button: one click goes to the next one; the icon shows the one in use.
+  const THEMES = ['auto', 'light', 'dark'];
+  const ICONS = {
+    auto: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>',
+    light: '<circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    dark: '<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  };
+  const themeWords = () => (document.documentElement.lang === 'el'
+    ? { label: 'Θέμα', auto: 'Αυτόματο (όπως το σύστημα)', light: 'Φωτεινό', dark: 'Σκούρο' }
+    : { label: 'Theme', auto: 'Automatic (like the system)', light: 'Light', dark: 'Dark' });
+  let theme = 'auto';
+  let themeBtn = null;
+  let toastTimer = 0;
+
+  function paintTheme() {
+    if (!themeBtn) return;
+    const w = themeWords();
+    const text = w.label + ': ' + w[theme];
+    if (themeBtn.dataset.t === text) return;
+    themeBtn.dataset.t = text;
+    themeBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[theme] + '</svg>';
+    themeBtn.title = text;
+    themeBtn.setAttribute('aria-label', text);
+  }
+
+  function themeToast(text) {
+    let el = document.querySelector('.win-toast');
+    if (!el) {
+      el = document.createElement('p');
+      el.className = 'win-toast';
+      el.setAttribute('role', 'status');
+      document.body.append(el);
+    }
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 2000);
+  }
+
+  function themeButton() {
+    const lang = document.getElementById('lang');
+    if (!T || !lang || themeBtn) return;
+    const box = document.createElement('div');
+    box.className = 'win-hbtns';
+    themeBtn = document.createElement('button');
+    themeBtn.type = 'button';
+    themeBtn.className = 'ghost win-theme';
+    lang.before(box);
+    box.append(themeBtn, lang);
+    themeBtn.addEventListener('click', () => {
+      theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+      paintTheme();
+      const w = themeWords();
+      themeToast(w.label + ': ' + (theme === 'auto' ? w.auto.split(' (')[0] : w[theme]));
+      call('win_theme', { theme }).then((t) => { if (THEMES.includes(t)) { theme = t; paintTheme(); } }).catch(() => {});
+    });
+    paintTheme();
+  }
+
   function ready() {
-    call('win_ready', { show: false })
-      .then((z) => { zoom = STEPS.includes(z) ? z : 1; apply(); })
-      .catch(() => {})
+    Promise.all([
+      call('win_ready', { show: false }).then((z) => { zoom = STEPS.includes(z) ? z : 1; apply(); }).catch(() => {}),
+      call('win_theme', {}).then((t) => { if (THEMES.includes(t)) { theme = t; paintTheme(); } }).catch(() => {}),
+    ])
       .then(() => requestAnimationFrame(() => requestAnimationFrame(() => call('win_ready', { show: true }).catch(() => {}))));
   }
 
@@ -75,7 +137,7 @@
     if (p.hidden === show) p.hidden = !show;
   }
 
-  function sync() { document.querySelectorAll('.error').forEach(link); }
+  function sync() { document.querySelectorAll('.error').forEach(link); paintTheme(); }
 
   // Tools that take dropped files or folders say so while something is dragged over them.
   function drops() {
@@ -87,6 +149,7 @@
   }
 
   function start() {
+    themeButton();
     drops();
     sync();
     new MutationObserver(sync).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class', 'data-noreport'] });

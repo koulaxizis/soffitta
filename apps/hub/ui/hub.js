@@ -37,6 +37,7 @@
       sCheckNote: 'Reads only the tool list from soffitta.site. Sends nothing about you.',
       sShortcut: 'Desktop shortcut', sShortcutNote: 'For every tool you download',
       sLang: 'Language', langName: 'English',
+      theme: 'Theme', themes: { auto: 'Automatic (like the system)', light: 'Light', dark: 'Dark' },
       sHub: (v) => 'Soffitta Hub ' + v,
       hubLatest: 'This is the latest version.',
       hubNew: (v) => 'Soffitta Hub ' + v + ' is out.',
@@ -79,6 +80,7 @@
       sCheckNote: 'Διαβάζει μόνο τη λίστα του soffitta.site. Δεν στέλνει τίποτα για σένα.',
       sShortcut: 'Συντόμευση στην επιφάνεια εργασίας', sShortcutNote: 'Για κάθε εργαλείο που κατεβάζεις',
       sLang: 'Γλώσσα', langName: 'Ελληνικά',
+      theme: 'Θέμα', themes: { auto: 'Αυτόματο (όπως το σύστημα)', light: 'Φωτεινό', dark: 'Σκούρο' },
       sHub: (v) => 'Soffitta Hub ' + v,
       hubLatest: 'Είναι η τελευταία έκδοση.',
       hubNew: (v) => 'Βγήκε το Soffitta Hub ' + v + '.',
@@ -94,6 +96,7 @@
   const listen = (ev, fn) => (window.__TAURI__ && window.__TAURI__.event ? window.__TAURI__.event.listen(ev, fn) : (window.HUB_LISTEN ? window.HUB_LISTEN(ev, fn) : null));
 
   const st = {
+    theme: 'auto',
     lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en',
     settings: { checkOnStart: true, shortcuts: false },
     catalog: null, state: null, offline: false, checkedAt: 0, loading: true,
@@ -425,6 +428,29 @@
     window.scrollTo(0, 0);
   }
 
+  // Theme button: Automatic (the system's) → Light → Dark; the icon shows the one in use.
+  const THEMES = ['auto', 'light', 'dark'];
+  const ICONS = {
+    auto: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>',
+    light: '<circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    dark: '<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  };
+
+  function paintTheme() {
+    const T = t(), b = $('theme'), text = T.theme + ': ' + T.themes[st.theme];
+    if (b.dataset.t === text) return;
+    b.dataset.t = text;
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[st.theme] + '</svg>';
+    b.title = text;
+    b.setAttribute('aria-label', text);
+  }
+
+  function nextTheme() {
+    st.theme = THEMES[(THEMES.indexOf(st.theme) + 1) % THEMES.length];
+    paintTheme();
+    call('set_theme', { theme: st.theme }).catch(() => {});
+  }
+
   function toggleLang() {
     st.lang = st.lang === 'el' ? 'en' : 'el';
     saveSettings();
@@ -436,6 +462,7 @@
     document.documentElement.lang = st.lang;
     $('lang').textContent = T.other;
     $('lang').setAttribute('aria-label', TEXT[st.lang === 'el' ? 'en' : 'el'].langName);
+    paintTheme();
     $('toSettings').textContent = T.settings;
     $('toSettings').hidden = st.view === 'settings';
     $('sub').textContent = T.sub(tools().length || 20);
@@ -450,6 +477,7 @@
   }
 
   $('lang').addEventListener('click', toggleLang);
+  $('theme').addEventListener('click', nextTheme);
   $('toSettings').addEventListener('click', () => go('settings'));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && st.view !== 'list') go('list'); });
 
@@ -460,6 +488,7 @@
         if (s.lang === 'el' || s.lang === 'en') st.lang = s.lang;
         st.settings.checkOnStart = s.checkOnStart !== false;
         st.settings.shortcuts = !!s.shortcuts;
+        if (THEMES.includes(s.theme)) st.theme = s.theme;
       }
     } catch (e) { /* defaults */ }
     try { const c = await call('cached_catalog'); if (c) useCatalog(c); } catch (e) { /* none */ }

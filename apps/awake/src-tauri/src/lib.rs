@@ -337,7 +337,7 @@ pub fn run() {
                 }
             }
         })
-        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::report_problem, on_battery, start, stop, tray_state, load_settings, save_settings])
+        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::win_theme, window::report_problem, on_battery, start, stop, tray_state, load_settings, save_settings])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Keep awake");
 }

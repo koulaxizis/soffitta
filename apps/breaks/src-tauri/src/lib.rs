@@ -343,6 +343,7 @@ async fn show_card(app: tauri::AppHandle, kind: String, lang: String, every: u32
         .always_on_top(true)
         .skip_taskbar(true)
         .focused(false)
+        .theme(window::chosen_theme(&app))
         .visible(true);
     if let Ok(Some(m)) = app.primary_monitor() {
         let scale = m.scale_factor();
@@ -512,6 +513,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             window::win_ready,
             window::win_zoom,
+            window::win_theme,
             window::report_problem,
             samples,
             show_card,

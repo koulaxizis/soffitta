@@ -4,3 +4,7 @@ a:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visibl
 .win-report-link{font:inherit;font-weight:700;color:var(--acc);background:none;border:0;min-height:32px;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .win-report-link:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
 body.win-drop main{outline:3px dashed var(--acc);outline-offset:-8px;border-radius:14px}
+.win-hbtns{display:flex;align-items:center;gap:8px;flex:none}
+.win-theme{width:44px;min-width:44px;padding:0;display:grid;place-items:center}
+.win-theme svg{width:22px;height:22px;display:block}
+.win-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;margin:0;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:10px;font-weight:700;font-size:15px;white-space:nowrap;pointer-events:none}

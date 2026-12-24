@@ -11,7 +11,7 @@ use crate::core::Res;
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::{Path, PathBuf};
-use tauri::Emitter;
+use tauri::{Emitter, Manager};
 use tauri_plugin_dialog::DialogExt;
 
 /// Portable: the Hub's settings live next to it, and the tools go in a folder beside it.
@@ -60,6 +60,9 @@ struct Settings {
     check_on_start: bool,
     #[serde(default)]
     shortcuts: bool,
+    /// "light" or "dark" chosen with the theme button; None follows the system.
+    #[serde(default)]
+    theme: Option<String>,
 }
 
 fn yes() -> bool {
@@ -68,7 +71,7 @@ fn yes() -> bool {
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { lang: None, tools_dir: None, check_on_start: true, shortcuts: false }
+        Settings { lang: None, tools_dir: None, check_on_start: true, shortcuts: false, theme: None }
     }
 }
 
@@ -107,6 +110,26 @@ fn save_settings(lang: Option<String>, check_on_start: bool, shortcuts: bool) ->
     s.check_on_start = check_on_start;
     s.shortcuts = shortcuts;
     write_settings(&s)
+}
+
+/// "light" and "dark" set the window's theme; anything else follows the system.
+fn wanted_theme(theme: Option<&str>) -> Option<tauri::Theme> {
+    match theme {
+        Some("light") => Some(tauri::Theme::Light),
+        Some("dark") => Some(tauri::Theme::Dark),
+        _ => None,
+    }
+}
+
+/// The theme button: "auto" (the system's), "light" or "dark", set at once and kept.
+#[tauri::command]
+fn set_theme(window: tauri::WebviewWindow, theme: String) -> Res<String> {
+    let wanted = wanted_theme(Some(&theme));
+    let _ = window.set_theme(wanted);
+    let mut s = read_settings();
+    s.theme = wanted.map(|_| theme.clone());
+    write_settings(&s)?;
+    Ok(if wanted.is_some() { theme } else { "auto".into() })
 }
 
 #[derive(Serialize)]
@@ -342,7 +365,10 @@ fn restart(app: tauri::AppHandle) -> Res<()> {
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
-        .setup(|_app| {
+        .setup(|app| {
+            if let (Some(t), Some(w)) = (wanted_theme(read_settings().theme.as_deref()), app.get_webview_window("main")) {
+                let _ = w.set_theme(Some(t));
+            }
             if let Ok(dir) = tools_dir() {
                 core::clean_leftovers(&dir);
             }
@@ -354,6 +380,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             get_settings,
             save_settings,
+            set_theme,
             state,
             fetch_catalog,
             cached_catalog,
