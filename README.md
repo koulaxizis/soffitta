@@ -17,7 +17,7 @@ Home and downloads: **[soffitta.site](https://soffitta.site/)**
 | Auto-clicker | [apps/clicker](apps/clicker) | 1.3.1 |
 | Simple backup | [apps/backup](apps/backup) | 1.3.1 |
 | Keep awake | [apps/awake](apps/awake) | 1.3.1 |
-| Disk space | [apps/space](apps/space) | 1.1.0 |
+| Disk space | [apps/space](apps/space) | 1.3.0 |
 | Batch rename | [apps/rename](apps/rename) | 1.3.0 |
 | Break reminder | [apps/breaks](apps/breaks) | 1.3.1 |
 | Image shrinker | [apps/shrink](apps/shrink) | 1.3.1 |
