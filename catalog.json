@@ -13,27 +13,27 @@
     "el": "Κλείνει, επανεκκινεί ή βάζει τον υπολογιστή σε ύπνο σε όσα λεπτά θέλεις. Διαλέγεις λεπτά, πατάς Έναρξη. Ένα λεπτό πριν, το παράθυρο εμφανίζεται για να το ακυρώσεις αν θέλεις."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#1f4fd8\"/><path d=\"M22 22a14 14 0 1 0 20 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M32 14v17\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>",
-   "version": "1.1.0",
-   "date": "2026-12-20",
-   "tag": "shutdown-v1.1.0",
+   "version": "1.3.0",
+   "date": "2026-12-24",
+   "tag": "shutdown-v1.3.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Shutdown-1.1.0-linux-x86_64.AppImage",
-     "size": 80230904,
-     "sha256": "60e3482357f86215e20c7f6a037b436accd7ff8f2b5acb46e6787c6af83b8249",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Shutdown-1.3.0-linux-x86_64.AppImage",
+     "size": 80239096,
+     "sha256": "0daeb09cc6e1d0ec7dacf78a42c5538427353f5baf62c632cb7ee86a0abe5e15",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.3.0/Soffitta-Shutdown-1.3.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Shutdown-1.1.0-macos-universal.zip",
-     "size": 3089581,
-     "sha256": "bbd58068ff8f42ce7ab54e5e7c24ecb6062dba4a5340af7e7fc6df74331ad74f",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-macos-universal.zip"
+     "name": "Soffitta-Shutdown-1.3.0-macos-universal.zip",
+     "size": 3102823,
+     "sha256": "b08744a9c8640d14c83fafdea3bcce3132fee70e97b10760333b6e583e631449",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.3.0/Soffitta-Shutdown-1.3.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Shutdown-1.1.0-windows-x64.exe",
-     "size": 3302400,
-     "sha256": "a75cab51e8a87188cb03ae6bfa6abae4922de3cc4bf12ac30ff1caad63c62e85",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.1.0/Soffitta-Shutdown-1.1.0-windows-x64.exe"
+     "name": "Soffitta-Shutdown-1.3.0-windows-x64.exe",
+     "size": 3309568,
+     "sha256": "8ac85f05aeee5183a4bf28f55bffa257c0017d5f0256e5176ae68a2f1d8122cd",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.3.0/Soffitta-Shutdown-1.3.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -2454,5 +2454,5 @@
    ]
   }
  },
- "generated": "2026-12-24T21:34:23Z"
+ "generated": "2026-12-24T21:51:46Z"
 }
