@@ -1915,27 +1915,27 @@
     "el": "Φτιάχνει κωδικό QR για σύνδεσμο, κείμενο ή το Wi‑Fi σου, για να συνδέονται οι επισκέπτες με την κάμερα του κινητού. Αποθήκευση PNG ή SVG για εκτύπωση, ή αντιγραφή."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><g fill=\"#fff\"><path fill-rule=\"evenodd\" d=\"M200 200h260v260H200z M260 260v140h140V260z\"/><path fill-rule=\"evenodd\" d=\"M564 200h260v260H564z M624 260v140h140V260z\"/><path fill-rule=\"evenodd\" d=\"M200 564h260v260H200z M260 624v140h140V624z\"/><rect x=\"300\" y=\"300\" width=\"60\" height=\"60\"/><rect x=\"664\" y=\"300\" width=\"60\" height=\"60\"/><rect x=\"300\" y=\"664\" width=\"60\" height=\"60\"/><rect x=\"564\" y=\"564\" width=\"80\" height=\"80\"/><rect x=\"744\" y=\"564\" width=\"80\" height=\"80\"/></g><rect x=\"644\" y=\"644\" width=\"180\" height=\"180\" rx=\"40\" fill=\"#f2e94e\"/></svg>",
-   "version": "1.1.0",
-   "date": "2026-12-20",
-   "tag": "qr-v1.1.0",
+   "version": "1.3.0",
+   "date": "2026-12-24",
+   "tag": "qr-v1.3.0",
    "files": {
     "linux": {
-     "name": "Soffitta-QR-1.1.0-linux-x86_64.AppImage",
-     "size": 80402936,
-     "sha256": "1e7bcedfdcfb996afbc5f021584d87dcdbd30b5c7772f1b7b0620044067cf9a9",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-linux-x86_64.AppImage"
+     "name": "Soffitta-QR-1.3.0-linux-x86_64.AppImage",
+     "size": 80841208,
+     "sha256": "3e5fe2169057039fae5db57fcc957887e48c3f81fb56e2edac0ba01a33a8adc1",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.3.0/Soffitta-QR-1.3.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-QR-1.1.0-macos-universal.zip",
-     "size": 3123250,
-     "sha256": "5e24c6ebd9f37ad0a91f8fb0873ef413a54e82908dc6a7c4820214fc47297609",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-macos-universal.zip"
+     "name": "Soffitta-QR-1.3.0-macos-universal.zip",
+     "size": 4381844,
+     "sha256": "7fba424f1527d8d1d38a17e5c90d2c8650498ba87864fc862a6b06e5b359ea35",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.3.0/Soffitta-QR-1.3.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-QR-1.1.0-windows-x64.exe",
-     "size": 3530752,
-     "sha256": "c29b9ee0a2f53c79bda0b8afc661399356af3063db37139b0cf8ef216e8e8129",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.1.0/Soffitta-QR-1.1.0-windows-x64.exe"
+     "name": "Soffitta-QR-1.3.0-windows-x64.exe",
+     "size": 4477440,
+     "sha256": "f11a948ad21c501c30ce96dce7ba628a9df216e29b54b7711cc9c70418b029ee",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.3.0/Soffitta-QR-1.3.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -2446,5 +2446,5 @@
    ]
   }
  },
- "generated": "2026-12-24T12:28:57Z"
+ "generated": "2026-12-24T15:07:19Z"
 }
