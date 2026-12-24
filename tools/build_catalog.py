@@ -6,7 +6,9 @@ index.html) it takes the name, description and icon in English and Greek, and
 from GitHub's public release data the newest released version (tag
 <app>-vX.Y.Z) with its files and their SHA-256 from SHA256SUMS.txt. Only
 released versions are listed, so the Hub never offers a file that is not there
-yet. The changelog comes from the app's README.md (## Changelog) in English
+yet. When the newest release lacks a system's file (the Mac file can follow
+later), "earlier" names that system's file in the newest older release, for
+the site's download buttons. The changelog comes from the app's README.md (## Changelog) in English
 and CHANGELOG.el.md in Greek. The Hub itself is listed under "hub".
 
 Standard library only. If GitHub cannot be read, catalog.json is left as it is
@@ -124,6 +126,32 @@ def newest(rels):
     return {app: r for app, (_, r) in best.items()}
 
 
+def by_app(rels):
+    """app -> its published releases, newest first."""
+    out = {}
+    for r in rels:
+        m = TAG.match(r.get("tag_name", ""))
+        if m and not r.get("draft") and not r.get("prerelease"):
+            out.setdefault(m.group(1), []).append((tuple(int(x) for x in m.group(2, 3, 4)), r))
+    return {app: [r for _, r in sorted(lst, key=lambda x: x[0], reverse=True)] for app, lst in out.items()}
+
+
+def earlier(older, have, sums_of):
+    """For each system the newest release lacks (its Mac file can come later, when GitHub had no
+    macOS runner), the newest older release that has it: os -> {version, tag, name, size, sha256, url}.
+    The site's download buttons for that system stay on it; the Hub ignores it."""
+    out = {}
+    for os_name, _ in OS_OF:
+        if os_name in have:
+            continue
+        for rel in older:
+            f = files(rel, sums_of(rel)).get(os_name)
+            if f:
+                out[os_name] = {"version": rel["tag_name"].split("-v", 1)[1], "tag": rel["tag_name"], **f}
+                break
+    return out
+
+
 def files(rel, sha_of):
     out = {}
     for a in rel["assets"]:
@@ -137,6 +165,7 @@ def files(rel, sha_of):
 def build(rels, sums_of=sums):
     index_html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     latest = newest(rels)
+    every = by_app(rels)
     tools = []
     for app, card in cards(index_html).items():
         rel = latest.get(app)
@@ -159,6 +188,9 @@ def build(rels, sums_of=sums):
             },
             "source": f"https://github.com/{REPO}/tree/main/apps/{app}",
         })
+        back = earlier(every.get(app, [])[1:], f, sums_of)
+        if back:
+            tools[-1]["earlier"] = back
     cat = {"schema": 1, "repo": REPO, "tools": tools}
     hub = latest.get("hub")
     if hub:
