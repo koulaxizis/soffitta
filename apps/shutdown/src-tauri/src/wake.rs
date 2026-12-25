@@ -424,6 +424,8 @@ mod system_tests {
         let set = std::fs::read_to_string(alarm).unwrap_or_default();
         let _ = Command::new("sudo").args(["-n", rw, "-m", "disable"]).status();
         assert!(ok.success(), "rtcwake refused");
-        assert_eq!(set.trim(), epoch.to_string(), "the RTC alarm was not set");
+        // rtcwake converts through the RTC clock, which may round by a second.
+        let got: i64 = set.trim().parse().unwrap_or(0);
+        assert!((got - epoch).abs() <= 2, "the RTC alarm was not set: {got} vs {epoch}");
     }
 }
