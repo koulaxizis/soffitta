@@ -1,0 +1,104 @@
+name: Command line
+
+# Builds apps/cli (the `soffitta` command-line program) for Windows x64, Linux x86_64 and arm64
+# (static, musl) and macOS (universal), runs its tests and tries the real program on each system
+# (tests/smoke.sh: shutdown, restart and sleep only as a dry run, so the machine never shuts
+# down; keep awake for real). It keeps the files as the artifacts "cli-<system>" and publishes
+# nothing: a release goes out only through the release round (release-round.yml), after Chris's
+# Approve. Version: "version" in apps/cli/Cargo.toml, tag cli-v<version>. Job names
+# "build (cli, <system>)" as in app.yml; with a ref (a late Mac file) the ref follows.
+on:
+  pull_request:
+    paths: ["apps/cli/**", ".github/workflows/cli.yml"]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Tag or commit to build (empty = the commit of the run)
+        required: false
+        type: string
+        default: ""
+      systems:
+        description: JSON list of the systems to build (linux, linux-arm64, windows, macos)
+        required: false
+        type: string
+        default: '["linux", "linux-arm64", "windows", "macos"]'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build (cli, ${{ matrix.name }})${{ inputs.ref != '' && format(' {0}', inputs.ref) || '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJSON(inputs.systems || '["linux", "linux-arm64", "windows", "macos"]') }}
+    runs-on: ${{ matrix.name == 'linux' && 'ubuntu-latest' || matrix.name == 'linux-arm64' && 'ubuntu-24.04-arm' || matrix.name == 'windows' && 'windows-latest' || 'macos-latest' }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: apps/cli
+    env:
+      TARGET: ${{ matrix.name == 'linux' && 'x86_64-unknown-linux-musl' || matrix.name == 'linux-arm64' && 'aarch64-unknown-linux-musl' || matrix.name == 'windows' && 'x86_64-pc-windows-msvc' || 'aarch64-apple-darwin,x86_64-apple-darwin' }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ env.TARGET }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/cli
+          key: ${{ matrix.name }}
+
+      - name: Linux packages
+        if: startsWith(matrix.name, 'linux')
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+
+      - name: Version
+        run: echo "VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)" >> "$GITHUB_ENV"
+
+      - name: Tests
+        run: cargo test --locked
+
+      - name: Build and try (Linux, static)
+        if: startsWith(matrix.name, 'linux')
+        run: |
+          cargo build --locked --release --target "$TARGET"
+          mkdir -p pack ../../dist
+          cp "target/$TARGET/release/soffitta" pack/
+          tests/smoke.sh ./pack/soffitta
+          FILE=linux-x86_64; [ "${{ matrix.name }}" = linux-arm64 ] && FILE=linux-arm64
+          tar -czf "../../dist/Soffitta-CLI-${VERSION}-${FILE}.tar.gz" -C pack soffitta
+
+      - name: Build and try (Windows)
+        if: matrix.name == 'windows'
+        env:
+          # No Visual C++ runtime needed on the other computer.
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: |
+          cargo build --locked --release --target "$TARGET"
+          mkdir -p pack ../../dist
+          cp "target/$TARGET/release/soffitta.exe" pack/
+          tests/smoke.sh ./pack/soffitta.exe
+          cd pack && 7z a -tzip "../../../dist/Soffitta-CLI-${VERSION}-windows-x64.zip" soffitta.exe
+
+      - name: Build and try (macOS universal)
+        if: matrix.name == 'macos'
+        run: |
+          cargo build --locked --release --target aarch64-apple-darwin
+          cargo build --locked --release --target x86_64-apple-darwin
+          mkdir -p pack ../../dist
+          lipo -create -output pack/soffitta target/aarch64-apple-darwin/release/soffitta target/x86_64-apple-darwin/release/soffitta
+          tests/smoke.sh ./pack/soffitta
+          cd pack && zip -X "../../../dist/Soffitta-CLI-${VERSION}-macos-universal.zip" soffitta
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: cli-${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error

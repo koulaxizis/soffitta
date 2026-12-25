@@ -1,0 +1,32 @@
+[package]
+name = "soffitta-cli"
+version = "1.0.0"
+description = "Soffitta from the command line: shutdown timer, keep awake, focus timer and break reminders for scripts and computers without a desktop"
+authors = ["Christos Koulaxizis"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.77"
+publish = false
+
+[[bin]]
+name = "soffitta"
+path = "src/main.rs"
+
+[dependencies]
+ctrlc = "3.4"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Power", "Win32_System_SystemInformation", "Win32_System_Console", "Win32_UI_Input_KeyboardAndMouse", "Win32_Globalization"] }
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+zbus = "5"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

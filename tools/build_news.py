@@ -109,7 +109,7 @@ def render(rows):
                       + (f" · {html.escape(text[l][1])}" if text[l][1] else "") + "</span>" for l in ("en", "el"))
             + "</p></li>")
     out.append("</ul>")
-    out.append('<p class="meta"><a href="https://github.com/koulaxizis/soffitta/releases"><span lang="en">All releases and changes</span><span lang="el">Όλες οι εκδόσεις και οι αλλαγές</span></a></p>')
+    out.append('<p class="meta"><a href="https://github.com/koulaxizis/soffitta/releases"><span lang="en">All releases and changes</span><span lang="el">Όλες οι εκδόσεις και οι αλλαγές</span></a> · <a href="/whatsnew/en.xml" lang="en" type="application/rss+xml">RSS feed</a><a href="/whatsnew/el.xml" lang="el" type="application/rss+xml">RSS feed</a></p>')
     return "\n".join(out)
 
 
