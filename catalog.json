@@ -563,27 +563,27 @@
     "el": "Δεν αφήνει τον υπολογιστή να κοιμηθεί, και αν θέλεις ούτε την οθόνη να σβήσει, από 30 λεπτά ως 4 ώρες ή μέχρι να το σταματήσεις. Χρήσιμο για λήψεις, παρουσιάσεις και μεγάλες αντιγραφές. Οι ρυθμίσεις ενέργειας δεν αλλάζουν ποτέ."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M290 430 H690 V600 A200 200 0 0 1 290 600 Z\" fill=\"#fff\"/><path d=\"M690 470 h40 a70 70 0 0 1 0 140 h-50\" fill=\"none\" stroke=\"#fff\" stroke-width=\"44\"/><path d=\"M400 250 q-40 50 0 100 M500 230 q-40 60 0 120 M600 250 q-40 50 0 100\" fill=\"none\" stroke=\"#f2e94e\" stroke-width=\"36\" stroke-linecap=\"round\"/><rect x=\"260\" y=\"790\" width=\"460\" height=\"40\" rx=\"20\" fill=\"#fff\"/></svg>",
-   "version": "1.3.1",
-   "date": "2026-12-24",
-   "tag": "awake-v1.3.1",
+   "version": "1.4.0",
+   "date": "2026-12-25",
+   "tag": "awake-v1.4.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Awake-1.3.1-linux-x86_64.AppImage",
-     "size": 80804344,
-     "sha256": "bc985f2b388a6c4ac74eeb0338ede62d6a91c397a85e3e0673f3555c1d20b6fd",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.3.1/Soffitta-Awake-1.3.1-linux-x86_64.AppImage"
+     "name": "Soffitta-Awake-1.4.0-linux-x86_64.AppImage",
+     "size": 80812536,
+     "sha256": "7792754ca5f9435db245dd27ceac47479b9ee50c0869891db266255389ec6908",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.4.0/Soffitta-Awake-1.4.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Awake-1.3.1-macos-universal.zip",
-     "size": 3156406,
-     "sha256": "8edcd0568ec338cc8cb4af3c8ebbac469917c5805850f9c857adfe2f4e91b43d",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.3.1/Soffitta-Awake-1.3.1-macos-universal.zip"
+     "name": "Soffitta-Awake-1.4.0-macos-universal.zip",
+     "size": 3168527,
+     "sha256": "1923da40fc75c5a3bfcc2d51f00e02a53de0ac414866bfeabe11e09f3b59e5ec",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.4.0/Soffitta-Awake-1.4.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Awake-1.3.1-windows-x64.exe",
-     "size": 3403776,
-     "sha256": "969d287fc1c3c32648bbab59b00aec1c58edef0cc71e2874f5e5165a155e0f5a",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.3.1/Soffitta-Awake-1.3.1-windows-x64.exe"
+     "name": "Soffitta-Awake-1.4.0-windows-x64.exe",
+     "size": 3416064,
+     "sha256": "c0b938601b159a67733e5a5d4ecf260e3133e389911a97c411c58564db0a19c6",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.4.0/Soffitta-Awake-1.4.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -2550,5 +2550,5 @@
    ]
   }
  },
- "generated": "2026-12-25T07:02:01Z"
+ "generated": "2026-12-25T07:10:18Z"
 }
