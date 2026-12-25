@@ -1,9 +1,7 @@
 name: Batch rename
 
 on:
-  push:
-    branches: [main]
-    paths: ["apps/rename/**", ".github/workflows/rename.yml", ".github/workflows/app.yml"]
+  # Builds and tests only. Releases go out from release-round.yml, after one Approve.
   pull_request:
     paths: ["apps/rename/**", ".github/workflows/rename.yml", ".github/workflows/app.yml"]
   workflow_dispatch:
@@ -16,8 +14,7 @@ jobs:
   app:
     uses: ./.github/workflows/app.yml
     permissions:
-      contents: write
-      actions: read
+      contents: read
     with:
       app: rename
       file: Rename

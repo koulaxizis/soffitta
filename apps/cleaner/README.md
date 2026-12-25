@@ -42,8 +42,9 @@ cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
 Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge
-to `main`; `.github/workflows/cleaner.yml` (with the shared `app.yml`) builds all three files and publishes the GitHub Release
-`cleaner-vX.Y.Z` with `SHA256SUMS.txt`, once per version.
+to `main`. The "Release round" (`.github/workflows/release-round.yml`, with the shared `app.yml`) builds all
+three files, waits for one Approve on GitHub, then publishes the GitHub Release `cleaner-vX.Y.Z` with
+`SHA256SUMS.txt`, once per version. Pull requests only build (`.github/workflows/cleaner.yml`).
 
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 

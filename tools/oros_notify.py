@@ -9,18 +9,23 @@ rule can tell them apart:
   "[Soffitta] Νέο issue #12: <title> <link>"                  event "issue"
   "[Soffitta] Νέες εκδόσεις (3): A 1.3.0, B 1.2.1 … <link>"   event "release"
   "[Soffitta] Αποτυχία build στο main: A, B <link>"           event "failure"
+  "[Soffitta] Περιμένει Approve: A 1.3.0, B 1.2.1 <link>"     event "approve"
 
 Modes (first argument):
 
   issue   reads the "issues: opened" event from $GITHUB_EVENT_PATH and writes the message to
           OUT_DIR/issue.json (default ./oros-out). Sends nothing; "send" does.
-  round   runs after a tool workflow on main finished (workflow_run). A "round" is every tool
-          workflow run of one commit (a push that touches app.yml starts all 21 tools at once).
-          Nothing is sent until the whole round has finished; then one release summary (the
+  approve written by release-round.yml when a round waits for Chris's Approve: the tools and
+          versions from $NAMES, with the link to the run page where the Approve is given (the
+          GitHub mobile app does not show it, so the link is for the browser). Writes
+          OUT_DIR/approve.json; "send" sends it.
+  round   runs after a "Release round" run from a push to main finished (workflow_run).
+          Since the one-Approve releases, a round is that one run. Nothing is sent until every
+          such run of the commit has finished; then one release summary (the
           releases published from that commit in the last 48 hours that were not announced
-          yet) and one failure notice (every tool whose build or release job failed). A macOS
-          build that GitHub cancelled because no Mac was free is not a failure (mac-retry.yml
-          re-runs it), and neither is a run stopped by a newer push. What was sent is kept in
+          yet) and one failure notice (every run with a failed job). A macOS
+          build that GitHub cancelled because no Mac was free is not a failure (mac-later.yml
+          adds the file later), and neither is a round replaced by a newer one. What was sent is kept in
           STATE_FILE (default oros-state/state.json; the workflow keeps it as an Actions cache
           per commit), so a re-run such as a late Mac build sends nothing twice, and a release
           that comes later in the same round is announced alone. Prints changed=1 when the
@@ -35,7 +40,6 @@ JSON is written by json.dumps.
 Standard library only. "round" needs GITHUB_TOKEN with actions: read and contents: read.
 """
 import datetime
-import glob
 import hashlib
 import json
 import os
@@ -145,6 +149,11 @@ def release_message(releases):
     return payload("release", text, url)
 
 
+def approve_message(names, url):
+    text = f"{PREFIX}Περιμένει Approve: {clean(names, 1500)}"
+    return payload("approve", text, url)
+
+
 def failure_message(failed):
     """failed: list of (workflow name, run url)."""
     if len(failed) == 1:
@@ -158,13 +167,12 @@ def failure_message(failed):
 
 # ---------------------------------------------------------------- round logic
 
+ROUND_WORKFLOWS = {".github/workflows/release-round.yml"}
+
+
 def tool_workflow_paths():
-    out = set()
-    for path in glob.glob(os.path.join(ROOT, ".github", "workflows", "*.yml")):
-        with open(path, encoding="utf-8") as f:
-            if "uses: ./.github/workflows/app.yml" in f.read():
-                out.add(f".github/workflows/{os.path.basename(path)}")
-    return out
+    """The runs that make releases (a late Mac file is no new release, so mac-later is not here)."""
+    return set(ROUND_WORKFLOWS)
 
 
 def parse_time(s):
@@ -308,11 +316,15 @@ def main(argv):
             event = json.load(f)
         print("Issue message written to", write("issue.json", issue_message(event)))
         return 0
+    if mode == "approve":
+        url = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{REPO}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
+        print("Approve message written to", write("approve.json", approve_message(os.environ.get("NAMES", ""), url)))
+        return 0
     if mode == "round":
         return round_mode()
     if mode == "send" and len(argv) > 2:
         return max(send(argv[2]), 0)
-    print("usage: oros_notify.py issue | round | send FILE")
+    print("usage: oros_notify.py issue | approve | round | send FILE")
     return 2
 
 

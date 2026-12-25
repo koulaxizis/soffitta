@@ -59,13 +59,14 @@ node tests/ui_test.cjs                          # the page in Chromium with a st
 
 `SOFFITTA_HUB_CATALOG` and `SOFFITTA_HUB_RELEASES` point the Hub at another catalog and release server.
 
-A new tool appears in the Hub by itself once it has a card on the homepage, a release and its
-workflow name in `.github/workflows/catalog.yml`. Every new version gets its lines in both
+A new tool appears in the Hub by itself once it has a card on the homepage and a release (its
+workflow calls the shared `app.yml`, so the release round picks it up). Every new version gets its lines in both
 `README.md` (`## Changelog`) and `CHANGELOG.el.md`.
 
 Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge
-to `main`; `.github/workflows/hub.yml` (with the shared `app.yml`) builds all three files and publishes the GitHub Release
-`hub-vX.Y.Z` with `SHA256SUMS.txt`, once per version.
+to `main`. The "Release round" (`.github/workflows/release-round.yml`, with the shared `app.yml`) builds all
+three files, waits for one Approve on GitHub, then publishes the GitHub Release `hub-vX.Y.Z` with
+`SHA256SUMS.txt`, once per version. Pull requests only build (`.github/workflows/hub.yml`).
 
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 

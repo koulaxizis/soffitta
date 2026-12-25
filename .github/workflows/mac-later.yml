@@ -1,0 +1,124 @@
+name: Mac file later
+
+# Adds the macOS file to a release that an approved round (release-round.yml) published without
+# it, because GitHub had no Mac free then. That release was approved already, so no second
+# Approve: the Mac file is built from the release's own tag, passes the same tests and start-up
+# check, and is added with SHA256SUMS.txt rewritten. A release not made by an approved round (its
+# notes lack "Approved in release round") is left alone. At most 3 tools per run, releases of the
+# last 14 days, and a tag whose Mac build failed twice here is not tried again (a code problem).
+# Every 4 hours, and by hand. A manual run with "tag" completes that one release only, even one
+# no round made (for example shutdown-v1.4.0); its file is then added only after Chris's Approve
+# in the "release" environment, like a round.
+on:
+  schedule:
+    - cron: "23 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: One release tag to complete even if no round made it (only with Chris's own yes)
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mac-later
+  cancel-in-progress: false
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      tools: ${{ steps.find.outputs.tools }}
+      count: ${{ steps.find.outputs.count }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Releases that wait for their Mac file
+        id: find
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ONLY_TAG: ${{ inputs.tag }}
+        run: python3 tools/release_round.py mac-find
+
+  build:
+    needs: find
+    if: needs.find.outputs.count != '0'
+    name: ${{ matrix.tool.tag }}
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: ${{ fromJSON(needs.find.outputs.tools) }}
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: read
+    with:
+      app: ${{ matrix.tool.app }}
+      file: ${{ matrix.tool.file }}
+      title: ${{ matrix.tool.title }}
+      ref: ${{ matrix.tool.tag }}
+      systems: '["macos"]'
+
+  add:
+    # Releases of approved rounds: already approved, so no second Approve.
+    needs: [find, build]
+    if: ${{ !cancelled() && needs.find.outputs.count != '0' && inputs.tag == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          path: dist
+      - name: Add the Mac files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAC_TOOLS: ${{ needs.find.outputs.tools }}
+          DIST: dist
+        run: python3 tools/release_round.py mac-add
+
+  add-approved:
+    # A release named by hand: its Mac file waits for Chris's Approve, as in release-round.yml.
+    needs: [find, build]
+    if: ${{ !cancelled() && needs.find.outputs.count != '0' && inputs.tag != '' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: release
+      url: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ inputs.tag }}
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Check that Chris approved this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          reviewers="$(gh api "repos/$GITHUB_REPOSITORY/environments/release" \
+            --jq '[.protection_rules[]? | select(.type == "required_reviewers") | .reviewers[]?.reviewer.login] | join(" ")')"
+          echo "Required reviewers: ${reviewers:-none}"
+          case " $reviewers " in *" koulaxizis "*) ;; *)
+            echo "::error::The release environment has no required reviewer koulaxizis: nothing is published"; exit 1 ;;
+          esac
+          approved="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" \
+            --jq '[.[] | select(.state == "approved" and any(.environments[]; .name == "release")) | .user.login] | join(" ")')"
+          echo "Approved by: ${approved:-nobody}"
+          case " $approved " in *" koulaxizis "*) ;; *)
+            echo "::error::No Approve from koulaxizis on this run: nothing is published"; exit 1 ;;
+          esac
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          path: dist
+      - name: Add the Mac file
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAC_TOOLS: ${{ needs.find.outputs.tools }}
+          DIST: dist
+        run: python3 tools/release_round.py mac-add
