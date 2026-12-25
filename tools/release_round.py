@@ -27,7 +27,7 @@ Modes (first argument):
   mac-find  The releases made by an approved round (their notes carry MARK) of the last MAC_DAYS days (default 14) that still lack their Mac file,
             newest per tool, at most MAC_MAX (default 3). A tag whose Mac build already failed
             MAC_FAILS times (default 2) in mac-later.yml is left alone. ONLY_TAG (manual run) takes
-            that one release only, for a release Chris said yes to by name. Output tools (JSON).
+            that one release only; mac-later.yml then adds its file only after Chris's Approve. Output tools (JSON).
   mac-add   Adds each built Mac file of MAC_TOOLS to its release and rewrites SHA256SUMS.txt.
             Never replaces a file the release has.
 
@@ -409,7 +409,8 @@ def mac_failures(runs_jobs):
 
 
 def mac_find(tools, releases, fails, now, days=14, max_fails=2, max_n=3, only_tag=""):
-    """only_tag: a manual run for one release Chris said yes to by name; no MARK or age needed."""
+    """only_tag: a manual run for one named release; no MARK or age needed, as the workflow then
+    adds the file only after Chris's Approve in the "release" environment."""
     if only_tag:
         releases = [r for r in releases if r.get("tag_name") == only_tag]
         days, max_fails = 3650, 10 ** 6
