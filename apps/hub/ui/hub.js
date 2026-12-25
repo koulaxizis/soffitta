@@ -42,7 +42,31 @@
       hubNew: (v) => 'Soffitta Hub ' + v + ' is out.',
       hubUpdate: 'Update the Hub', hubManual: 'Download it from soffitta.site.',
       hubReady: 'The new Hub is in place.', restart: 'Restart',
-      privacy: 'No account, no tracking. Files come only from github.com/koulaxizis/soffitta.'
+      privacy: 'No account, no tracking. Files come only from github.com/koulaxizis/soffitta.',
+      chains: 'Chains', newChain: '+ New chain', editChain: 'Edit', startChain: '▶ Start', saveChain: 'Save',
+      chainsNote: 'A chain runs its steps one after the other while the Hub stays open. Anything that deletes files always asks first.',
+      noChains: 'No chains yet. A chain runs tools one after the other, for example: clean up, then sleep.',
+      chainName: 'Name', defName: 'New chain', delChain: 'Delete chain', askDelChain: (n) => 'Delete the chain “' + n + '”? The tools stay as they are.',
+      addStep: '+ Add a step', pickStep: 'Pick a step', wait: 'Wait', forMin: 'For', minutes: 'minutes', inMin: 'in',
+      upStep: 'Move up', downStep: 'Move down', delStep: 'Remove step',
+      cleanerBefore: 'Before deleting: shows the list and waits for your OK.',
+      backupNote: 'Runs the backup set up in Simple backup.',
+      clickerNote: 'With the settings chosen in the tool. Esc or F6 stops the whole chain.',
+      awakeNote: 'With what is chosen in the tool (screen, or computer only).',
+      lastOnly: 'Shutting down, restarting or sleep ends the chain, so it is always the last step.',
+      cats: { temp: 'Temporary files', thumbs: 'Thumbnails', trash: 'Trash', crash: 'Crash reports', logs: 'Old logs', shader: 'Graphics caches', browser: 'Browser cache' },
+      acts: { shutdown: 'Shut down', restart: 'Restart', sleep: 'Sleep' },
+      notInstalled: 'Not downloaded yet', needsVer: (v) => 'Needs version ' + v + ' or newer',
+      cantStart: 'First download or update the tools marked in the chain.', saveErr: 'The chain could not be saved. Check its name and steps.',
+      needName: 'Give the chain a name.', needSteps: 'Add at least one step.',
+      stopChain: '■ Stop', pending: 'Waiting', nowCleaner: 'Waiting for your OK in the Junk cleaner window', nowWork: 'Running…',
+      stepDone: 'Done', freed: (s) => 'Freed ' + s, copiedN: (n) => n + ' files copied', problems: ' · with problems', clicksN: (n) => n + ' clicks',
+      skippedStep: 'Skipped', stoppedStep: 'Stopped', failedStep: 'Failed', notRun: 'Did not run', of2: 'of',
+      whyNotSetUp: 'Set up the backup in Simple backup first.', whyNoPoint: 'Pick a point in Auto-clicker first.',
+      whyOpen: 'The tool could not be opened.', whyBad: 'The tool did not accept this step. Update it from the Hub.',
+      runNote: 'If a step fails, the chain stops there and says why. It does not go on to the next steps.',
+      chainDone: 'The chain is finished.', chainStopped: 'The chain stopped.', closeRun: 'Close',
+      runningNote: (n) => 'The chain “' + n + '” is running.', showRun: 'Show'
     },
     el: {
       other: 'EN', settings: 'Ρυθμίσεις', back: '← Πίσω',
@@ -84,7 +108,31 @@
       hubNew: (v) => 'Βγήκε το Soffitta Hub ' + v + '.',
       hubUpdate: 'Ενημέρωση του Hub', hubManual: 'Κατέβασέ το από το soffitta.site.',
       hubReady: 'Το νέο Hub μπήκε στη θέση του.', restart: 'Επανεκκίνηση',
-      privacy: 'Χωρίς λογαριασμό, χωρίς παρακολούθηση. Τα αρχεία έρχονται μόνο από το github.com/koulaxizis/soffitta.'
+      privacy: 'Χωρίς λογαριασμό, χωρίς παρακολούθηση. Τα αρχεία έρχονται μόνο από το github.com/koulaxizis/soffitta.',
+      chains: 'Αλυσίδες', newChain: '+ Νέα αλυσίδα', editChain: 'Επεξεργασία', startChain: '▶ Έναρξη', saveChain: 'Αποθήκευση',
+      chainsNote: 'Μια αλυσίδα τρέχει τα βήματά της με τη σειρά, όσο το Hub μένει ανοιχτό. Ό,τι σβήνει αρχεία ρωτά πάντα πρώτα.',
+      noChains: 'Δεν έχεις αλυσίδες ακόμα. Μια αλυσίδα τρέχει εργαλεία το ένα μετά το άλλο, π.χ. καθαρισμός και μετά ύπνος.',
+      chainName: 'Όνομα', defName: 'Νέα αλυσίδα', delChain: 'Διαγραφή αλυσίδας', askDelChain: (n) => 'Να διαγραφεί η αλυσίδα «' + n + '»; Τα εργαλεία μένουν ως έχουν.',
+      addStep: '+ Προσθήκη βήματος', pickStep: 'Διάλεξε βήμα', wait: 'Αναμονή', forMin: 'Για', minutes: 'λεπτά', inMin: 'σε',
+      upStep: 'Πάνω', downStep: 'Κάτω', delStep: 'Αφαίρεση βήματος',
+      cleanerBefore: 'Πριν σβήσει: δείχνει τη λίστα και περιμένει το OK σου.',
+      backupNote: 'Τρέχει το backup που έχεις ρυθμίσει στο Απλό backup.',
+      clickerNote: 'Με τις ρυθμίσεις που έχει ήδη το εργαλείο. Το Esc ή το F6 σταματά όλη την αλυσίδα.',
+      awakeNote: 'Με ό,τι έχεις διαλέξει στο εργαλείο (οθόνη ή μόνο ο υπολογιστής).',
+      lastOnly: 'Το κλείσιμο, η επανεκκίνηση και ο ύπνος τελειώνουν την αλυσίδα, γι’ αυτό μπαίνουν πάντα τελευταία.',
+      cats: { temp: 'Προσωρινά', thumbs: 'Μικρογραφίες', trash: 'Κάδος', crash: 'Αναφορές σφαλμάτων', logs: 'Παλιά logs', shader: 'Cache γραφικών', browser: 'Cache περιηγητή' },
+      acts: { shutdown: 'Κλείσιμο', restart: 'Επανεκκίνηση', sleep: 'Ύπνος' },
+      notInstalled: 'Δεν έχει κατέβει ακόμα', needsVer: (v) => 'Θέλει έκδοση ' + v + ' ή νεότερη',
+      cantStart: 'Κατέβασε ή ενημέρωσε πρώτα τα εργαλεία που σημειώνονται στην αλυσίδα.', saveErr: 'Η αλυσίδα δεν αποθηκεύτηκε. Έλεγξε το όνομα και τα βήματα.',
+      needName: 'Δώσε ένα όνομα στην αλυσίδα.', needSteps: 'Πρόσθεσε τουλάχιστον ένα βήμα.',
+      stopChain: '■ Διακοπή', pending: 'Περιμένει', nowCleaner: 'Περιμένει το OK σου στο παράθυρο του Καθαρισμού', nowWork: 'Σε εξέλιξη…',
+      stepDone: 'Έγινε', freed: (s) => 'Ελευθερώθηκαν ' + s, copiedN: (n) => n + ' αρχεία αντιγράφηκαν', problems: ' · με προβλήματα', clicksN: (n) => n + ' κλικ',
+      skippedStep: 'Παραλείφθηκε', stoppedStep: 'Σταμάτησε', failedStep: 'Απέτυχε', notRun: 'Δεν έτρεξε', of2: 'από',
+      whyNotSetUp: 'Ρύθμισε πρώτα το backup στο Απλό backup.', whyNoPoint: 'Διάλεξε πρώτα σημείο στο Αυτόματο κλικ.',
+      whyOpen: 'Το εργαλείο δεν άνοιξε.', whyBad: 'Το εργαλείο δεν δέχτηκε το βήμα. Ενημέρωσέ το από το Hub.',
+      runNote: 'Αν ένα βήμα αποτύχει, η αλυσίδα σταματά εκεί και δείχνει το γιατί. Δεν συνεχίζει στα επόμενα.',
+      chainDone: 'Η αλυσίδα ολοκληρώθηκε.', chainStopped: 'Η αλυσίδα σταμάτησε.', closeRun: 'Κλείσιμο',
+      runningNote: (n) => 'Τρέχει η αλυσίδα «' + n + '».', showRun: 'Προβολή'
     }
   };
 
@@ -99,7 +147,8 @@
     catalog: null, state: null, offline: false, checkedAt: 0, loading: true,
     view: 'list', filter: 'all', query: '',
     queue: [], busy: null, progress: {}, errors: {}, notice: null, askRemove: null, verified: {},
-    hub: { busy: false, ready: false, error: '' }
+    hub: { busy: false, ready: false, error: '' },
+    chains: [], edit: null, run: null, chainErr: '', askDelChain: false, picking: false
   };
   const t = () => TEXT[st.lang];
 
@@ -293,11 +342,14 @@
         pending.length ? btn(T.updateAll, 'ink', () => pending.forEach(enqueue)) : null));
     }
     if (st.notice) parts.push(el('div', { class: 'note info' }, el('p', { text: noticeText() }), btn('×', '', () => { st.notice = null; render(); }, { 'aria-label': T.cancel })));
+    if (st.run && !st.run.over) parts.push(el('div', { class: 'note info' }, el('p', { text: T.runningNote(st.run.chain.name) }), btn(T.showRun, 'pri', () => go('run'))));
 
     const tab = (key, label, n) => el('button', { type: 'button', class: 'tab', 'aria-pressed': String(st.filter === key), text: label + ' ' + n, onclick: () => { st.filter = key; render(); } });
     const search = el('input', { class: 'search', type: 'search', placeholder: T.search, value: st.query, 'aria-label': T.search });
     search.addEventListener('input', () => { st.query = search.value; renderList(); });
-    parts.push(el('div', { class: 'bar' }, tab('all', T.all, all.length), tab('mine', T.mine, mine.length), tab('updates', T.updates, ups.length), search));
+    const chainsTab = st.filter === 'chains';
+    parts.push(el('div', { class: 'bar' }, tab('all', T.all, all.length), tab('mine', T.mine, mine.length), tab('updates', T.updates, ups.length), tab('chains', T.chains, st.chains.length), chainsTab ? null : search));
+    if (chainsTab) { renderList = () => {}; return parts.concat(chainsList()); }
 
     const list = el('div', { class: 'list', id: 'list' });
     const fill = (items) => {
@@ -406,6 +458,270 @@
     ];
   }
 
+  // ------------------------------------------------------------ chains
+  // A chain runs its steps one after the other. Rust (chains.rs) checks every chain before it is
+  // saved and opens each tool for its step; the tools need the version given in CHAIN_MIN.
+
+  const CHAIN_MIN = { cleaner: '1.4.0', backup: '1.4.0', clicker: '1.4.0', awake: '1.4.0', shutdown: '1.4.0' };
+  const STEP_KINDS = ['cleaner', 'backup', 'clicker', 'awake', 'wait', 'shutdown'];
+  const CAT_IDS = ['temp', 'thumbs', 'trash', 'crash', 'logs', 'shader', 'browser'];
+  const MAX_MIN = { clicker: 600, awake: 1440, wait: 1440, shutdown: 600 };
+  const newStep = (kind) => ({
+    cleaner: { tool: 'cleaner', ids: ['temp', 'thumbs', 'crash'] }, backup: { tool: 'backup' },
+    clicker: { tool: 'clicker', minutes: 10 }, awake: { tool: 'awake', minutes: 60 },
+    wait: { tool: 'wait', minutes: 30 }, shutdown: { tool: 'shutdown', action: 'sleep', minutes: 60 }
+  })[kind];
+  const toolById = (id) => ((st.catalog && st.catalog.tools) || []).find((x) => x.id === id && fileOf(x));
+  const stepName = (s) => (s.tool === 'wait' ? t().wait : (toolById(s.tool) ? name(toolById(s.tool)) : s.tool));
+  const stepIcon = (s) => (s.tool !== 'wait' && toolById(s.tool) ? icon(toolById(s.tool)) : el('span', { class: 'ic glyph', 'aria-hidden': 'true', text: '⏳' }));
+  const stepLabel = (s) => {
+    const T = t();
+    if (s.tool === 'shutdown') return T.acts[s.action] + ' ' + T.inMin + ' ' + s.minutes + '′';
+    return stepName(s) + (s.minutes ? ' ' + s.minutes + '′' : '');
+  };
+  // 'ok', 'missing' or 'old' (the tool has no chain support yet).
+  const stepReady = (s) => {
+    if (s.tool === 'wait') return 'ok';
+    const tool = toolById(s.tool), i = tool && inst(tool);
+    if (!i) return 'missing';
+    return i.version && !newer(CHAIN_MIN[s.tool], i.version) ? 'ok' : 'old';
+  };
+  const bytes = (n) => {
+    const u = ['B', 'KB', 'MB', 'GB', 'TB']; let i = 0;
+    while (n >= 1000 && i < u.length - 1) { n /= 1024; i++; }
+    return n.toLocaleString(st.lang === 'el' ? 'el-GR' : 'en-GB', { maximumFractionDigits: i >= 3 ? 1 : 0 }) + ' ' + u[i];
+  };
+  const clockText = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); const p = (n) => String(n).padStart(2, '0'); return (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + p(Math.floor((s % 3600) / 60)) + ':' + p(s % 60); };
+
+  // What a finished step says, from the tool's short answer.
+  function outcomeText(st1) {
+    const T = t(), m = String(st1.summary || '');
+    if (st1.status === 'done') {
+      let r;
+      if ((r = /^bytes:(\d+)$/.exec(m))) return T.freed(bytes(Number(r[1])));
+      if ((r = /^files:(\d+)(:problems)?$/.exec(m))) return T.copiedN(Number(r[1]).toLocaleString(st.lang === 'el' ? 'el-GR' : 'en-GB')) + (r[2] ? T.problems : '');
+      if ((r = /^clicks:(\d+)$/.exec(m))) return T.clicksN(Number(r[1]).toLocaleString(st.lang === 'el' ? 'el-GR' : 'en-GB'));
+      return m === 'skipped' ? T.skippedStep : T.stepDone;
+    }
+    if (st1.status === 'stop') return T.stoppedStep;
+    if (st1.status === 'fail') {
+      const why = { 'not set up': T.whyNotSetUp, 'no point picked': T.whyNoPoint, open: T.whyOpen, 'bad step': T.whyBad }[m];
+      return T.failedStep + ': ' + (why || m);
+    }
+    return st1.status === 'skip' ? T.notRun : T.pending;
+  }
+
+  const loadChains = () => call('get_chains').then((l) => { st.chains = Array.isArray(l) ? l : []; }).catch(() => {});
+
+  function chainsList() {
+    const T = t(), parts = [];
+    if (st.chainErr) parts.push(el('div', { class: 'note' }, el('p', { class: 'err', text: st.chainErr })));
+    const list = el('div', { class: 'list' });
+    if (!st.chains.length) list.append(el('p', { class: 'empty muted', text: T.noChains }));
+    st.chains.forEach((c, i) => {
+      const first = c.steps[0];
+      list.append(el('div', { class: 'row chain' }, stepIcon(first),
+        el('div', { class: 't' }, el('b', { text: c.name }), el('span', { text: c.steps.map(stepLabel).join(' → ') })),
+        el('div', { class: 'acts' }, btn(T.editChain, '', () => editChain(i)),
+          btn(T.startChain, 'pri', () => startChain(i), { disabled: !!(st.run && !st.run.over) }))));
+    });
+    parts.push(list);
+    parts.push(btn(T.newChain, 'add', () => editChain(-1)));
+    parts.push(el('div', { class: 'note' }, el('p', { class: 'small', text: T.chainsNote })));
+    return parts;
+  }
+
+  function editChain(i) {
+    const c = i >= 0 ? st.chains[i] : { name: t().defName, steps: [] };
+    st.edit = { i, name: c.name, steps: JSON.parse(JSON.stringify(c.steps)) };
+    st.chainErr = ''; st.askDelChain = false; st.picking = i < 0;
+    go('edit');
+  }
+
+  async function saveChains(list) {
+    try {
+      st.chains = await call('save_chains', { list });
+      st.chainErr = '';
+      return true;
+    } catch (e) { st.chainErr = t().saveErr; return false; }
+  }
+
+  async function saveEdit() {
+    const T = t(), e = st.edit;
+    const nm = e.name.trim();
+    if (!nm) { st.chainErr = T.needName; render(); return; }
+    if (!e.steps.length) { st.chainErr = T.needSteps; render(); return; }
+    const list = st.chains.slice();
+    const c = { name: nm, steps: e.steps };
+    if (e.i >= 0) list[e.i] = c; else list.push(c);
+    if (await saveChains(list)) { st.edit = null; st.filter = 'chains'; go('list'); } else render();
+  }
+
+  async function deleteEdit() {
+    const list = st.chains.filter((_, k) => k !== st.edit.i);
+    if (await saveChains(list)) { st.edit = null; st.filter = 'chains'; go('list'); } else render();
+  }
+
+  function minutesInput(s) {
+    const T = t();
+    const inp = el('input', { type: 'number', class: 'min', min: '1', max: String(MAX_MIN[s.tool]), step: '1', value: String(s.minutes), 'aria-label': T.minutes });
+    inp.addEventListener('change', () => {
+      const n = Math.round(Number(inp.value));
+      s.minutes = Number.isFinite(n) ? Math.min(MAX_MIN[s.tool], Math.max(1, n)) : s.minutes;
+      inp.value = String(s.minutes);
+    });
+    return inp;
+  }
+
+  function stepOptions(s) {
+    const T = t();
+    const chip = (label, on, fn) => el('button', { type: 'button', class: 'chip', 'aria-pressed': String(on), text: label, onclick: () => { fn(); render(); } });
+    switch (s.tool) {
+      case 'cleaner':
+        return [el('div', { class: 'opt' }, CAT_IDS.map((id) => chip(T.cats[id], s.ids.includes(id), () => {
+          if (s.ids.includes(id)) { if (s.ids.length > 1) s.ids = s.ids.filter((x) => x !== id); } else s.ids.push(id);
+        }))), el('div', { class: 'opt k', text: T.cleanerBefore })];
+      case 'backup': return [el('div', { class: 'opt k', text: T.backupNote })];
+      case 'clicker': return [el('div', { class: 'opt' }, T.forMin, ' ', minutesInput(s), ' ', T.minutes), el('div', { class: 'opt k', text: T.clickerNote })];
+      case 'awake': return [el('div', { class: 'opt' }, T.forMin, ' ', minutesInput(s), ' ', T.minutes), el('div', { class: 'opt k', text: T.awakeNote })];
+      case 'wait': return [el('div', { class: 'opt' }, T.forMin, ' ', minutesInput(s), ' ', T.minutes)];
+      case 'shutdown':
+        return [el('div', { class: 'opt' }, ['shutdown', 'restart', 'sleep'].map((a) => chip(T.acts[a], s.action === a, () => { s.action = a; })),
+          ' ', T.inMin, ' ', minutesInput(s), ' ', T.minutes), el('div', { class: 'opt k', text: T.lastOnly })];
+      default: return [];
+    }
+  }
+
+  function readyLine(s) {
+    const T = t(), r = stepReady(s), tool = toolById(s.tool);
+    if (r === 'ok' || !tool) return null;
+    const busy = st.busy === tool.id || st.queue.includes(tool.id);
+    return el('div', { class: 'opt warnline' }, el('span', { text: r === 'missing' ? T.notInstalled : T.needsVer(CHAIN_MIN[s.tool]) }),
+      busy ? el('span', { class: 'k', text: st.busy === tool.id ? T.downloading + '…' : T.waiting }) :
+        (r === 'missing' || newer(tool.version, (inst(tool) || {}).version) ? btn(r === 'missing' ? T.get : T.update, 'pri sm', () => enqueue(tool)) : null));
+  }
+
+  function editView() {
+    const T = t(), e = st.edit;
+    if (!e) { st.view = 'list'; return listView(); }
+    const nameIn = el('input', { class: 'search name', type: 'text', value: e.name, maxlength: '60', 'aria-label': T.chainName });
+    nameIn.addEventListener('input', () => { e.name = nameIn.value; });
+    const parts = [el('div', { class: 'head' }, btn(T.back, '', () => { st.edit = null; st.filter = 'chains'; go('list'); }), nameIn, btn(T.saveChain, 'pri', saveEdit))];
+    if (st.chainErr) parts.push(el('div', { class: 'note' }, el('p', { class: 'err', text: st.chainErr })));
+    e.steps.forEach((s, k) => {
+      if (k) parts.push(el('div', { class: 'arrow', 'aria-hidden': 'true', text: '↓' }));
+      const move = (d) => { const j = k + d; [e.steps[k], e.steps[j]] = [e.steps[j], e.steps[k]]; render(); };
+      const lastShut = e.steps[e.steps.length - 1].tool === 'shutdown';
+      parts.push(el('div', { class: 'step' },
+        el('div', { class: 'sh' }, el('span', { class: 'num', text: String(k + 1) }), stepIcon(s), el('b', { class: 'grow', text: stepName(s) }),
+          btn('↑', 'sq', () => move(-1), { disabled: k === 0 || s.tool === 'shutdown', 'aria-label': T.upStep }),
+          btn('↓', 'sq', () => move(1), { disabled: k === e.steps.length - 1 || (lastShut && k === e.steps.length - 2), 'aria-label': T.downStep }),
+          btn('✕', 'sq', () => { e.steps.splice(k, 1); render(); }, { 'aria-label': T.delStep })),
+        stepOptions(s), readyLine(s)));
+    });
+    const hasShut = e.steps.some((s) => s.tool === 'shutdown');
+    if (e.steps.length < 12) {
+      if (!st.picking) parts.push(btn(T.addStep, 'add', () => { st.picking = true; render(); }));
+      else {
+        parts.push(el('div', { class: 'box' }, el('div', { class: 'k', text: T.pickStep }),
+          el('div', { class: 'opt' }, STEP_KINDS.map((kind) => {
+            const s = newStep(kind);
+            return btn(stepName(s), 'chipbtn', () => {
+              if (hasShut) e.steps.splice(e.steps.length - 1, 0, s); else e.steps.push(s);
+              st.picking = false; render();
+            }, { disabled: kind === 'shutdown' && hasShut });
+          }))));
+      }
+    }
+    if (e.i >= 0) {
+      parts.push(st.askDelChain
+        ? el('div', { class: 'note' }, el('p', { text: T.askDelChain(e.name) }), btn(T.delChain, 'ink', deleteEdit), btn(T.cancel, '', () => { st.askDelChain = false; render(); }))
+        : el('div', {}, btn(T.delChain, '', () => { st.askDelChain = true; render(); })));
+    }
+    return parts;
+  }
+
+  async function startChain(i) {
+    const T = t(), chain = st.chains[i];
+    if (!chain || (st.run && !st.run.over)) return;
+    if (chain.steps.some((s) => stepReady(s) !== 'ok')) { st.chainErr = T.cantStart; editChain(i); st.chainErr = T.cantStart; render(); return; }
+    st.chainErr = '';
+    const run = st.run = { chain, states: chain.steps.map(() => ({ status: 'pending' })), over: false, stopping: false, cancelWait: null };
+    go('run');
+    for (let k = 0; k < chain.steps.length; k++) {
+      const s = chain.steps[k], S = run.states[k];
+      if (run.stopping) break;
+      S.status = 'now'; S.startedAt = Date.now(); S.total = s.minutes ? s.minutes * 60000 : 0;
+      render();
+      let out;
+      try {
+        if (s.tool === 'wait') {
+          out = await new Promise((res) => {
+            const id = setTimeout(() => res({ ok: true, stop: false, summary: '' }), S.total);
+            run.cancelWait = () => { clearTimeout(id); res({ ok: false, stop: true, summary: 'stopped' }); };
+          });
+          run.cancelWait = null;
+        } else {
+          out = await call('run_step', { id: s.tool, label: labelOf(toolById(s.tool)), name: chain.name, lang: st.lang, step: s });
+        }
+      } catch (e) { out = { ok: false, stop: true, summary: 'open' }; }
+      S.summary = out.summary;
+      if (out.ok) { S.status = 'done'; render(); continue; }
+      S.status = run.stopping || ['stopped', 'cancelled', 'closed'].includes(out.summary) ? 'stop' : 'fail';
+      break;
+    }
+    run.states.forEach((x) => { if (x.status === 'pending') x.status = 'skip'; });
+    run.over = true;
+    render();
+  }
+
+  function stopChain() {
+    const run = st.run;
+    if (!run || run.over) return;
+    run.stopping = true;
+    if (run.cancelWait) run.cancelWait();
+    call('stop_step').catch(() => {});
+    render();
+  }
+
+  function runView() {
+    const T = t(), run = st.run;
+    if (!run) { st.view = 'list'; return listView(); }
+    const parts = [el('div', { class: 'head' }, btn(T.back, '', () => go('list')), el('h2', { class: 'grow', text: run.chain.name }),
+      run.over ? btn(T.closeRun, '', () => { st.run = null; st.filter = 'chains'; go('list'); }) : btn(T.stopChain, 'ink big', stopChain, { disabled: run.stopping }))];
+    run.chain.steps.forEach((s, k) => {
+      const S = run.states[k];
+      if (k) parts.push(el('div', { class: 'arrow', 'aria-hidden': 'true', text: '↓' }));
+      let right;
+      if (S.status === 'now') {
+        right = S.total
+          ? el('span', {}, el('b', { 'data-left': String(k), text: clockText(S.total - (Date.now() - S.startedAt)) }), ' ', el('span', { class: 'k', text: T.of2 + ' ' + clockText(S.total) }))
+          : el('span', { class: 'k', text: s.tool === 'cleaner' ? T.nowCleaner : T.nowWork });
+      } else right = el('span', { class: S.status === 'fail' ? 'err' : 'k', text: outcomeText(S) });
+      const mark = S.status === 'done' ? '✓' : S.status === 'fail' ? '✕' : S.status === 'stop' ? '■' : String(k + 1);
+      parts.push(el('div', { class: 'step st-' + S.status },
+        el('div', { class: 'sh' }, el('span', { class: 'num', text: mark }), stepIcon(s), el('b', { class: 'grow', text: stepLabel(s) }), right),
+        S.status === 'now' && S.total ? el('div', { class: 'prog' }, el('i', { 'data-run': String(k) })) : null));
+    });
+    if (run.over) {
+      const ok = run.states.every((x) => x.status === 'done');
+      parts.push(el('div', { class: 'note info' }, el('p', {}, el('b', { text: ok ? T.chainDone : T.chainStopped }))));
+    } else parts.push(el('div', { class: 'note' }, el('p', { class: 'small', text: T.runNote })));
+    return parts;
+  }
+
+  // The running step's clock, every second, without redrawing the page.
+  setInterval(() => {
+    const run = st.run;
+    if (!run || run.over || st.view !== 'run') return;
+    run.states.forEach((S, k) => {
+      if (S.status !== 'now' || !S.total) return;
+      const left = S.total - (Date.now() - S.startedAt);
+      document.querySelectorAll(`[data-left="${k}"]`).forEach((b) => { b.textContent = clockText(left); });
+      document.querySelectorAll(`[data-run="${k}"]`).forEach((b) => { b.style.width = Math.min(100, Math.max(0, 100 * (1 - left / S.total))).toFixed(1) + '%'; });
+    });
+  }, 1000);
+
   function paintProgress() {
     for (const [id, p] of Object.entries(st.progress)) {
       const pct = Math.floor((100 * p.done) / Math.max(1, p.total));
@@ -440,7 +756,7 @@
     $('toSettings').hidden = st.view === 'settings';
     $('sub').textContent = T.sub(tools().length || 20);
     const focusSearch = document.activeElement && document.activeElement.classList.contains('search');
-    const v = st.view === 'settings' ? settingsView() : st.view.startsWith('tool:') ? toolView(st.view.slice(5)) : listView();
+    const v = st.view === 'settings' ? settingsView() : st.view === 'edit' ? editView() : st.view === 'run' ? runView() : st.view.startsWith('tool:') ? toolView(st.view.slice(5)) : listView();
     $('view').replaceChildren(...v.filter(Boolean));
     if (focusSearch) { const s = document.querySelector('.search'); if (s) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } }
     paintProgress();
@@ -463,6 +779,7 @@
       }
     } catch (e) { /* defaults */ }
     try { const c = await call('cached_catalog'); if (c) useCatalog(c); } catch (e) { /* none */ }
+    await loadChains();
     await refreshState();
     st.loading = st.settings.checkOnStart;
     render();

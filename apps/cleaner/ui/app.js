@@ -4,7 +4,7 @@
     en: {
       title: 'Junk cleaner', other: 'ΕΛ', canFree: 'You can free up', scanning: 'Checking…',
       clean: (s) => 'Clean selected (' + s + ')', nothing: 'Nothing selected', sure: (s) => 'Delete ' + s + ' for good?',
-      no: 'No', yes: 'Yes, delete', cleaning: 'Cleaning…', freed: (s) => 'Freed ' + s, again: 'Check again',
+      no: 'No', yes: 'Yes, delete', go: (s) => 'Clean and continue (' + s + ')', goNothing: 'Nothing to clean, continue', skip: 'Skip', cleaning: 'Cleaning…', freed: (s) => 'Freed ' + s, again: 'Check again',
       skipped: (n) => n + ' skipped (in use)', failed: 'The cleaning stopped part-way; nothing else was deleted. Close open programs and press Check again.',
       cats: {
         temp: ['Temporary files', 'Older than 1 day'],
@@ -33,7 +33,7 @@
     el: {
       title: 'Καθαρισμός άχρηστων', other: 'EN', canFree: 'Μπορείς να ελευθερώσεις', scanning: 'Έλεγχος…',
       clean: (s) => 'Καθάρισε τα επιλεγμένα (' + s + ')', nothing: 'Δεν επέλεξες τίποτα', sure: (s) => 'Οριστική διαγραφή ' + s + ';',
-      no: 'Όχι', yes: 'Ναι, διαγραφή', cleaning: 'Καθαρισμός…', freed: (s) => 'Ελευθερώθηκαν ' + s, again: 'Νέος έλεγχος',
+      no: 'Όχι', yes: 'Ναι, διαγραφή', go: (s) => 'Καθάρισε και συνέχισε (' + s + ')', goNothing: 'Τίποτα για καθάρισμα, συνέχεια', skip: 'Παράλειψη', cleaning: 'Καθαρισμός…', freed: (s) => 'Ελευθερώθηκαν ' + s, again: 'Νέος έλεγχος',
       skipped: (n) => n + ' παραλείφθηκαν (σε χρήση)', failed: 'Το καθάρισμα σταμάτησε στη μέση· δεν διαγράφηκε τίποτα άλλο. Κλείσε τα ανοιχτά προγράμματα και πάτα Νέος έλεγχος.',
       cats: {
         temp: ['Προσωρινά αρχεία', 'Παλιότερα από 1 μέρα'],
@@ -91,7 +91,8 @@
     on: new Set(DEFAULT_ON), os: '', found: [], busy: true, phase: 'pick', result: null,
     last: null, // { at: ms, bytes, total } of the last clean, kept in the settings file
     disk: null, // [free, total] bytes of the home disk
-    why: new Set() // categories whose ⓘ explanation is open
+    why: new Set(), // categories whose ⓘ explanation is open
+    chain: null // the Hub step this window runs, if any: it waits here for the person's OK
   };
   const t = () => TEXT[st.lang];
 
@@ -214,8 +215,11 @@
     paintSpace(scanning);
     paintList();
     const n = chosen().length;
-    $('cleanBtn').textContent = st.phase === 'cleaning' ? T.cleaning : (n ? T.clean(size(chosenBytes())) : T.nothing);
-    $('cleanBtn').disabled = st.busy || n === 0;
+    $('cleanBtn').textContent = st.phase === 'cleaning' ? T.cleaning : st.chain ? (n ? T.go(size(chosenBytes())) : T.goNothing) : (n ? T.clean(size(chosenBytes())) : T.nothing);
+    $('cleanBtn').disabled = st.busy || (n === 0 && !st.chain);
+    $('skipBtn').hidden = !st.chain || st.phase === 'cleaning';
+    $('skipBtn').disabled = st.busy;
+    $('skipBtn').textContent = T.skip;
     $('cleanBtn').hidden = st.phase === 'confirm';
     $('confirm').hidden = st.phase !== 'confirm';
     $('sure').textContent = T.sure(size(chosenBytes()));
@@ -240,7 +244,8 @@
   function scan() {
     st.busy = true; st.phase = 'pick'; $('error').hidden = true;
     paint();
-    return Promise.all([call('scan', { ids: IDS }).then((found) => { st.found = found; }), readSpace()]).catch(showError)
+    return Promise.all([call('scan', { ids: IDS }).then((found) => { st.found = found; }), readSpace()])
+      .catch(() => { showError(); if (st.chain) window.SoffittaChain.fail('scan failed'); })
       .finally(() => { st.busy = false; paint(); });
   }
 
@@ -253,17 +258,35 @@
       st.last = { at: Date.now(), bytes: st.result.bytes, total: (st.last ? st.last.total : 0) + st.result.bytes };
       save();
       st.phase = 'done';
-    }).catch(() => { st.phase = 'pick'; showError(); })
+      if (st.chain) window.SoffittaChain.done('bytes:' + st.result.bytes);
+    }).catch(() => { st.phase = 'pick'; showError(); if (st.chain) window.SoffittaChain.fail('clean failed'); })
       .finally(() => { st.busy = false; paint(); if (st.phase === 'done') $('again').focus(); });
   }
 
   $('lang').addEventListener('click', () => { st.lang = st.lang === 'el' ? 'en' : 'el'; save(); paint(); });
-  $('cleanBtn').addEventListener('click', () => { st.phase = 'confirm'; paint(); $('no').focus(); });
+  // In a chain the list itself is the preview and this press is the OK: it deletes only what is ticked.
+  $('cleanBtn').addEventListener('click', () => {
+    if (!st.chain) { st.phase = 'confirm'; paint(); $('no').focus(); return; }
+    if (chosen().length) clean(); else window.SoffittaChain.done('bytes:0');
+  });
+  $('skipBtn').addEventListener('click', () => { if (st.chain) window.SoffittaChain.done('skipped'); });
   $('no').addEventListener('click', () => { st.phase = 'pick'; paint(); $('cleanBtn').focus(); });
   $('yes').addEventListener('click', clean);
   $('again').addEventListener('click', scan);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && st.phase === 'confirm') { st.phase = 'pick'; paint(); } });
 
-  Promise.all([load(), call('platform').then((os) => { st.os = os || ''; }).catch(() => {})]).then(scan);
+  // A step of a Hub chain: {ids}. Ticks those categories, checks, and waits for the person:
+  // "Clean and continue", "Skip" or "Stop chain". Nothing is deleted without that press.
+  function useChain(step) {
+    if (!step) return;
+    const ids = Array.isArray(step.params.ids) ? step.params.ids.filter((id) => IDS.includes(id)) : [];
+    st.chain = step;
+    st.on = new Set(ids);
+    $('cleanBtn').removeAttribute('data-main'); // Enter never deletes in a chain: it takes a click
+    window.SoffittaChain.bar(step);
+  }
+
+  Promise.all([load(), call('platform').then((os) => { st.os = os || ''; }).catch(() => {})])
+    .then(() => window.SoffittaChain.get()).then(useChain).then(scan);
   paint();
 }

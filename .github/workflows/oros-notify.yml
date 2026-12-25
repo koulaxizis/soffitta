@@ -1,0 +1,96 @@
+name: orOS notices
+
+# Sends short notices to orOS (tools/oros_notify.py): a new issue, the releases of a round, and
+# a tool workflow that failed on main. The address is the repo secret OROS_WEBHOOK_URL; without
+# it every step that would send only says so and the run stays green. Nothing is sent from pull
+# requests. A round is every tool workflow run of one commit: its notices go out once, after its
+# last run has finished, as one release summary (not one call per tool) and one failure notice.
+# Releases are made with the built-in token, which starts no "release" workflow, so this listens
+# to the tool workflows themselves (workflow_run), like catalog.yml. A new tool's workflow name
+# goes in the list below. What a round sent is kept as an Actions cache per commit, so a re-run
+# (for example a late Mac build) sends nothing twice. It changes nothing in the repo.
+on:
+  issues:
+    types: [opened]
+  workflow_run:
+    workflows:
+      - "Auto-clicker"
+      - "Batch rename"
+      - "Break reminder"
+      - "Clean text"
+      - "Clipboard history"
+      - "Colour picker"
+      - "Disk space"
+      - "File check"
+      - "Focus timer"
+      - "Image shrinker"
+      - "Junk cleaner"
+      - "Keep awake"
+      - "PDF tools"
+      - "Password generator"
+      - "QR code"
+      - "Screenshot"
+      - "Secure delete"
+      - "Shutdown timer"
+      - "Simple backup"
+      - "Soffitta Hub"
+      - "System info"
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  # One round at a time per commit; the last run of a round decides. Issues never wait.
+  group: oros-notify-${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  issue:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/oros_notify.py
+          sparse-checkout-cone-mode: false
+      - name: Write the message
+        run: python3 tools/oros_notify.py issue
+      - name: Send to orOS
+        env:
+          OROS_WEBHOOK_URL: ${{ secrets.OROS_WEBHOOK_URL }}
+        run: python3 tools/oros_notify.py send oros-out/issue.json
+
+  round:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            tools/oros_notify.py
+            .github/workflows
+          sparse-checkout-cone-mode: false
+      - name: What this round sent already
+        uses: actions/cache/restore@v4
+        with:
+          path: oros-state
+          key: oros-state-${{ github.event.workflow_run.head_sha }}-${{ github.run_id }}
+          restore-keys: oros-state-${{ github.event.workflow_run.head_sha }}-
+      - name: Send the round's notices when it has finished
+        id: round
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OROS_WEBHOOK_URL: ${{ secrets.OROS_WEBHOOK_URL }}
+        run: python3 tools/oros_notify.py round
+      - name: Remember what was sent
+        if: always() && steps.round.outputs.changed == '1'
+        uses: actions/cache/save@v4
+        with:
+          path: oros-state
+          key: oros-state-${{ github.event.workflow_run.head_sha }}-${{ github.run_id }}-${{ github.run_attempt }}

@@ -1,6 +1,6 @@
 [package]
 name = "soffitta-awake"
-version = "1.3.1"
+version = "1.4.0"
 description = "Soffitta Keep awake"
 authors = ["Christos Koulaxizis"]
 license = "MIT"

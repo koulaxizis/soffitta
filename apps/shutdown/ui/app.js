@@ -39,6 +39,7 @@
     minutes: 30,
     mode: 'min', at: '23:30', // 'min' = in N minutes, 'at' = at a clock time
     endsAt: 0, total: 1, timer: null, warned: false,
+    chain: null, powering: false, // chain: the Hub step this window runs, if any
     wake: false, wakeAt: '07:00', // "Wake at…", only with Sleep
     support: null, // 'yes' | 'admin' | 'no', from the computer
     armed: 0, // the wake time that is set, in ms; 0 = none
@@ -132,7 +133,8 @@
     return d.getTime();
   }
 
-  const wakeWanted = () => st.act === 'sleep' && st.wake && st.support !== 'no';
+  // A Hub chain step runs without a wake: it says nothing about one.
+  const wakeWanted = () => !st.chain && st.act === 'sleep' && st.wake && st.support !== 'no';
 
   function paintRun() {
     const T = t();
@@ -209,6 +211,7 @@
     clearInterval(st.timer);
     call('release_front').catch(() => {});
     st.timer = null;
+    if (st.chain && !st.powering) { window.SoffittaChain.fail('cancelled'); return; }
     $('run').hidden = true;
     $('setup').hidden = false;
     $('start').focus();
@@ -225,12 +228,17 @@
     if (ms <= 0) {
       const act = st.act;
       const armed = st.armed;
+      st.powering = true;
       stop();
       if (armed) waitForWake(armed);
-      call('power', { action: act }).catch(() => {
-        fail(t().failed);
-        if (armed) { clearInterval(st.waiting); st.waiting = null; st.armed = 0; call('wake_disarm').catch(() => {}); }
-      });
+      call('power', { action: act })
+        .then(() => { if (st.chain) window.SoffittaChain.done(TEXT.en.acts[act]); })
+        .catch(() => {
+          fail(t().failed);
+          if (armed) { clearInterval(st.waiting); st.waiting = null; st.armed = 0; call('wake_disarm').catch(() => {}); }
+          if (st.chain) window.SoffittaChain.fail('power command failed');
+        })
+        .then(() => { st.powering = false; });
       return;
     }
     paintRun();
@@ -282,8 +290,25 @@
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && st.timer) cancel(); });
 
+  // A step of a Hub chain: {action, minutes}. The countdown starts at once and can be cancelled
+  // as always; cancelling stops the whole chain.
+  function runChain(step) {
+    const p = step.params;
+    if (!TEXT.en.acts[p.action] || !Number.isInteger(p.minutes) || p.minutes < 1 || p.minutes > 600) {
+      window.SoffittaChain.fail('bad step');
+      return;
+    }
+    st.chain = step;
+    st.act = p.action;
+    st.minutes = p.minutes;
+    st.mode = 'min';
+    window.SoffittaChain.bar(step);
+    paint();
+    start();
+  }
+
   paint();
-  load().then(paint);
+  load().then(paint).then(() => window.SoffittaChain.get()).then((step) => { if (step) runChain(step); });
   setInterval(() => { if (!$('setup').hidden) paintWake(); }, 15000); // keep "today/tomorrow" true
   call('wake_support').then((v) => { if (v === 'yes' || v === 'admin' || v === 'no') { st.support = v; paint(); } }).catch(() => {});
 }
