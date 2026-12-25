@@ -143,7 +143,7 @@ pub fn setup(app: &tauri::AppHandle, settings: Option<PathBuf>) {
 
     // The page's own background, light or dark, under it from the start.
     let dark = matches!(w.theme(), Ok(tauri::Theme::Dark));
-    let bg = if dark { tauri::window::Color(10, 18, 48, 255) } else { tauri::window::Color(255, 255, 255, 255) };
+    let bg = if dark { tauri::window::Color(26, 33, 48, 255) } else { tauri::window::Color(255, 255, 255, 255) };
     let _ = w.set_background_color(Some(bg));
 
     if let Some(g) = geo {

@@ -25,17 +25,23 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            name: linux-x86_64
+            name: linux
+            file: linux-x86_64
             target: x86_64-unknown-linux-musl
           - os: ubuntu-24.04-arm
             name: linux-arm64
+            file: linux-arm64
             target: aarch64-unknown-linux-musl
           - os: windows-latest
-            name: windows-x64
+            name: windows
+            file: windows-x64
             target: x86_64-pc-windows-msvc
           - os: macos-latest
-            name: macos-universal
+            name: macos
+            file: macos-universal
             target: aarch64-apple-darwin,x86_64-apple-darwin
+    # "build (cli, macos)": the names tools/retry_mac.py and the release job look for.
+    name: build (cli, ${{ matrix.name }})
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -72,10 +78,10 @@ jobs:
           mkdir -p pack ../../dist
           cp target/${{ matrix.target }}/release/soffitta pack/
           tests/smoke.sh ./pack/soffitta
-          tar -czf "../../dist/Soffitta-CLI-${VERSION}-${{ matrix.name }}.tar.gz" -C pack soffitta
+          tar -czf "../../dist/Soffitta-CLI-${VERSION}-${{ matrix.file }}.tar.gz" -C pack soffitta
 
       - name: Build (Windows)
-        if: matrix.name == 'windows-x64'
+        if: matrix.name == 'windows'
         env:
           # No Visual C++ runtime needed on the other computer.
           RUSTFLAGS: -C target-feature=+crt-static
@@ -87,7 +93,7 @@ jobs:
           cd pack && 7z a -tzip "../../../dist/Soffitta-CLI-${VERSION}-windows-x64.zip" soffitta.exe
 
       - name: Build (macOS universal)
-        if: matrix.name == 'macos-universal'
+        if: matrix.name == 'macos'
         run: |
           cargo build --locked --release --target aarch64-apple-darwin
           cargo build --locked --release --target x86_64-apple-darwin
@@ -103,46 +109,83 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # As in app.yml: Windows and both Linux builds must pass. The macOS build may be missing only
+    # when GitHub cancelled it because no Mac was free (it never started a step); then the
+    # release goes out without the Mac file, and a later passing Mac build (a re-run by
+    # mac-retry.yml) adds it to the same release, with SHA256SUMS.txt rewritten.
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: apps/cli/Cargo.toml
-      - name: Version
+      - name: Which builds
         id: v
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="cli-v$(sed -n 's/^version = "\(.*\)"/\1/p' apps/cli/Cargo.toml | head -1)"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "$TAG is already released; nothing to do."
-            echo "new=false" >> "$GITHUB_OUTPUT"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?filter=latest&per_page=100" \
+            --jq '.jobs[] | select(.name | test("build \\(")) | "\(.name)|\(.conclusion)|\(.steps | length)"' > jobs.txt
+          cat jobs.txt
+          state() { grep -F ", $1)|" jobs.txt | head -1 | cut -d'|' -f2; }
+          steps() { grep -F ", $1)|" jobs.txt | head -1 | cut -d'|' -f3; }
+          for os in linux linux-arm64 windows; do
+            if [ "$(state $os)" != success ]; then echo "::error::The $os build did not pass; no release."; exit 1; fi
+          done
+          MAC="$(state macos)"
+          if [ "$MAC" = success ]; then
+            echo "mac=yes" >> "$GITHUB_OUTPUT"
+          elif [ "$MAC" = cancelled ] && [ "$(steps macos)" = 0 ]; then
+            echo "::warning::GitHub had no macOS runner; releasing Windows and Linux now, the Mac file follows."
+            echo "mac=no" >> "$GITHUB_OUTPUT"
           else
-            echo "new=true" >> "$GITHUB_OUTPUT"
+            echo "::error::The macOS build did not pass ($MAC); no release."; exit 1
+          fi
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > have.txt 2>/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/download-artifact@v4
-        if: steps.v.outputs.new == 'true'
         with:
           pattern: cli-*
           path: dist
           merge-multiple: true
-      - name: Checksums
-        if: steps.v.outputs.new == 'true'
-        working-directory: dist
-        run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Release
-        if: steps.v.outputs.new == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.v.outputs.tag }}
+          EXISTS: ${{ steps.v.outputs.exists }}
+          MAC: ${{ steps.v.outputs.mac }}
         run: |
-          gh release create "$TAG" dist/* \
-            --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" \
-            --title "Command line ${TAG##*-v}" \
-            --notes "The soffitta command-line program (shutdown, awake, focus, breaks) for scripts and computers without a desktop. Windows x64 (.zip), Linux x86_64 and arm64 (.tar.gz, static), macOS universal (.zip). No installer, no account, no tracking. Check files with SHA256SUMS.txt."
+          NOTES="The soffitta command-line program (shutdown, awake, focus, breaks) for scripts and computers without a desktop. Windows x64 (.zip), Linux x86_64 and arm64 (.tar.gz, static), macOS universal (.zip). No installer, no account, no tracking. Check files with SHA256SUMS.txt."
+          LATER="$NOTES The macOS file follows as soon as GitHub has a Mac free to build it."
+          cd dist
+          rm -f SHA256SUMS.txt
+          if [ "$EXISTS" != true ]; then
+            sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+            [ "$MAC" = yes ] && N="$NOTES" || N="$LATER"
+            gh release create "$TAG" * --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "Command line ${TAG##*-v}" --notes "$N"
+            exit 0
+          fi
+          # Already released: add only the files it does not have yet (the Mac file).
+          missing=()
+          for f in *; do grep -qxF "$f" ../have.txt || missing+=("$f"); done
+          if [ ${#missing[@]} -eq 0 ]; then echo "$TAG is already released with all its files; nothing to do."; exit 0; fi
+          echo "Adding to $TAG: ${missing[*]}"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern SHA256SUMS.txt --dir ../old
+          cp ../old/SHA256SUMS.txt SHA256SUMS.txt
+          for f in "${missing[@]}"; do sha256sum "$f" >> SHA256SUMS.txt; done
+          cat SHA256SUMS.txt
+          gh release upload "$TAG" "${missing[@]}" --repo "$GITHUB_REPOSITORY"
+          gh release upload "$TAG" SHA256SUMS.txt --clobber --repo "$GITHUB_REPOSITORY"
+          if grep -q -- '-macos-universal\.zip$' SHA256SUMS.txt; then
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes "$NOTES"
+          fi

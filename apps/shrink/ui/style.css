@@ -1,11 +1,11 @@
-/* Soffitta "Cobalt" look: white, cobalt #1f4fd8, ink #0b1a4a; night #0a1230. */
+/* Soffitta "Cobalt" look: white, cobalt #1f4fd8, ink #0b1a4a; night #1a2130 ("steel"). */
 @font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
 @font-face{font-family:"IBM Plex Sans";font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
 @font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-greek-400-normal.woff2) format("woff2");unicode-range:U+0370-03FF}
 @font-face{font-family:"IBM Plex Sans";font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-greek-700-normal.woff2) format("woff2");unicode-range:U+0370-03FF}
 
 :root{color-scheme:light dark;--bg:#fff;--ink:#0b1a4a;--muted:#4a5578;--line:#c9cfe3;--acc:#1f4fd8;--on-acc:#fff;--warn:#f2e94e}
-@media (prefers-color-scheme:dark){:root{--bg:#0a1230;--ink:#eef1fb;--muted:#a8b1d1;--line:#2a3561;--acc:#4a76ff;--on-acc:#fff}}
+@media (prefers-color-scheme:dark){:root{--bg:#1a2130;--ink:#eef1fb;--muted:#a7b0c6;--line:#36415b;--acc:#3f6ae6;--acc-t:#7c9bff;--on-acc:#fff}}
 
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -55,11 +55,11 @@ input[type=number]{width:100%;height:52px;border:2px solid var(--line);border-ra
 .list li{list-style:none;display:grid;grid-template-columns:1fr auto;gap:10px;padding:5px 2px;border-bottom:1px solid var(--line)}
 .list .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .list .s{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.list .s.ok{color:var(--acc);font-weight:700}
+.list .s.ok{color:var(--acc-t,var(--acc));font-weight:700}
 .list .s.bad{color:#b3261e;font-weight:700}
 @media (prefers-color-scheme:dark){.list .s.bad{color:#ff8a80}}
 .row{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px}
-.link{border:0;min-height:32px;padding:0 6px;color:var(--acc);font-weight:700;font-size:14px}
+.link{border:0;min-height:32px;padding:0 6px;color:var(--acc-t,var(--acc));font-weight:700;font-size:14px}
 .chips.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 .seg.three{grid-template-columns:repeat(3,1fr)}
