@@ -1,11 +1,11 @@
 name: App build (shared)
 
-# Shared by every tool's workflow. Builds apps/<app> as portable files for Windows (.exe),
-# Linux (.AppImage) and macOS (.app in a .zip). On a push to main it publishes the GitHub Release
-# "<app>-v<version>" with SHA256SUMS.txt, once per version ("version" in src-tauri/tauri.conf.json).
-# When GitHub has no macOS runner, the release goes out with Windows and Linux and the Mac file is
-# added later (see the release job).
-# Conventions: Cargo package "soffitta-<app>", productName "Soffitta <file>".
+# Shared by every tool's workflow (pull requests and manual runs) and by release-round.yml, which
+# publishes. Builds apps/<app> as portable files for Windows (.exe), Linux (.AppImage) and macOS
+# (.app in a .zip) and keeps them as the artifacts "<app>-<system>". It publishes nothing: releases
+# go out only from release-round.yml, after Chris's Approve, and late Mac files from mac-later.yml.
+# Conventions: Cargo package "soffitta-<app>", productName "Soffitta <file>". The job names
+# "build (<app>, <system>)" are what tools/release_round.py reads; mac-later.yml adds the tag.
 # After each build the downloadable file is opened once on that system (tools/startup_check.py):
 # it must start, show its page and keep running. Nothing is clicked, so nothing shuts down,
 # sleeps or is deleted.
@@ -24,23 +24,28 @@ on:
         description: Release title, e.g. Junk cleaner
         required: true
         type: string
+      ref:
+        description: Tag or commit to build (empty = the commit of the run)
+        required: false
+        type: string
+        default: ""
+      systems:
+        description: JSON list of the systems to build
+        required: false
+        type: string
+        default: '["linux", "windows", "macos"]'
 
 permissions:
   contents: read
 
 jobs:
   build:
+    name: build (${{ inputs.app }}, ${{ matrix.name }})${{ inputs.ref != '' && format(' {0}', inputs.ref) || '' }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-22.04
-            name: linux
-          - os: windows-latest
-            name: windows
-          - os: macos-latest
-            name: macos
-    runs-on: ${{ matrix.os }}
+        name: ${{ fromJSON(inputs.systems) }}
+    runs-on: ${{ matrix.name == 'linux' && 'ubuntu-22.04' || matrix.name == 'windows' && 'windows-latest' || 'macos-latest' }}
     defaults:
       run:
         working-directory: apps/${{ inputs.app }}
@@ -48,19 +53,23 @@ jobs:
       APP: ${{ inputs.app }}
       FILE: ${{ inputs.file }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ inputs.ref }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: apps/${{ inputs.app }}/package-lock.json
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable branch, 2026-12
         with:
+          # Pinned to a commit, the action no longer reads the toolchain from its ref name.
+          toolchain: stable
           targets: ${{ matrix.name == 'macos' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: apps/${{ inputs.app }}/src-tauri
 
@@ -115,94 +124,8 @@ jobs:
         if: matrix.name == 'macos'
         run: python3 ../../tools/startup_check.py ../../dist/*.zip
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: ${{ inputs.app }}-${{ matrix.name }}
           path: dist/*
           if-no-files-found: error
-
-  release:
-    # Runs when the builds are done, also when one of them did not succeed (but not when the
-    # whole run was cancelled). "Which builds" decides: Windows and Linux must have passed. The
-    # macOS build may be missing only when GitHub cancelled it because no macOS runner was free
-    # (the job never started). Then the release goes out without the Mac file, and a later
-    # passing Mac build (a re-run, or the next run of this version) adds it to the same release,
-    # with SHA256SUMS.txt rewritten.
-    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: apps/${{ inputs.app }}/src-tauri/tauri.conf.json
-      - name: Which builds
-        id: v
-        env:
-          GH_TOKEN: ${{ github.token }}
-          APP: ${{ inputs.app }}
-        run: |
-          TAG="${APP}-v$(node -p "require('./apps/${APP}/src-tauri/tauri.conf.json').version")"
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?filter=latest&per_page=100" \
-            --jq '.jobs[] | select(.name | test("build \\(")) | "\(.name)|\(.conclusion)|\(.steps | length)"' > jobs.txt
-          cat jobs.txt
-          state() { grep -F ", $1)|" jobs.txt | head -1 | cut -d'|' -f2; }
-          steps() { grep -F ", $1)|" jobs.txt | head -1 | cut -d'|' -f3; }
-          for os in linux windows; do
-            if [ "$(state $os)" != success ]; then echo "::error::The $os build did not pass; no release."; exit 1; fi
-          done
-          MAC="$(state macos)"
-          if [ "$MAC" = success ]; then
-            echo "mac=yes" >> "$GITHUB_OUTPUT"
-          elif [ "$MAC" = cancelled ] && [ "$(steps macos)" = 0 ]; then
-            echo "::warning::GitHub had no macOS runner; releasing Windows and Linux now, the Mac file follows."
-            echo "mac=no" >> "$GITHUB_OUTPUT"
-          else
-            echo "::error::The macOS build did not pass ($MAC); no release."; exit 1
-          fi
-          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > have.txt 2>/dev/null; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: ${{ inputs.app }}-*
-          path: dist
-          merge-multiple: true
-      - name: Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.v.outputs.tag }}
-          TITLE: ${{ inputs.title }}
-          EXISTS: ${{ steps.v.outputs.exists }}
-          MAC: ${{ steps.v.outputs.mac }}
-        run: |
-          NOTES="Portable builds: Windows .exe, Linux .AppImage, macOS .app (zip). No installer, no account, no tracking. Check files with SHA256SUMS.txt."
-          LATER="$NOTES The macOS file follows as soon as GitHub has a Mac free to build it; until then, the previous release has it."
-          cd dist
-          rm -f SHA256SUMS.txt
-          if [ "$EXISTS" != true ]; then
-            sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
-            [ "$MAC" = yes ] && N="$NOTES" || N="$LATER"
-            gh release create "$TAG" * --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --title "$TITLE ${TAG##*-v}" --notes "$N"
-            exit 0
-          fi
-          # Already released: add only the files it does not have yet (the Mac file).
-          missing=()
-          for f in *; do grep -qxF "$f" ../have.txt || missing+=("$f"); done
-          if [ ${#missing[@]} -eq 0 ]; then echo "$TAG is already released with all its files; nothing to do."; exit 0; fi
-          echo "Adding to $TAG: ${missing[*]}"
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern SHA256SUMS.txt --dir ../old
-          cp ../old/SHA256SUMS.txt SHA256SUMS.txt
-          for f in "${missing[@]}"; do sha256sum "$f" >> SHA256SUMS.txt; done
-          cat SHA256SUMS.txt
-          gh release upload "$TAG" "${missing[@]}" --repo "$GITHUB_REPOSITORY"
-          gh release upload "$TAG" SHA256SUMS.txt --clobber --repo "$GITHUB_REPOSITORY"
-          if grep -q -- '-macos-universal\.zip$' SHA256SUMS.txt; then
-            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes "$NOTES"
-          fi

@@ -1,0 +1,172 @@
+name: Release round
+
+# Releases with one Approve (design approved by Chris on 2026-12-25; model: Waymark's
+# release-oneclick.yml). Merging a new version publishes nothing by itself.
+#
+# 1. On a push to main, "plan" finds every tool whose version (apps/<app>/src-tauri/
+#    tauri.conf.json) has no tag "<app>-v<version>" yet. None: the round ends there.
+# 2. "build" builds all of them at once with app.yml (Windows, Linux, macOS, tests and the
+#    start-up check).
+# 3. "decide" writes on the run page what will be published and what stays out, and why. Windows
+#    and Linux must pass; a Mac build GitHub cancelled for lack of a Mac lets the tool out
+#    without its Mac file (mac-later.yml adds it later, no second Approve). One failed tool never
+#    holds back the others: it simply waits for the next round.
+# 4. "publish" waits in the "release" environment, whose required reviewer is koulaxizis. His
+#    Approve is the yes; Reject, or no answer within 30 days, publishes nothing. It refuses to
+#    publish when the environment has no such reviewer or the Approve is not his, and never
+#    overwrites a tag or release that exists. Claude never approves.
+# 5. After it: "Hub catalog" (catalog.yml) moves the site's links, then "Download check" runs, and
+#    "orOS notices" announces the releases.
+#
+# A newer round replaces one that still waits (cancel-in-progress) and holds everything not yet
+# released, so there is always one Approve to give. A pull request that touches this release
+# machinery, and a manual run (dry run unless unticked), build only.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/**"
+      - ".github/workflows/app.yml"
+      - ".github/workflows/release-round.yml"
+      - "tools/release_round.py"
+  pull_request:
+    paths:
+      - ".github/workflows/app.yml"
+      - ".github/workflows/release-round.yml"
+      - ".github/workflows/mac-later.yml"
+      - "tools/release_round.py"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build only, publish nothing
+        type: boolean
+        default: true
+      tools:
+        description: Only these tools, comma separated (e.g. check,qr); empty = every new version
+        type: string
+        default: ""
+
+concurrency:
+  group: release-round-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tools: ${{ steps.plan.outputs.tools }}
+      count: ${{ steps.plan.outputs.count }}
+      publish: ${{ steps.plan.outputs.publish }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Tests of the release scripts
+        run: |
+          python3 tools/test_release_round.py
+          python3 tools/test_oros_notify.py
+      - name: Which tools have a new version
+        id: plan
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          TOOLS: ${{ inputs.tools }}
+        run: python3 tools/release_round.py plan
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: steps.plan.outputs.count != '0'
+        with:
+          name: round-plan
+          path: round-plan.json
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    name: ${{ matrix.tool.app }}
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: ${{ fromJSON(needs.plan.outputs.tools) }}
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: read
+    with:
+      app: ${{ matrix.tool.app }}
+      file: ${{ matrix.tool.file }}
+      title: ${{ matrix.tool.title }}
+
+  decide:
+    needs: [plan, build]
+    if: ${{ !cancelled() && needs.plan.outputs.count != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      publish_tools: ${{ steps.decide.outputs.publish_tools }}
+      publish_count: ${{ steps.decide.outputs.publish_count }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: round-plan
+          path: .
+      - name: What goes out
+        id: decide
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PUBLISH: ${{ needs.plan.outputs.publish }}
+        run: python3 tools/release_round.py decide
+      - name: Tell orOS that the round waits for the Approve
+        if: needs.plan.outputs.publish == 'true' && steps.decide.outputs.publish_count != '0'
+        env:
+          OROS_WEBHOOK_URL: ${{ secrets.OROS_WEBHOOK_URL }}
+          NAMES: ${{ steps.decide.outputs.names }}
+        run: |
+          python3 tools/oros_notify.py approve
+          python3 tools/oros_notify.py send oros-out/approve.json
+
+  publish:
+    needs: [plan, decide]
+    if: ${{ !cancelled() && needs.plan.outputs.publish == 'true' && needs.decide.outputs.publish_count != '0' && needs.decide.outputs.publish_count != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Chris's Approve: the "release" environment (Settings → Environments) has koulaxizis as its
+    # required reviewer and allows only main.
+    environment:
+      name: release
+      url: ${{ github.server_url }}/${{ github.repository }}/releases
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Check that Chris approved this run
+        # If the "release" environment were missing or lost its reviewer, GitHub would run this
+        # job without asking: refuse instead.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          reviewers="$(gh api "repos/$GITHUB_REPOSITORY/environments/release" \
+            --jq '[.protection_rules[]? | select(.type == "required_reviewers") | .reviewers[]?.reviewer.login] | join(" ")')"
+          echo "Required reviewers: ${reviewers:-none}"
+          case " $reviewers " in *" koulaxizis "*) ;; *)
+            echo "::error::The release environment has no required reviewer koulaxizis: nothing is published"; exit 1 ;;
+          esac
+          approved="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" \
+            --jq '[.[] | select(.state == "approved" and any(.environments[]; .name == "release")) | .user.login] | join(" ")')"
+          echo "Approved by: ${approved:-nobody}"
+          case " $approved " in *" koulaxizis "*) ;; *)
+            echo "::error::No Approve from koulaxizis on this run: nothing is published"; exit 1 ;;
+          esac
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          path: dist
+      - name: Publish the releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH_TOOLS: ${{ needs.decide.outputs.publish_tools }}
+          DIST: dist
+        run: python3 tools/release_round.py publish

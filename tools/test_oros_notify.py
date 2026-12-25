@@ -124,6 +124,16 @@ class Send(unittest.TestCase):
         with open(self.file, "wb") as fh:
             fh.write(n.failure_message([("A", "https://example.invalid/1")]))
 
+    def test_approve_notice(self):
+        data = json.loads(n.approve_message("Shutdown timer 1.5.0, Keep awake 1.3.2",
+                                            "https://github.com/koulaxizis/soffitta/actions/runs/7"))
+        self.assertEqual(data["event"], "approve")
+        self.assertTrue(data["text"].startswith("[Soffitta] Περιμένει Approve: Shutdown timer 1.5.0"))
+        self.assertTrue(data["text"].endswith("/actions/runs/7"))
+
+    def test_round_is_the_release_round(self):
+        self.assertEqual(n.tool_workflow_paths(), {".github/workflows/release-round.yml"})
+
     def test_no_address_skips_quietly(self):
         os.environ.pop("OROS_WEBHOOK_URL", None)
         self.assertEqual(n.send(self.file), 0)

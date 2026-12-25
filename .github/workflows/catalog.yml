@@ -4,34 +4,15 @@ name: Hub catalog
 # homepage cards, the apps' changelogs and the published releases, then points the site's
 # versions and download links (index.html, llms.txt, README.md) at the newest published
 # releases (tools/sync_site_versions.py): a tool's buttons only move once its new release
-# exists. Runs after every tool workflow on main (that is when a new release can appear), on
-# changes to its sources, every six hours, and by hand. A new tool's workflow name goes in the
-# list below. Then it writes the homepage's «What's new» from the published changelogs
-# (tools/build_news.py) and the Greek homepage el/index.html from index.html (tools/build_el.py).
+# exists. Runs after every "Release round" (releases go out only there, after the Approve) and
+# "Mac file later" run on main, on changes to its sources, every six hours, and by hand. Then it
+# writes the homepage's «What's new» from the published changelogs (tools/build_news.py) and the
+# Greek homepage el/index.html from index.html (tools/build_el.py).
 on:
   workflow_run:
     workflows:
-      - "Keep awake"
-      - "Simple backup"
-      - "Break reminder"
-      - "File check"
-      - "Junk cleaner"
-      - "Auto-clicker"
-      - "Clipboard history"
-      - "Colour picker"
-      - "Focus timer"
-      - "Password generator"
-      - "PDF tools"
-      - "QR code"
-      - "Batch rename"
-      - "Secure delete"
-      - "Image shrinker"
-      - "Shutdown timer"
-      - "Screenshot"
-      - "Disk space"
-      - "System info"
-      - "Clean text"
-      - "Soffitta Hub"
+      - "Release round"
+      - "Mac file later"
     types: [completed]
     branches: [main]
   push:
@@ -53,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: main
       - name: Build catalog.json
