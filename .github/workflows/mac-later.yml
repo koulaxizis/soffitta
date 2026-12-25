@@ -6,11 +6,17 @@ name: Mac file later
 # check, and is added with SHA256SUMS.txt rewritten. A release not made by an approved round (its
 # notes lack "Approved in release round") is left alone. At most 3 tools per run, releases of the
 # last 14 days, and a tag whose Mac build failed twice here is not tried again (a code problem).
-# Every 4 hours, and by hand.
+# Every 4 hours, and by hand. A manual run with "tag" completes that one release only, for a
+# release Chris said yes to by name (for example shutdown-v1.4.0, approved on 2026-12-25).
 on:
   schedule:
     - cron: "23 */4 * * *"
   workflow_dispatch:
+    inputs:
+      tag:
+        description: One release tag to complete even if no round made it (only with Chris's own yes)
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -35,6 +41,7 @@ jobs:
         id: find
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          ONLY_TAG: ${{ inputs.tag }}
         run: python3 tools/release_round.py mac-find
 
   build:

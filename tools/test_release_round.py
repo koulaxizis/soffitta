@@ -187,6 +187,13 @@ class MacLater(unittest.TestCase):
                                 [job("check / build (check, macos)", "failure")]])
         self.assertEqual(fails, {"shutdown-v1.5.0": 1})
 
+    def test_one_tag_by_hand(self):
+        rels = [self.rel("shutdown-v1.4.0", when="2026-11-01T10:00:00Z", body="Portable builds."),
+                self.rel("awake-v1.3.2")]
+        found = r.mac_find(TOOLS, rels, {"shutdown-v1.4.0": 5}, NOW, only_tag="shutdown-v1.4.0")
+        self.assertEqual([t["tag"] for t in found], ["shutdown-v1.4.0"])
+        self.assertEqual(r.mac_find(TOOLS, rels, {}, NOW, only_tag="nope-v1.0.0"), [])
+
     def test_at_most_three(self):
         tools = [{"app": f"t{i}", "file": "T", "title": "T"} for i in range(5)]
         rels = [self.rel(f"t{i}-v1.0.0") for i in range(5)]

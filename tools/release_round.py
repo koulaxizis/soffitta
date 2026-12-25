@@ -26,7 +26,8 @@ Modes (first argument):
             the others; the step fails at the end if any tool failed.
   mac-find  The releases made by an approved round (their notes carry MARK) of the last MAC_DAYS days (default 14) that still lack their Mac file,
             newest per tool, at most MAC_MAX (default 3). A tag whose Mac build already failed
-            MAC_FAILS times (default 2) in mac-later.yml is left alone. Output tools (JSON).
+            MAC_FAILS times (default 2) in mac-later.yml is left alone. ONLY_TAG (manual run) takes
+            that one release only, for a release Chris said yes to by name. Output tools (JSON).
   mac-add   Adds each built Mac file of MAC_TOOLS to its release and rewrites SHA256SUMS.txt.
             Never replaces a file the release has.
 
@@ -407,7 +408,11 @@ def mac_failures(runs_jobs):
     return out
 
 
-def mac_find(tools, releases, fails, now, days=14, max_fails=2, max_n=3):
+def mac_find(tools, releases, fails, now, days=14, max_fails=2, max_n=3, only_tag=""):
+    """only_tag: a manual run for one release Chris said yes to by name; no MARK or age needed."""
+    if only_tag:
+        releases = [r for r in releases if r.get("tag_name") == only_tag]
+        days, max_fails = 3650, 10 ** 6
     since = now - datetime.timedelta(days=days)
     by_app = {t["app"]: t for t in tools}
     newest = {}
@@ -425,7 +430,7 @@ def mac_find(tools, releases, fails, now, days=14, max_fails=2, max_n=3):
         names = [a.get("name", "") for a in r.get("assets") or []]
         if any(n.endswith(MAC_SUFFIX) for n in names):
             continue
-        if MARK not in (r.get("body") or ""):
+        if MARK not in (r.get("body") or "") and not only_tag:
             continue  # not published by an approved round: its Mac file needs Chris's own yes
         if parse_time(r["published_at"]) < since or fails.get(r["tag_name"], 0) >= max_fails:
             continue
@@ -441,7 +446,7 @@ def mac_find_mode():
     fails = mac_failures(pages(f"repos/{REPO}/actions/runs/{r['id']}/jobs", "jobs", limit=1) for r in runs)
     found = mac_find(tools, releases, fails, datetime.datetime.now(datetime.timezone.utc),
                      int(os.environ.get("MAC_DAYS", "14")), int(os.environ.get("MAC_FAILS", "2")),
-                     int(os.environ.get("MAC_MAX", "3")))
+                     int(os.environ.get("MAC_MAX", "3")), os.environ.get("ONLY_TAG", "").strip())
     output(tools=json.dumps(found), count=len(found))
     summary("Releases χωρίς αρχείο Mac: " + (", ".join(t["tag"] for t in found) or "κανένα"))
     return 0
