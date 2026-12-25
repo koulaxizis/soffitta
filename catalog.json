@@ -13,21 +13,27 @@
     "el": "Κλείνει, επανεκκινεί ή βάζει τον υπολογιστή σε ύπνο σε όσα λεπτά θέλεις. Διαλέγεις λεπτά, πατάς Έναρξη. Ένα λεπτό πριν, το παράθυρο εμφανίζεται για να το ακυρώσεις αν θέλεις."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#1f4fd8\"/><path d=\"M22 22a14 14 0 1 0 20 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M32 14v17\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>",
-   "version": "1.4.0",
+   "version": "1.5.0",
    "date": "2026-12-25",
-   "tag": "shutdown-v1.4.0",
+   "tag": "shutdown-v1.5.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Shutdown-1.4.0-linux-x86_64.AppImage",
+     "name": "Soffitta-Shutdown-1.5.0-linux-x86_64.AppImage",
      "size": 80251384,
-     "sha256": "ba6ce91d151490e4ce58beee27b5f422ddfd5871fa50bb4d20de39ef47c0b818",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.4.0/Soffitta-Shutdown-1.4.0-linux-x86_64.AppImage"
+     "sha256": "f91c7f1b31ec57ad8ee95ccfb6d3b651779cb65bfec21f2e9268577d2d34a05e",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.5.0/Soffitta-Shutdown-1.5.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-Shutdown-1.5.0-macos-universal.zip",
+     "size": 3126318,
+     "sha256": "087fef89b97b1f7e8fc9a989180fee1e09662edcce1ecbdf38cfc7fef68b6cec",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.5.0/Soffitta-Shutdown-1.5.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Shutdown-1.4.0-windows-x64.exe",
-     "size": 3320832,
-     "sha256": "8d09b0397aefa4716b7cce783c3cc2e290a0e5c549ab08a44d90594e7e424166",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.4.0/Soffitta-Shutdown-1.4.0-windows-x64.exe"
+     "name": "Soffitta-Shutdown-1.5.0-windows-x64.exe",
+     "size": 3324416,
+     "sha256": "5092b5d969111fa13b97c6a78e5fdcd190eee1d18160573ed1d0945a8bc353c0",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.5.0/Soffitta-Shutdown-1.5.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -140,17 +146,7 @@
      }
     ]
    },
-   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/shutdown",
-   "earlier": {
-    "macos": {
-     "version": "1.3.0",
-     "tag": "shutdown-v1.3.0",
-     "name": "Soffitta-Shutdown-1.3.0-macos-universal.zip",
-     "size": 3102823,
-     "sha256": "b08744a9c8640d14c83fafdea3bcce3132fee70e97b10760333b6e583e631449",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shutdown-v1.3.0/Soffitta-Shutdown-1.3.0-macos-universal.zip"
-    }
-   }
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/shutdown"
   },
   {
    "id": "cleaner",
@@ -163,27 +159,27 @@
     "el": "Ελευθερώνει χώρο: προσωρινά αρχεία, μικρογραφίες, αναφορές σφαλμάτων, cache και κάδο. Σου δείχνει τι βρήκε και πόσο πιάνει, και σβήνει μόνο ό,τι τσεκάρεις, αφού το επιβεβαιώσεις. Ποτέ τα δικά σου αρχεία."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M610 214 L470 520\" stroke=\"#fff\" stroke-width=\"64\" stroke-linecap=\"round\"/><path d=\"M352 500 L600 600 L540 800 Q420 790 300 730 Q250 700 262 650 Z\" fill=\"#fff\"/><path d=\"M380 700 L345 760 M450 725 L425 790\" stroke=\"#1f4fd8\" stroke-width=\"28\" stroke-linecap=\"round\"/><path d=\"M760 610 l22 54 54 22 -54 22 -22 54 -22 -54 -54 -22 54 -22z\" fill=\"#f2e94e\"/><path d=\"M300 280 l14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z\" fill=\"#f2e94e\"/></svg>",
-   "version": "1.4.0",
+   "version": "1.5.0",
    "date": "2026-12-25",
-   "tag": "cleaner-v1.4.0",
+   "tag": "cleaner-v1.5.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Cleaner-1.4.0-linux-x86_64.AppImage",
-     "size": 80267768,
-     "sha256": "4614f6c7e4d9fbcd4619bab2f2d3258047d60e47382227179cbe28f6dd2ae7f7",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.4.0/Soffitta-Cleaner-1.4.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Cleaner-1.5.0-linux-x86_64.AppImage",
+     "size": 80271864,
+     "sha256": "cb85f6fe1cfa41e0b994f21b59321ec2e3fc9b55c114ed0f6d33dfc873c3eed8",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.5.0/Soffitta-Cleaner-1.5.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Cleaner-1.4.0-macos-universal.zip",
-     "size": 3114642,
-     "sha256": "b540678074ba5bc5a139ddb9aa641b100285393bab8e6315ebc64744e7b896bb",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.4.0/Soffitta-Cleaner-1.4.0-macos-universal.zip"
+     "name": "Soffitta-Cleaner-1.5.0-macos-universal.zip",
+     "size": 3123487,
+     "sha256": "8b9ec40b494242ee8a4ea4b7e6693323a1815a02d9656f082e372e6a11c12842",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.5.0/Soffitta-Cleaner-1.5.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Cleaner-1.4.0-windows-x64.exe",
-     "size": 3363328,
-     "sha256": "674fad0257f501fd9f422ecdbc7e67db76199217330720eec2a6705ad652fb2d",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.4.0/Soffitta-Cleaner-1.4.0-windows-x64.exe"
+     "name": "Soffitta-Cleaner-1.5.0-windows-x64.exe",
+     "size": 3366400,
+     "sha256": "f5d9fe65ffa95134b67a887f94d6eb222abe11a4d22d50046c9e579544b50d25",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/cleaner-v1.5.0/Soffitta-Cleaner-1.5.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -309,27 +305,27 @@
     "el": "Κάνει κλικ για σένα με σταθερό ρυθμό: αριστερό ή δεξί, απλό ή διπλό, μέχρι να το σταματήσεις ή για όσες φορές θέλεις, όπου είναι ο δείκτης ή σε σταθερό σημείο. Το F6 το ξεκινά και το σταματά από παντού."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M380 250 L380 760 L500 640 L590 820 L670 780 L580 610 L740 610 Z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"30\" stroke-linejoin=\"round\"/><path d=\"M250 260 l-70 -50 M300 190 l-30 -80 M230 350 l-85 0\" stroke=\"#f2e94e\" stroke-width=\"44\" stroke-linecap=\"round\"/></svg>",
-   "version": "1.4.0",
+   "version": "1.5.0",
    "date": "2026-12-25",
-   "tag": "clicker-v1.4.0",
+   "tag": "clicker-v1.5.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Clicker-1.4.0-linux-x86_64.AppImage",
-     "size": 80398840,
-     "sha256": "ad865f97b127dacf3833c7d7c05101ab19a890568df1ea04883fb8bcc1e1bf6c",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.4.0/Soffitta-Clicker-1.4.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Clicker-1.5.0-linux-x86_64.AppImage",
+     "size": 80402936,
+     "sha256": "fb23c87a7d4df70639adaec5e5c8d153db34362d9bb3808004372ed9d1a61610",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.5.0/Soffitta-Clicker-1.5.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Clicker-1.4.0-macos-universal.zip",
-     "size": 3149121,
-     "sha256": "a416d823c976a8185fc1d54e1151296aaad609216e248bdede464cf5e8f1dffd",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.4.0/Soffitta-Clicker-1.4.0-macos-universal.zip"
+     "name": "Soffitta-Clicker-1.5.0-macos-universal.zip",
+     "size": 3154869,
+     "sha256": "e0c51781fa1dde671cba08fbd314c798792a2659b2da039573d500fb74379feb",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.5.0/Soffitta-Clicker-1.5.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Clicker-1.4.0-windows-x64.exe",
-     "size": 3408896,
-     "sha256": "0aa91ee22f29896e070dafde350c42cdcdc5fd0fa1f1fdb163898c4f93371ab8",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.4.0/Soffitta-Clicker-1.4.0-windows-x64.exe"
+     "name": "Soffitta-Clicker-1.5.0-windows-x64.exe",
+     "size": 3411968,
+     "sha256": "3234495fd5582c56845882cec149c7c8268721bb01beb06be7eb99f27205324d",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clicker-v1.5.0/Soffitta-Clicker-1.5.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -461,27 +457,27 @@
     "el": "Αντιγράφει τους φακέλους σου σε USB ή δεύτερο δίσκο: είτε ως κανονικό αντίγραφο που προσθέτει μόνο ό,τι άλλαξε, είτε ως zip με ημερομηνία που κρατά τα τελευταία. Επαναφορά με ένα κλικ σε νέο φάκελο. Μπορεί να τρέχει κάθε μέρα σε συγκεκριμένη ώρα."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"250\" y=\"300\" width=\"524\" height=\"440\" rx=\"60\" fill=\"none\" stroke=\"#fff\" stroke-width=\"56\"/><path d=\"M250 420 H774\" stroke=\"#fff\" stroke-width=\"56\"/><path d=\"M512 500 V660 M440 590 L512 662 L584 590\" fill=\"none\" stroke=\"#f2e94e\" stroke-width=\"56\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-   "version": "1.4.0",
+   "version": "1.5.0",
    "date": "2026-12-25",
-   "tag": "backup-v1.4.0",
+   "tag": "backup-v1.5.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Backup-1.4.0-linux-x86_64.AppImage",
-     "size": 80869880,
-     "sha256": "1d7f487d6cfb47ff004ba71c63f2dc4a7ad1045b9a735b0e1955d88cf012a16e",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/backup-v1.4.0/Soffitta-Backup-1.4.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Backup-1.5.0-linux-x86_64.AppImage",
+     "size": 80873976,
+     "sha256": "87a5099cd37a0af4aff1235d88358ecd3f3feef11c1079ab92eda0ef393ad668",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/backup-v1.5.0/Soffitta-Backup-1.5.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Backup-1.4.0-macos-universal.zip",
-     "size": 3595634,
-     "sha256": "e651a39047820c4b4cb874f565112893cf90e2d5bcc6637ffaa1583f06903c31",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/backup-v1.4.0/Soffitta-Backup-1.4.0-macos-universal.zip"
+     "name": "Soffitta-Backup-1.5.0-macos-universal.zip",
+     "size": 3602481,
+     "sha256": "57121ae0808609b146e4d567842e3c9317ffac776705d79f765c4acde50d7b17",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/backup-v1.5.0/Soffitta-Backup-1.5.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Backup-1.4.0-windows-x64.exe",
-     "size": 3865088,
-     "sha256": "8849f36ba186fe74ca1c52a7d5cda39b169d452d8a98fce19a0113040dc0daae",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/backup-v1.4.0/Soffitta-Backup-1.4.0-windows-x64.exe"
+     "name": "Soffitta-Backup-1.5.0-windows-x64.exe",
+     "size": 3867648,
+     "sha256": "a5d10cc04ad7d6435f2ce885a63955d43234c3b08960d57afa17572b876b55d7",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/backup-v1.5.0/Soffitta-Backup-1.5.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -619,27 +615,27 @@
     "el": "Δεν αφήνει τον υπολογιστή να κοιμηθεί, και αν θέλεις ούτε την οθόνη να σβήσει, από 30 λεπτά ως 4 ώρες ή μέχρι να το σταματήσεις. Χρήσιμο για λήψεις, παρουσιάσεις και μεγάλες αντιγραφές. Οι ρυθμίσεις ενέργειας δεν αλλάζουν ποτέ."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M290 430 H690 V600 A200 200 0 0 1 290 600 Z\" fill=\"#fff\"/><path d=\"M690 470 h40 a70 70 0 0 1 0 140 h-50\" fill=\"none\" stroke=\"#fff\" stroke-width=\"44\"/><path d=\"M400 250 q-40 50 0 100 M500 230 q-40 60 0 120 M600 250 q-40 50 0 100\" fill=\"none\" stroke=\"#f2e94e\" stroke-width=\"36\" stroke-linecap=\"round\"/><rect x=\"260\" y=\"790\" width=\"460\" height=\"40\" rx=\"20\" fill=\"#fff\"/></svg>",
-   "version": "1.4.0",
+   "version": "1.5.0",
    "date": "2026-12-25",
-   "tag": "awake-v1.4.0",
+   "tag": "awake-v1.5.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Awake-1.4.0-linux-x86_64.AppImage",
-     "size": 80812536,
-     "sha256": "7792754ca5f9435db245dd27ceac47479b9ee50c0869891db266255389ec6908",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.4.0/Soffitta-Awake-1.4.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Awake-1.5.0-linux-x86_64.AppImage",
+     "size": 80816632,
+     "sha256": "9c241ae57818b4df14825890e6faa97533a6fd7c4f33e02546cd03f45d10fabf",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.5.0/Soffitta-Awake-1.5.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Awake-1.4.0-macos-universal.zip",
-     "size": 3168527,
-     "sha256": "1923da40fc75c5a3bfcc2d51f00e02a53de0ac414866bfeabe11e09f3b59e5ec",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.4.0/Soffitta-Awake-1.4.0-macos-universal.zip"
+     "name": "Soffitta-Awake-1.5.0-macos-universal.zip",
+     "size": 3174727,
+     "sha256": "51c3ba4396e2ba4b932e1d0ae5b01c91a949f1b51e1a72ec8986b70be511036f",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.5.0/Soffitta-Awake-1.5.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Awake-1.4.0-windows-x64.exe",
-     "size": 3416064,
-     "sha256": "c0b938601b159a67733e5a5d4ecf260e3133e389911a97c411c58564db0a19c6",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.4.0/Soffitta-Awake-1.4.0-windows-x64.exe"
+     "name": "Soffitta-Awake-1.5.0-windows-x64.exe",
+     "size": 3420160,
+     "sha256": "a3e0449311ef77e8b7607ac77c7743baace9a14afb27916b32b2f6e6fad7c30a",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/awake-v1.5.0/Soffitta-Awake-1.5.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -773,27 +769,27 @@
     "el": "Σου δείχνει τι γεμίζει έναν φάκελο ή δίσκο: τους μεγαλύτερους φακέλους, τα μεγαλύτερα αρχεία και τα διπλότυπα. Μια χρωματιστή μπάρα δείχνει τα είδη αρχείων. Με ένα κλικ ανοίγει η θέση τους ή πάνε στον Κάδο, αφού επιβεβαιώσεις."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><circle cx=\"512\" cy=\"512\" r=\"270\" fill=\"none\" stroke=\"#fff\" stroke-width=\"70\"/><path d=\"M512 242 A270 270 0 0 1 760 620 L512 512 Z\" fill=\"#f2e94e\"/></svg>",
-   "version": "1.3.0",
-   "date": "2026-12-24",
-   "tag": "space-v1.3.0",
+   "version": "1.4.0",
+   "date": "2026-12-25",
+   "tag": "space-v1.4.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Space-1.3.0-linux-x86_64.AppImage",
+     "name": "Soffitta-Space-1.4.0-linux-x86_64.AppImage",
      "size": 80882168,
-     "sha256": "296ec9e3a50f542fbacf72d3ba163573843ffd9ca6b8165ed4992abdf08939ed",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/space-v1.3.0/Soffitta-Space-1.3.0-linux-x86_64.AppImage"
+     "sha256": "070039d4c285459557ef78be843c8d65fdc45958a7531336711e22013ace59f6",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/space-v1.4.0/Soffitta-Space-1.4.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Space-1.3.0-macos-universal.zip",
-     "size": 3445328,
-     "sha256": "875c6db28a8b6adbf552a67ebdd86fc1cd15f0a54066e13ef766ea5e5d027856",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/space-v1.3.0/Soffitta-Space-1.3.0-macos-universal.zip"
+     "name": "Soffitta-Space-1.4.0-macos-universal.zip",
+     "size": 3450851,
+     "sha256": "1dea8eeb0d2e07190adabf712f400866ab33275a9d4a75577050157288206cd4",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/space-v1.4.0/Soffitta-Space-1.4.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Space-1.3.0-windows-x64.exe",
-     "size": 3660800,
-     "sha256": "08cd412eebcdc4220745df0cbeba3990b991b40a97a1a2fe8b3064ebdb8a80af",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/space-v1.3.0/Soffitta-Space-1.3.0-windows-x64.exe"
+     "name": "Soffitta-Space-1.4.0-windows-x64.exe",
+     "size": 3663872,
+     "sha256": "85ebacc13578a9f708aae82f1d58e70df53357e1c6d6634e40efe0334b63cf39",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/space-v1.4.0/Soffitta-Space-1.4.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -901,27 +897,27 @@
     "el": "Μετονομάζει όλα τα αρχεία ενός φακέλου μαζί: με αρίθμηση, με την ημερομηνία λήψης της φωτογραφίας ή αντικαθιστώντας μια λέξη. Βλέπεις τα νέα ονόματα πριν αλλάξει οτιδήποτε, και η Αναίρεση τα επαναφέρει."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"200\" y=\"380\" width=\"624\" height=\"260\" rx=\"40\" fill=\"none\" stroke=\"#fff\" stroke-width=\"56\"/><path d=\"M300 510 H520\" stroke=\"#fff\" stroke-width=\"56\" stroke-linecap=\"round\"/><path d=\"M640 300 V720 M580 300 H700 M580 720 H700\" stroke=\"#f2e94e\" stroke-width=\"48\" stroke-linecap=\"round\"/>\n</svg>",
-   "version": "1.3.0",
-   "date": "2026-12-24",
-   "tag": "rename-v1.3.0",
+   "version": "1.4.0",
+   "date": "2026-12-25",
+   "tag": "rename-v1.4.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Rename-1.3.0-linux-x86_64.AppImage",
-     "size": 80325112,
-     "sha256": "ca3a11ac06404022ed47dc088e13968c877c83a24101221967f9b313b10e059a",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/rename-v1.3.0/Soffitta-Rename-1.3.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Rename-1.4.0-linux-x86_64.AppImage",
+     "size": 80329208,
+     "sha256": "82495dff1c4bbffc1e43e4cbed0315f5909da2808ef987fb38392a83bcb0b2ed",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/rename-v1.4.0/Soffitta-Rename-1.4.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Rename-1.3.0-macos-universal.zip",
-     "size": 3256399,
-     "sha256": "0a3f44735ae543ab2f183ee0b91ae02004f58fe4d598ccae2e833c7fe7eba5bf",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/rename-v1.3.0/Soffitta-Rename-1.3.0-macos-universal.zip"
+     "name": "Soffitta-Rename-1.4.0-macos-universal.zip",
+     "size": 3233097,
+     "sha256": "e502a4008e3ec65211279fb791f18afebdf91a8a215d91221c0f7dd71da10298",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/rename-v1.4.0/Soffitta-Rename-1.4.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Rename-1.3.0-windows-x64.exe",
-     "size": 3493376,
-     "sha256": "a4fd0626a0bdea35bc61ec3992c6518cd8879ca58776ed0a0a987088db2b52fc",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/rename-v1.3.0/Soffitta-Rename-1.3.0-windows-x64.exe"
+     "name": "Soffitta-Rename-1.4.0-windows-x64.exe",
+     "size": 3496448,
+     "sha256": "fb18684335239763e976447be9751f8ebc64767f1f69b5e3b6982dd1278952f5",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/rename-v1.4.0/Soffitta-Rename-1.4.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1027,27 +1023,27 @@
     "el": "Σου θυμίζει να ξεκουράσεις τα μάτια (20-20-20) και να σηκωθείς, μετρώντας μόνο τον χρόνο που χρησιμοποιείς τον υπολογιστή. Μια μικρή κάρτα στη γωνία που δεν σου κλέβει την εστίαση· περιμένει σε παιχνίδια, βίντεο και παρουσιάσεις."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M180 512 Q512 190 844 512 Q512 834 180 512 Z\" fill=\"#fff\"/><circle cx=\"512\" cy=\"512\" r=\"118\" fill=\"#f2e94e\"/><circle cx=\"512\" cy=\"512\" r=\"52\" fill=\"#0b1a4a\"/>\n</svg>",
-   "version": "1.3.1",
-   "date": "2026-12-23",
-   "tag": "breaks-v1.3.1",
+   "version": "1.4.0",
+   "date": "2026-12-25",
+   "tag": "breaks-v1.4.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Breaks-1.3.1-linux-x86_64.AppImage",
-     "size": 80853496,
-     "sha256": "3270990d2475302e7ccbcc74f163cc012ee2e5481beb228dae1b7b72d57265f0",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.3.1/Soffitta-Breaks-1.3.1-linux-x86_64.AppImage"
+     "name": "Soffitta-Breaks-1.4.0-linux-x86_64.AppImage",
+     "size": 80849400,
+     "sha256": "b055ae9cbc6aae28f2371166538ade89b7477a25849469a1c99b7b2a6e4eeb07",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.4.0/Soffitta-Breaks-1.4.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Breaks-1.3.1-macos-universal.zip",
-     "size": 3203529,
-     "sha256": "c4ed980ec80ef6e5c11ffd6b335790bfbce60cae09eb5d0060d69ff6d66d35a5",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.3.1/Soffitta-Breaks-1.3.1-macos-universal.zip"
+     "name": "Soffitta-Breaks-1.4.0-macos-universal.zip",
+     "size": 3179547,
+     "sha256": "967f5c092565f3b7bcbc8360841308ad0fc89569f4c36d558178f9e5b8270385",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.4.0/Soffitta-Breaks-1.4.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Breaks-1.3.1-windows-x64.exe",
-     "size": 3463168,
-     "sha256": "e5b5c052676c05d9b743cb02546c153aa6c796ae137eee48a7179f69575e0b19",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.3.1/Soffitta-Breaks-1.3.1-windows-x64.exe"
+     "name": "Soffitta-Breaks-1.4.0-windows-x64.exe",
+     "size": 3444736,
+     "sha256": "3609eed4c986944906742e0856e3efb640b1c50002039732ef2a50d4593886f8",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/breaks-v1.4.0/Soffitta-Breaks-1.4.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1183,27 +1179,27 @@
     "el": "Φτιάχνει μικρότερα αντίγραφα των φωτογραφιών σου για e-mail ή το web: μικρότερο μέγεθος, JPG, WebP ή PNG, ακόμη και κάτω από όσα MB θέλεις. Αφαιρεί τοποθεσία και στοιχεία κάμερας, και τα πρωτότυπα δεν αλλάζουν ποτέ."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"220\" y=\"220\" width=\"584\" height=\"584\" rx=\"56\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"40\" stroke-dasharray=\"80 60\"/><rect x=\"300\" y=\"444\" width=\"280\" height=\"280\" rx=\"36\" fill=\"#fff\"/><path d=\"M350 670 L430 560 L480 620 L510 585 L540 670 Z\" fill=\"#1f4fd8\"/><path d=\"M720 304 L600 424 M600 424 H692 M600 424 V332\" stroke=\"#f2e94e\" stroke-width=\"52\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>\n</svg>",
-   "version": "1.3.1",
-   "date": "2026-12-24",
-   "tag": "shrink-v1.3.1",
+   "version": "1.4.0",
+   "date": "2026-12-25",
+   "tag": "shrink-v1.4.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Shrink-1.3.1-linux-x86_64.AppImage",
-     "size": 80734712,
-     "sha256": "3eb1bb3c3636d7bb32cc271120eecd62545191997a1ae2a6d2274498739b9e61",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.1/Soffitta-Shrink-1.3.1-linux-x86_64.AppImage"
+     "name": "Soffitta-Shrink-1.4.0-linux-x86_64.AppImage",
+     "size": 80730616,
+     "sha256": "fd7ee943dd3f189dbdbc13744672c98a8dba9096ba87dcbb64e61b24953d643f",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.4.0/Soffitta-Shrink-1.4.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Shrink-1.3.1-macos-universal.zip",
-     "size": 3331561,
-     "sha256": "446e7a74b3f2d1a827082cfa55a428b692f3a7f4d1a0735621202d57f26f99a3",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.1/Soffitta-Shrink-1.3.1-macos-universal.zip"
+     "name": "Soffitta-Shrink-1.4.0-macos-universal.zip",
+     "size": 3302102,
+     "sha256": "0619449345bfa51b3c1786b8ea31fcc6bd5b520bb43016dc15c15ae23b5e6652",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.4.0/Soffitta-Shrink-1.4.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Shrink-1.3.1-windows-x64.exe",
-     "size": 3601408,
-     "sha256": "91620e33c6a2145bfb60f191ef25091828398df16e1951bd14e04db89ab0dc74",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.3.1/Soffitta-Shrink-1.3.1-windows-x64.exe"
+     "name": "Soffitta-Shrink-1.4.0-windows-x64.exe",
+     "size": 3579904,
+     "sha256": "ebe44f11e2aead851eb8d5dc5081a104639dd04718fa34c30a72203a23ae8527",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shrink-v1.4.0/Soffitta-Shrink-1.4.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1321,27 +1317,27 @@
     "el": "Είναι ακέραιο και σωστό το αρχείο που κατέβασες; Ρίξ’ το μέσα, επικόλλησε το checksum της σελίδας λήψης και παίρνεις ένα καθαρό ναι ή όχι. SHA-256, και MD5, SHA-1 ή SHA-512 όταν είναι αυτό που επικολλάς."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M300 200 H600 L740 340 V824 H300 Z\" fill=\"#fff\"/><path d=\"M600 200 V340 H740\" fill=\"#c9d6fb\"/><circle cx=\"640\" cy=\"700\" r=\"170\" fill=\"#f2e94e\"/><path d=\"M565 700 L620 755 L720 650\" stroke=\"#0b1a4a\" stroke-width=\"50\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M370 420 H560 M370 510 H500\" stroke=\"#1f4fd8\" stroke-width=\"40\" stroke-linecap=\"round\"/>\n</svg>",
-   "version": "1.3.0",
-   "date": "2026-12-23",
-   "tag": "check-v1.3.0",
+   "version": "1.4.0",
+   "date": "2026-12-25",
+   "tag": "check-v1.4.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Check-1.3.0-linux-x86_64.AppImage",
-     "size": 80370168,
-     "sha256": "7d8f607980252ef3be35f41ace647950d35837df1fbc11465b7888401c787dc2",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/check-v1.3.0/Soffitta-Check-1.3.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Check-1.4.0-linux-x86_64.AppImage",
+     "size": 80366072,
+     "sha256": "ec940d876b05b4cd181beb1523adcc69b6578452b9e4a75051f377d9ed51eef5",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/check-v1.4.0/Soffitta-Check-1.4.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Check-1.3.0-macos-universal.zip",
-     "size": 3353565,
-     "sha256": "b90b7a18779506de03731bd38e0c9d77d44039609f3ad4c25905b206df6780ca",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/check-v1.3.0/Soffitta-Check-1.3.0-macos-universal.zip"
+     "name": "Soffitta-Check-1.4.0-macos-universal.zip",
+     "size": 3328380,
+     "sha256": "2679f70b148aef9b7402c8ff27d5d54ff73a6cf6f54768a1c5640b1752213c96",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/check-v1.4.0/Soffitta-Check-1.4.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Check-1.3.0-windows-x64.exe",
-     "size": 3589632,
-     "sha256": "5e0e7e2ae191a6d2a6e2ac9cd78179114a871409d999ca9f377a149269390b7d",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/check-v1.3.0/Soffitta-Check-1.3.0-windows-x64.exe"
+     "name": "Soffitta-Check-1.4.0-windows-x64.exe",
+     "size": 3567616,
+     "sha256": "ed7b146b1048325f7adc142a0c1fdede6cab9d5e37af74acaf57a7c05fe079f7",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/check-v1.4.0/Soffitta-Check-1.4.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1447,27 +1443,21 @@
     "el": "Κρατά τα τελευταία κείμενα που αντέγραψες, για να επικολλήσεις ξανά ένα παλιότερο. Πατάς Ctrl+Alt+V, το διαλέγεις, τέλος. Μένουν μόνο στη μνήμη και χάνονται όταν το κλείσεις· βάλε παύση πριν αντιγράψεις κάτι ιδιωτικό."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"330\" y=\"190\" width=\"440\" height=\"540\" rx=\"40\" fill=\"#c9d6fb\"/><rect x=\"254\" y=\"270\" width=\"440\" height=\"560\" rx=\"40\" fill=\"#fff\"/><rect x=\"380\" y=\"226\" width=\"190\" height=\"90\" rx=\"30\" fill=\"#0b1a4a\"/><path d=\"M330 430 H610 M330 530 H560 M330 630 H600\" stroke=\"#1f4fd8\" stroke-width=\"40\" stroke-linecap=\"round\"/><circle cx=\"720\" cy=\"740\" r=\"110\" fill=\"#f2e94e\"/><path d=\"M720 690 V745 L760 770\" stroke=\"#0b1a4a\" stroke-width=\"30\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-   "version": "1.3.0",
-   "date": "2026-12-24",
-   "tag": "clips-v1.3.0",
+   "version": "1.4.0",
+   "date": "2026-12-25",
+   "tag": "clips-v1.4.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Clips-1.3.0-linux-x86_64.AppImage",
-     "size": 80628216,
-     "sha256": "fb11caa90a86e66fff3d38ab49b70e3020097a3d239d79871172de05912baf71",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.3.0/Soffitta-Clips-1.3.0-linux-x86_64.AppImage"
-    },
-    "macos": {
-     "name": "Soffitta-Clips-1.3.0-macos-universal.zip",
-     "size": 3230890,
-     "sha256": "a2ffee862cfd4b96eea6f47cb134bf4b155855a8cf5d38ddd121d9fb87fae2c9",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.3.0/Soffitta-Clips-1.3.0-macos-universal.zip"
+     "name": "Soffitta-Clips-1.4.0-linux-x86_64.AppImage",
+     "size": 80620024,
+     "sha256": "0bc83189d8523cbc3f0bfba8d09b49bf318a6457e74ec3d9c86284c55c07eb1b",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.4.0/Soffitta-Clips-1.4.0-linux-x86_64.AppImage"
     },
     "windows": {
-     "name": "Soffitta-Clips-1.3.0-windows-x64.exe",
-     "size": 3500544,
-     "sha256": "a01853936bfb46dfdc0d6cfe3788dccb06ccf8558249d09eefb0e29612017732",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.3.0/Soffitta-Clips-1.3.0-windows-x64.exe"
+     "name": "Soffitta-Clips-1.4.0-windows-x64.exe",
+     "size": 3481600,
+     "sha256": "00ba46612271ab780b04c975b022aa1dfb19749060a38281e0cb0dd3386c2ce6",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.4.0/Soffitta-Clips-1.4.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1560,7 +1550,17 @@
      }
     ]
    },
-   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/clips"
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/clips",
+   "earlier": {
+    "macos": {
+     "version": "1.3.0",
+     "tag": "clips-v1.3.0",
+     "name": "Soffitta-Clips-1.3.0-macos-universal.zip",
+     "size": 3230890,
+     "sha256": "a2ffee862cfd4b96eea6f47cb134bf4b155855a8cf5d38ddd121d9fb87fae2c9",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.3.0/Soffitta-Clips-1.3.0-macos-universal.zip"
+    }
+   }
   },
   {
    "id": "color",
@@ -1573,27 +1573,27 @@
     "el": "Παίρνει οποιοδήποτε χρώμα από την οθόνη με μεγεθυντικό φακό και το αντιγράφει ως HEX, RGB ή HSL. Κρατά τα 12 τελευταία χρώματα."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M700 210 a80 80 0 0 1 113 113 l-80 80 l-113 -113 z\" fill=\"#0b1a4a\"/><path d=\"M590 300 l134 134 -40 40 -134 -134 z\" fill=\"#fff\"/><path d=\"M570 400 L330 640 Q300 670 300 710 L280 760 L330 740 Q370 740 400 710 L640 470 Z\" fill=\"#fff\"/><circle cx=\"300\" cy=\"300\" r=\"110\" fill=\"#f2e94e\"/><circle cx=\"300\" cy=\"300\" r=\"110\" fill=\"none\" stroke=\"#fff\" stroke-width=\"16\"/><rect x=\"560\" y=\"640\" width=\"220\" height=\"150\" rx=\"36\" fill=\"#f2e94e\"/></svg>",
-   "version": "1.3.0",
-   "date": "2026-12-24",
-   "tag": "color-v1.3.0",
+   "version": "1.4.0",
+   "date": "2026-12-25",
+   "tag": "color-v1.4.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Color-1.3.0-linux-x86_64.AppImage",
-     "size": 80673272,
-     "sha256": "b6f18eaa1579dec180f296cbc1e42549e6f76c4196955dff103995b4dfb068bf",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/color-v1.3.0/Soffitta-Color-1.3.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Color-1.4.0-linux-x86_64.AppImage",
+     "size": 80656888,
+     "sha256": "682f2dae944336fca4e118fbb65fc92475f687b5fc4ce3a4485d73e99d1e646b",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/color-v1.4.0/Soffitta-Color-1.4.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Color-1.3.0-macos-universal.zip",
-     "size": 3164920,
-     "sha256": "d9537c49d469ef02fac0cf77ac1c8f991438b4ee4dc02dd3cb8871ac0e8d7ffd",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/color-v1.3.0/Soffitta-Color-1.3.0-macos-universal.zip"
+     "name": "Soffitta-Color-1.4.0-macos-universal.zip",
+     "size": 3140562,
+     "sha256": "ce60e6eb53cb2ac7124e7692a9fd80952cd2043fcd0b0f9811d176db792b011d",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/color-v1.4.0/Soffitta-Color-1.4.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Color-1.3.0-windows-x64.exe",
-     "size": 3363328,
-     "sha256": "e31e72dd11f5b3661a32561e9460aea32d6db6d08fa51d8d24fd8e4f3804d4fa",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/color-v1.3.0/Soffitta-Color-1.3.0-windows-x64.exe"
+     "name": "Soffitta-Color-1.4.0-windows-x64.exe",
+     "size": 3346944,
+     "sha256": "99708580724d034c504e892c41737afeb33d35253e4db711703c1d99a873cab6",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/color-v1.4.0/Soffitta-Color-1.4.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1699,27 +1699,27 @@
     "el": "Τραβά ένα κομμάτι της οθόνης ή όλη, και μετά βάζεις βέλη, πλαίσια και θόλωμα σε ό,τι πρέπει να μη φαίνεται. Αποθήκευση PNG ή αντιγραφή, έτοιμο για επικόλληση."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M200 340 V220 H340 M684 220 H824 V340 M824 684 V804 H684 M340 804 H200 V684\" stroke=\"#fff\" stroke-width=\"56\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"330\" y=\"350\" width=\"364\" height=\"324\" rx=\"30\" fill=\"#fff\"/><path d=\"M420 600 L560 460\" stroke=\"#1f4fd8\" stroke-width=\"40\" stroke-linecap=\"round\"/><path d=\"M500 450 H570 V520\" stroke=\"#1f4fd8\" stroke-width=\"40\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"760\" cy=\"760\" r=\"100\" fill=\"#f2e94e\"/></svg>",
-   "version": "1.3.0",
-   "date": "2026-12-24",
-   "tag": "snap-v1.3.0",
+   "version": "1.4.0",
+   "date": "2026-12-25",
+   "tag": "snap-v1.4.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Snap-1.3.0-linux-x86_64.AppImage",
-     "size": 80841208,
-     "sha256": "a117a2b535195046fefd3cc68f5f8465f7ba8f4e8fbae0b73c39bed0f94f16d2",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/snap-v1.3.0/Soffitta-Snap-1.3.0-linux-x86_64.AppImage"
+     "name": "Soffitta-Snap-1.4.0-linux-x86_64.AppImage",
+     "size": 80837112,
+     "sha256": "1e228ca250b8ca494e9b59aaccc8fc0c727112a9d611d7765bba45738fed4fcd",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/snap-v1.4.0/Soffitta-Snap-1.4.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Snap-1.3.0-macos-universal.zip",
-     "size": 3841994,
-     "sha256": "146ed9569b5bc22e6d59261d665604f011e4f12e36c61bd8cdd930a004e76a81",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/snap-v1.3.0/Soffitta-Snap-1.3.0-macos-universal.zip"
+     "name": "Soffitta-Snap-1.4.0-macos-universal.zip",
+     "size": 3815611,
+     "sha256": "3a02c52d2b109cd0e1e9c203b89592688a732d3333051959ac54fb1b5fa69742",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/snap-v1.4.0/Soffitta-Snap-1.4.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Snap-1.3.0-windows-x64.exe",
-     "size": 3777024,
-     "sha256": "ab902bf8c598ea72821fe13c8265b6aba2e7f5a61bba6d80f5b4c00b44292b7e",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/snap-v1.3.0/Soffitta-Snap-1.3.0-windows-x64.exe"
+     "name": "Soffitta-Snap-1.4.0-windows-x64.exe",
+     "size": 3754496,
+     "sha256": "7d1462a003f43064262de8fa2358c8d3c433a7daa896e887069d91c4ce6c60f0",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/snap-v1.4.0/Soffitta-Snap-1.4.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1825,27 +1825,21 @@
     "el": "Φτιάχνει δυνατούς τυχαίους κωδικούς: διαλέγεις μήκος, αν θέλεις σύμβολα ή χωρίς όμοιους χαρακτήρες (I l 1 O 0) για κωδικούς που θα πληκτρολογήσεις. Η Αντιγραφή καθαρίζει το πρόχειρο μετά από 30 δευτερόλεπτα. Τίποτα δεν αποθηκεύεται ούτε στέλνεται πουθενά."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"170\" y=\"392\" width=\"684\" height=\"240\" rx=\"120\" fill=\"#fff\"/><g fill=\"#0b1a4a\"><circle cx=\"320\" cy=\"512\" r=\"44\"/><circle cx=\"460\" cy=\"512\" r=\"44\"/><circle cx=\"600\" cy=\"512\" r=\"44\"/></g><rect x=\"704\" y=\"440\" width=\"36\" height=\"144\" rx=\"18\" fill=\"#1f4fd8\"/><circle cx=\"760\" cy=\"300\" r=\"92\" fill=\"#f2e94e\"/><path d=\"M720 300 L750 330 L806 274\" stroke=\"#0b1a4a\" stroke-width=\"30\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-   "version": "1.3.1",
-   "date": "2026-12-24",
-   "tag": "pass-v1.3.1",
+   "version": "1.4.0",
+   "date": "2026-12-25",
+   "tag": "pass-v1.4.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Password-1.3.1-linux-x86_64.AppImage",
-     "size": 80329208,
-     "sha256": "ae8425a7e999ede3940acd97ea59d482048cef3cb11a63aba28f38cf35b9c97d",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.1/Soffitta-Password-1.3.1-linux-x86_64.AppImage"
-    },
-    "macos": {
-     "name": "Soffitta-Password-1.3.1-macos-universal.zip",
-     "size": 3087899,
-     "sha256": "57150fd3827f0d117b8f1f1436bee8f9143895e2eb2208bd18756101eb4a5058",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.1/Soffitta-Password-1.3.1-macos-universal.zip"
+     "name": "Soffitta-Password-1.4.0-linux-x86_64.AppImage",
+     "size": 80325112,
+     "sha256": "4597637bb7c138257cdfcc0f7301c3cf6678be1f8c08b110b88b848f13a84971",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.4.0/Soffitta-Password-1.4.0-linux-x86_64.AppImage"
     },
     "windows": {
-     "name": "Soffitta-Password-1.3.1-windows-x64.exe",
-     "size": 3349504,
-     "sha256": "0a6b96815f8c5a40c23912053b6490a18ef8f8f678e8e57b486fc2386e84be49",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.1/Soffitta-Password-1.3.1-windows-x64.exe"
+     "name": "Soffitta-Password-1.4.0-windows-x64.exe",
+     "size": 3333120,
+     "sha256": "3aae8d0405acdb9e88287cea29bf690e3aba8f9ca0370c6bd573ce464f1c53d1",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.4.0/Soffitta-Password-1.4.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -1948,7 +1942,17 @@
      }
     ]
    },
-   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/pass"
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/pass",
+   "earlier": {
+    "macos": {
+     "version": "1.3.1",
+     "tag": "pass-v1.3.1",
+     "name": "Soffitta-Password-1.3.1-macos-universal.zip",
+     "size": 3087899,
+     "sha256": "57150fd3827f0d117b8f1f1436bee8f9143895e2eb2208bd18756101eb4a5058",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.1/Soffitta-Password-1.3.1-macos-universal.zip"
+    }
+   }
   },
   {
    "id": "pdf",
@@ -1961,27 +1965,27 @@
     "el": "Κάνει φωτογραφίες και σαρώσεις ένα PDF, ενώνει πολλά PDF σε ένα και βγάζει τις σελίδες που χρειάζεσαι. Όλα γίνονται στον υπολογιστή σου· τα αρχεία δεν ανεβαίνουν πουθενά."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M220 230 H460 L560 330 V720 H220 Z\" fill=\"#c9d6fb\"/><path d=\"M400 300 H660 L780 420 V820 H400 Z\" fill=\"#fff\"/><path d=\"M660 300 V420 H780\" fill=\"#c9d6fb\"/><path d=\"M470 520 H700 M470 600 H700 M470 680 H620\" stroke=\"#1f4fd8\" stroke-width=\"36\" stroke-linecap=\"round\"/><circle cx=\"300\" cy=\"790\" r=\"110\" fill=\"#f2e94e\"/><path d=\"M250 790 H350 M310 750 L350 790 L310 830\" stroke=\"#0b1a4a\" stroke-width=\"30\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-   "version": "1.3.0",
-   "date": "2026-12-24",
-   "tag": "pdf-v1.3.0",
+   "version": "1.4.0",
+   "date": "2026-12-25",
+   "tag": "pdf-v1.4.0",
    "files": {
     "linux": {
-     "name": "Soffitta-PDF-1.3.0-linux-x86_64.AppImage",
-     "size": 81508856,
-     "sha256": "0e9af473bc2463f469bd72bca28c7cf61b996a4e7631b3e2cb1dd417ad045913",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.3.0/Soffitta-PDF-1.3.0-linux-x86_64.AppImage"
+     "name": "Soffitta-PDF-1.4.0-linux-x86_64.AppImage",
+     "size": 81500664,
+     "sha256": "df4e70551ba3a655c92bb846172634e87923e204a0e21d72f308c8c1054e1bcb",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.4.0/Soffitta-PDF-1.4.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-PDF-1.3.0-macos-universal.zip",
-     "size": 4799857,
-     "sha256": "31c41d5da3ca636eac1c02111affeea9ab1b848715c1b3a298705a57e3010b83",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.3.0/Soffitta-PDF-1.3.0-macos-universal.zip"
+     "name": "Soffitta-PDF-1.4.0-macos-universal.zip",
+     "size": 4809336,
+     "sha256": "58c750d7520afcd195224a556d09f8bc579f7b794748839c21aabfe1150009a5",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.4.0/Soffitta-PDF-1.4.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-PDF-1.3.0-windows-x64.exe",
-     "size": 5305344,
-     "sha256": "b7b623b616a1a3886a2bbbafe93c8eacafbf7c4b568a5e3cec14bae312184c8d",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.3.0/Soffitta-PDF-1.3.0-windows-x64.exe"
+     "name": "Soffitta-PDF-1.4.0-windows-x64.exe",
+     "size": 5276672,
+     "sha256": "25f135771052321dd90474ad7b18427650614690d4ebb9fb672028896c161af4",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pdf-v1.4.0/Soffitta-PDF-1.4.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -2085,27 +2089,27 @@
     "el": "Δουλεύεις 25 λεπτά, ξεκουράζεσαι 5, ξανά (Pomodoro), ή διαλέγεις δικές σου διάρκειες. Ένας απαλός ήχος σε ειδοποιεί· συνεχίζει στη γωνία της γραμμής εργασιών."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><circle cx=\"512\" cy=\"560\" r=\"270\" fill=\"#fff\"/><path d=\"M512 560 L512 290 A270 270 0 0 1 778 520 Z\" fill=\"#f2e94e\"/><path d=\"M512 560 V380 M512 560 L620 610\" stroke=\"#0b1a4a\" stroke-width=\"40\" stroke-linecap=\"round\"/><rect x=\"452\" y=\"200\" width=\"120\" height=\"70\" rx=\"20\" fill=\"#fff\"/><circle cx=\"512\" cy=\"560\" r=\"30\" fill=\"#0b1a4a\"/></svg>",
-   "version": "1.3.1",
-   "date": "2026-12-24",
-   "tag": "focus-v1.3.1",
+   "version": "1.4.0",
+   "date": "2026-12-25",
+   "tag": "focus-v1.4.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Focus-1.3.1-linux-x86_64.AppImage",
-     "size": 80517624,
-     "sha256": "4740f2b62ba230d1f4c18b3850beced1c3e08e1bc38e6514c1787312172ed03c",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.1/Soffitta-Focus-1.3.1-linux-x86_64.AppImage"
+     "name": "Soffitta-Focus-1.4.0-linux-x86_64.AppImage",
+     "size": 80509432,
+     "sha256": "1feb78210f08067e58aacdca65c0f9248c200eea97c3f5b730fec2191ba18e1b",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/focus-v1.4.0/Soffitta-Focus-1.4.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Focus-1.3.1-macos-universal.zip",
-     "size": 3137909,
-     "sha256": "cea5f46a6b9d0ab50b8d053d3434da0a477c0bc43a7ef663131e4fa4b451e6d2",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.1/Soffitta-Focus-1.3.1-macos-universal.zip"
+     "name": "Soffitta-Focus-1.4.0-macos-universal.zip",
+     "size": 3118622,
+     "sha256": "4fbd1ce223575439b2eade4c2283d06c0c4d8396222046c5db275dcf1765e2c0",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/focus-v1.4.0/Soffitta-Focus-1.4.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Focus-1.3.1-windows-x64.exe",
-     "size": 3421184,
-     "sha256": "d23f161632dd5d3c398379c30ea9c3604e2b3626e22a27973e77b97837e43b3c",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/focus-v1.3.1/Soffitta-Focus-1.3.1-windows-x64.exe"
+     "name": "Soffitta-Focus-1.4.0-windows-x64.exe",
+     "size": 3401728,
+     "sha256": "b9dfebf99bf569f7f7ccb4539bf93a91fd28a88e4676b93f042c8f9adf8ca223",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/focus-v1.4.0/Soffitta-Focus-1.4.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -2223,27 +2227,21 @@
     "el": "Φτιάχνει κωδικό QR για σύνδεσμο, κείμενο ή το Wi‑Fi σου, για να συνδέονται οι επισκέπτες με την κάμερα του κινητού. Αποθήκευση PNG ή SVG για εκτύπωση, ή αντιγραφή."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><g fill=\"#fff\"><path fill-rule=\"evenodd\" d=\"M200 200h260v260H200z M260 260v140h140V260z\"/><path fill-rule=\"evenodd\" d=\"M564 200h260v260H564z M624 260v140h140V260z\"/><path fill-rule=\"evenodd\" d=\"M200 564h260v260H200z M260 624v140h140V624z\"/><rect x=\"300\" y=\"300\" width=\"60\" height=\"60\"/><rect x=\"664\" y=\"300\" width=\"60\" height=\"60\"/><rect x=\"300\" y=\"664\" width=\"60\" height=\"60\"/><rect x=\"564\" y=\"564\" width=\"80\" height=\"80\"/><rect x=\"744\" y=\"564\" width=\"80\" height=\"80\"/></g><rect x=\"644\" y=\"644\" width=\"180\" height=\"180\" rx=\"40\" fill=\"#f2e94e\"/></svg>",
-   "version": "1.3.0",
-   "date": "2026-12-24",
-   "tag": "qr-v1.3.0",
+   "version": "1.4.0",
+   "date": "2026-12-25",
+   "tag": "qr-v1.4.0",
    "files": {
     "linux": {
-     "name": "Soffitta-QR-1.3.0-linux-x86_64.AppImage",
-     "size": 80841208,
-     "sha256": "3e5fe2169057039fae5db57fcc957887e48c3f81fb56e2edac0ba01a33a8adc1",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.3.0/Soffitta-QR-1.3.0-linux-x86_64.AppImage"
-    },
-    "macos": {
-     "name": "Soffitta-QR-1.3.0-macos-universal.zip",
-     "size": 4381844,
-     "sha256": "7fba424f1527d8d1d38a17e5c90d2c8650498ba87864fc862a6b06e5b359ea35",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.3.0/Soffitta-QR-1.3.0-macos-universal.zip"
+     "name": "Soffitta-QR-1.4.0-linux-x86_64.AppImage",
+     "size": 80845304,
+     "sha256": "3ccce7a3d75b88f0c3586a009f75836095c6948b413c251b71c4a087c7c1c702",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.4.0/Soffitta-QR-1.4.0-linux-x86_64.AppImage"
     },
     "windows": {
-     "name": "Soffitta-QR-1.3.0-windows-x64.exe",
-     "size": 4477440,
-     "sha256": "f11a948ad21c501c30ce96dce7ba628a9df216e29b54b7711cc9c70418b029ee",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.3.0/Soffitta-QR-1.3.0-windows-x64.exe"
+     "name": "Soffitta-QR-1.4.0-windows-x64.exe",
+     "size": 4481024,
+     "sha256": "4af86cc5725a91d497ca59ce936733caa430eda2300fc63031cc63e006a69e47",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.4.0/Soffitta-QR-1.4.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -2336,7 +2334,17 @@
      }
     ]
    },
-   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/qr"
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/qr",
+   "earlier": {
+    "macos": {
+     "version": "1.3.0",
+     "tag": "qr-v1.3.0",
+     "name": "Soffitta-QR-1.3.0-macos-universal.zip",
+     "size": 4381844,
+     "sha256": "7fba424f1527d8d1d38a17e5c90d2c8650498ba87864fc862a6b06e5b359ea35",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.3.0/Soffitta-QR-1.3.0-macos-universal.zip"
+    }
+   }
   },
   {
    "id": "text",
@@ -2349,27 +2357,27 @@
     "el": "Επικόλλησε κείμενο από PDF ή email και διόρθωσέ το με ένα κλικ: διπλά κενά, σπασμένες γραμμές, κενές γραμμές, ΚΕΦΑΛΑΙΑ / πεζά / Κεφαλαίο Πρώτο, χωρίς τόνους (σωστά ελληνικά κεφαλαία). Μετρά λέξεις και χαρακτήρες."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M230 290 H560 M230 410 H700 M230 530 H560 M230 650 H440\" stroke=\"#fff\" stroke-width=\"56\" stroke-linecap=\"round\"/><circle cx=\"700\" cy=\"690\" r=\"160\" fill=\"#f2e94e\"/><path d=\"M630 770 L700 600 L770 770 M655 712 H745\" stroke=\"#0b1a4a\" stroke-width=\"40\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-   "version": "1.3.1",
-   "date": "2026-12-24",
-   "tag": "text-v1.3.1",
+   "version": "1.4.0",
+   "date": "2026-12-25",
+   "tag": "text-v1.4.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Text-1.3.1-linux-x86_64.AppImage",
-     "size": 80304632,
-     "sha256": "1c2ce83e951bd086ff56fd2d53fbe47b3958737d702c55b7b1a3d57852601b9f",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.1/Soffitta-Text-1.3.1-linux-x86_64.AppImage"
+     "name": "Soffitta-Text-1.4.0-linux-x86_64.AppImage",
+     "size": 80300536,
+     "sha256": "655fe9ec824de7731edfb3915035f40dde81886661d66c43ba8c80784de6c486",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.4.0/Soffitta-Text-1.4.0-linux-x86_64.AppImage"
     },
     "macos": {
-     "name": "Soffitta-Text-1.3.1-macos-universal.zip",
-     "size": 3038606,
-     "sha256": "9cd8af517e186fc0bbe1719e7d90b1831c0d96ee9b824e70d6faf11372fb3578",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.1/Soffitta-Text-1.3.1-macos-universal.zip"
+     "name": "Soffitta-Text-1.4.0-macos-universal.zip",
+     "size": 3023668,
+     "sha256": "0019d1b18930e499c6c96f9761e873e26c98cf10b78fbea21418ecad09e1ed2b",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.4.0/Soffitta-Text-1.4.0-macos-universal.zip"
     },
     "windows": {
-     "name": "Soffitta-Text-1.3.1-windows-x64.exe",
-     "size": 3328512,
-     "sha256": "aa2c48b15d370a43ae20f1839d82eab29690b30052af73d8ced51641f777e0f7",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.3.1/Soffitta-Text-1.3.1-windows-x64.exe"
+     "name": "Soffitta-Text-1.4.0-windows-x64.exe",
+     "size": 3311616,
+     "sha256": "ab561ea5fb2f1ca1ab9819f8befbcca0139ca71dfeb34b4c024ce6ec7547722e",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/text-v1.4.0/Soffitta-Text-1.4.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -2493,27 +2501,21 @@
     "el": "Σβήνει αρχεία και φακέλους οριστικά: πρώτα τα γράφει από πάνω, ώστε να μην τα βρίσκουν προγράμματα ανάκτησης. Δείχνει πρώτα τη λίστα και σβήνει μόνο ό,τι τσεκάρεις· αρνείται φακέλους συστήματος και ολόκληρους δίσκους."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><path d=\"M300 180 H600 L724 304 V520 H300 Z\" fill=\"#fff\"/><path d=\"M600 180 V304 H724\" fill=\"#c9d6fb\"/><rect x=\"250\" y=\"500\" width=\"524\" height=\"80\" rx=\"20\" fill=\"#0b1a4a\"/><g stroke=\"#fff\" stroke-width=\"34\" stroke-linecap=\"round\"><path d=\"M330 620 V820\"/><path d=\"M420 620 V770\"/><path d=\"M510 620 V840\"/><path d=\"M600 620 V760\"/><path d=\"M690 620 V810\"/></g><circle cx=\"740\" cy=\"300\" r=\"96\" fill=\"#f2e94e\"/><path d=\"M700 260 L780 340 M780 260 L700 340\" stroke=\"#0b1a4a\" stroke-width=\"30\" stroke-linecap=\"round\"/></svg>",
-   "version": "1.3.0",
-   "date": "2026-12-24",
-   "tag": "shred-v1.3.0",
+   "version": "1.4.0",
+   "date": "2026-12-25",
+   "tag": "shred-v1.4.0",
    "files": {
     "linux": {
-     "name": "Soffitta-Shred-1.3.0-linux-x86_64.AppImage",
-     "size": 80333304,
-     "sha256": "6e337ff07919baaf8f31b6d20cebc476cb23eb33a7aee7971c789ff096ae54c9",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.3.0/Soffitta-Shred-1.3.0-linux-x86_64.AppImage"
-    },
-    "macos": {
-     "name": "Soffitta-Shred-1.3.0-macos-universal.zip",
-     "size": 3218938,
-     "sha256": "d9ad7960875b3cd83772c74d676c3293361c7aedd91af7819a4b71e5c2cb9546",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.3.0/Soffitta-Shred-1.3.0-macos-universal.zip"
+     "name": "Soffitta-Shred-1.4.0-linux-x86_64.AppImage",
+     "size": 80337400,
+     "sha256": "e03085d7019ff6df6ac5b58dbb1a38c0015877ee741c99a52304b646e9f0ed8a",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.4.0/Soffitta-Shred-1.4.0-linux-x86_64.AppImage"
     },
     "windows": {
-     "name": "Soffitta-Shred-1.3.0-windows-x64.exe",
-     "size": 3521536,
-     "sha256": "47cd1541bb27cd560e562b0c079ba700226b69826a8c86710bfb9ac1baa1e168",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.3.0/Soffitta-Shred-1.3.0-windows-x64.exe"
+     "name": "Soffitta-Shred-1.4.0-windows-x64.exe",
+     "size": 3524608,
+     "sha256": "21bb234cc175ffdb6f328c8e64609833fd1f5ee01d325f307e65f8a24f49dc87",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.4.0/Soffitta-Shred-1.4.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -2616,7 +2618,17 @@
      }
     ]
    },
-   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/shred"
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/shred",
+   "earlier": {
+    "macos": {
+     "version": "1.3.0",
+     "tag": "shred-v1.3.0",
+     "name": "Soffitta-Shred-1.3.0-macos-universal.zip",
+     "size": 3218938,
+     "sha256": "d9ad7960875b3cd83772c74d676c3293361c7aedd91af7819a4b71e5c2cb9546",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.3.0/Soffitta-Shred-1.3.0-macos-universal.zip"
+    }
+   }
   },
   {
    "id": "sysinfo",
@@ -2629,27 +2641,21 @@
     "el": "Τι υπολογιστής είναι αυτός; Μοντέλο, έκδοση συστήματος, επεξεργαστής, μνήμη, δίσκοι, οθόνες και διεύθυνση δικτύου σε μία σελίδα. Αντιγραφή ή αποθήκευση ως κείμενο, χρήσιμο όταν ζητάς βοήθεια."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"224\" fill=\"#1f4fd8\"/><rect x=\"180\" y=\"230\" width=\"664\" height=\"450\" rx=\"48\" fill=\"#fff\"/><path d=\"M420 800 H604 M512 690 V800\" stroke=\"#fff\" stroke-width=\"56\" stroke-linecap=\"round\"/><path d=\"M290 360 H560 M290 450 H500 M290 540 H540\" stroke=\"#1f4fd8\" stroke-width=\"40\" stroke-linecap=\"round\"/><circle cx=\"700\" cy=\"560\" r=\"130\" fill=\"#f2e94e\"/><circle cx=\"700\" cy=\"500\" r=\"20\" fill=\"#0b1a4a\"/><path d=\"M700 550 V620\" stroke=\"#0b1a4a\" stroke-width=\"40\" stroke-linecap=\"round\"/></svg>",
-   "version": "1.3.0",
-   "date": "2026-12-24",
-   "tag": "sysinfo-v1.3.0",
+   "version": "1.4.0",
+   "date": "2026-12-25",
+   "tag": "sysinfo-v1.4.0",
    "files": {
     "linux": {
-     "name": "Soffitta-SysInfo-1.3.0-linux-x86_64.AppImage",
-     "size": 80370168,
-     "sha256": "a0a5a5a9819bce38fea249f339dad3728fdae21a1d4bfe613f6e42fe1a03e3a8",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.3.0/Soffitta-SysInfo-1.3.0-linux-x86_64.AppImage"
-    },
-    "macos": {
-     "name": "Soffitta-SysInfo-1.3.0-macos-universal.zip",
-     "size": 3272724,
-     "sha256": "8bbe03338907b0fa6a41d3fbc602b3cff017cfd0cd8e278350a8caf24f6bdfca",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.3.0/Soffitta-SysInfo-1.3.0-macos-universal.zip"
+     "name": "Soffitta-SysInfo-1.4.0-linux-x86_64.AppImage",
+     "size": 80361976,
+     "sha256": "91bb32a7b918062093f15e6f9bbb63f659c02c36c21a41ef9110e4ac2c55ff6e",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.4.0/Soffitta-SysInfo-1.4.0-linux-x86_64.AppImage"
     },
     "windows": {
-     "name": "Soffitta-SysInfo-1.3.0-windows-x64.exe",
-     "size": 3576320,
-     "sha256": "6b4475ff0c60a38cf918642c2171ec55444be6c20639f8cb21bd9a595d576ff2",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.3.0/Soffitta-SysInfo-1.3.0-windows-x64.exe"
+     "name": "Soffitta-SysInfo-1.4.0-windows-x64.exe",
+     "size": 3553280,
+     "sha256": "5d5df585b39e9c3184857501c902604cfb7de4c8e215ab31c239e66795308dd7",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.4.0/Soffitta-SysInfo-1.4.0-windows-x64.exe"
     }
    },
    "changelog": {
@@ -2742,31 +2748,41 @@
      }
     ]
    },
-   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/sysinfo"
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/sysinfo",
+   "earlier": {
+    "macos": {
+     "version": "1.3.0",
+     "tag": "sysinfo-v1.3.0",
+     "name": "Soffitta-SysInfo-1.3.0-macos-universal.zip",
+     "size": 3272724,
+     "sha256": "8bbe03338907b0fa6a41d3fbc602b3cff017cfd0cd8e278350a8caf24f6bdfca",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.3.0/Soffitta-SysInfo-1.3.0-macos-universal.zip"
+    }
+   }
   }
  ],
  "hub": {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "date": "2026-12-25",
-  "tag": "hub-v1.1.0",
+  "tag": "hub-v1.2.0",
   "files": {
    "linux": {
-    "name": "Soffitta-Hub-1.1.0-linux-x86_64.AppImage",
-    "size": 80943608,
-    "sha256": "2577daaff323fe68608bad8de789e429b606ccf99fb222cecc520b1265abc316",
-    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.1.0/Soffitta-Hub-1.1.0-linux-x86_64.AppImage"
+    "name": "Soffitta-Hub-1.2.0-linux-x86_64.AppImage",
+    "size": 80947704,
+    "sha256": "98d4b934cd04a574352e8ed6da0c1b78a6c0d12ad679667bfb8e5b38a1cb75fe",
+    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.2.0/Soffitta-Hub-1.2.0-linux-x86_64.AppImage"
    },
    "macos": {
-    "name": "Soffitta-Hub-1.1.0-macos-universal.zip",
-    "size": 4409682,
-    "sha256": "b0c4bc8d49c81147b89cd7f4d43633f38e5d894b529ca65efed672cda531e83c",
-    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.1.0/Soffitta-Hub-1.1.0-macos-universal.zip"
+    "name": "Soffitta-Hub-1.2.0-macos-universal.zip",
+    "size": 4414505,
+    "sha256": "56b644dd9bb146f8c9812efba1db70d8c9190fe5f5ce5e5cd0f8d967e87e1fa3",
+    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.2.0/Soffitta-Hub-1.2.0-macos-universal.zip"
    },
    "windows": {
-    "name": "Soffitta-Hub-1.1.0-windows-x64.exe",
-    "size": 4630016,
-    "sha256": "71d3a3162fd898974d1d97e8b5963627be30fbeffeeb1d76ceab342ea4c2c6ce",
-    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.1.0/Soffitta-Hub-1.1.0-windows-x64.exe"
+    "name": "Soffitta-Hub-1.2.0-windows-x64.exe",
+    "size": 4633088,
+    "sha256": "0a752acbb6e02666fb3aca09992422d4bad1a140392cac4e58d122dd0a92eec7",
+    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.2.0/Soffitta-Hub-1.2.0-windows-x64.exe"
    }
   },
   "changelog": {
@@ -2844,5 +2860,56 @@
    ]
   }
  },
- "generated": "2026-12-25T12:15:10Z"
+ "cli": {
+  "version": "1.0.0",
+  "date": "2026-12-25",
+  "tag": "cli-v1.0.0",
+  "files": {
+   "linux-arm64": {
+    "name": "Soffitta-CLI-1.0.0-linux-arm64.tar.gz",
+    "size": 594165,
+    "sha256": "73677a1382644a4b67c0f2801c25b7fdc6a69404ab71ec318b361409381bf239",
+    "url": "https://github.com/koulaxizis/soffitta/releases/download/cli-v1.0.0/Soffitta-CLI-1.0.0-linux-arm64.tar.gz"
+   },
+   "linux": {
+    "name": "Soffitta-CLI-1.0.0-linux-x86_64.tar.gz",
+    "size": 625059,
+    "sha256": "43843359bc975ca40c06a7ae6c2bf37e88fa88aba3aecb7fb8c391fbf69dd800",
+    "url": "https://github.com/koulaxizis/soffitta/releases/download/cli-v1.0.0/Soffitta-CLI-1.0.0-linux-x86_64.tar.gz"
+   },
+   "macos": {
+    "name": "Soffitta-CLI-1.0.0-macos-universal.zip",
+    "size": 393183,
+    "sha256": "d041ee6c07da6cdee79e6ed08997f3692aeb08c269d3f248fabe078c967dd0b4",
+    "url": "https://github.com/koulaxizis/soffitta/releases/download/cli-v1.0.0/Soffitta-CLI-1.0.0-macos-universal.zip"
+   },
+   "windows": {
+    "name": "Soffitta-CLI-1.0.0-windows-x64.zip",
+    "size": 183391,
+    "sha256": "6c6f336b721723049c5bceb3c9269f6a9c6b99dad2c15cfd4751921a27248833",
+    "url": "https://github.com/koulaxizis/soffitta/releases/download/cli-v1.0.0/Soffitta-CLI-1.0.0-windows-x64.zip"
+   }
+  },
+  "changelog": {
+   "en": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-24",
+     "items": [
+      "First version: `shutdown`, `awake`, `focus` and `breaks` from the command line, in English and Greek, for Windows, Linux (x86_64 and arm64) and macOS."
+     ]
+    }
+   ],
+   "el": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-24",
+     "items": [
+      "Πρώτη έκδοση: `shutdown`, `awake`, `focus` και `breaks` από τη γραμμή εντολών, στα ελληνικά και στα αγγλικά, για Windows, Linux (x86_64 και arm64) και macOS."
+     ]
+    }
+   ]
+  }
+ },
+ "generated": "2026-12-25T18:12:44Z"
 }
