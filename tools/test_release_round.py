@@ -26,10 +26,12 @@ def job(name, conclusion, steps=5):
 class Registry(unittest.TestCase):
     def test_real_workflows(self):
         tools = r.registry()
-        self.assertEqual(len(tools), 21)
+        self.assertEqual(len(tools), 22)
         by = {t["app"]: t for t in tools}
         self.assertEqual(by["shutdown"]["title"], "Shutdown timer")
         self.assertEqual(by["hub"]["file"], "Hub")
+        self.assertEqual(by["hub"]["kind"], "app")
+        self.assertEqual(by["cli"], dict(r.CLI))
         for t in tools:
             self.assertRegex(r.version_of(t["app"]), r"^\d+\.\d+\.\d+$")
 
@@ -41,11 +43,28 @@ class Registry(unittest.TestCase):
             self.assertNotIn("contents: write", text, t["workflow"])
 
     def test_app_yml_has_no_release_job(self):
-        with open(os.path.join(r.ROOT, ".github", "workflows", "app.yml"), encoding="utf-8") as f:
-            text = f.read()
-        self.assertNotIn("release:", text)
-        self.assertNotIn("contents: write", text)
-        self.assertNotIn("gh release", text)
+        for name in ("app.yml", "cli.yml"):
+            with open(os.path.join(r.ROOT, ".github", "workflows", name), encoding="utf-8") as f:
+                text = f.read()
+            self.assertNotIn("release:", text, name)
+            self.assertNotIn("contents: write", text, name)
+            self.assertNotIn("gh release", text, name)
+            self.assertIn("workflow_call:", text, name)
+
+    def test_cli_version_from_cargo(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "apps", "cli"))
+            with open(os.path.join(d, "apps", "cli", "Cargo.toml"), "w") as f:
+                f.write('[package]\nname = "soffitta-cli"\nversion = "1.2.3"\n\n[dependencies]\nx = { version = "9.9.9" }\n')
+            self.assertEqual(r.version_of("cli", d), "1.2.3")
+
+    def test_round_builds_cli_with_cli_yml(self):
+        for name, ref in (("release-round.yml", None), ("mac-later.yml", "cli_tag")):
+            with open(os.path.join(r.ROOT, ".github", "workflows", name), encoding="utf-8") as f:
+                text = f.read()
+            self.assertIn("uses: ./.github/workflows/cli.yml", text, name)
+            if ref:
+                self.assertIn(f"ref: ${{{{ needs.find.outputs.{ref} }}}}", text)
 
 
 class Plan(unittest.TestCase):
@@ -86,6 +105,24 @@ class Decide(unittest.TestCase):
     CHOSEN = [dict(TOOLS[0], version="1.3.2", tag="awake-v1.3.2", previous="1.3.1"),
               dict(TOOLS[1], version="1.3.0", tag="check-v1.3.0", previous=""),
               dict(TOOLS[2], version="1.5.0", tag="shutdown-v1.5.0", previous="1.4.0")]
+
+    def test_cli_needs_arm64_too(self):
+        cli = dict(r.CLI, version="1.0.0", tag="cli-v1.0.0")
+        jobs = [job("cli / build (cli, linux)", "success"), job("cli / build (cli, windows)", "success"),
+                job("cli / build (cli, linux-arm64)", "failure"), job("cli / build (cli, macos)", "success")]
+        ok, out = r.decide([cli], r.job_states(jobs))
+        self.assertEqual(ok, [])
+        self.assertIn("arm64", out[0][1])
+        jobs[2] = job("cli / build (cli, linux-arm64)", "success")
+        jobs[3] = job("cli / build (cli, macos)", "cancelled", 0)
+        ok, out = r.decide([cli], r.job_states(jobs))
+        self.assertEqual([t["mac"] for t in ok], [False])
+
+    def test_plan_splits_cli_from_apps(self):
+        tools = TOOLS + [dict(r.CLI)]
+        out, publish = r.plan(tools, dict(VERSIONS, cli="1.0.0"), TAGS, "push", "refs/heads/main", False, set())
+        self.assertIn("cli", [t["app"] for t in out])
+        self.assertTrue(publish)
 
     def test_states_from_job_names(self):
         jobs = [job("awake / build (awake, linux)", "success"),
@@ -158,6 +195,45 @@ class Files(unittest.TestCase):
             self.assertEqual(len(sums.splitlines()), 3)
 
 
+class CliFiles(unittest.TestCase):
+    def setUp(self):
+        self.calls = []
+        self.saved = (r.gh, r.release_assets, r.tag_commit)
+        r.gh = lambda *a, check=True: self.calls.append(a) or type("R", (), {"stdout": "", "returncode": 0})()
+        r.release_assets, r.tag_commit = (lambda tag: None), (lambda tag: "")
+        self.d = tempfile.mkdtemp()
+        self.t = dict(r.CLI, version="1.0.0", tag="cli-v1.0.0")
+
+    def tearDown(self):
+        r.gh, r.release_assets, r.tag_commit = self.saved
+
+    def put(self, o, name):
+        os.makedirs(os.path.join(self.d, f"cli-{o}"), exist_ok=True)
+        with open(os.path.join(self.d, f"cli-{o}", name), "w") as f:
+            f.write(o)
+
+    def test_cli_release_with_all_four(self):
+        self.put("linux", "Soffitta-CLI-1.0.0-linux-x86_64.tar.gz")
+        self.put("linux-arm64", "Soffitta-CLI-1.0.0-linux-arm64.tar.gz")
+        self.put("windows", "Soffitta-CLI-1.0.0-windows-x64.zip")
+        self.put("macos", "Soffitta-CLI-1.0.0-macos-universal.zip")
+        self.assertEqual(len(r.tool_files(self.d, "cli", "cli")), 4)
+        self.assertEqual(r.publish_one(self.t, self.d, "s" * 40, 1, os.path.join(self.d, "w")), "δημοσιεύτηκε")
+        args = self.calls[0]
+        self.assertEqual(args[:3], ("release", "create", "cli-v1.0.0"))
+        notes = args[args.index("--notes") + 1]
+        self.assertIn("soffitta", notes)
+        self.assertIn(r.MARK, notes)
+        self.assertEqual(args[args.index("--title") + 1], "Command line 1.0.0")
+
+    def test_cli_without_arm64_is_refused(self):
+        self.put("linux", "Soffitta-CLI-1.0.0-linux-x86_64.tar.gz")
+        self.put("windows", "Soffitta-CLI-1.0.0-windows-x64.zip")
+        with self.assertRaises(RuntimeError):
+            r.publish_one(self.t, self.d, "s" * 40, 1, os.path.join(self.d, "w"))
+        self.assertEqual(self.calls, [])
+
+
 class MacLater(unittest.TestCase):
     def rel(self, tag, when="2026-12-24T10:00:00Z", assets=(), body="Portable builds.\n\n" + r.MARK + ": x"):
         return {"tag_name": tag, "published_at": when, "draft": False, "body": body,
@@ -193,6 +269,13 @@ class MacLater(unittest.TestCase):
         found = r.mac_find(TOOLS, rels, {"shutdown-v1.4.0": 5}, NOW, only_tag="shutdown-v1.4.0")
         self.assertEqual([t["tag"] for t in found], ["shutdown-v1.4.0"])
         self.assertEqual(r.mac_find(TOOLS, rels, {}, NOW, only_tag="nope-v1.0.0"), [])
+
+    def test_cli_release_gets_its_mac_file_too(self):
+        tools = TOOLS + [dict(r.CLI)]
+        found = r.mac_find(tools, [self.rel("cli-v1.0.0")], {}, NOW)
+        self.assertEqual([(t["tag"], t["kind"]) for t in found], [("cli-v1.0.0", "cli")])
+        fails = r.mac_failures([[job("cli-v1.0.0 / build (cli, macos) cli-v1.0.0", "failure")]])
+        self.assertEqual(fails, {"cli-v1.0.0": 1})
 
     def test_at_most_three(self):
         tools = [{"app": f"t{i}", "file": "T", "title": "T"} for i in range(5)]

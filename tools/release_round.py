@@ -2,8 +2,10 @@
 """Release rounds with one Approve (.github/workflows/release-round.yml and mac-later.yml).
 
 A tool is every workflow under .github/workflows that calls app.yml (its "with:" gives app,
-file and title). A tool's version is "version" in apps/<app>/src-tauri/tauri.conf.json, its tag
-"<app>-v<version>". A round builds every tool whose tag does not exist yet, all in one run, and
+file and title), kind "app". A tool's version is "version" in apps/<app>/src-tauri/tauri.conf.json,
+its tag "<app>-v<version>". The command line program (apps/cli, built by cli.yml) is the one tool of
+kind "cli": version from apps/cli/Cargo.toml, tag cli-v<version>, files .zip / .tar.gz, and its
+Linux arm64 file must pass too. A round builds every tool whose tag does not exist yet, all in one run, and
 publishes them after one Approve from Chris (the "release" environment).
 
 Modes (first argument):
@@ -49,14 +51,27 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "koulaxizis/soffitta")
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN", "")
 SERVER = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
-OSES = ("linux", "windows", "macos")
+OSES = {"app": ("linux", "windows", "macos"), "cli": ("linux", "linux-arm64", "windows", "macos")}
+# Files that must be there before a release goes out (the Mac file may follow later).
+NEEDED = {"app": ("-windows-x64.exe", ".AppImage"),
+          "cli": ("-windows-x64.zip", "-linux-x86_64.tar.gz", "-linux-arm64.tar.gz")}
+OS_NAMES = {"linux": "Linux", "linux-arm64": "Linux arm64", "windows": "Windows"}
 MAC_SUFFIX = "-macos-universal.zip"
-NOTES = ("Portable builds: Windows .exe, Linux .AppImage, macOS .app (zip). No installer, no account, "
-         "no tracking. Check files with SHA256SUMS.txt.")
-LATER = (NOTES + " The macOS file follows as soon as GitHub has a Mac free to build it; until then, "
-         "the previous release has it.")
+NOTES = {
+    "app": ("Portable builds: Windows .exe, Linux .AppImage, macOS .app (zip). No installer, no account, "
+            "no tracking. Check files with SHA256SUMS.txt."),
+    "cli": ("Command line program `soffitta`: Windows x64 (zip), Linux x86_64 and arm64 (tar.gz, static), "
+            "macOS universal (zip). No installer, no account, no tracking. Check files with SHA256SUMS.txt."),
+}
+LATER_TEXT = (" The macOS file follows as soon as GitHub has a Mac free to build it; until then, "
+              "the previous release has it.")
 MARK = "Approved in release round"  # only such releases get a late Mac file (mac-later.yml)
-JOB_RE = re.compile(r"build \(([a-z0-9_-]+), (linux|windows|macos)\)(?: (\S+))?$")
+JOB_RE = re.compile(r"build \(([a-z0-9_-]+), (linux-arm64|linux|windows|macos)\)(?: (\S+))?$")
+CLI = {"app": "cli", "file": "CLI", "title": "Command line", "workflow": "cli.yml", "kind": "cli"}
+
+
+def kind(t):
+    return t.get("kind", "app")
 
 
 # ---------------------------------------------------------------- GitHub API
@@ -109,7 +124,8 @@ def summary(text):
 # ---------------------------------------------------------------- tools and versions
 
 def registry(root=ROOT):
-    """Tools from the workflows that call app.yml: [{app, file, title, workflow}], by app."""
+    """Tools from the workflows that call app.yml, plus the command line program:
+    [{app, file, title, workflow, kind}], by app."""
     tools = []
     for path in sorted(glob.glob(os.path.join(root, ".github", "workflows", "*.yml"))):
         with open(path, encoding="utf-8") as f:
@@ -123,11 +139,20 @@ def registry(root=ROOT):
                 vals[key] = m.group(1).strip("'\"")
         if len(vals) == 3 and re.fullmatch(r"[a-z0-9_-]+", vals["app"]):
             vals["workflow"] = os.path.basename(path)
+            vals["kind"] = "app"
             tools.append(vals)
+    if os.path.isfile(os.path.join(root, "apps", "cli", "Cargo.toml")) and \
+            os.path.isfile(os.path.join(root, ".github", "workflows", "cli.yml")):
+        tools.append(dict(CLI))
     return sorted(tools, key=lambda t: t["app"])
 
 
 def version_of(app, root=ROOT):
+    if app == "cli":
+        with open(os.path.join(root, "apps", "cli", "Cargo.toml"), encoding="utf-8") as f:
+            text = f.read()
+        pkg = text.split("[package]", 1)[1].split("\n[", 1)[0]
+        return re.search(r'^version\s*=\s*"([^"]+)"', pkg, re.M).group(1)
     with open(os.path.join(root, "apps", app, "src-tauri", "tauri.conf.json"), encoding="utf-8") as f:
         return json.load(f)["version"]
 
@@ -180,10 +205,12 @@ def plan_mode():
         os.environ.get("GITHUB_REF", ""), os.environ.get("DRY_RUN", "") == "true", wanted,
         os.environ.get("DRY_RUN_TOOL", "check"),
     )
-    matrix = [{k: t[k] for k in ("app", "file", "title")} for t in chosen]
+    matrix = [{k: t[k] for k in ("app", "file", "title")} for t in chosen if kind(t) == "app"]
     with open("round-plan.json", "w", encoding="utf-8") as f:
         json.dump(chosen, f)
-    output(tools=json.dumps(matrix), count=len(chosen), publish=str(publish).lower())
+    cli = any(kind(t) == "cli" for t in chosen)
+    output(tools=json.dumps(matrix), count=len(chosen), app_count=len(matrix), cli=str(cli).lower(),
+           publish=str(publish).lower())
     if not chosen:
         summary("Κανένα εργαλείο με νέα έκδοση: αυτός ο γύρος δεν φτιάχνει τίποτα.")
     else:
@@ -210,10 +237,9 @@ def decide(chosen, states):
     ok, out = [], []
     for t in chosen:
         s = states.get(t["app"], {})
-        bad = [o for o in ("linux", "windows") if (s.get(o) or (None, 0))[0] != "success"]
+        bad = [o for o in OSES[kind(t)] if o != "macos" and (s.get(o) or (None, 0))[0] != "success"]
         if bad:
-            names = {"linux": "Linux", "windows": "Windows"}
-            out.append((t, " και ".join(names[b] for b in bad) + " build απέτυχε"))
+            out.append((t, " και ".join(OS_NAMES[b] for b in bad) + " build απέτυχε"))
             continue
         mac, steps = s.get("macos") or (None, 0)
         if mac == "success":
@@ -252,7 +278,7 @@ def decide_table(ok, out, publish):
     if ok:
         lines.append("### Θα βγουν\n\n| Εργαλείο | Έκδοση | Αρχεία |\n|---|---|---|")
         for t in ok:
-            files = "Win ✓ Linux ✓ " + ("Mac ✓" if t["mac"] else "Mac αργότερα")
+            files = "Win ✓ Linux ✓ " + ("arm64 ✓ " if kind(t) == "cli" else "") + ("Mac ✓" if t["mac"] else "Mac αργότερα")
             prev = f"{t['previous']} → " if t.get("previous") else ""
             lines.append(f"| {t['title']} | {prev}{t['version']} | {files} |")
         lines.append("")
@@ -301,9 +327,9 @@ def sha256(path):
     return h.hexdigest()
 
 
-def tool_files(dist, app):
+def tool_files(dist, app, k="app"):
     files = []
-    for o in OSES:
+    for o in OSES[k]:
         files += sorted(glob.glob(os.path.join(dist, f"{app}-{o}", "*")))
     return [f for f in files if os.path.isfile(f) and os.path.basename(f) != "SHA256SUMS.txt"]
 
@@ -329,8 +355,8 @@ def release_assets(tag):
 
 def publish_one(t, dist, sha, attempt, work):
     tag = t["tag"]
-    files = tool_files(dist, t["app"])
-    if not any(f.endswith("-windows-x64.exe") for f in files) or not any(f.endswith(".AppImage") for f in files):
+    files = tool_files(dist, t["app"], kind(t))
+    if not all(any(f.endswith(n) for f in files) for n in NEEDED[kind(t)]):
         raise RuntimeError("τα αρχεία Windows ή Linux λείπουν από τα artifacts")
     have = release_assets(tag)
     at = tag_commit(tag)
@@ -342,7 +368,7 @@ def publish_one(t, dist, sha, attempt, work):
         mac = any(f.endswith(MAC_SUFFIX) for f in files)
         run = f"{SERVER}/{REPO}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
         gh("release", "create", tag, *files, sums, "--target", sha,
-           "--title", f"{t['title']} {t['version']}", "--notes", f"{NOTES if mac else LATER}\n\n{MARK}: {run}")
+           "--title", f"{t['title']} {t['version']}", "--notes", f"{NOTES[kind(t)]}{'' if mac else LATER_TEXT}\n\n{MARK}: {run}")
         return "δημοσιεύτηκε" + ("" if mac else " (ο Mac ακολουθεί)")
     if attempt > 1 and at == sha and have is not None:
         missing = [f for f in files if os.path.basename(f) not in have]
@@ -371,7 +397,7 @@ def add_files(t, tag, missing, work):
     if MAC_SUFFIX in new:
         body = gh("release", "view", tag, "--json", "body", "--jq", ".body").stdout
         mark = [line for line in body.splitlines() if line.startswith(MARK)]
-        gh("release", "edit", tag, "--notes", NOTES + ("\n\n" + mark[0] if mark else ""))
+        gh("release", "edit", tag, "--notes", NOTES[kind(t)] + ("\n\n" + mark[0] if mark else ""))
 
 
 def publish_mode():
@@ -436,7 +462,8 @@ def mac_find(tools, releases, fails, now, days=14, max_fails=2, max_n=3, only_ta
         if parse_time(r["published_at"]) < since or fails.get(r["tag_name"], 0) >= max_fails:
             continue
         t = by_app[app]
-        out.append({"app": app, "file": t["file"], "title": t["title"], "tag": r["tag_name"], "version": v})
+        out.append({"app": app, "file": t["file"], "title": t["title"], "tag": r["tag_name"], "version": v,
+                    "kind": kind(t)})
     return out[:max_n]
 
 
@@ -448,7 +475,10 @@ def mac_find_mode():
     found = mac_find(tools, releases, fails, datetime.datetime.now(datetime.timezone.utc),
                      int(os.environ.get("MAC_DAYS", "14")), int(os.environ.get("MAC_FAILS", "2")),
                      int(os.environ.get("MAC_MAX", "3")), os.environ.get("ONLY_TAG", "").strip())
-    output(tools=json.dumps(found), count=len(found))
+    apps = [t for t in found if t["kind"] == "app"]
+    cli = [t["tag"] for t in found if t["kind"] == "cli"]
+    output(tools=json.dumps(apps), all=json.dumps(found), count=len(found), app_count=len(apps),
+           cli_tag=(cli[0] if cli else ""))
     summary("Releases χωρίς αρχείο Mac: " + (", ".join(t["tag"] for t in found) or "κανένα"))
     return 0
 
