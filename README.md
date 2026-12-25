@@ -11,7 +11,7 @@ Home and downloads: **[soffitta.site](https://soffitta.site/)**
 
 | Tool | Folder | Status |
 |---|---|---|
-| Soffitta Hub | [apps/hub](apps/hub) | 1.0.1 |
+| Soffitta Hub | [apps/hub](apps/hub) | 1.1.0 |
 | Shutdown timer | [apps/shutdown](apps/shutdown) | 1.3.0 |
 | Junk cleaner | [apps/cleaner](apps/cleaner) | 1.4.0 |
 | Auto-clicker | [apps/clicker](apps/clicker) | 1.4.0 |

@@ -4,7 +4,7 @@
 
 ## Hub
 
-- [Soffitta Hub 1.0.1](https://soffitta.site/#hub): one app to download, update, open and remove all the tools with one click, with each tool's description and changelog (English and Greek); every file checked with SHA-256; portable, tools go in a folder next to it. Reads https://soffitta.site/catalog.json. Downloads: [Windows .exe](https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.1/Soffitta-Hub-1.0.1-windows-x64.exe), [macOS .zip](https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.1/Soffitta-Hub-1.0.1-macos-universal.zip), [Linux .AppImage](https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.1/Soffitta-Hub-1.0.1-linux-x86_64.AppImage), [checksums](https://github.com/koulaxizis/soffitta/releases/tag/hub-v1.0.1).
+- [Soffitta Hub 1.1.0](https://soffitta.site/#hub): one app to download, update, open and remove all the tools with one click, with each tool's description and changelog (English and Greek); every file checked with SHA-256; portable, tools go in a folder next to it. Reads https://soffitta.site/catalog.json. Downloads: [Windows .exe](https://github.com/koulaxizis/soffitta/releases/download/hub-v1.1.0/Soffitta-Hub-1.1.0-windows-x64.exe), [macOS .zip](https://github.com/koulaxizis/soffitta/releases/download/hub-v1.1.0/Soffitta-Hub-1.1.0-macos-universal.zip), [Linux .AppImage](https://github.com/koulaxizis/soffitta/releases/download/hub-v1.1.0/Soffitta-Hub-1.1.0-linux-x86_64.AppImage), [checksums](https://github.com/koulaxizis/soffitta/releases/tag/hub-v1.1.0).
 
 ## Tools
 

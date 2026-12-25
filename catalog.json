@@ -2462,27 +2462,27 @@
   }
  ],
  "hub": {
-  "version": "1.0.1",
-  "date": "2026-12-24",
-  "tag": "hub-v1.0.1",
+  "version": "1.1.0",
+  "date": "2026-12-25",
+  "tag": "hub-v1.1.0",
   "files": {
    "linux": {
-    "name": "Soffitta-Hub-1.0.1-linux-x86_64.AppImage",
-    "size": 80923128,
-    "sha256": "3873a938bbf065a5cc2017a2d136b09602694165e71d14256eb1c6c17d5d9496",
-    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.1/Soffitta-Hub-1.0.1-linux-x86_64.AppImage"
+    "name": "Soffitta-Hub-1.1.0-linux-x86_64.AppImage",
+    "size": 80943608,
+    "sha256": "2577daaff323fe68608bad8de789e429b606ccf99fb222cecc520b1265abc316",
+    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.1.0/Soffitta-Hub-1.1.0-linux-x86_64.AppImage"
    },
    "macos": {
-    "name": "Soffitta-Hub-1.0.1-macos-universal.zip",
-    "size": 4387828,
-    "sha256": "a7ea8d1ac1c30123b6e1887e34b7f6310aefccf7967b413a3a4830d312d4b062",
-    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.1/Soffitta-Hub-1.0.1-macos-universal.zip"
+    "name": "Soffitta-Hub-1.1.0-macos-universal.zip",
+    "size": 4409682,
+    "sha256": "b0c4bc8d49c81147b89cd7f4d43633f38e5d894b529ca65efed672cda531e83c",
+    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.1.0/Soffitta-Hub-1.1.0-macos-universal.zip"
    },
    "windows": {
-    "name": "Soffitta-Hub-1.0.1-windows-x64.exe",
-    "size": 4609024,
-    "sha256": "af9baf576f3125b72d05a64991d51e8bc851a484b7308d545cfd7a6e7f32b242",
-    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.0.1/Soffitta-Hub-1.0.1-windows-x64.exe"
+    "name": "Soffitta-Hub-1.1.0-windows-x64.exe",
+    "size": 4630016,
+    "sha256": "71d3a3162fd898974d1d97e8b5963627be30fbeffeeb1d76ceab342ea4c2c6ce",
+    "url": "https://github.com/koulaxizis/soffitta/releases/download/hub-v1.1.0/Soffitta-Hub-1.1.0-windows-x64.exe"
    }
   },
   "changelog": {
@@ -2546,5 +2546,5 @@
    ]
   }
  },
- "generated": "2026-12-25T07:20:02Z"
+ "generated": "2026-12-25T07:25:17Z"
 }
