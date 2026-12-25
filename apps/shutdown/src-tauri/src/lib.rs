@@ -116,6 +116,9 @@ fn load_settings() -> Option<String> {
 
 #[tauri::command]
 fn save_settings(json: String) -> Result<(), String> {
+    if chain::active() {
+        return Ok(()); // a chain step never replaces the person's own settings
+    }
     if json.len() > SETTINGS_MAX {
         return Err("too large".into());
     }
@@ -144,6 +147,7 @@ fn release_front(app: tauri::AppHandle) -> Result<(), String> {
     Ok(())
 }
 
+mod chain;
 mod window;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -151,9 +155,10 @@ pub fn run() {
     tauri::Builder::default()
         .setup(|app| {
             window::setup(app.handle(), settings_path());
+            chain::setup(app.handle());
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::report_problem, power, bring_to_front, release_front, load_settings, save_settings])
+        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::report_problem, power, bring_to_front, release_front, load_settings, save_settings, chain::chain_step, chain::chain_done])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Shutdown");
 }

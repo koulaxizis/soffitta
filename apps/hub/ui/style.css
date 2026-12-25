@@ -84,3 +84,36 @@ code{font-size:13px;background:var(--soft);border-radius:4px;padding:0 4px}
 .switch[aria-checked=true]{background:var(--acc)}
 .switch[aria-checked=true]::after{left:23px}
 .main{display:flex;flex-direction:column;gap:16px}
+
+/* Chains */
+.add{border:1.5px dashed var(--line);color:var(--acc-t,var(--acc));font-weight:700;width:100%}
+.row.chain{cursor:default}
+.row.chain .acts .btn{width:auto;padding:0 14px}
+.glyph{display:grid;place-items:center;background:var(--soft);font-size:19px}
+.name{font-size:17px;font-weight:700;height:40px}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sh{display:flex;align-items:center;gap:10px}
+.sh .ic{width:32px;height:32px;border-radius:9px}
+.num{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}
+.sq{width:36px;min-height:36px;height:36px;padding:0}
+.arrow{color:var(--muted);margin:-10px 0 -10px 21px}
+.opt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0 34px;font-size:14px}
+.opt.k{font-size:13px;margin-top:8px}
+.chip{border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:transparent;font-size:13.5px;min-height:32px}
+.chip[aria-pressed=true]{border-color:var(--acc);background:var(--soft);font-weight:700}
+.chip[aria-pressed=true]::before{content:"✓ "}
+.chip:focus-visible,.min:focus-visible,.name:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chipbtn{min-height:36px;height:36px}
+.box .opt{margin-left:0}
+.min{width:84px;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 8px;font:inherit;font-size:14px;background:transparent;color:inherit}
+.warnline{background:var(--lem-bg);border:1px solid var(--lem);border-radius:8px;padding:6px 10px}
+.btn.sm{min-height:32px;height:32px}
+.btn.big{min-height:46px;font-size:16px;padding:0 22px}
+.st-now{border:2px solid var(--acc)}
+.st-now .num{background:var(--acc);color:#fff}
+.st-done .num{background:var(--ok);color:#fff}
+.st-fail .num{background:var(--bad);color:#fff}
+.st-pending,.st-skip{color:var(--muted)}
+.st-pending .num,.st-skip .num{background:var(--line);color:var(--ink)}
+.step .prog{margin:10px 0 0 34px}
+.step .prog i{width:0}

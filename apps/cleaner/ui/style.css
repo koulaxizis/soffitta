@@ -60,3 +60,4 @@ output{font-size:44px;font-weight:700;line-height:1.05;font-variant-numeric:tabu
 .info{border:0;background:transparent;color:var(--acc-t,var(--acc));font:inherit;font-size:15px;line-height:1;padding:2px 4px;margin-left:4px;border-radius:6px;cursor:pointer;vertical-align:baseline}
 .info:focus-visible{outline:2px solid var(--acc)}
 .why{display:block;font-size:14px;color:var(--ink);background:rgba(242,233,78,.25);border-radius:6px;padding:4px 8px;margin-top:4px}
+#skipBtn{width:100%;margin-top:10px}
