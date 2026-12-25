@@ -31,6 +31,9 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.4.0 (2026-12-24)
+- A theme button next to the language button: **Automatic** (like the system), **Light** or **Dark**, one click each, kept for next time. It helps when the system's dark theme is not detected (for example with some Linux desktop themes).
+
 ### 1.3.0 (2026-12-22)
 - The dark look is now a softer grey-blue ("steel") instead of deep navy, easier on the eyes.
 - Fixed on Windows: the frozen screen came up black and closed by itself, so no colour could be picked.

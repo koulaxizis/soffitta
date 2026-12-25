@@ -28,6 +28,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pri{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:700}
 .ink{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
 .lang{width:52px}
+.btn.icon{width:40px;padding:0;display:grid;place-items:center}
+.btn.icon svg{width:20px;height:20px;display:block}
 
 .note{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--lem);border-left:6px solid var(--lem);border-radius:10px;background:var(--lem-bg)}
 .note.info{border-color:var(--acc);background:transparent}

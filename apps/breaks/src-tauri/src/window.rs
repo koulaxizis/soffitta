@@ -5,6 +5,8 @@
 //!   If the page never says so, it shows after 3 seconds anyway.
 //! - It comes back at the size and place it was left (only where that place is still on a
 //!   screen) and with the text size chosen with Ctrl + / Ctrl − (`win_zoom`).
+//! - The theme button (`win_theme`): "auto" follows the system, "light" and "dark" set the
+//!   window's theme, so the page's own `prefers-color-scheme` colours follow it at once.
 //! - `report_problem` opens a new GitHub issue for Soffitta in the browser, only when the
 //!   person clicks "Report a problem", with what the window filled in (no personal details).
 //!
@@ -15,7 +17,7 @@ use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
-use tauri::{Manager, PhysicalPosition, PhysicalSize, WebviewWindow, WindowEvent};
+use tauri::{Manager, PhysicalPosition, PhysicalSize, Theme, WebviewWindow, WindowEvent};
 
 const ZOOM_MIN: f64 = 0.8;
 const ZOOM_MAX: f64 = 1.5;
@@ -37,6 +39,10 @@ struct Inner {
     /// When the geometry last changed and is not written yet.
     dirty: Option<Instant>,
     shown: bool,
+    /// "auto", "light" or "dark".
+    theme: &'static str,
+    /// When a system change was last undone, so that it is never undone in a loop.
+    undone: Option<Instant>,
 }
 
 #[derive(Clone)]
@@ -64,8 +70,41 @@ pub fn parse(v: &Value) -> (Option<Geometry>, f64) {
     (geo, zoom)
 }
 
-fn window_value(geo: Option<Geometry>, zoom: f64) -> Value {
-    let mut o = json!({ "zoom": (zoom * 100.0).round() / 100.0 });
+/// The saved theme: "light" or "dark" when chosen, otherwise "auto" (the system's).
+pub fn parse_theme(v: &Value) -> &'static str {
+    theme_name(v["window"]["theme"].as_str().unwrap_or(""))
+}
+
+/// Anything but "light" or "dark" is "auto".
+pub fn theme_name(t: &str) -> &'static str {
+    match t {
+        "light" => "light",
+        "dark" => "dark",
+        _ => "auto",
+    }
+}
+
+fn wanted(theme: &str) -> Option<Theme> {
+    match theme {
+        "light" => Some(Theme::Light),
+        "dark" => Some(Theme::Dark),
+        _ => None,
+    }
+}
+
+/// Sets the window's theme ("auto": the system's again) and the background under the page.
+fn apply_theme(w: &WebviewWindow, theme: &str) {
+    let _ = w.set_theme(wanted(theme));
+    let dark = match wanted(theme) {
+        Some(t) => t == Theme::Dark,
+        None => matches!(w.theme(), Ok(Theme::Dark)),
+    };
+    let bg = if dark { tauri::window::Color(26, 33, 48, 255) } else { tauri::window::Color(255, 255, 255, 255) };
+    let _ = w.set_background_color(Some(bg));
+}
+
+fn window_value(geo: Option<Geometry>, zoom: f64, theme: &str) -> Value {
+    let mut o = json!({ "zoom": (zoom * 100.0).round() / 100.0, "theme": theme });
     if let Some(g) = geo {
         o["x"] = json!(g.x);
         o["y"] = json!(g.y);
@@ -92,7 +131,7 @@ impl Win {
         let (path, value) = {
             let Ok(mut s) = self.0.lock() else { return };
             s.dirty = None;
-            (s.path.clone(), window_value(s.geo, s.zoom))
+            (s.path.clone(), window_value(s.geo, s.zoom, s.theme))
         };
         let Some(p) = path else { return };
         let mut all = read(&Some(p.clone()));
@@ -137,14 +176,19 @@ pub fn on_screen(g: &Geometry, screens: &[(i32, i32, u32, u32)]) -> bool {
 pub fn setup(app: &tauri::AppHandle, settings: Option<PathBuf>) {
     let all = read(&settings);
     let (geo, zoom) = parse(&all);
-    let win = Win(Arc::new(Mutex::new(Inner { path: settings, geo, zoom, dirty: None, shown: false })));
+    let theme = parse_theme(&all);
+    let win = Win(Arc::new(Mutex::new(Inner { path: settings, geo, zoom, dirty: None, shown: false, theme, undone: None })));
     app.manage(win.clone());
     let Some(w) = app.get_webview_window("main") else { return };
 
-    // The page's own background, light or dark, under it from the start.
-    let dark = matches!(w.theme(), Ok(tauri::Theme::Dark));
-    let bg = if dark { tauri::window::Color(26, 33, 48, 255) } else { tauri::window::Color(255, 255, 255, 255) };
-    let _ = w.set_background_color(Some(bg));
+    // The chosen theme (or the system's) and the page's own background under it from the start.
+    if theme == "auto" {
+        let dark = matches!(w.theme(), Ok(Theme::Dark));
+        let bg = if dark { tauri::window::Color(26, 33, 48, 255) } else { tauri::window::Color(255, 255, 255, 255) };
+        let _ = w.set_background_color(Some(bg));
+    } else {
+        apply_theme(&w, theme);
+    }
 
     if let Some(g) = geo {
         let screens: Vec<(i32, i32, u32, u32)> = w
@@ -172,6 +216,23 @@ pub fn setup(app: &tauri::AppHandle, settings: Option<PathBuf>) {
         let ww = w.clone();
         w.on_window_event(move |e| match e {
             WindowEvent::Moved(_) | WindowEvent::Resized(_) => win.note(&ww),
+            // A system change can reach the window even with a theme chosen (Linux): keep the
+            // chosen one, at most once a second.
+            WindowEvent::ThemeChanged(now) => {
+                let redo = match win.0.lock() {
+                    Ok(mut s) => match wanted(s.theme) {
+                        Some(t) if t != *now && s.undone.map(|u| u.elapsed() > Duration::from_secs(1)).unwrap_or(true) => {
+                            s.undone = Some(Instant::now());
+                            Some(s.theme)
+                        }
+                        _ => None,
+                    },
+                    Err(_) => None,
+                };
+                if let Some(t) = redo {
+                    apply_theme(&ww, t);
+                }
+            }
             WindowEvent::CloseRequested { .. } | WindowEvent::Destroyed => win.write(),
             WindowEvent::Focused(false) => {
                 if win.0.lock().map(|s| s.dirty.is_some()).unwrap_or(false) {
@@ -229,6 +290,27 @@ pub fn win_zoom(zoom: f64, win: tauri::State<'_, Win>) -> f64 {
     }
     win.write();
     z
+}
+
+/// The theme chosen with the button (None: the system's), for a tool's other windows.
+pub fn chosen_theme(app: &tauri::AppHandle) -> Option<Theme> {
+    app.try_state::<Win>().and_then(|w| w.0.lock().ok().and_then(|s| wanted(s.theme)))
+}
+
+/// The theme button: with `theme` ("auto", "light" or "dark") sets and keeps it; without,
+/// only tells the one in use.
+#[tauri::command]
+pub fn win_theme(window: WebviewWindow, win: tauri::State<'_, Win>, theme: Option<String>) -> String {
+    let Some(t) = theme else {
+        return win.0.lock().map(|s| s.theme).unwrap_or("auto").to_string();
+    };
+    let t = theme_name(&t);
+    if let Ok(mut s) = win.0.lock() {
+        s.theme = t;
+    }
+    apply_theme(&window, t);
+    win.write();
+    t.to_string()
 }
 
 /// Paths can hold a person's name: they never go into a report.
@@ -298,6 +380,18 @@ mod window_tests {
         assert_eq!(parse(&v), (Some(Geometry { x: 100, y: 50, w: 500, h: 700, max: false }), 1.25));
         assert_eq!(parse(&json!({ "window": { "x": 1, "y": 1, "w": 50, "h": 700, "zoom": 9 } })), (None, 1.5));
         assert_eq!(parse(&json!({})), (None, 1.0));
+    }
+
+    #[test]
+    fn reads_only_known_themes() {
+        assert_eq!(parse_theme(&json!({ "window": { "theme": "dark" } })), "dark");
+        assert_eq!(parse_theme(&json!({ "window": { "theme": "light" } })), "light");
+        assert_eq!(parse_theme(&json!({ "window": { "theme": "Dark" } })), "auto");
+        assert_eq!(parse_theme(&json!({ "window": { "theme": 3 } })), "auto");
+        assert_eq!(parse_theme(&json!({})), "auto");
+        assert_eq!(window_value(None, 1.0, "dark")["theme"], "dark");
+        assert_eq!(wanted("auto"), None);
+        assert_eq!(wanted("dark"), Some(Theme::Dark));
     }
 
     #[test]
