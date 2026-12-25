@@ -46,8 +46,11 @@ on:
         type: string
         default: ""
 
+# Only pushes to main share one group: a newer round replaces a waiting one. Pull requests and
+# manual runs (also a manual run on main) each have their own group, so they never cancel a
+# round that waits for the Approve. (A manual dry run from a branch did that on 2026-12-25.)
 concurrency:
-  group: release-round-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  group: release-round-${{ github.event_name == 'push' && 'main' || format('{0}-{1}', github.event_name, github.ref) }}
   cancel-in-progress: true
 
 permissions:
