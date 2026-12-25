@@ -26,7 +26,8 @@
     act: 'shutdown',
     minutes: 30,
     mode: 'min', at: '23:30', // 'min' = in N minutes, 'at' = at a clock time
-    endsAt: 0, total: 1, timer: null, warned: false
+    endsAt: 0, total: 1, timer: null, warned: false,
+    chain: null, powering: false // chain: the Hub step this window runs, if any
   };
   // Portable: settings are kept in soffitta-shutdown.json next to the app.
   // A read-only folder just means nothing is remembered.
@@ -116,6 +117,7 @@
     clearInterval(st.timer);
     call('release_front').catch(() => {});
     st.timer = null;
+    if (st.chain && !st.powering) { window.SoffittaChain.fail('cancelled'); return; }
     $('run').hidden = true;
     $('setup').hidden = false;
     $('start').focus();
@@ -131,8 +133,12 @@
     }
     if (ms <= 0) {
       const act = st.act;
+      st.powering = true;
       stop();
-      call('power', { action: act }).catch(() => { $('error').textContent = t().failed; $('error').hidden = false; });
+      call('power', { action: act })
+        .then(() => { if (st.chain) window.SoffittaChain.done(TEXT.en.acts[act]); })
+        .catch(() => { $('error').textContent = t().failed; $('error').hidden = false; if (st.chain) window.SoffittaChain.fail('power command failed'); })
+        .then(() => { st.powering = false; });
       return;
     }
     paintRun();
@@ -155,6 +161,23 @@
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && st.timer) stop(); });
 
+  // A step of a Hub chain: {action, minutes}. The countdown starts at once and can be cancelled
+  // as always; cancelling stops the whole chain.
+  function runChain(step) {
+    const p = step.params;
+    if (!TEXT.en.acts[p.action] || !Number.isInteger(p.minutes) || p.minutes < 1 || p.minutes > 600) {
+      window.SoffittaChain.fail('bad step');
+      return;
+    }
+    st.chain = step;
+    st.act = p.action;
+    st.minutes = p.minutes;
+    st.mode = 'min';
+    window.SoffittaChain.bar(step);
+    paint();
+    start();
+  }
+
   paint();
-  load().then(paint);
+  load().then(paint).then(() => window.SoffittaChain.get()).then((step) => { if (step) runChain(step); });
 }

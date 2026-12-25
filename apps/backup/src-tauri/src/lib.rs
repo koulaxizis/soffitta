@@ -574,6 +574,7 @@ fn dropped_folders(paths: Vec<String>) -> Vec<String> {
     paths.into_iter().filter(|p| std::path::Path::new(p).is_dir()).take(20).collect()
 }
 
+mod chain;
 mod window;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -584,6 +585,7 @@ pub fn run() {
         .manage(Busy::default())
         .setup(|app| {
             window::setup(app.handle(), settings_path());
+            chain::setup(app.handle());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -599,7 +601,9 @@ pub fn run() {
             dest_present,
             notice,
             load_settings,
-            save_settings
+            save_settings,
+            chain::chain_step,
+            chain::chain_done
         ])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Simple backup");

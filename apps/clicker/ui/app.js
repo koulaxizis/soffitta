@@ -26,7 +26,8 @@
     lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en',
     seconds: 1, button: 'left', double: false, rep: 'loop', count: 100, where: 'pointer', point: null,
     running: false, clicks: 0, countdown: 0, picking: 0, timer: null,
-    hotkey: 'F6', hotkeyFree: true, since: 0, clock: null
+    hotkey: 'F6', hotkeyFree: true, since: 0, clock: null,
+    chain: null, chainEnd: 0, chainTimeUp: false // chain: the Hub step this window runs, if any
   };
   const t = () => TEXT[st.lang];
   const num = (v, lo, hi, d) => { const n = Number(String(v).replace(',', '.')); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
@@ -126,6 +127,7 @@
   }
 
   function stop() {
+    if (st.chain) { call('stop'); window.SoffittaChain.fail('stopped'); return; }
     clearInterval(st.timer);
     st.countdown = 0;
     call('stop');
@@ -153,6 +155,7 @@
       if (!s.running) { clearInterval(st.timer); st.countdown = 0; }
       if (s.error) { $('error').textContent = t().failed; $('error').hidden = false; }
       paint();
+      if (st.chain && !s.running) chainEnded(s);
     });
   }
 
@@ -171,6 +174,29 @@
   $('stop').addEventListener('click', stop);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (st.running || st.countdown)) stop(); });
 
+  // A step of a Hub chain: {minutes}. Clicks with the settings already chosen here, for that long
+  // (or fewer, when a number of clicks was set and is reached). Stop, F6 or Esc stop the whole chain.
+  function runChain(step) {
+    const m = step.params.minutes;
+    if (!Number.isInteger(m) || m < 1 || m > 600) { window.SoffittaChain.fail('bad step'); return; }
+    if (st.where === 'point' && !st.point) { window.SoffittaChain.fail('no point picked'); return; }
+    st.chain = step;
+    window.SoffittaChain.bar(step);
+    st.chainEnd = Date.now() + DELAY + m * 60000;
+    start();
+    setInterval(() => {
+      if (!st.chainTimeUp && Date.now() >= st.chainEnd) { st.chainTimeUp = true; call('stop'); }
+    }, 1000);
+  }
+
+  // The run is over: time up or the set number reached is "done"; anything else stops the chain.
+  function chainEnded(s) {
+    if (s.error) window.SoffittaChain.fail(s.error);
+    else if (st.chainTimeUp || (st.rep === 'count' && st.clicks >= Math.round(st.count))) window.SoffittaChain.done('clicks:' + st.clicks);
+    else window.SoffittaChain.fail('stopped');
+  }
+
   paint();
-  load().then(() => { push(); useHotkey(); paint(); });
+  load().then(() => { push(); useHotkey(); paint(); })
+    .then(() => window.SoffittaChain.get()).then((step) => { if (step) runChain(step); });
 }

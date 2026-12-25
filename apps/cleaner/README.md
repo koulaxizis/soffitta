@@ -49,6 +49,10 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.4.0 (2026-12-24)
+- **Chains**: the Soffitta Hub (1.1.0 or newer) can now run this tool as a step of a chain, for example clean up, click for 10 minutes, then sleep. It ticks the categories chosen in the chain, checks, and waits for you: **Clean and continue**, **Skip** or **Stop chain**. Nothing is deleted without that click, and Enter never deletes.
+- While it is a chain step, a strip at the top names the chain and has **Stop chain**; the values of the step do not replace your own settings. Opened by hand, the tool works as before.
+
 ### 1.3.0 (2026-12-22)
 - The dark look is now a softer grey-blue ("steel") instead of deep navy, easier on the eyes.
 - After the check, «Clean selected» is no longer focused, so a stray Enter does nothing.
