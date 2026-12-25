@@ -633,6 +633,12 @@
      "sha256": "296ec9e3a50f542fbacf72d3ba163573843ffd9ca6b8165ed4992abdf08939ed",
      "url": "https://github.com/koulaxizis/soffitta/releases/download/space-v1.3.0/Soffitta-Space-1.3.0-linux-x86_64.AppImage"
     },
+    "macos": {
+     "name": "Soffitta-Space-1.3.0-macos-universal.zip",
+     "size": 3445328,
+     "sha256": "875c6db28a8b6adbf552a67ebdd86fc1cd15f0a54066e13ef766ea5e5d027856",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/space-v1.3.0/Soffitta-Space-1.3.0-macos-universal.zip"
+    },
     "windows": {
      "name": "Soffitta-Space-1.3.0-windows-x64.exe",
      "size": 3660800,
@@ -718,17 +724,7 @@
      }
     ]
    },
-   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/space",
-   "earlier": {
-    "macos": {
-     "version": "1.1.0",
-     "tag": "space-v1.1.0",
-     "name": "Soffitta-Space-1.1.0-macos-universal.zip",
-     "size": 3438903,
-     "sha256": "9b5576d548e1bfa05966fdacaf907f86ad23e86702c7e93976e190bf3a8e28a1",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/space-v1.1.0/Soffitta-Space-1.1.0-macos-universal.zip"
-    }
-   }
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/space"
   },
   {
    "id": "rename",
@@ -2454,5 +2450,5 @@
    ]
   }
  },
- "generated": "2026-12-25T00:44:29Z"
+ "generated": "2026-12-25T01:02:54Z"
 }
