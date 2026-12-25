@@ -57,9 +57,7 @@ def tool_workflows():
     out = []
     for path in sorted(glob.glob(os.path.join(ROOT, ".github", "workflows", "*.yml"))):
         with open(path, encoding="utf-8") as f:
-            src = f.read()
-            # Tool workflows, and the command-line program's own (cli.yml, same job names).
-            if "uses: ./.github/workflows/app.yml" in src or os.path.basename(path) == "cli.yml":
+            if "uses: ./.github/workflows/app.yml" in f.read():
                 out.append(os.path.basename(path))
     return out
 

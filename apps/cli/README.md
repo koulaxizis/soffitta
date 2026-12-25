@@ -36,7 +36,7 @@ cargo test
 cargo build --release
 ```
 
-Releases: raise `version` in `Cargo.toml` and merge to `main`; `.github/workflows/cli.yml` publishes `cli-vX.Y.Z` with SHA256SUMS.txt.
+Releases: raise `version` in `Cargo.toml` and merge to `main`. `.github/workflows/cli.yml` builds and tries the four files (artifacts `cli-<system>`) and publishes nothing; `cli-vX.Y.Z` with SHA256SUMS.txt goes out in the release round, after the maintainer's Approve on GitHub.
 
 Code: MIT.
 
