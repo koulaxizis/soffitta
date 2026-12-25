@@ -1,0 +1,75 @@
+name: Mac file later
+
+# Adds the macOS file to a release that an approved round (release-round.yml) published without
+# it, because GitHub had no Mac free then. That release was approved already, so no second
+# Approve: the Mac file is built from the release's own tag, passes the same tests and start-up
+# check, and is added with SHA256SUMS.txt rewritten. A release not made by an approved round (its
+# notes lack "Approved in release round") is left alone. At most 3 tools per run, releases of the
+# last 14 days, and a tag whose Mac build failed twice here is not tried again (a code problem).
+# Every 4 hours, and by hand.
+on:
+  schedule:
+    - cron: "23 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mac-later
+  cancel-in-progress: false
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      tools: ${{ steps.find.outputs.tools }}
+      count: ${{ steps.find.outputs.count }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Releases that wait for their Mac file
+        id: find
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/release_round.py mac-find
+
+  build:
+    needs: find
+    if: needs.find.outputs.count != '0'
+    name: ${{ matrix.tool.tag }}
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: ${{ fromJSON(needs.find.outputs.tools) }}
+    uses: ./.github/workflows/app.yml
+    permissions:
+      contents: read
+    with:
+      app: ${{ matrix.tool.app }}
+      file: ${{ matrix.tool.file }}
+      title: ${{ matrix.tool.title }}
+      ref: ${{ matrix.tool.tag }}
+      systems: '["macos"]'
+
+  add:
+    needs: [find, build]
+    if: ${{ !cancelled() && needs.find.outputs.count != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          path: dist
+      - name: Add the Mac files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAC_TOOLS: ${{ needs.find.outputs.tools }}
+          DIST: dist
+        run: python3 tools/release_round.py mac-add
