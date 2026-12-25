@@ -40,19 +40,23 @@ cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
 Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge
-to `main`; `.github/workflows/shutdown.yml` (with the shared `app.yml`) builds all three files and publishes the GitHub Release
-`shutdown-vX.Y.Z` with `SHA256SUMS.txt`, once per version.
+to `main`. The "Release round" (`.github/workflows/release-round.yml`, with the shared `app.yml`) builds all
+three files, waits for one Approve on GitHub, then publishes the GitHub Release `shutdown-vX.Y.Z` with
+`SHA256SUMS.txt`, once per version. Pull requests only build (`.github/workflows/shutdown.yml`).
 
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
-### 1.5.0 (2026-12-25)
+### 1.6.0 (2026-12-25)
 - **Wake at…**: with **Sleep** you can also set a time when the computer wakes up by itself (e.g. 07:00). The screen turns on, stays on for a few minutes, and the app says "Good morning".
 - On Windows no password is needed; leave the app open and keep wake timers allowed in Power Options. On macOS and Linux the system asks once for an admin password at Start, in its own window; the app never sees it.
 - Your sign-in password after the wake stays as it is; whatever was running carries on behind the lock screen.
 - Under the switch it says when it will wake ("today" or "tomorrow" at…), and so does the yellow chip during the countdown. The wake time must be at least one minute after the sleep, otherwise it means tomorrow.
 - If the computer does not accept a wake time (some laptops with Modern Standby, for example), the switch is greyed out and says so.
+
+### 1.5.0 (2026-12-25)
+- A theme button next to the language button: **Automatic** (like the system), **Light** or **Dark**, one click each, kept for next time. It helps when the system's dark theme is not detected (for example with some Linux desktop themes).
 
 ### 1.4.0 (2026-12-24)
 - **Chains**: the Soffitta Hub (1.1.0 or newer) can now run this tool as a step of a chain, for example clean up, click for 10 minutes, then sleep. It starts the countdown set in the chain (shut down, restart or sleep); Cancel works as always and stops the chain.

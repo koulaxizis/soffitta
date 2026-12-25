@@ -10,6 +10,6 @@ The same three files are in every tool. Change them here, then copy them into ea
 | `win.css` | `apps/<tool>/ui/win.css` | Focus outlines, the report link, the drop outline. |
 
 Each tool's `lib.rs` declares `mod window;`, calls `window::setup(app.handle(), settings_path())` in
-`setup`, registers `window::win_ready`, `window::win_zoom` and `window::report_problem`, and saves its
+`setup`, registers `window::win_ready`, `window::win_zoom`, `window::win_theme` and `window::report_problem`, and saves its
 settings through `window::carry` so the page never overwrites the `"window"` part. Its
 `tauri.conf.json` main window has `"visible": false` (the window shows itself when ready, or after 3 s).

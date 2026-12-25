@@ -489,6 +489,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             window::win_ready,
             window::win_zoom,
+            window::win_theme,
             window::report_problem,
             dropped_folder,
             scan,

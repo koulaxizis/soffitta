@@ -59,17 +59,21 @@ node tests/ui_test.cjs                          # the page in Chromium with a st
 
 `SOFFITTA_HUB_CATALOG` and `SOFFITTA_HUB_RELEASES` point the Hub at another catalog and release server.
 
-A new tool appears in the Hub by itself once it has a card on the homepage, a release and its
-workflow name in `.github/workflows/catalog.yml`. Every new version gets its lines in both
+A new tool appears in the Hub by itself once it has a card on the homepage and a release (its
+workflow calls the shared `app.yml`, so the release round picks it up). Every new version gets its lines in both
 `README.md` (`## Changelog`) and `CHANGELOG.el.md`.
 
 Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge
-to `main`; `.github/workflows/hub.yml` (with the shared `app.yml`) builds all three files and publishes the GitHub Release
-`hub-vX.Y.Z` with `SHA256SUMS.txt`, once per version.
+to `main`. The "Release round" (`.github/workflows/release-round.yml`, with the shared `app.yml`) builds all
+three files, waits for one Approve on GitHub, then publishes the GitHub Release `hub-vX.Y.Z` with
+`SHA256SUMS.txt`, once per version. Pull requests only build (`.github/workflows/hub.yml`).
 
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.2.0 (2026-12-25)
+- A theme button next to the language button: **Automatic** (like the system), **Light** or **Dark**, one click each, kept for next time. It helps when the system's dark theme is not detected (for example with some Linux desktop themes).
 
 ### 1.1.0 (2026-12-24)
 - **Chains** (new tab): steps that run one after the other, for example Junk cleaner → Auto-clicker for 10 minutes → Sleep in 60 minutes. Steps: Junk cleaner, Simple backup, Auto-clicker, Keep awake, Wait, and Shut down / Restart / Sleep as the last step. No "if", no branches.

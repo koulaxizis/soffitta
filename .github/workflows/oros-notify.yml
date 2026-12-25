@@ -1,40 +1,20 @@
 name: orOS notices
 
 # Sends short notices to orOS (tools/oros_notify.py): a new issue, the releases of a round, and
-# a tool workflow that failed on main. The address is the repo secret OROS_WEBHOOK_URL; without
+# a release round that failed on main. The address is the repo secret OROS_WEBHOOK_URL; without
 # it every step that would send only says so and the run stays green. Nothing is sent from pull
-# requests. A round is every tool workflow run of one commit: its notices go out once, after its
-# last run has finished, as one release summary (not one call per tool) and one failure notice.
+# requests. A round is one "Release round" run (release-round.yml, one Approve for all its tools):
+# its notices go out once, after it has finished, as one release summary (not one call per tool)
+# and one failure notice. The «Περιμένει Approve» notice is sent by release-round.yml itself.
 # Releases are made with the built-in token, which starts no "release" workflow, so this listens
-# to the tool workflows themselves (workflow_run), like catalog.yml. A new tool's workflow name
-# goes in the list below. What a round sent is kept as an Actions cache per commit, so a re-run
+# to the round (workflow_run), like catalog.yml. What a round sent is kept as an Actions cache per commit, so a re-run
 # (for example a late Mac build) sends nothing twice. It changes nothing in the repo.
 on:
   issues:
     types: [opened]
   workflow_run:
     workflows:
-      - "Auto-clicker"
-      - "Batch rename"
-      - "Break reminder"
-      - "Clean text"
-      - "Clipboard history"
-      - "Colour picker"
-      - "Disk space"
-      - "File check"
-      - "Focus timer"
-      - "Image shrinker"
-      - "Junk cleaner"
-      - "Keep awake"
-      - "PDF tools"
-      - "Password generator"
-      - "QR code"
-      - "Screenshot"
-      - "Secure delete"
-      - "Shutdown timer"
-      - "Simple backup"
-      - "Soffitta Hub"
-      - "System info"
+      - "Release round"
     types: [completed]
     branches: [main]
 
@@ -53,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           sparse-checkout: tools/oros_notify.py
           sparse-checkout-cone-mode: false
@@ -69,7 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: main
           sparse-checkout: |
@@ -77,7 +57,7 @@ jobs:
             .github/workflows
           sparse-checkout-cone-mode: false
       - name: What this round sent already
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@a7833574556fa59680c1b7cb190c1735db73ebf0 # v5.0.0
         with:
           path: oros-state
           key: oros-state-${{ github.event.workflow_run.head_sha }}-${{ github.run_id }}
@@ -90,7 +70,7 @@ jobs:
         run: python3 tools/oros_notify.py round
       - name: Remember what was sent
         if: always() && steps.round.outputs.changed == '1'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@a7833574556fa59680c1b7cb190c1735db73ebf0 # v5.0.0
         with:
           path: oros-state
           key: oros-state-${{ github.event.workflow_run.head_sha }}-${{ github.run_id }}-${{ github.run_attempt }}

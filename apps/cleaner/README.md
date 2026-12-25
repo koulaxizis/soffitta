@@ -42,12 +42,16 @@ cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
 Releases: raise `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`, `package.json`) and merge
-to `main`; `.github/workflows/cleaner.yml` (with the shared `app.yml`) builds all three files and publishes the GitHub Release
-`cleaner-vX.Y.Z` with `SHA256SUMS.txt`, once per version.
+to `main`. The "Release round" (`.github/workflows/release-round.yml`, with the shared `app.yml`) builds all
+three files, waits for one Approve on GitHub, then publishes the GitHub Release `cleaner-vX.Y.Z` with
+`SHA256SUMS.txt`, once per version. Pull requests only build (`.github/workflows/cleaner.yml`).
 
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.5.0 (2026-12-25)
+- A theme button next to the language button: **Automatic** (like the system), **Light** or **Dark**, one click each, kept for next time. It helps when the system's dark theme is not detected (for example with some Linux desktop themes).
 
 ### 1.4.0 (2026-12-24)
 - **Chains**: the Soffitta Hub (1.1.0 or newer) can now run this tool as a step of a chain, for example clean up, click for 10 minutes, then sleep. It ticks the categories chosen in the chain, checks, and waits for you: **Clean and continue**, **Skip** or **Stop chain**. Nothing is deleted without that click, and Enter never deletes.

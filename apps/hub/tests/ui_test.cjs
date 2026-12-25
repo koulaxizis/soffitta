@@ -24,6 +24,7 @@ window.__calls = [];
     switch (cmd) {
       case 'get_settings': return settings;
       case 'save_settings': settings = Object.assign({}, settings, args); return null;
+      case 'set_theme': settings = Object.assign({}, settings, { theme: args.theme }); return args.theme;
       case 'cached_catalog': return null;
       case 'fetch_catalog': return ${JSON.stringify(CATALOG)};
       case 'state': return { os: 'windows', hubVersion: '9.9.9', canSelfUpdate: true, toolsDir: 'C:\\\\Users\\\\me\\\\Soffitta tools', installed: JSON.parse(JSON.stringify(installed)) };
@@ -168,6 +169,12 @@ window.__calls = [];
   await page.waitForFunction(() => window.__calls.some((c) => c[0] === 'save_settings' && c[1].shortcuts === true));
   await page.click('#lang');
   ok((await page.textContent('h2')) === 'Settings', 'English settings');
+  // Theme button: Automatic → Light → Dark, said in the page's language.
+  ok((await page.getAttribute('#theme', 'aria-label')) === 'Theme: Automatic (like the system)', 'theme label');
+  await page.click('#theme');
+  await page.click('#theme');
+  ok((await page.getAttribute('#theme', 'aria-label')) === 'Theme: Dark', 'theme goes to dark');
+  ok((await page.evaluate(() => window.__calls.filter((c) => c[0] === 'set_theme').map((c) => c[1].theme).join(','))) === 'light,dark', 'theme saved each click');
   await page.keyboard.press('Escape');
 
   await page.emulateMedia({ colorScheme: 'dark' });

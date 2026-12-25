@@ -318,7 +318,7 @@ pub fn run() {
             let _ = app.global_shortcut().register(hotkey());
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::report_problem, set_config, start, stop, pick_point, set_hotkey, load_settings, save_settings, chain::chain_step, chain::chain_done])
+        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::win_theme, window::report_problem, set_config, start, stop, pick_point, set_hotkey, load_settings, save_settings, chain::chain_step, chain::chain_done])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Auto-clicker");
 }
