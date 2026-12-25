@@ -44,6 +44,9 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.5.0 (2026-12-25)
+- A theme button next to the language button: **Automatic** (like the system), **Light** or **Dark**, one click each, kept for next time. It helps when the system's dark theme is not detected (for example with some Linux desktop themes).
+
 ### 1.4.0 (2026-12-24)
 - **Chains**: the Soffitta Hub (1.1.0 or newer) can now run this tool as a step of a chain, for example clean up, click for 10 minutes, then sleep. It keeps the computer awake for the minutes set in the chain, with what is chosen here (screen, or computer only).
 - While it is a chain step, a strip at the top names the chain and has **Stop chain**; the values of the step do not replace your own settings. Opened by hand, the tool works as before.

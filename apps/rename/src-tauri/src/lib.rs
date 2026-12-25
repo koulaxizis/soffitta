@@ -289,7 +289,7 @@ pub fn run() {
             window::setup(app.handle(), settings_path());
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::report_problem, dropped_folder, list, rename, pick_folder, load_settings, save_settings])
+        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::win_theme, window::report_problem, dropped_folder, list, rename, pick_folder, load_settings, save_settings])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Batch rename");
 }

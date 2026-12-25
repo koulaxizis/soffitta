@@ -72,6 +72,9 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.2.0 (2026-12-25)
+- A theme button next to the language button: **Automatic** (like the system), **Light** or **Dark**, one click each, kept for next time. It helps when the system's dark theme is not detected (for example with some Linux desktop themes).
+
 ### 1.1.0 (2026-12-24)
 - **Chains** (new tab): steps that run one after the other, for example Junk cleaner → Auto-clicker for 10 minutes → Sleep in 60 minutes. Steps: Junk cleaner, Simple backup, Auto-clicker, Keep awake, Wait, and Shut down / Restart / Sleep as the last step. No "if", no branches.
 - **Start** runs a chain while the Hub stays open; a big **Stop** is always there. If a step fails or is cancelled, the chain stops there and says why.

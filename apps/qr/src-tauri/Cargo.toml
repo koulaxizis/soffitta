@@ -1,6 +1,6 @@
 [package]
 name = "soffitta-qr"
-version = "1.3.0"
+version = "1.4.0"
 description = "Soffitta QR code"
 authors = ["Christos Koulaxizis"]
 license = "MIT"
