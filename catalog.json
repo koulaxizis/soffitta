@@ -1453,6 +1453,12 @@
      "sha256": "0bc83189d8523cbc3f0bfba8d09b49bf318a6457e74ec3d9c86284c55c07eb1b",
      "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.4.0/Soffitta-Clips-1.4.0-linux-x86_64.AppImage"
     },
+    "macos": {
+     "name": "Soffitta-Clips-1.4.0-macos-universal.zip",
+     "size": 3214072,
+     "sha256": "344730d4317fec15e054d0489a52a7af9e1e75ea51bc0dff09d08175be2f3b12",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.4.0/Soffitta-Clips-1.4.0-macos-universal.zip"
+    },
     "windows": {
      "name": "Soffitta-Clips-1.4.0-windows-x64.exe",
      "size": 3481600,
@@ -1550,17 +1556,7 @@
      }
     ]
    },
-   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/clips",
-   "earlier": {
-    "macos": {
-     "version": "1.3.0",
-     "tag": "clips-v1.3.0",
-     "name": "Soffitta-Clips-1.3.0-macos-universal.zip",
-     "size": 3230890,
-     "sha256": "a2ffee862cfd4b96eea6f47cb134bf4b155855a8cf5d38ddd121d9fb87fae2c9",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/clips-v1.3.0/Soffitta-Clips-1.3.0-macos-universal.zip"
-    }
-   }
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/clips"
   },
   {
    "id": "color",
@@ -2237,6 +2233,12 @@
      "sha256": "3ccce7a3d75b88f0c3586a009f75836095c6948b413c251b71c4a087c7c1c702",
      "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.4.0/Soffitta-QR-1.4.0-linux-x86_64.AppImage"
     },
+    "macos": {
+     "name": "Soffitta-QR-1.4.0-macos-universal.zip",
+     "size": 4345039,
+     "sha256": "40ecb45c744fe52318c4e6ea0e77564e1828d7d204b0af43f2da7da7ebc06df5",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.4.0/Soffitta-QR-1.4.0-macos-universal.zip"
+    },
     "windows": {
      "name": "Soffitta-QR-1.4.0-windows-x64.exe",
      "size": 4481024,
@@ -2334,17 +2336,7 @@
      }
     ]
    },
-   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/qr",
-   "earlier": {
-    "macos": {
-     "version": "1.3.0",
-     "tag": "qr-v1.3.0",
-     "name": "Soffitta-QR-1.3.0-macos-universal.zip",
-     "size": 4381844,
-     "sha256": "7fba424f1527d8d1d38a17e5c90d2c8650498ba87864fc862a6b06e5b359ea35",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/qr-v1.3.0/Soffitta-QR-1.3.0-macos-universal.zip"
-    }
-   }
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/qr"
   },
   {
    "id": "text",
@@ -2911,5 +2903,5 @@
    ]
   }
  },
- "generated": "2026-12-25T18:12:44Z"
+ "generated": "2026-12-25T19:27:28Z"
 }
