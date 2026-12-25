@@ -25,6 +25,12 @@ Portable: one file, no installer, no account, no tracking.
   Settings). Each tool keeps one name across versions (`Soffitta-Shutdown.exe`,
   `Soffitta-Shutdown.AppImage`, `Soffitta Shutdown.app`), so its settings file and any shortcut keep
   working. `soffitta-hub-installed.json` in that folder records the versions.
+- **Chains.** The Chains tab keeps steps that run one after the other (Junk cleaner, Simple backup,
+  Auto-clicker, Keep awake, Wait, and Shut down / Restart / Sleep as the last step), in
+  `soffitta-hub.json`. `src-tauri/src/chains.rs` checks every chain before it is saved and opens each
+  tool with `--chain <file>`; the tool does the step in its own window, answers in `<file>.result`
+  and closes (`chain.rs` / `chain.js`, the same in every such tool). Stop creates `<file>.stop`.
+  The Junk cleaner always waits for the person's OK. Tools need 1.4.0 or newer.
 - **A running tool.** On Windows the old file is moved aside and the new one put in its place, so an
   update works while the tool is open; the new version starts next time.
 - **First-run warnings.** The Hub does not mark its downloads as coming from the internet, so the
@@ -65,8 +71,14 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
-### 1.1.0 (2026-12-24)
+### 1.2.0 (2026-12-25)
 - A theme button next to the language button: **Automatic** (like the system), **Light** or **Dark**, one click each, kept for next time. It helps when the system's dark theme is not detected (for example with some Linux desktop themes).
+
+### 1.1.0 (2026-12-24)
+- **Chains** (new tab): steps that run one after the other, for example Junk cleaner → Auto-clicker for 10 minutes → Sleep in 60 minutes. Steps: Junk cleaner, Simple backup, Auto-clicker, Keep awake, Wait, and Shut down / Restart / Sleep as the last step. No "if", no branches.
+- **Start** runs a chain while the Hub stays open; a big **Stop** is always there. If a step fails or is cancelled, the chain stops there and says why.
+- The Junk cleaner always stops in its own window and waits for your OK before deleting anything.
+- Chains are kept in `soffitta-hub.json` next to the Hub. The tools need version 1.4.0 or newer; the Hub says which ones to download or update.
 
 ### 1.0.1 (2026-12-22)
 - The Hub's dark look is now a softer grey-blue ("steel") instead of deep navy, easier on the eyes.

@@ -8,12 +8,15 @@ const ROOT = path.join(__dirname, '..');
 const CATALOG = fs.readFileSync(path.join(ROOT, '..', '..', 'catalog.json'), 'utf8');
 const shots = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : null;
 
+// hubVersion 9.9.9: newer than any release, so the Hub's own update note stays out of these checks.
 const STUB = `
 window.__calls = [];
 (() => {
   const listeners = {};
   const installed = { shutdown: { version: '1.0.0' }, cleaner: { version: '1.1.0' }, awake: { version: null } };
   let settings = { lang: 'el', checkOnStart: true, shortcuts: false };
+  let chains = [];
+  window.__installed = installed;
   window.HUB_LISTEN = (ev, fn) => { (listeners[ev] = listeners[ev] || []).push(fn); };
   const emit = (ev, payload) => (listeners[ev] || []).forEach((f) => f({ payload }));
   window.HUB_PREVIEW = async (cmd, args) => {
@@ -24,7 +27,7 @@ window.__calls = [];
       case 'set_theme': settings = Object.assign({}, settings, { theme: args.theme }); return args.theme;
       case 'cached_catalog': return null;
       case 'fetch_catalog': return ${JSON.stringify(CATALOG)};
-      case 'state': return { os: 'windows', hubVersion: '1.0.0', canSelfUpdate: true, toolsDir: 'C:\\\\Users\\\\me\\\\Soffitta tools', installed: JSON.parse(JSON.stringify(installed)) };
+      case 'state': return { os: 'windows', hubVersion: '9.9.9', canSelfUpdate: true, toolsDir: 'C:\\\\Users\\\\me\\\\Soffitta tools', installed: JSON.parse(JSON.stringify(installed)) };
       case 'install': {
         const total = args.file.size;
         for (let i = 1; i <= 4; i++) { await new Promise((r) => setTimeout(r, 40)); emit('hub-progress', { id: args.id, done: Math.floor(total * i / 4), total }); }
@@ -32,6 +35,14 @@ window.__calls = [];
         installed[args.id] = { version: args.version }; return args.version;
       }
       case 'remove': delete installed[args.id]; return null;
+      case 'get_chains': return chains;
+      case 'save_chains': chains = JSON.parse(JSON.stringify(args.list)); return chains;
+      case 'run_step': {
+        await new Promise((r) => setTimeout(r, 150));
+        if (args.id === 'cleaner') return { ok: true, stop: false, summary: 'bytes:2254857830' };
+        if (args.id === 'clicker') return { ok: true, stop: false, summary: 'clicks:600' };
+        return { ok: true, stop: false, summary: '' };
+      }
       default: return null;
     }
   };
@@ -60,7 +71,13 @@ window.__calls = [];
   const rows = await page.$$eval('.row', (r) => r.length);
   ok(rows === 20, 'expected 20 rows, got ' + rows);
   const note = await page.textContent('.note');
-  ok(/2 ενημερώσεις/.test(note), 'update count note: ' + note);
+  // The stand-in has shutdown 1.0.0, cleaner 1.1.0 and awake of unknown version: count from the real catalog.
+  const cat = JSON.parse(CATALOG).tools;
+  const vk = (v) => v.split('.').map(Number);
+  const gt = (a, b) => { const x = vk(a), y = vk(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+  const ver = (id) => cat.find((x) => x.id === id).version;
+  const nUp = 1 + (gt(ver('shutdown'), '1.0.0') ? 1 : 0) + (gt(ver('cleaner'), '1.1.0') ? 1 : 0);
+  ok(new RegExp(nUp + ' ενημερώσεις').test(note), 'update count note: ' + note);
   if (shots) await page.screenshot({ path: path.join(shots, 'hub-list.png'), fullPage: true });
 
   // Filters and search.
@@ -76,7 +93,8 @@ window.__calls = [];
   await page.waitForSelector('.cl');
   const cl = await page.textContent('.cl');
   ok(cl.includes('Τι άλλαξε') && cl.includes('Ακύρωση'), 'Greek changelog');
-  ok((await page.$$eval('.cl .up', (x) => x.length)) === 1, 'one version marked new');
+  const newShutdown = cat.find((x) => x.id === 'shutdown').changelog.en.filter((e) => gt(e.version, '1.0.0')).length;
+  ok((await page.$$eval('.cl .up', (x) => x.length)) === newShutdown, 'versions after 1.0.0 marked new');
   ok(!(await page.$('.cl script')), 'no markup from data');
   if (shots) await page.screenshot({ path: path.join(shots, 'hub-tool.png'), fullPage: true });
 
@@ -100,8 +118,48 @@ window.__calls = [];
   ok((await page.textContent('.row[data-id="qr"] .err')).includes('SHA-256'), 'sha error text');
 
   // Update all.
-  await page.click('.note .ink');
-  await page.waitForFunction(() => !document.querySelector('.note .ink') || !/Ενημέρωση όλων/.test(document.body.textContent));
+  await page.click('.note .ink >> text=Ενημέρωση όλων');
+  await page.waitForFunction(() => !/Ενημέρωση όλων/.test(document.body.textContent));
+
+  // Chains: make one, it cannot start until its tools are new enough, then run it and stop it.
+  await page.click('.tab >> nth=3');
+  ok((await page.textContent('#view')).includes('Δεν έχεις αλυσίδες'), 'empty chains text');
+  await page.click('text=+ Νέα αλυσίδα');
+  await page.waitForSelector('.chipbtn');
+  await page.click('.chipbtn >> nth=0'); // cleaner
+  await page.click('text=+ Προσθήκη βήματος');
+  await page.click('.chipbtn >> nth=5'); // shutdown (sleep in 60)
+  await page.click('text=+ Προσθήκη βήματος');
+  await page.click('.chipbtn >> nth=2'); // clicker: goes before the shutdown step
+  await page.click('text=+ Προσθήκη βήματος');
+  ok(await page.$eval('.chipbtn >> nth=5', (b) => b.disabled), 'only one shutdown step');
+  await page.click('.chipbtn >> nth=4'); // wait
+  await page.fill('.name', 'Βραδινό κλείσιμο');
+  const kinds = await page.$$eval('.step .grow', (b) => b.map((x) => x.textContent));
+  ok(kinds.length === 4 && kinds[2] === 'Αναμονή', 'shutdown stays last: ' + kinds.join(','));
+  if (shots) await page.screenshot({ path: path.join(shots, 'hub-chain-edit.png'), fullPage: true });
+  await page.click('.head .pri');
+  await page.waitForFunction(() => window.__calls.some((c) => c[0] === 'save_chains'));
+  const saved = (await page.evaluate(() => window.__calls.filter((c) => c[0] === 'save_chains').pop()[1].list))[0];
+  ok(saved.steps.map((x) => x.tool).join() === 'cleaner,clicker,wait,shutdown', 'saved order: ' + saved.steps.map((x) => x.tool).join());
+  await page.waitForSelector('.row.chain');
+  if (shots) await page.screenshot({ path: path.join(shots, 'hub-chains.png'), fullPage: true });
+  await page.click('.row.chain .pri');
+  ok((await page.textContent('#view')).includes('Κατέβασε ή ενημέρωσε πρώτα'), 'old tools block the start');
+  await page.evaluate(() => { for (const id of ['cleaner', 'clicker', 'shutdown', 'backup', 'awake']) window.__installed[id] = { version: '1.4.0' }; });
+  await page.click('text=← Πίσω');
+  await page.click('.foot .link');
+  await page.waitForFunction(() => !/Έλεγχος…/.test(document.querySelector('.foot').textContent));
+  await page.click('.row.chain .pri');
+  await page.waitForSelector('.st-now >> text=Αναμονή');
+  ok((await page.textContent('#view')).includes('Ελευθερώθηκαν 2,1 GB'), 'cleaner outcome');
+  ok((await page.textContent('#view')).includes('600 κλικ'), 'clicker outcome');
+  if (shots) await page.screenshot({ path: path.join(shots, 'hub-chain-run.png'), fullPage: true });
+  await page.click('text=■ Διακοπή');
+  await page.waitForSelector('text=Η αλυσίδα σταμάτησε.');
+  ok(!(await page.evaluate(() => window.__calls.some((c) => c[0] === 'run_step' && c[1].id === 'shutdown'))), 'no shutdown after stop');
+  await page.click('.head .btn:last-child');
+  await page.click('.tab >> nth=0');
 
   // Settings and English.
   await page.click('#toSettings');

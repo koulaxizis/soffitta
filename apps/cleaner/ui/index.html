@@ -7,6 +7,7 @@
 <title>Junk cleaner</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="win.css">
+<link rel="stylesheet" href="chain.css">
 </head>
 <body>
 <main>
@@ -29,6 +30,7 @@
     <ul id="list" class="list"></ul>
     <div class="buttons">
       <button id="cleanBtn" data-main class="primary" type="button" disabled>Καθάρισε τα επιλεγμένα</button>
+      <button id="skipBtn" class="ghost" type="button" hidden>Παράλειψη</button>
       <div id="confirm" class="confirm" hidden>
         <p id="sure" class="sure">Σίγουρα;</p>
         <div class="row">
@@ -47,6 +49,7 @@
 
   <p id="error" class="error" role="alert" hidden></p>
 </main>
+<script src="chain.js"></script>
 <script src="app.js"></script>
 <script src="win.js"></script>
 </body>

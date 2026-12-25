@@ -26,7 +26,7 @@
   const T = window.__TAURI__;
   const call = (cmd, args) => (T ? T.core.invoke(cmd, args) : Promise.resolve(cmd === 'start' ? { screen_held: true } : null));
   const st = { lang: (navigator.language || 'en').toLowerCase().startsWith('el') ? 'el' : 'en', mode: 'screen', minutes: 60, endsAt: 0, running: false, timer: null, screenHeld: true,
-    onlyAC: false, paused: false, lastPower: 0 };
+    onlyAC: false, paused: false, lastPower: 0, chain: null }; // chain: the Hub step this window runs, if any
   const t = () => TEXT[st.lang];
   const pad = (n) => String(n).padStart(2, '0');
 
@@ -118,14 +118,17 @@
       st.lastPower = 0;
       st.endsAt = st.minutes ? Date.now() + st.minutes * 60000 : 0;
       $('left').style.fontSize = '';
-      st.timer = setInterval(() => { if (st.endsAt && Date.now() >= st.endsAt) stop(); else { checkPower(); paint(); } }, 1000);
+      st.timer = setInterval(() => {
+        if (st.endsAt && Date.now() >= st.endsAt) { if (st.chain) { call('stop'); window.SoffittaChain.done(''); } else stop(); } else { checkPower(); paint(); }
+      }, 1000);
       checkPower();
       paint();
       $('stop').focus();
-    }).catch(() => { $('error').textContent = t().failed; $('error').hidden = false; });
+    }).catch(() => { $('error').textContent = t().failed; $('error').hidden = false; if (st.chain) window.SoffittaChain.fail('hold refused'); });
   }
 
   function stop() {
+    if (st.chain) { call('stop'); window.SoffittaChain.fail('stopped'); return; }
     clearInterval(st.timer);
     call('stop');
     st.running = false;
@@ -142,6 +145,17 @@
   $('stop').addEventListener('click', stop);
   if (T && T.event) T.event.listen('tray-toggle', () => { if (st.running) stop(); else start(); });
 
+  // A step of a Hub chain: {minutes}. Keeps awake that long with what is chosen here (screen or
+  // computer only); Stop stops the whole chain.
+  function runChain(step) {
+    const m = step.params.minutes;
+    if (!Number.isInteger(m) || m < 1 || m > 1440) { window.SoffittaChain.fail('bad step'); return; }
+    st.chain = step;
+    st.minutes = m;
+    window.SoffittaChain.bar(step);
+    start();
+  }
+
   paint();
-  load().then(paint);
+  load().then(paint).then(() => window.SoffittaChain.get()).then((step) => { if (step) runChain(step); });
 }

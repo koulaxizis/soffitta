@@ -3,8 +3,10 @@
 //! and removes them. The engine is in core.rs; this file hands it to the page in ui/.
 //!
 //! Commands: get_settings, save_settings, state, fetch_catalog, cached_catalog, install, remove,
-//! launch, open_folder, pick_folder, shortcut, self_update, restart.
+//! launch, open_folder, pick_folder, shortcut, self_update, restart; chains (chains.rs):
+//! get_chains, save_chains, run_step, stop_step.
 
+mod chains;
 mod core;
 
 use crate::core::Res;
@@ -60,6 +62,8 @@ struct Settings {
     check_on_start: bool,
     #[serde(default)]
     shortcuts: bool,
+    #[serde(default)]
+    chains: Vec<chains::Chain>,
     /// "light" or "dark" chosen with the theme button; None follows the system.
     #[serde(default)]
     theme: Option<String>,
@@ -71,14 +75,14 @@ fn yes() -> bool {
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { lang: None, tools_dir: None, check_on_start: true, shortcuts: false, theme: None }
+        Settings { lang: None, tools_dir: None, check_on_start: true, shortcuts: false, chains: Vec::new(), theme: None }
     }
 }
 
 fn read_settings() -> Settings {
     portable_dir()
         .and_then(|d| fs::read_to_string(d.join(SETTINGS_FILE)).ok())
-        .filter(|t| t.len() < 16 * 1024)
+        .filter(|t| t.len() < 256 * 1024)
         .and_then(|t| serde_json::from_str(&t).ok())
         .unwrap_or_default()
 }
@@ -353,6 +357,39 @@ async fn self_update(app: tauri::AppHandle, version: String, file: FileEntry) ->
     .map_err(|e| e.to_string())?
 }
 
+/// The saved chains, each checked again (a hand-edited file cannot slip anything through).
+#[tauri::command]
+fn get_chains() -> Vec<chains::Chain> {
+    read_settings().chains.iter().filter_map(|c| chains::check_chain(c).ok()).take(chains::MAX_CHAINS).collect()
+}
+
+#[tauri::command]
+fn save_chains(list: Vec<chains::Chain>) -> Res<Vec<chains::Chain>> {
+    let list = chains::check_chains(&list)?;
+    let mut s = read_settings();
+    s.chains = list.clone();
+    write_settings(&s)?;
+    Ok(list)
+}
+
+/// Runs one tool step of a chain and waits for the tool to close.
+#[tauri::command]
+async fn run_step(id: String, label: String, name: String, lang: String, step: chains::Step) -> Res<chains::Outcome> {
+    if id != step.tool || id == "wait" {
+        return Err("bad step".into());
+    }
+    let exe = installed_path(&id, &label)?;
+    let dir = tools_dir()?;
+    tauri::async_runtime::spawn_blocking(move || chains::run_tool(&dir, &exe, &name, &lang, &step))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+fn stop_step() {
+    chains::stop();
+}
+
 #[tauri::command]
 fn restart(app: tauri::AppHandle) -> Res<()> {
     let me = own_file().ok_or("not portable")?;
@@ -391,7 +428,11 @@ pub fn run() {
             pick_folder,
             shortcut,
             self_update,
-            restart
+            restart,
+            get_chains,
+            save_chains,
+            run_step,
+            stop_step
         ])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Hub");

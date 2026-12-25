@@ -39,6 +39,13 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
 
+### 1.6.0 (2026-12-25)
+- A theme button next to the language button: **Automatic** (like the system), **Light** or **Dark**, one click each, kept for next time. It helps when the system's dark theme is not detected (for example with some Linux desktop themes).
+
+### 1.4.0 (2026-12-24)
+- **Chains**: the Soffitta Hub (1.1.0 or newer) can now run this tool as a step of a chain, for example clean up, click for 10 minutes, then sleep. It starts the countdown set in the chain (shut down, restart or sleep); Cancel works as always and stops the chain.
+- While it is a chain step, a strip at the top names the chain and has **Stop chain**; the values of the step do not replace your own settings. Opened by hand, the tool works as before.
+
 ### 1.3.0 (2026-12-22)
 - The dark look is now a softer grey-blue ("steel") instead of deep navy, easier on the eyes.
 - The window opens without a white flash, in the light or dark look of your system.
@@ -46,7 +53,6 @@ Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 - **Ctrl +** / **Ctrl −** make the text bigger or smaller (80–150 %), **Ctrl 0** resets it; the size is kept.
 - Works fully from the keyboard: Tab reaches every button and shows where you are; Enter runs the main button, Esc cancels.
 - Error messages say in plain words what to do next, with a **Report a problem** link that opens a new GitHub issue with the tool, its version and the system (no file paths, nothing sent until you send it).
-- A theme button next to the language button: **Automatic** (like the system), **Light** or **Dark**, one click each, kept for next time. It helps when the system's dark theme is not detected (for example with some Linux desktop themes).
 
 ### 1.2.0 (2026-12-21)
 - **At…**: pick a clock time (for example 23:30) instead of a number of minutes; a time already past means tomorrow.

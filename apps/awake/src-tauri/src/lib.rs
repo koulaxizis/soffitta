@@ -249,6 +249,9 @@ fn load_settings() -> Option<String> {
 
 #[tauri::command]
 fn save_settings(json: String) -> Result<(), String> {
+    if chain::active() {
+        return Ok(()); // a chain step never replaces the person's own settings
+    }
     if json.len() > SETTINGS_MAX {
         return Err("too large".into());
     }
@@ -292,6 +295,7 @@ fn holding(app: &AppHandle) -> bool {
     app.state::<State>().0.lock().map(|g| g.is_some()).unwrap_or(false)
 }
 
+mod chain;
 mod window;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -300,6 +304,7 @@ pub fn run() {
         .manage(State::default())
         .setup(|app| {
             window::setup(app.handle(), settings_path());
+            chain::setup(app.handle());
             let toggle = MenuItem::with_id(app, "toggle", "Start", true, None::<&str>)?;
             let open = MenuItem::with_id(app, "open", "Open", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
@@ -337,7 +342,7 @@ pub fn run() {
                 }
             }
         })
-        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::win_theme, window::report_problem, on_battery, start, stop, tray_state, load_settings, save_settings])
+        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::win_theme, window::report_problem, on_battery, start, stop, tray_state, load_settings, save_settings, chain::chain_step, chain::chain_done])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Keep awake");
 }
