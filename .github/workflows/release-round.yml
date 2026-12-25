@@ -6,7 +6,8 @@ name: Release round
 # 1. On a push to main, "plan" finds every tool whose version (apps/<app>/src-tauri/
 #    tauri.conf.json) has no tag "<app>-v<version>" yet. None: the round ends there.
 # 2. "build" builds all of them at once with app.yml (Windows, Linux, macOS, tests and the
-#    start-up check).
+#    start-up check). The command line program (apps/cli, version in Cargo.toml, tag cli-v...)
+#    is built by "build-cli" with cli.yml (also Linux arm64, tests and smoke test).
 # 3. "decide" writes on the run page what will be published and what stays out, and why. Windows
 #    and Linux must pass; a Mac build GitHub cancelled for lack of a Mac lets the tool out
 #    without its Mac file (mac-later.yml adds it later, no second Approve). One failed tool never
@@ -27,11 +28,13 @@ on:
     paths:
       - "apps/**"
       - ".github/workflows/app.yml"
+      - ".github/workflows/cli.yml"
       - ".github/workflows/release-round.yml"
       - "tools/release_round.py"
   pull_request:
     paths:
       - ".github/workflows/app.yml"
+      - ".github/workflows/cli.yml"
       - ".github/workflows/release-round.yml"
       - ".github/workflows/mac-later.yml"
       - "tools/release_round.py"
@@ -63,6 +66,8 @@ jobs:
     outputs:
       tools: ${{ steps.plan.outputs.tools }}
       count: ${{ steps.plan.outputs.count }}
+      app_count: ${{ steps.plan.outputs.app_count }}
+      cli: ${{ steps.plan.outputs.cli }}
       publish: ${{ steps.plan.outputs.publish }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -85,7 +90,7 @@ jobs:
 
   build:
     needs: plan
-    if: needs.plan.outputs.count != '0'
+    if: needs.plan.outputs.app_count != '0'
     name: ${{ matrix.tool.app }}
     strategy:
       fail-fast: false
@@ -99,8 +104,16 @@ jobs:
       file: ${{ matrix.tool.file }}
       title: ${{ matrix.tool.title }}
 
+  build-cli:
+    needs: plan
+    if: needs.plan.outputs.cli == 'true'
+    name: cli
+    uses: ./.github/workflows/cli.yml
+    permissions:
+      contents: read
+
   decide:
-    needs: [plan, build]
+    needs: [plan, build, build-cli]
     if: ${{ !cancelled() && needs.plan.outputs.count != '0' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5

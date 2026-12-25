@@ -36,6 +36,9 @@ jobs:
     outputs:
       tools: ${{ steps.find.outputs.tools }}
       count: ${{ steps.find.outputs.count }}
+      app_count: ${{ steps.find.outputs.app_count }}
+      cli_tag: ${{ steps.find.outputs.cli_tag }}
+      all: ${{ steps.find.outputs.all }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - name: Releases that wait for their Mac file
@@ -47,7 +50,7 @@ jobs:
 
   build:
     needs: find
-    if: needs.find.outputs.count != '0'
+    if: needs.find.outputs.app_count != '0'
     name: ${{ matrix.tool.tag }}
     strategy:
       fail-fast: false
@@ -63,9 +66,20 @@ jobs:
       ref: ${{ matrix.tool.tag }}
       systems: '["macos"]'
 
+  build-cli:
+    needs: find
+    if: needs.find.outputs.cli_tag != ''
+    name: ${{ needs.find.outputs.cli_tag }}
+    uses: ./.github/workflows/cli.yml
+    permissions:
+      contents: read
+    with:
+      ref: ${{ needs.find.outputs.cli_tag }}
+      systems: '["macos"]'
+
   add:
     # Releases of approved rounds: already approved, so no second Approve.
-    needs: [find, build]
+    needs: [find, build, build-cli]
     if: ${{ !cancelled() && needs.find.outputs.count != '0' && inputs.tag == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -79,13 +93,13 @@ jobs:
       - name: Add the Mac files
         env:
           GH_TOKEN: ${{ github.token }}
-          MAC_TOOLS: ${{ needs.find.outputs.tools }}
+          MAC_TOOLS: ${{ needs.find.outputs.all }}
           DIST: dist
         run: python3 tools/release_round.py mac-add
 
   add-approved:
     # A release named by hand: its Mac file waits for Chris's Approve, as in release-round.yml.
-    needs: [find, build]
+    needs: [find, build, build-cli]
     if: ${{ !cancelled() && needs.find.outputs.count != '0' && inputs.tag != '' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -119,6 +133,6 @@ jobs:
       - name: Add the Mac file
         env:
           GH_TOKEN: ${{ github.token }}
-          MAC_TOOLS: ${{ needs.find.outputs.tools }}
+          MAC_TOOLS: ${{ needs.find.outputs.all }}
           DIST: dist
         run: python3 tools/release_round.py mac-add

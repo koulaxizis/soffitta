@@ -3,7 +3,8 @@
 
 Reads catalog.json (written just before by build_catalog.py from the published
 GitHub releases) and, for every tool and the Hub, sets the version and the
-download links in index.html, llms.txt and README.md to the newest *published*
+download links in index.html, llms.txt and README.md (also of the command-line
+program, "cli") to the newest *published*
 release. So a tool's download buttons stay on its last release until the new
 one exists, and move on by themselves once it is out: a pull request that
 raises a tool's version does not need to touch these files. A system whose file
@@ -33,7 +34,8 @@ class Pub(str):
 
 def published(catalog):
     out = {}
-    for t in catalog.get("tools", []) + [dict(catalog.get("hub") or {}, id="hub")]:
+    extra = [dict(catalog.get(k) or {}, id=k) for k in ("hub", "cli")]
+    for t in catalog.get("tools", []) + extra:
         if t.get("id") and re.fullmatch(V, str(t.get("version", ""))):
             v = Pub(t["version"])
             v.per_os = {o: e["version"] for o, e in (t.get("earlier") or {}).items()
@@ -57,7 +59,7 @@ def index_html(text, app, v):
     text = links(text, app, v)
     # The card's visible version.
     text = re.sub(
-        rf'(<article class="tool" id="{app}">.*?<span class="ver">){V}(</span>)',
+        rf'(<article class="tool[^"]*" id="{app}">.*?<span class="ver">){V}(</span>)',
         rf"\g<1>{v}\g<2>", text, count=1, flags=re.S)
     # The structured data (JSON-LD) entry of this tool.
     return re.sub(
