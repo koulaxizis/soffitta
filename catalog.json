@@ -9,8 +9,8 @@
     "el": "Κλείσιμο υπολογιστή"
    },
    "desc": {
-    "en": "Shut down, restart or put the computer to sleep in a few minutes. Pick the minutes, press Start. One minute before, the window comes up so you can cancel.",
-    "el": "Κλείνει, επανεκκινεί ή βάζει τον υπολογιστή σε ύπνο σε όσα λεπτά θέλεις. Διαλέγεις λεπτά, πατάς Έναρξη. Ένα λεπτό πριν, το παράθυρο εμφανίζεται για να το ακυρώσεις αν θέλεις."
+    "en": "Shut down, restart or put the computer to sleep in a few minutes. Pick the minutes, press Start. One minute before, the window comes up so you can cancel. After sleep it can also wake the computer at a time you choose.",
+    "el": "Κλείνει, επανεκκινεί ή βάζει τον υπολογιστή σε ύπνο σε όσα λεπτά θέλεις. Διαλέγεις λεπτά, πατάς Έναρξη. Ένα λεπτό πριν, το παράθυρο εμφανίζεται για να το ακυρώσεις αν θέλεις. Μετά τον ύπνο μπορεί και να τον ξυπνήσει σε ώρα που διαλέγεις."
    },
    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#1f4fd8\"/><path d=\"M22 22a14 14 0 1 0 20 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M32 14v17\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>",
    "version": "1.5.0",
@@ -38,6 +38,17 @@
    },
    "changelog": {
     "en": [
+     {
+      "version": "1.6.0",
+      "date": "2026-12-25",
+      "items": [
+       "**Wake at…**: with **Sleep** you can also set a time when the computer wakes up by itself (e.g. 07:00). The screen turns on, stays on for a few minutes, and the app says \"Good morning\".",
+       "On Windows no password is needed; leave the app open and keep wake timers allowed in Power Options. On macOS and Linux the system asks once for an admin password at Start, in its own window; the app never sees it.",
+       "Your sign-in password after the wake stays as it is; whatever was running carries on behind the lock screen.",
+       "Under the switch it says when it will wake (\"today\" or \"tomorrow\" at…), and so does the yellow chip during the countdown. The wake time must be at least one minute after the sleep, otherwise it means tomorrow.",
+       "If the computer does not accept a wake time (some laptops with Modern Standby, for example), the switch is greyed out and says so."
+      ]
+     },
      {
       "version": "1.5.0",
       "date": "2026-12-25",
@@ -92,6 +103,17 @@
      }
     ],
     "el": [
+     {
+      "version": "1.6.0",
+      "date": "2026-12-25",
+      "items": [
+       "**Ξύπνα στις…**: με τον «Ύπνο» μπορείς να βάλεις και ώρα που ο υπολογιστής θα ξυπνήσει μόνος του (π.χ. 07:00). Η οθόνη ανάβει, μένει αναμμένη λίγα λεπτά και η εφαρμογή λέει «Καλημέρα».",
+       "Στα Windows δεν χρειάζεται κωδικός· άφησε την εφαρμογή ανοιχτή και να είναι ενεργά τα «χρονόμετρα αφύπνισης» στις Επιλογές ενέργειας. Σε macOS και Linux το σύστημα ζητά κωδικό διαχειριστή μία φορά στην Έναρξη, στο δικό του παράθυρο· η εφαρμογή δεν τον βλέπει.",
+       "Ο κωδικός σύνδεσης μετά το ξύπνημα μένει όπως είναι· ό,τι έτρεχε συνεχίζει πίσω από την κλειδωμένη οθόνη.",
+       "Κάτω από τον διακόπτη γράφει πότε θα ξυπνήσει («σήμερα» ή «αύριο» στις…), και το ίδιο το κίτρινο σήμα στην αντίστροφη μέτρηση. Η ώρα αφύπνισης πρέπει να είναι τουλάχιστον ένα λεπτό μετά τον ύπνο, αλλιώς εννοείται αύριο.",
+       "Αν ο υπολογιστής δεν δέχεται ώρα αφύπνισης (π.χ. κάποια laptop με Modern Standby), ο διακόπτης είναι ανενεργός και το λέει."
+      ]
+     },
      {
       "version": "1.5.0",
       "date": "2026-12-25",
@@ -2891,5 +2913,5 @@
    ]
   }
  },
- "generated": "2026-12-26T06:18:09Z"
+ "generated": "2026-12-26T08:22:54Z"
 }
