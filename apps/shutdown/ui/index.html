@@ -41,6 +41,12 @@
       </div>
     </div>
 
+    <div id="wakeRow" class="wake" hidden>
+      <label class="wakeline"><input id="wakeOn" type="checkbox" role="switch"><span id="wakeLabel">Ξύπνα στις</span></label>
+      <input id="wakeTime" class="waketime" type="time" value="07:00" aria-labelledby="wakeLabel">
+    </div>
+    <p id="wakeHint" class="hint" hidden></p>
+
     <button id="start" data-main class="primary" type="button">Έναρξη</button>
   </section>
 
@@ -56,12 +62,22 @@
         <span id="ends" class="muted">Στις 23:30</span>
       </div>
     </div>
+    <span id="wakeChip" class="chip" hidden></span>
     <div id="warn" class="warn" role="alertdialog" aria-labelledby="warntext" hidden>
       <p id="warntext">Σε λιγότερο από 1 λεπτό</p>
       <button id="warncancel" type="button">Ακύρωση</button>
     </div>
     <button id="add5" class="ghost" type="button">+5 λεπτά</button>
     <button id="cancel" class="danger" type="button">Ακύρωση</button>
+  </section>
+
+  <section id="woke" hidden>
+    <div class="morning">
+      <svg class="sun" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="43" class="sunbg"/><circle cx="43" cy="43" r="11" class="sunfg"/><g class="sunray"><path d="M43 18v8M43 60v8M18 43h8M60 43h8M25.3 25.3l5.7 5.7M55 55l5.7 5.7M25.3 60.7l5.7-5.7M55 31l5.7-5.7"/></g></svg>
+      <h2 id="wokeTitle">Καλημέρα</h2>
+      <p id="wokeText" class="muted"></p>
+    </div>
+    <button id="wokeOk" data-main class="primary" type="button">Εντάξει</button>
   </section>
 
   <p id="error" class="error" role="alert" hidden></p>

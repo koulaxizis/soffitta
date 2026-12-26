@@ -148,6 +148,7 @@ fn release_front(app: tauri::AppHandle) -> Result<(), String> {
 }
 
 mod chain;
+mod wake;
 mod window;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -158,7 +159,7 @@ pub fn run() {
             chain::setup(app.handle());
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::win_theme, window::report_problem, power, bring_to_front, release_front, load_settings, save_settings, chain::chain_step, chain::chain_done])
+        .invoke_handler(tauri::generate_handler![window::win_ready, window::win_zoom, window::win_theme, window::report_problem, power, wake::wake_support, wake::wake_arm, wake::wake_disarm, wake::wake_keep_awake, bring_to_front, release_front, load_settings, save_settings, chain::chain_step, chain::chain_done])
         .run(tauri::generate_context!())
         .expect("error while running Soffitta Shutdown");
 }

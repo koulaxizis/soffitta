@@ -17,13 +17,21 @@ Portable: one file, no installer, no account, no tracking, works offline. Englis
 
 Closing the window cancels the timer.
 
-Settings (language, last action, minutes) are kept in `soffitta-shutdown.json` next to the app file
+**Wake at…** (only with Sleep): turn the switch on and pick a time. The computer sleeps when the countdown ends
+and wakes at that time (the first time after the sleep, at least one minute later; the app says "today" or "tomorrow").
+- Windows: a wake timer of the app itself (`SetWaitableTimer`), no admin. Leave the app open; "Allow wake timers"
+  must be on in Power Options. After the wake the screen is turned on and kept on for 5 minutes.
+- macOS: `pmset schedule wake`, asked once with the system's admin password dialog at Start (and again if you cancel).
+- Linux: `rtcwake -m no` through `pkexec` (password dialog of the system), then `systemctl suspend`.
+- The app never types or stores a password. It does not power on a computer that is fully off (that is a BIOS/UEFI setting).
+
+Settings (language, last action, minutes, wake switch and time) are kept in `soffitta-shutdown.json` next to the app file
 (next to the `.exe`, the `.AppImage` or the `.app`). On a read-only folder nothing is remembered.
 
 ## Build
 
 Tauri 2 (Rust + plain HTML/CSS/JS in `ui/`). The UI only keeps the timer; `src-tauri/src/lib.rs`
-runs one of three fixed commands, so no text from the UI reaches a shell.
+runs one of three fixed commands, so no text from the UI reaches a shell. `src-tauri/src/wake.rs` sets the wake time from checked numbers only.
 
 ```
 npm ci
@@ -39,6 +47,13 @@ three files, waits for one Approve on GitHub, then publishes the GitHub Release 
 Font: IBM Plex Sans (SIL Open Font License 1.1, `ui/fonts/OFL.txt`). Code: MIT.
 
 ## Changelog
+
+### 1.6.0 (2026-12-25)
+- **Wake at…**: with **Sleep** you can also set a time when the computer wakes up by itself (e.g. 07:00). The screen turns on, stays on for a few minutes, and the app says "Good morning".
+- On Windows no password is needed; leave the app open and keep wake timers allowed in Power Options. On macOS and Linux the system asks once for an admin password at Start, in its own window; the app never sees it.
+- Your sign-in password after the wake stays as it is; whatever was running carries on behind the lock screen.
+- Under the switch it says when it will wake ("today" or "tomorrow" at…), and so does the yellow chip during the countdown. The wake time must be at least one minute after the sleep, otherwise it means tomorrow.
+- If the computer does not accept a wake time (some laptops with Modern Standby, for example), the switch is greyed out and says so.
 
 ### 1.5.0 (2026-12-25)
 - A theme button next to the language button: **Automatic** (like the system), **Light** or **Dark**, one click each, kept for next time. It helps when the system's dark theme is not detected (for example with some Linux desktop themes).
