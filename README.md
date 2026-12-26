@@ -13,7 +13,7 @@ Home and downloads: **[soffitta.site](https://soffitta.site/)**
 |---|---|---|
 | Soffitta Hub | [apps/hub](apps/hub) | 1.2.0 |
 | Command line (`soffitta`) | [apps/cli](apps/cli) | 1.0.0 |
-| Shutdown timer | [apps/shutdown](apps/shutdown) | 1.5.0 |
+| Shutdown timer | [apps/shutdown](apps/shutdown) | 1.6.0 |
 | Junk cleaner | [apps/cleaner](apps/cleaner) | 1.5.0 |
 | Auto-clicker | [apps/clicker](apps/clicker) | 1.5.0 |
 | Simple backup | [apps/backup](apps/backup) | 1.5.0 |
