@@ -277,6 +277,18 @@ class MacLater(unittest.TestCase):
         fails = r.mac_failures([[job("cli-v1.0.0 / build (cli, macos) cli-v1.0.0", "failure")]])
         self.assertEqual(fails, {"cli-v1.0.0": 1})
 
+    def test_mac_file_in_folder_or_flat(self):
+        t = {"app": "pass", "file": "Password", "version": "1.4.0"}
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "Soffitta-Password-1.4.0-macos-universal.zip"), "w").close()
+            open(os.path.join(d, "Soffitta-Other-1.4.0-macos-universal.zip"), "w").close()
+            self.assertEqual([os.path.basename(f) for f in r.mac_files(d, t)],
+                             ["Soffitta-Password-1.4.0-macos-universal.zip"])
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "pass-macos"))
+            open(os.path.join(d, "pass-macos", "Soffitta-Password-1.4.0-macos-universal.zip"), "w").close()
+            self.assertEqual(len(r.mac_files(d, t)), 1)
+
     def test_at_most_three(self):
         tools = [{"app": f"t{i}", "file": "T", "title": "T"} for i in range(5)]
         rels = [self.rel(f"t{i}-v1.0.0") for i in range(5)]

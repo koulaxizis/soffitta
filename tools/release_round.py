@@ -483,12 +483,21 @@ def mac_find_mode():
     return 0
 
 
+def mac_files(dist, t):
+    """The built Mac file of tool t. download-artifact puts each artifact in its own folder, but
+    when a run has only one artifact it unpacks it straight into dist (seen 2026-12-26)."""
+    files = glob.glob(os.path.join(dist, f"{t['app']}-macos", f"*{MAC_SUFFIX}"))
+    name = f"Soffitta-{t['file']}-{t['version']}{MAC_SUFFIX}"
+    files += [f for f in glob.glob(os.path.join(dist, name)) if f not in files]
+    return sorted(files)
+
+
 def mac_add_mode():
     tools = json.loads(os.environ.get("MAC_TOOLS", "[]"))
     dist = os.environ.get("DIST", "dist")
     failed = 0
     for t in tools:
-        files = sorted(glob.glob(os.path.join(dist, f"{t['app']}-macos", f"*{MAC_SUFFIX}")))
+        files = mac_files(dist, t)
         if not files:
             print(f"{t['tag']}: no Mac file built this time; the next run tries again.")
             continue
