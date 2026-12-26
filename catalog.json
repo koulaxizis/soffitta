@@ -1831,6 +1831,12 @@
      "sha256": "4597637bb7c138257cdfcc0f7301c3cf6678be1f8c08b110b88b848f13a84971",
      "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.4.0/Soffitta-Password-1.4.0-linux-x86_64.AppImage"
     },
+    "macos": {
+     "name": "Soffitta-Password-1.4.0-macos-universal.zip",
+     "size": 3070158,
+     "sha256": "a36cbd5fe572e2d8c2a0c94b0794b015ed050e01801cfa05ed244c44be0ffb75",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.4.0/Soffitta-Password-1.4.0-macos-universal.zip"
+    },
     "windows": {
      "name": "Soffitta-Password-1.4.0-windows-x64.exe",
      "size": 3333120,
@@ -1938,17 +1944,7 @@
      }
     ]
    },
-   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/pass",
-   "earlier": {
-    "macos": {
-     "version": "1.3.1",
-     "tag": "pass-v1.3.1",
-     "name": "Soffitta-Password-1.3.1-macos-universal.zip",
-     "size": 3087899,
-     "sha256": "57150fd3827f0d117b8f1f1436bee8f9143895e2eb2208bd18756101eb4a5058",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/pass-v1.3.1/Soffitta-Password-1.3.1-macos-universal.zip"
-    }
-   }
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/pass"
   },
   {
    "id": "pdf",
@@ -2503,6 +2499,12 @@
      "sha256": "e03085d7019ff6df6ac5b58dbb1a38c0015877ee741c99a52304b646e9f0ed8a",
      "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.4.0/Soffitta-Shred-1.4.0-linux-x86_64.AppImage"
     },
+    "macos": {
+     "name": "Soffitta-Shred-1.4.0-macos-universal.zip",
+     "size": 3222840,
+     "sha256": "be7887e219974200d5b57bfbd8cf0f75a30954e5c70c7b3cbe281e6f192c8dab",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.4.0/Soffitta-Shred-1.4.0-macos-universal.zip"
+    },
     "windows": {
      "name": "Soffitta-Shred-1.4.0-windows-x64.exe",
      "size": 3524608,
@@ -2610,17 +2612,7 @@
      }
     ]
    },
-   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/shred",
-   "earlier": {
-    "macos": {
-     "version": "1.3.0",
-     "tag": "shred-v1.3.0",
-     "name": "Soffitta-Shred-1.3.0-macos-universal.zip",
-     "size": 3218938,
-     "sha256": "d9ad7960875b3cd83772c74d676c3293361c7aedd91af7819a4b71e5c2cb9546",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/shred-v1.3.0/Soffitta-Shred-1.3.0-macos-universal.zip"
-    }
-   }
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/shred"
   },
   {
    "id": "sysinfo",
@@ -2642,6 +2634,12 @@
      "size": 80361976,
      "sha256": "91bb32a7b918062093f15e6f9bbb63f659c02c36c21a41ef9110e4ac2c55ff6e",
      "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.4.0/Soffitta-SysInfo-1.4.0-linux-x86_64.AppImage"
+    },
+    "macos": {
+     "name": "Soffitta-SysInfo-1.4.0-macos-universal.zip",
+     "size": 3251495,
+     "sha256": "58a16c2c97baebb06b7dd9374ed1ee082ffec91be1895b634e613f457b38bd1d",
+     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.4.0/Soffitta-SysInfo-1.4.0-macos-universal.zip"
     },
     "windows": {
      "name": "Soffitta-SysInfo-1.4.0-windows-x64.exe",
@@ -2740,17 +2738,7 @@
      }
     ]
    },
-   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/sysinfo",
-   "earlier": {
-    "macos": {
-     "version": "1.3.0",
-     "tag": "sysinfo-v1.3.0",
-     "name": "Soffitta-SysInfo-1.3.0-macos-universal.zip",
-     "size": 3272724,
-     "sha256": "8bbe03338907b0fa6a41d3fbc602b3cff017cfd0cd8e278350a8caf24f6bdfca",
-     "url": "https://github.com/koulaxizis/soffitta/releases/download/sysinfo-v1.3.0/Soffitta-SysInfo-1.3.0-macos-universal.zip"
-    }
-   }
+   "source": "https://github.com/koulaxizis/soffitta/tree/main/apps/sysinfo"
   }
  ],
  "hub": {
@@ -2903,5 +2891,5 @@
    ]
   }
  },
- "generated": "2026-12-25T19:27:28Z"
+ "generated": "2026-12-26T06:18:09Z"
 }
